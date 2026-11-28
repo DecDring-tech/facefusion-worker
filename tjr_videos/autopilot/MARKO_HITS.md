@@ -1,4 +1,9 @@
-# Hit list
+# Marko hit list (@markovclipping)
+
+**Before making any Marko video, read every note here and put everything the hits share into every single video.**
+The user is sending the full Marko hit info (videos + analytics); when it arrives, break each one down the way
+`TJR_HITS.md` does, write a note per hit, and write "The recipe" and the checklist. What follows is what was logged so far.
+
 
 Every batch is built from these. The user sends each new hit as it happens; add it here with what it did and what it
 shares with the others, then base the next batch on it. Openers stay with the person in the hits (Jake Paul) unless the

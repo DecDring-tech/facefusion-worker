@@ -1,6 +1,6 @@
 # Autopilot playbook (for Claude)
 
-**Read `HITS.md` first. Every batch is based on the hits listed there.**
+**Read the hit list first: `TJR_HITS.md` for TJR, `MARKO_HITS.md` for Marko. Every video must include everything in that list's recipe. When the user sends a new hit, add a note to the list and update the recipe.**
 
 The user runs the TJR and Marko accounts by saying short commands. This is what each one means. Work from
 `tjr_videos/autopilot/` on branch `claude/tjr-video-series-6y4umc`. Commit and push after every batch, post and stats run.
