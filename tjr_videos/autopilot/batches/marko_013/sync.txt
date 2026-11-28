@@ -1,0 +1,5 @@
+mk15_01_diamondchain.mp4 hits=[25.1, 5.1, 5.3, 5.5] offs(ms)=[18, 5, 9, -12]  stray_visual_cuts=[]  shortest_shot=1.43s
+mk15_02_ice.mp4    hits=[25.1, 5.1, 5.3, 5.5] offs(ms)=[18, 5, 9, -12]  stray_visual_cuts=[]  shortest_shot=1.43s
+mk15_03_cubanlink.mp4 hits=[25.1, 5.1, 5.3, 5.5] offs(ms)=[18, 5, 9, -12]  stray_visual_cuts=[]  shortest_shot=1.43s
+mk15_04_icedoutchain.mp4 hits=[25.1, 5.1, 5.3, 5.5] offs(ms)=[18, 5, 9, -12]  stray_visual_cuts=[]  shortest_shot=1.43s
+mk15_05_goldchain.mp4 hits=[24.6, 4.6, 5.3, 5.6] offs(ms)=[19, 3, 10, -15]  stray_visual_cuts=[]  shortest_shot=1.43s

@@ -73,6 +73,12 @@ used: hit 1's clip, hit 2's clip, and the diamonds, pendant, helmet-chain, mirro
 recipe items 1–3 need new Jake selfie footage with a chain (his Instagram stories or Snapchat, which can't be reached
 from the cloud session), or the user's go-ahead to reuse the two hit clips with different moments or captions.
 
+
+**Reuse rule (user, 28 Nov 2026):** reusing a Jake clip is fine, including the two hit clips, as long as each video is a
+visibly different shot. Never use the same shot moved a few seconds earlier or later as a "new" clip. There are five
+distinct face-on chain shots: hit 1's, hit 2's, the diamond chain close-up, the helmet and chain, and the pendant with the
+gold chain. `batches/marko_013` is one video on each. The 88 older clips (rounds 10–12) were face-scanned too: no more.
+
 ## Checklist to run on every Marko video before sending
 
 - [ ] Jake, self-filmed, face-on, face 40%+ of screen width in the first second (run facescan)
