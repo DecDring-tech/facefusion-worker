@@ -2,7 +2,7 @@
 
 **Before making any TJR video, read every note here and put everything in "The recipe" into every single video.**
 When the user sends a new hit (video + analytics screenshot): break it down the same way, add a note, and update the recipe.
-The hit videos are in `hits/tjr/`.
+Each hit's video and analytics screenshots are in `hits/tjr/` (`hitN_*.mp4`, `hitN_metrics.png`, `hitN_retention.png`).
 
 ## The recipe: every TJR video must have all of these
 
