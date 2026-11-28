@@ -1,0 +1,10 @@
+t19_01_corvette.mp4 hits=[7.9, 4.2, 4.0, 4.7] offs(ms)=[-28, -6, 3, -6]  stray_visual_cuts=[]  shortest_shot=1.03s
+t19_02_jack_lambos.mp4 hits=[6.8, 4.1, 2.8, 4.1, 8.9] offs(ms)=[30, 7, 8, 12, -1]  stray_visual_cuts=[]  shortest_shot=1.00s
+t19_03_yellowferrari.mp4 hits=[7.9, 4.2, 4.0, 4.7] offs(ms)=[-28, -6, 3, -6]  stray_visual_cuts=[]  shortest_shot=1.03s
+t19_04_jack_garage.mp4 hits=[6.8, 4.1, 2.8, 4.1, 8.9] offs(ms)=[30, 7, 8, 12, -1]  stray_visual_cuts=[]  shortest_shot=1.00s
+t19_05_pool.mp4    hits=[7.9, 4.2, 4.0, 4.7] offs(ms)=[-28, -6, 3, -6]  stray_visual_cuts=[]  shortest_shot=1.03s
+t19_06_jack_lambo.mp4 hits=[6.8, 4.1, 2.8, 4.1, 8.9] offs(ms)=[30, 7, 8, 12, -1]  stray_visual_cuts=[]  shortest_shot=1.00s
+t19_07_bluesupercar.mp4 hits=[7.9, 4.2, 4.0, 4.7] offs(ms)=[-28, -6, 3, -6]  stray_visual_cuts=[]  shortest_shot=1.03s
+t19_08_jack_window.mp4 hits=[7.9, 4.2, 4.0, 4.7] offs(ms)=[-28, -6, 3, -6]  stray_visual_cuts=[]  shortest_shot=1.03s
+t19_09_driver.mp4  hits=[7.9, 4.2, 4.0, 4.7] offs(ms)=[-28, -6, 3, -6]  stray_visual_cuts=[]  shortest_shot=1.03s
+t19_10_convertible.mp4 hits=[7.9, 4.2, 4.0, 4.7] offs(ms)=[-28, -6, 3, -6]  stray_visual_cuts=[]  shortest_shot=1.03s
