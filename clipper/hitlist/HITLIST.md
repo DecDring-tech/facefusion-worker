@@ -47,6 +47,20 @@ Source from h01 is shown in brackets.
 
 ---
 
+## Entry template (every hit MUST have all of these)
+```
+## hNN — "<opening line>"
+- Posted / Files (hNN/video.mp4 + every analytics screenshot + frames.jpg) / Length / Sound
+### Analytics      — table with every number from the screenshots
+### Script         — Whisper transcript with timestamps
+### Timeline       — every shot and cut with its caption words
+### Why it went viral — numbered, each reason tied to a number in the analytics
+### Weak spots     — what to beat next time
+```
+Then merge each "why" reason into the MASTER CHECKLIST, tagged [hNN].
+
+---
+
 ## h01 — "If an 18-year-old like myself can make £2,400 today… Lock in"
 
 - Posted: Nov 25 2026, 10:44 AM
