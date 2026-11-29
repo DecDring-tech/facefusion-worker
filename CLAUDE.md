@@ -16,3 +16,7 @@ Two b-roll styles:
 - "Marko car Tate style": dark Tate-style stock supercar clips between his talking.
 - "Marko in car Tate style": Marko's own night-time supercar clips (him with the Lambo, Ferrari or Urus, or inside cars) with the dark Tate filter.
   Everything else is identical.
+
+Editing rule (from user feedback): every talking part must be ONE continuous stretch of Marko speaking, in his
+own order, starting at the start of a sentence and ending at the end of one. Never reorder his sentences and never
+cut words (swears included) out of the middle of a sentence; it sounds wrong and doesn't make sense.
