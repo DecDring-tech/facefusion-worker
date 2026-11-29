@@ -1,0 +1,156 @@
+{
+ "series": "marko",
+ "batch": "marko_016",
+ "items": [
+  {
+   "slot": 1,
+   "video": "mk18_01_watch.mp4",
+   "caption": "Logan Paul's watch vs Marko's Ferrari 🥱 #loganpaul #marko #boxing #jakepaul",
+   "features": {
+    "series": "marko",
+    "batch": "marko_016",
+    "sound": "S7_useheadset",
+    "sound_name": "som original – 𝑼𝑺𝑬 𝑯𝑬𝑨𝑫𝑺𝑬𝑻 (SANYA TEKK Ultra Slowed)",
+    "bait": "b18_watch",
+    "bait_person": "Jake Paul",
+    "cap1": "Where's your watch Marko? 😂",
+    "cap2": "Wrong tax bracket lil bro",
+    "rage_bait": true,
+    "switch_s": 3.57,
+    "length_s": 9.37,
+    "shots": 4,
+    "sources": [
+     "m_f1b",
+     "m_f4out",
+     "m_f3urus",
+     "m_urusr2"
+    ]
+   }
+  },
+  {
+   "slot": 2,
+   "video": "mk18_02_diamondchain.mp4",
+   "caption": "Logan Paul's chain vs Marko's Ferrari 😭 #loganpaul #marko #boxing #jakepaul",
+   "features": {
+    "series": "marko",
+    "batch": "marko_016",
+    "sound": "S7_useheadset",
+    "sound_name": "som original – 𝑼𝑺𝑬 𝑯𝑬𝑨𝑫𝑺𝑬𝑻 (SANYA TEKK Ultra Slowed)",
+    "bait": "b25_helmet",
+    "bait_person": "Jake Paul",
+    "cap1": "Where's your diamond chain Marko? 😂",
+    "cap2": "Wrong tax bracket lil bro",
+    "rage_bait": true,
+    "switch_s": 3.57,
+    "length_s": 9.37,
+    "shots": 4,
+    "sources": [
+     "m_f2a",
+     "m_f1out",
+     "m_conv3",
+     "m_urusb1"
+    ]
+   }
+  },
+  {
+   "slot": 3,
+   "video": "mk18_03_shades.mp4",
+   "caption": "Logan Paul gets brutally car Mogged by Marko #loganpaul #marko #boxing #jakepaul",
+   "features": {
+    "series": "marko",
+    "batch": "marko_016",
+    "sound": "S7_useheadset",
+    "sound_name": "som original – 𝑼𝑺𝑬 𝑯𝑬𝑨𝑫𝑺𝑬𝑻 (SANYA TEKK Ultra Slowed)",
+    "bait": "b18_shades",
+    "bait_person": "Jake Paul",
+    "cap1": "Where's your shades Marko? 😂",
+    "cap2": "Wrong tax bracket lil bro",
+    "rage_bait": true,
+    "switch_s": 3.57,
+    "length_s": 9.37,
+    "shots": 4,
+    "sources": [
+     "m_f4b",
+     "m_f2door",
+     "m_pov2",
+     "m_urusr2"
+    ]
+   }
+  },
+  {
+   "slot": 4,
+   "video": "mk18_04_aviators.mp4",
+   "caption": "Logan Paul's aviators vs Marko's Ferrari 💀 #loganpaul #marko #boxing #jakepaul",
+   "features": {
+    "series": "marko",
+    "batch": "marko_016",
+    "sound": "S7_short",
+    "sound_name": "som original – 𝑼𝑺𝑬 𝑯𝑬𝑨𝑫𝑺𝑬𝑻 (SANYA TEKK Ultra Slowed) (starts 0.5 s later, 3.08 s opener)",
+    "bait": "b24_aviators",
+    "bait_person": "Jake Paul",
+    "cap1": "Where's your aviators Marko? 😂",
+    "cap2": "Wrong tax bracket lil bro",
+    "rage_bait": true,
+    "switch_s": 3.07,
+    "length_s": 8.87,
+    "shots": 4,
+    "sources": [
+     "m_f1b",
+     "m_f4a",
+     "m_f3urus",
+     "m_urusb1"
+    ]
+   }
+  },
+  {
+   "slot": 5,
+   "video": "mk18_05_diamonds.mp4",
+   "caption": "Logan Paul's diamonds vs Marko's Ferrari 🥱 #loganpaul #marko #boxing #jakepaul",
+   "features": {
+    "series": "marko",
+    "batch": "marko_016",
+    "sound": "S7_useheadset",
+    "sound_name": "som original – 𝑼𝑺𝑬 𝑯𝑬𝑨𝑫𝑺𝑬𝑻 (SANYA TEKK Ultra Slowed)",
+    "bait": "b25_diamonds",
+    "bait_person": "Jake Paul",
+    "cap1": "Where's your diamonds Marko? 😂",
+    "cap2": "Wrong tax bracket lil bro",
+    "rage_bait": true,
+    "switch_s": 3.57,
+    "length_s": 9.37,
+    "shots": 4,
+    "sources": [
+     "m_f2b",
+     "m_f4out",
+     "m_conv3",
+     "m_urusr2"
+    ]
+   }
+  },
+  {
+   "slot": 6,
+   "video": "mk18_06_privatejet.mp4",
+   "caption": "Logan Paul's jet vs Marko's Ferrari 😭 #loganpaul #marko #boxing #jakepaul",
+   "features": {
+    "series": "marko",
+    "batch": "marko_016",
+    "sound": "S7_useheadset",
+    "sound_name": "som original – 𝑼𝑺𝑬 𝑯𝑬𝑨𝑫𝑺𝑬𝑻 (SANYA TEKK Ultra Slowed)",
+    "bait": "b16_jet",
+    "bait_person": "Jake Paul",
+    "cap1": "Where's your private jet Marko? 😂",
+    "cap2": "Wrong tax bracket lil bro",
+    "rage_bait": true,
+    "switch_s": 3.57,
+    "length_s": 9.37,
+    "shots": 4,
+    "sources": [
+     "m_f4a",
+     "m_f1out",
+     "m_pov2",
+     "m_urusb1"
+    ]
+   }
+  }
+ ]
+}

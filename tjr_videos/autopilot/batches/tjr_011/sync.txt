@@ -1,0 +1,10 @@
+t22_01_jack_redhoodie.mp4 hits=[7.9, 4.2, 4.0, 4.7] offs(ms)=[-28, -6, 3, -6]  stray_visual_cuts=[]  shortest_shot=1.03s
+t22_02_jack_mclaren.mp4 hits=[7.9, 4.2, 4.0, 4.7] offs(ms)=[-28, -6, 3, -6]  stray_visual_cuts=[]  shortest_shot=1.03s
+t22_03_jack_bluelambo.mp4 hits=[7.9, 4.2, 4.0, 4.7] offs(ms)=[-28, -6, 3, -6]  stray_visual_cuts=[]  shortest_shot=1.03s
+t22_04_jack_garage.mp4 hits=[7.5, 4.6, 2.3, 4.8, 9.0] offs(ms)=[28, 7, -44, 13, 0]  stray_visual_cuts=[]  shortest_shot=1.00s
+t22_05_rings.mp4   hits=[5.2, 1.9, 6.6, 2.2] offs(ms)=[-3, 5, -2, 5]  stray_visual_cuts=[]  shortest_shot=1.40s
+t22_06_carwithgirl.mp4 hits=[7.5, 4.6, 2.3, 4.8, 9.0] offs(ms)=[28, 7, -44, 13, 0]  stray_visual_cuts=[]  shortest_shot=1.00s
+t22_07_bluesupercar.mp4 hits=[7.9, 4.2, 4.0, 4.7] offs(ms)=[-28, -6, 3, -6]  stray_visual_cuts=[]  shortest_shot=1.03s
+t22_08_jack_lambowalk.mp4 hits=[6.8, 4.1, 2.8, 4.1, 8.9] offs(ms)=[30, 7, 8, 12, -1]  stray_visual_cuts=[]  shortest_shot=1.00s
+t22_09_jack_driveway.mp4 hits=[6.8, 4.1, 2.8, 4.1, 8.9] offs(ms)=[30, 7, 8, 12, -1]  stray_visual_cuts=[]  shortest_shot=1.00s
+t22_10_yellowferrari.mp4 hits=[7.9, 4.2, 4.0, 4.7] offs(ms)=[-28, -6, 3, -6]  stray_visual_cuts=[]  shortest_shot=1.03s

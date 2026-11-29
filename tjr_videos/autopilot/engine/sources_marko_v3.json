@@ -1,0 +1,275 @@
+{
+ "m_conv1": {
+  "file": "stab/m_conv1.mp4",
+  "segs": [
+   [
+    0.0,
+    1.48
+   ]
+  ],
+  "stabilised": true,
+  "zoom_pct": 4.4,
+  "from": "mk_car/conv.mp4 1.38-2.85",
+  "face": true
+ },
+ "m_f4a": {
+  "file": "stab/m_f4a.mp4",
+  "segs": [
+   [
+    0.0,
+    2.947
+   ]
+  ],
+  "stabilised": true,
+  "zoom_pct": 1.4,
+  "from": "mk_car/fer4.mp4 0.05-3.0",
+  "face": true
+ },
+ "m_f2b": {
+  "file": "stab/raw/m_f2b.mp4",
+  "segs": [
+   [
+    0.0,
+    2.58
+   ]
+  ],
+  "stabilised": false,
+  "zoom_pct": 0,
+  "from": "mk_car/fer2.mp4 8.4-11.0",
+  "face": true
+ },
+ "m_f1b": {
+  "file": "stab/m_f1b.mp4",
+  "segs": [
+   [
+    0.0,
+    5.147
+   ]
+  ],
+  "stabilised": true,
+  "zoom_pct": 1.9,
+  "from": "mk_car/fer1.mp4 7.3-12.45",
+  "face": true
+ },
+ "m_urusb2": {
+  "file": "stab/m_urusb2.mp4",
+  "segs": [
+   [
+    0.0,
+    1.313
+   ]
+  ],
+  "stabilised": true,
+  "zoom_pct": 2.9,
+  "from": "mk_car/urus_black.mp4 5.22-6.55",
+  "face": false
+ },
+ "m_f1a": {
+  "file": "stab/m_f1a.mp4",
+  "segs": [
+   [
+    0.0,
+    2.08
+   ]
+  ],
+  "stabilised": true,
+  "zoom_pct": 4.3,
+  "from": "mk_car/fer1.mp4 0.1-2.2",
+  "face": true
+ },
+ "m_f3urus": {
+  "file": "stab/raw/m_f3urus.mp4",
+  "segs": [
+   [
+    0.0,
+    1.647
+   ]
+  ],
+  "stabilised": false,
+  "zoom_pct": 0,
+  "from": "mk_car/fer3.mp4 9.15-10.8",
+  "face": false
+ },
+ "m_urusr2": {
+  "file": "stab/raw/m_urusr2.mp4",
+  "segs": [
+   [
+    0.0,
+    3.68
+   ]
+  ],
+  "stabilised": false,
+  "zoom_pct": 0,
+  "from": "mk_car/urus_red.mp4 11.27-14.95",
+  "face": false
+ },
+ "m_f2a": {
+  "file": "stab/m_f2a.mp4",
+  "segs": [
+   [
+    0.0,
+    2.947
+   ]
+  ],
+  "stabilised": true,
+  "zoom_pct": 6.8,
+  "from": "mk_car/fer2.mp4 0.05-3.0",
+  "face": true
+ },
+ "m_f3c": {
+  "file": "stab/m_f3c.mp4",
+  "segs": [
+   [
+    0.0,
+    1.147
+   ]
+  ],
+  "stabilised": true,
+  "zoom_pct": 6.8,
+  "from": "mk_car/fer3.mp4 11.2-12.35",
+  "face": true
+ },
+ "m_f2door": {
+  "file": "stab/raw/m_f2door.mp4",
+  "segs": [
+   [
+    0.0,
+    2.98
+   ]
+  ],
+  "stabilised": false,
+  "zoom_pct": 0,
+  "from": "mk_car/fer2.mp4 3.4-6.4",
+  "face": true
+ },
+ "m_urusb1": {
+  "file": "stab/raw/m_urusb1.mp4",
+  "segs": [
+   [
+    0.0,
+    2.347
+   ]
+  ],
+  "stabilised": false,
+  "zoom_pct": 0,
+  "from": "mk_car/urus_black.mp4 1.65-3.98",
+  "face": false
+ },
+ "m_conv2": {
+  "file": "stab/m_conv2.mp4",
+  "segs": [
+   [
+    0.0,
+    1.313
+   ]
+  ],
+  "stabilised": true,
+  "zoom_pct": 1.3,
+  "from": "mk_car/conv.mp4 5.38-6.7",
+  "face": true
+ },
+ "m_f1out": {
+  "file": "stab/raw/m_f1out.mp4",
+  "segs": [
+   [
+    0.0,
+    2.847
+   ]
+  ],
+  "stabilised": false,
+  "zoom_pct": 0,
+  "from": "mk_car/fer1.mp4 4.4-7.25",
+  "face": true
+ },
+ "m_urusr1": {
+  "file": "stab/m_urusr1.mp4",
+  "segs": [
+   [
+    0.0,
+    1.313
+   ]
+  ],
+  "stabilised": true,
+  "zoom_pct": 0.9,
+  "from": "mk_car/urus_red.mp4 7.6-8.92",
+  "face": false
+ },
+ "m_pov2": {
+  "file": "stab/m_pov2.mp4",
+  "segs": [
+   [
+    0.0,
+    4.147
+   ]
+  ],
+  "stabilised": true,
+  "zoom_pct": 2.9,
+  "from": "mk_car/pov_wheel.mp4 16.75-20.9",
+  "face": false
+ },
+ "m_f3a": {
+  "file": "stab/m_f3a.mp4",
+  "segs": [
+   [
+    0.0,
+    4.78
+   ]
+  ],
+  "stabilised": true,
+  "zoom_pct": 4.0,
+  "from": "mk_car/fer3.mp4 0.8-5.6",
+  "face": true
+ },
+ "m_conv3": {
+  "file": "stab/m_conv3.mp4",
+  "segs": [
+   [
+    0.0,
+    1.947
+   ]
+  ],
+  "stabilised": true,
+  "zoom_pct": 4.3,
+  "from": "mk_car/conv.mp4 6.8-8.75",
+  "face": true
+ },
+ "m_pov1": {
+  "file": "stab/m_pov1.mp4",
+  "segs": [
+   [
+    0.0,
+    1.98
+   ]
+  ],
+  "stabilised": true,
+  "zoom_pct": 4.6,
+  "from": "mk_car/pov_wheel.mp4 4.6-6.6",
+  "face": false
+ },
+ "m_f4out": {
+  "file": "stab/m_f4out.mp4",
+  "segs": [
+   [
+    0.0,
+    3.08
+   ]
+  ],
+  "stabilised": true,
+  "zoom_pct": 4.7,
+  "from": "mk_car/fer4.mp4 3.2-6.3",
+  "face": true
+ },
+ "m_f4b": {
+  "file": "stab/m_f4b.mp4",
+  "segs": [
+   [
+    0.0,
+    3.38
+   ]
+  ],
+  "stabilised": true,
+  "zoom_pct": 1.3,
+  "from": "mk_car/fer4.mp4 7.0-10.4",
+  "face": true
+ }
+}

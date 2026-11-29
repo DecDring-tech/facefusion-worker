@@ -110,3 +110,18 @@ Both hits share: Jake's face filling the frame and looking into the lens, a chai
 USE HEADSET sound, "Wrong tax bracket lil bro". Their Marko shots differ (fer1f lead vs fer2f lead), so the payoff order
 is not what matters. Not yet separated: is it the chain, or any face-to-lens close-up? Jewellery close-ups (chains,
 watch, rings, grillz, earrings) are the safest next openers; non-jewellery face-to-lens openers are the test.
+
+## End clips (updated 30 Nov 2026)
+
+Use the stabilised end-clip library: `engine/sources_tjr_v2.json` (13 TJR shots) and `engine/sources_marko_v3.json`
+(21 Marko shots). Each shot is its own source, already cut and stabilised (`engine/stab/`, built by
+`scripts/stab1.py` from `stab/list.txt`). Shots that were too shaky to fix are left out (TJR: the fast interior pan, the
+body pass, the first road shot, the steering-wheel close-up; Marko: the Ferrari wheel).
+
+- New TJR shots: `c_tjrcar` (TJR in the car at night, lit red, crowd behind), `c_cabin`, `c_cabin2` (red cabin from above),
+  plus daytime `d_e`, `d_d`, `d_street`, `d_door`. Do not use anything after 12.1 s of
+  `tjr_dl2/7545850838938324246.mp4`: the tail-light and rear shots match the user's own uploads.
+- New Marko shots: `m_f1out`, `m_f4out` (stepping out of the Ferrari), `m_f2door` (at the yellow Urus door),
+  `m_f3urus` (the yellow Urus through the Ferrari window).
+- Rules: first TJR shot after the drop is TJR himself (`n_tjr`, `n_tjr2`, `c_tjrcar`); first two Marko shots show his face
+  (`face: true`). Mix reused and new shots and change the order from video to video.
