@@ -7,6 +7,11 @@ including each video in a batch of 10. When the user sends a new video that blew
 its analytics, add it as the next `hNN` entry, analyse why it went viral, and merge the reasons
 into the MASTER CHECKLIST.
 
+Also read `clipper/failedlist/FAILEDLIST.md` before making ANY Marko or TJR video. No video may contain
+anything on its MASTER AVOID LIST. When the user sends a video that failed (no movement by the 12-hour mark)
+along with its analytics, add it as the next `fNN` entry, analyse why it flopped, and merge the reasons
+into the MASTER AVOID LIST.
+
 Two b-roll styles:
 - "Marko car Tate style": dark Tate-style stock supercar clips between his talking.
 - "Marko in car Tate style": Marko's own night-time supercar clips (him with the Lambo, Ferrari or Urus, or inside cars) with the dark Tate filter.
