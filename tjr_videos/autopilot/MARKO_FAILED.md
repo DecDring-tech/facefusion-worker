@@ -31,6 +31,26 @@ clip reused with a new question (241 at 19 h). So the recipe is necessary but no
     same sound, and views have fallen post after post: 901 → 4,275 → 424 → 241 → 340. Cause not proven, but TikTok limits
     near-identical videos from one account. Change the Marko shots and their order from video to video.
 
+### What the analytics show (added 30 Nov 2026)
+
+TikTok shows each post to about 150–250 people in the first hour and decides from how they watch. The numbers split cleanly:
+
+| | Avg watched | Watched it all |
+|---|---|---|
+| Hit 1 (chains) | 106% | 46.3% |
+| Hit 2 (gold chain) | 92% | 36.7% |
+| Bank (4.2K) | 84% | 34.8% |
+| Art, ice | 76% | 22.7%, 31.1% |
+| Pendant | 63% | 25.4% |
+| Worth | 58% | 19.1% |
+
+Every post that averaged under about 85% watched was dropped after the first hour. So the target for any new Marko video is
+the first test audience watching 90% or more, which means nobody leaving in the first three seconds.
+
+12. **An opener people leave in the first three seconds.** Indoor, cluttered or dim frames, a hand or object between his
+    face and the lens, or a face that isn't doing anything. Both hits are outdoors or brightly lit, with him moving and
+    grinning straight into the lens.
+
 ## Notes
 
 ### Fail 1 — 4,192 views — "Whats in your bank Marko? 😂" → "More than yours."
@@ -60,25 +80,35 @@ The five below were seeded on 29 Nov 2026 from the page grid (views only). Add t
 - Opener: Jake shirtless driving, filmed from the side. Face 31% of the screen width, eyes on the road.
 - Why it failed: side-on with no eye contact, no chain, and the Ferrari in the question is barely in shot.
 
-### Fail 5 — 885 views — "Where's your art collection Marko? 😂"
+### Fail 5 — 901 views — "Where's your art collection Marko? 😂"
 - Ours: `batches/marko_010/mk12_02_art`. 9.37 s, USE HEADSET.
+- Analytics (posted 27 Nov, 10:24 AM, trimmed to 7.2 s): 12 likes, 0 comments, 0 shares, 3 saves, 0 followers. Avg watch
+  5.5 s (76%), 22.7% watched it all, 22% left at 0:07. For You 67.2%. Almost all views on day one.
 - Opener: Jake selfie in a grey tee, one painting on the wall behind. Face 34% of the screen width.
 - Why it failed: face under 40%, no chain, and one painting in the background doesn't read as the thing being asked about.
 
 ### Fail 6 — 424 views at 40 h — "How much you worth Marko? 😂" → "More then you"
 - Ours: `batches/marko_012/mk14_10_worth`, posted trimmed to 8.13 s. Views from the public page; analytics not sent yet.
+- Analytics (posted 27 Nov, 10:04 PM): 8 likes, 0 comments, 0 shares, 3 saves, 0 followers. Avg watch 4.8 s (58%), 19.1%
+  watched it all, 31% left at 0:06. For You 74.9%, profile 21.6%. About 250 views in the first hour, then nothing.
 - Opener: Jake's face fills the screen (58%) and he looks into the lens. No chain, nothing on screen to ask about.
 - Why it failed: a big face alone isn't enough. Money question, no chain, trimmed.
 
 ### Fail 7 — 340 views at 18 h — "Where's your gold chain Marko? 😂" → "Wrong tax bracket lil bro"
 - Ours: `batches/marko_013/mk15_05_goldchain`, posted at full length (8.87 s). Views from the public page.
+- Analytics (posted 28 Nov, 8:00 PM; 334 views at 18 h): 8 likes, 0 comments, 0 shares, 2 saves, 0 followers. Avg watch
+  5.6 s (63%), 25.4% watched it all; under half were still watching by about 3 s. About 230 views in the first hour, then flat.
 - Opener: Jake face-on (50% of the screen), gold chain on, holding a pendant up; he lifts a NyQuil bottle in for the last
   second. Short opener (3.08 s).
-- Why it failed: it has everything in the hit recipe, so the opener isn't the reason. What differs from the hits: it's the
-  eighth post in a row with the same Marko shots and sound, and a bottle of cold medicine comes into shot before the drop.
+- Why it failed: on paper it has everything in the hit recipe, but people left early: half were gone by 3 s, before the
+  drop. The opener is the weak part after all. Compared with the hits it's indoors, cluttered, his hand and the pendant sit
+  between his face and the lens, and a bottle of cold medicine comes into shot. It's also the eighth post in a row with the
+  same Marko shots and sound.
 
 ### Fail 8 — 241 views at 19.5 h — "Where's your ice Marko? 😂" → "Wrong tax bracket lil bro"
 - Ours: `batches/marko_013/mk15_02_ice`, posted trimmed to 7.5 s. Views from the public page.
+- Analytics (241 views at 20 h): 4 likes, 0 comments, 0 shares, 3 saves, 0 followers. Avg watch 5.7 s (76%), 31.1% watched
+  it all, 30% left at 0:07. For You 69.6%, search 17.9%. About 135 views at the peak in hour two, then flat.
 - Opener: the exact Jake clip from hit 1 (82K), with a different question.
 - Why it failed: the same clip had already been posted on this page four days earlier. Also trimmed.
 
