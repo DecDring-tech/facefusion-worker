@@ -1,0 +1,38 @@
+[
+ {
+  "name": "t23_pool_collection",
+  "bait": "b_hottub",
+  "sound": "S1_ballerszn",
+  "y": 0.66,
+  "cap1": "Where's your car collection\nTJR? 😂",
+  "cap2": "Quality over quantity\nlil bro",
+  "sources": [
+   [
+    "n_tjr",
+    1
+   ],
+   [
+    "d_street",
+    1
+   ],
+   [
+    "c_tjrcar",
+    1,
+    0.6
+   ],
+   [
+    "n_door",
+    1
+   ]
+  ],
+  "bait_person": "Jake Paul",
+  "post_caption": "Logan Paul gets brutally car Mogged by TJR",
+  "rage_bait": true,
+  "hashtags": [
+   "#TJR",
+   "#mogged",
+   "#loganpaul",
+   "#jakepaul"
+  ]
+ }
+]

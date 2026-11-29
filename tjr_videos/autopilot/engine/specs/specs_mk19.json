@@ -1,0 +1,38 @@
+[
+ {
+  "name": "mk19_pool_supercars",
+  "bait": "b_hottub",
+  "sound": "S7_useheadset",
+  "y": 0.66,
+  "cap1": "Where's your supercars\nMarko? 😂",
+  "cap2": "Wrong tax bracket\nlil bro",
+  "sources": [
+   [
+    "m_f1b",
+    1,
+    0.0
+   ],
+   [
+    "m_f2a",
+    1
+   ],
+   [
+    "m_f3urus",
+    1
+   ],
+   [
+    "m_urusr2",
+    1
+   ]
+  ],
+  "bait_person": "Jake Paul",
+  "post_caption": "Logan Paul gets brutally car Mogged by Marko",
+  "rage_bait": true,
+  "hashtags": [
+   "#loganpaul",
+   "#marko",
+   "#boxing",
+   "#jakepaul"
+  ]
+ }
+]
