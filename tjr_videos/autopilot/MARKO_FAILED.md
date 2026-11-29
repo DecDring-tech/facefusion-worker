@@ -21,6 +21,16 @@ of things to keep out. Do not edit the hit list when adding a failure.
 8. **BALLERSZN on Marko.** Belt and jet ski used it; both hits are on USE HEADSET.
 9. **Trimming the end off.** The bank video was posted at 7.45 s; both hits run the full 9.37 s.
 
+## What the newest failures change (29 Nov 2026)
+
+Two videos that ticked every box of the hit recipe still failed: the gold chain pendant (340 views at 18 h) and the hit 1
+clip reused with a new question (241 at 19 h). So the recipe is necessary but not enough. Two more things to keep out:
+
+10. **A Jake clip that has already been on this page.** Reusing hit 1's clip got 241 views.
+11. **The same Marko shots every time.** Every post since the second hit ends on the same three or four Marko shots and the
+    same sound, and views have fallen post after post: 901 → 4,275 → 424 → 241 → 340. Cause not proven, but TikTok limits
+    near-identical videos from one account. Change the Marko shots and their order from video to video.
+
 ## Notes
 
 ### Fail 1 — 4,192 views — "Whats in your bank Marko? 😂" → "More than yours."
@@ -55,11 +65,22 @@ The five below were seeded on 29 Nov 2026 from the page grid (views only). Add t
 - Opener: Jake selfie in a grey tee, one painting on the wall behind. Face 34% of the screen width.
 - Why it failed: face under 40%, no chain, and one painting in the background doesn't read as the thing being asked about.
 
-### Watching — 395 views when last seen — "How much you worth Marko? 😂" → "More then you"
-- Ours: `batches/marko_012/mk14_10_worth`. 9.37 s, USE HEADSET. Not confirmed past 12 hours yet.
-- Opener: Jake's face fills the screen (58%) and he looks into the lens, but no chain and nothing on screen to ask about.
-- If it stays flat: this is the clearest sign that a big face alone isn't enough; the chain and a question that names it
-  are needed too.
+### Fail 6 — 424 views at 40 h — "How much you worth Marko? 😂" → "More then you"
+- Ours: `batches/marko_012/mk14_10_worth`, posted trimmed to 8.13 s. Views from the public page; analytics not sent yet.
+- Opener: Jake's face fills the screen (58%) and he looks into the lens. No chain, nothing on screen to ask about.
+- Why it failed: a big face alone isn't enough. Money question, no chain, trimmed.
+
+### Fail 7 — 340 views at 18 h — "Where's your gold chain Marko? 😂" → "Wrong tax bracket lil bro"
+- Ours: `batches/marko_013/mk15_05_goldchain`, posted at full length (8.87 s). Views from the public page.
+- Opener: Jake face-on (50% of the screen), gold chain on, holding a pendant up; he lifts a NyQuil bottle in for the last
+  second. Short opener (3.08 s).
+- Why it failed: it has everything in the hit recipe, so the opener isn't the reason. What differs from the hits: it's the
+  eighth post in a row with the same Marko shots and sound, and a bottle of cold medicine comes into shot before the drop.
+
+### Fail 8 — 241 views at 19.5 h — "Where's your ice Marko? 😂" → "Wrong tax bracket lil bro"
+- Ours: `batches/marko_013/mk15_02_ice`, posted trimmed to 7.5 s. Views from the public page.
+- Opener: the exact Jake clip from hit 1 (82K), with a different question.
+- Why it failed: the same clip had already been posted on this page four days earlier. Also trimmed.
 
 ## Checklist to run on every Marko video before sending
 
@@ -68,3 +89,6 @@ The five below were seeded on 29 Nov 2026 from the page grid (views only). Add t
 - [ ] Not a wide shot, not an action shot, not side-on, not dim
 - [ ] "Where's your <chain> Marko? 😂" → "Wrong tax bracket lil bro"; no money questions
 - [ ] USE HEADSET, full 9.37 s (or 8.87 s with the short opener)
+- [ ] Jake clip has never been on this page before
+- [ ] Marko shots and their order differ from the last few posts
+- [ ] Nothing odd comes into shot before the drop (bottles, other people's products)

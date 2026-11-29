@@ -20,17 +20,22 @@ things to keep out. Do not edit the hit list when adding a failure.
 5. **An answer that isn't "It's Red." or "Quality over quantity lil bro"** until another answer hits. ("Faster than yours."
    failed.)
 6. **A sound that isn't BALLERSZN, North Pole or Bannu.** (VIP box used the GS Group sound.)
+7. **A supercar opener where the creator is small and far away.** (Corvette: right line, right sound, a supercar in shot,
+   and 473 views. Jake's face is 16% of the screen width and the clip is low resolution.)
+8. **An answer that doesn't answer the question.** ("What colours your Bugati" → "6 Million.")
+9. **An opener cut down to about a second.** (Jack's Lambos was posted with a 1.35 s opener instead of 5 s.)
+10. **Spec questions.** ("How much horsepower" → "1,500.", "How fast is your Bugati" → "Faster than yours.")
 
 ## Notes
 
 Seeded on 29 Nov 2026 from the page grid (views only). Full analytics screenshots haven't been sent for these four; add
 them to the note when they are.
 
-### Fail 1 — 1,329 views — "What colours your Bugati TJR? 😂" → "It's Red."
-- Ours: `batches/tjr_006/t17_10_bugati`. 8.2 s, BALLERSZN.
+### Fail 1 — 1,443 views at 40 h — "What colours your Bugati TJR? 😂" → "6 Million."
+- Ours: the opener of `batches/tjr_006/t17_10_bugati` joined to the "6 Million." payoff, 7.8 s, BALLERSZN.
 - Opener: Jake's face very close to the lens (42–86% of the screen width), shirtless, girls behind. No car anywhere.
-- Why it failed: right sound, right answer, right length, but nothing with wheels in the opener, and the car in the
-  question was changed from the "Ferari" of the hits.
+- Why it failed: nothing with wheels in the opener, the car name was changed from "Ferari", and a colour question is
+  answered with a price.
 
 ### Fail 2 — 3,043 views — "What colours your Lambo TJR? 😂" → "It's Red."
 - Ours: `batches/tjr_006/t17_05_lambo`. 8.2 s, BALLERSZN.
@@ -48,6 +53,22 @@ them to the note when they are.
 - Opener: Jake and Logan in a stadium box, wide shot, faces 11% of the screen width.
 - Why it failed: no car, the question isn't about TJR's car, the answer and the sound aren't from a hit, tiny faces.
 
+### Fail 5 — 473 views at 19 h — "What colours your Ferari TJR? 😂" → "It's Red."
+- Ours: `batches/tjr_008/t19_01_corvette`. 8.2 s, BALLERSZN. Views from the public page; analytics not sent yet.
+- Opener: Jake standing in front of a white Corvette, mid-shot, face 16% of the screen width, 576p source.
+- Why it failed: it has the hit line, sound and a supercar, so those aren't enough on their own. Differences from the hits:
+  small soft-looking Jake in a low-resolution clip, and the same TJR night shots as the last several posts.
+
+### Fail 6 — 983 views at 16 h — "How much horsepower TJR? 😂" → "1,500."
+- Ours: `batches/tjr_006/t17_03_horsepower`. 8.2 s, BALLERSZN.
+- Opener: Jake in a star-roof car holding his watch to the lens. In a car, but no supercar visible.
+- Why it failed: not the colour line; a spec question with a number for an answer.
+
+### Fail 7 — 1,806 views at 18 h — "Where's your car collection TJR? 😂" → "Quality over quantity lil bro"
+- Ours: `batches/tjr_008/t19_02_jack_lambos`, posted cut to 6.29 s with a 1.35 s opener (built with 5.03 s).
+- Opener: Jack and a mate with blue Lambos behind.
+- Why it failed: the opener is gone before the question can be read. Best of the three newest posts even so.
+
 ## Checklist to run on every TJR video before sending
 
 - [ ] Supercar clearly in the opener from the first frame, or he's sat in a car
@@ -56,3 +77,5 @@ them to the note when they are.
 - [ ] Question is "What colours your Ferari TJR? 😂" or "Where's your car collection TJR? 😂"
 - [ ] Answer is "It's Red." or "Quality over quantity lil bro"
 - [ ] Sound is BALLERSZN, North Pole or Bannu
+- [ ] Creator is close enough to read his face (not a small figure by a car); clip is sharp
+- [ ] Post the opener at full length
