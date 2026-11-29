@@ -1,0 +1,260 @@
+{
+ "series": "tjr",
+ "batch": "tjr_010",
+ "items": [
+  {
+   "slot": 1,
+   "video": "t21_01_jack_redhoodie.mp4",
+   "caption": "TJR brutally car mogs Jack #TJR #mogged #jackdoherty",
+   "features": {
+    "series": "tjr",
+    "batch": "tjr_010",
+    "sound": "S1_ballerszn",
+    "sound_name": "original sound – 𝐵𝐴𝐿𝐿𝐸𝑅𝑆𝑍𝑁",
+    "bait": "b28_jack_redhoodie",
+    "bait_person": "Jack Doherty",
+    "cap1": "What colours your Ferari TJR? 😂",
+    "cap2": "It's Red.",
+    "rage_bait": false,
+    "switch_s": 3.07,
+    "length_s": 8.2,
+    "shots": 4,
+    "sources": [
+     "night",
+     "day",
+     "night",
+     "spot"
+    ]
+   }
+  },
+  {
+   "slot": 2,
+   "video": "t21_02_jack_mclaren.mp4",
+   "caption": "TJR brutally car mogs Jack 😭 #TJR #mogged #jackdoherty",
+   "features": {
+    "series": "tjr",
+    "batch": "tjr_010",
+    "sound": "S1_ballerszn",
+    "sound_name": "original sound – 𝐵𝐴𝐿𝐿𝐸𝑅𝑆𝑍𝑁",
+    "bait": "b28_jack_mclaren",
+    "bait_person": "Jack Doherty",
+    "cap1": "What colours your Ferari TJR? 😂",
+    "cap2": "It's Red.",
+    "rage_bait": false,
+    "switch_s": 3.07,
+    "length_s": 8.2,
+    "shots": 4,
+    "sources": [
+     "night",
+     "gas",
+     "night",
+     "nightend"
+    ]
+   }
+  },
+  {
+   "slot": 3,
+   "video": "t21_03_jack_bluelambo.mp4",
+   "caption": "TJR brutally car mogs Jack 🥱 #TJR #mogged #jackdoherty",
+   "features": {
+    "series": "tjr",
+    "batch": "tjr_010",
+    "sound": "S1_ballerszn",
+    "sound_name": "original sound – 𝐵𝐴𝐿𝐿𝐸𝑅𝑆𝑍𝑁",
+    "bait": "b11_lambo",
+    "bait_person": "Jack Doherty",
+    "cap1": "What colours your Ferari TJR? 😂",
+    "cap2": "It's Red.",
+    "rage_bait": false,
+    "switch_s": 3.07,
+    "length_s": 8.2,
+    "shots": 4,
+    "sources": [
+     "night",
+     "night",
+     "day",
+     "night"
+    ]
+   }
+  },
+  {
+   "slot": 4,
+   "video": "t21_04_jack_garage.mp4",
+   "caption": "TJR brutally car mogs Jack 💀 #TJR #mogged #jackdoherty",
+   "features": {
+    "series": "tjr",
+    "batch": "tjr_010",
+    "sound": "S9_northpole",
+    "sound_name": "North Pole (Cynnmixx) – prodbyCyn",
+    "bait": "b11_bugatti",
+    "bait_person": "Jack Doherty",
+    "cap1": "Where's your car collection TJR? 😂",
+    "cap2": "Quality over quantity lil bro",
+    "rage_bait": false,
+    "switch_s": 3.2,
+    "length_s": 8.23,
+    "shots": 5,
+    "sources": [
+     "night",
+     "day",
+     "night",
+     "spot",
+     "night"
+    ]
+   }
+  },
+  {
+   "slot": 5,
+   "video": "t21_05_rings.mp4",
+   "caption": "Logan Paul gets brutally car Mogged by TJR #TJR #mogged #loganpaul #jakepaul",
+   "features": {
+    "series": "tjr",
+    "batch": "tjr_010",
+    "sound": "S2_bannu",
+    "sound_name": "original sound – Bannu (Stanley Earl – ASN JAYBOOG)",
+    "bait": "b18_watch",
+    "bait_person": "Jake Paul",
+    "cap1": "What colours your Ferari TJR? 😂",
+    "cap2": "It's Red.",
+    "rage_bait": true,
+    "switch_s": 3.3,
+    "length_s": 8.67,
+    "shots": 4,
+    "sources": [
+     "night",
+     "day",
+     "night",
+     "spot"
+    ]
+   }
+  },
+  {
+   "slot": 6,
+   "video": "t21_06_carwithgirl.mp4",
+   "caption": "Logan Paul gets brutally car Mogged by TJR 😭 #TJR #mogged #loganpaul #jakepaul",
+   "features": {
+    "series": "tjr",
+    "batch": "tjr_010",
+    "sound": "S9_northpole",
+    "sound_name": "North Pole (Cynnmixx) – prodbyCyn",
+    "bait": "b18_shades",
+    "bait_person": "Jake Paul",
+    "cap1": "What colours your Ferari TJR? 😂",
+    "cap2": "It's Red.",
+    "rage_bait": true,
+    "switch_s": 3.2,
+    "length_s": 8.23,
+    "shots": 5,
+    "sources": [
+     "night",
+     "night",
+     "gas",
+     "day",
+     "nightend"
+    ]
+   }
+  },
+  {
+   "slot": 7,
+   "video": "t21_07_bluesupercar.mp4",
+   "caption": "Logan Paul gets brutally car Mogged by TJR 🥱 #TJR #mogged #loganpaul #jakepaul",
+   "features": {
+    "series": "tjr",
+    "batch": "tjr_010",
+    "sound": "S1_ballerszn",
+    "sound_name": "original sound – 𝐵𝐴𝐿𝐿𝐸𝑅𝑆𝑍𝑁",
+    "bait": "b12_bluecar",
+    "bait_person": "Jake Paul",
+    "cap1": "What colours your Ferari TJR? 😂",
+    "cap2": "It's Red.",
+    "rage_bait": true,
+    "switch_s": 3.07,
+    "length_s": 8.2,
+    "shots": 4,
+    "sources": [
+     "night",
+     "day",
+     "night",
+     "spot"
+    ]
+   }
+  },
+  {
+   "slot": 8,
+   "video": "t21_08_jack_lambowalk.mp4",
+   "caption": "TJR brutally car mogs Jack #TJR #mogged #jackdoherty",
+   "features": {
+    "series": "tjr",
+    "batch": "tjr_010",
+    "sound": "S9_hit",
+    "sound_name": "North Pole (Cynnmixx) – prodbyCyn (from the start of the sound, 5.03 s opener, as on TJR hit 2)",
+    "bait": "b26_jack_garage",
+    "bait_person": "Jack Doherty",
+    "cap1": "Where's your car collection TJR? 😂",
+    "cap2": "Quality over quantity lil bro",
+    "rage_bait": false,
+    "switch_s": 5.0,
+    "length_s": 10.03,
+    "shots": 5,
+    "sources": [
+     "night",
+     "gas",
+     "day",
+     "night",
+     "nightend"
+    ]
+   }
+  },
+  {
+   "slot": 9,
+   "video": "t21_09_jack_driveway.mp4",
+   "caption": "TJR brutally car mogs Jack 😭 #TJR #mogged #jackdoherty",
+   "features": {
+    "series": "tjr",
+    "batch": "tjr_010",
+    "sound": "S9_hit",
+    "sound_name": "North Pole (Cynnmixx) – prodbyCyn (from the start of the sound, 5.03 s opener, as on TJR hit 2)",
+    "bait": "b26_jack_lambo",
+    "bait_person": "Jack Doherty",
+    "cap1": "Where's your car collection TJR? 😂",
+    "cap2": "Quality over quantity lil bro",
+    "rage_bait": false,
+    "switch_s": 5.0,
+    "length_s": 10.03,
+    "shots": 5,
+    "sources": [
+     "night",
+     "day",
+     "night",
+     "spot",
+     "gas"
+    ]
+   }
+  },
+  {
+   "slot": 10,
+   "video": "t21_10_yellowferrari.mp4",
+   "caption": "Logan Paul gets brutally car Mogged by TJR 💀 #TJR #mogged #loganpaul #jakepaul",
+   "features": {
+    "series": "tjr",
+    "batch": "tjr_010",
+    "sound": "S1_ballerszn",
+    "sound_name": "original sound – 𝐵𝐴𝐿𝐿𝐸𝑅𝑆𝑍𝑁",
+    "bait": "b13_yellowcar",
+    "bait_person": "Jake Paul",
+    "cap1": "What colours your Ferari TJR? 😂",
+    "cap2": "It's Red.",
+    "rage_bait": true,
+    "switch_s": 3.07,
+    "length_s": 8.2,
+    "shots": 4,
+    "sources": [
+     "night",
+     "night",
+     "day",
+     "gas"
+    ]
+   }
+  }
+ ]
+}
