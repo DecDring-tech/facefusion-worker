@@ -1,0 +1,31 @@
+{
+ "series": "marko",
+ "batch": "marko_014",
+ "items": [
+  {
+   "slot": 1,
+   "video": "mk16_01_diamondchain.mp4",
+   "caption": "Logan Paul's chain vs Marko's Ferrari 🥱 #marko #markovituk #mogged #loganpaul",
+   "features": {
+    "series": "marko",
+    "batch": "marko_014",
+    "sound": "S7_useheadset",
+    "sound_name": "som original – 𝑼𝑺𝑬 𝑯𝑬𝑨𝑫𝑺𝑬𝑻 (SANYA TEKK Ultra Slowed)",
+    "bait": "b27_interview",
+    "bait_person": "Jake Paul",
+    "cap1": "Where's your diamond chain Marko? 😂",
+    "cap2": "Wrong tax bracket lil bro",
+    "rage_bait": true,
+    "switch_s": 3.57,
+    "length_s": 9.37,
+    "shots": 4,
+    "sources": [
+     "fer4f",
+     "fer2f",
+     "fer3f",
+     "urusb"
+    ]
+   }
+  }
+ ]
+}

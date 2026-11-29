@@ -1,0 +1,40 @@
+[
+ {
+  "name": "mk16_01_diamondchain",
+  "bait": "b27_interview",
+  "sound": "S7_useheadset",
+  "y": 0.66,
+  "cap1": "Where's your diamond chain\nMarko? 😂",
+  "cap2": "Wrong tax bracket\nlil bro",
+  "sources": [
+   [
+    "fer4f",
+    1,
+    7.0
+   ],
+   [
+    "fer2f",
+    1,
+    0.05
+   ],
+   [
+    "fer3f",
+    1,
+    0.8
+   ],
+   [
+    "urusb",
+    1
+   ]
+  ],
+  "bait_person": "Jake Paul",
+  "post_caption": "Logan Paul's chain vs Marko's Ferrari 🥱",
+  "rage_bait": true,
+  "hashtags": [
+   "#marko",
+   "#markovituk",
+   "#mogged",
+   "#loganpaul"
+  ]
+ }
+]
