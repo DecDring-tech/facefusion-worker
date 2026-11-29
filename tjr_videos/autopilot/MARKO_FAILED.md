@@ -1,0 +1,70 @@
+# Marko failed list (@markovclipping)
+
+**Before making any Marko video, read this list and `MARKO_HITS.md`. A video must contain everything in the hit recipe and
+nothing in "Keep out of every Marko video" below.**
+
+A video counts as failed when it reaches 12 hours and shows no sign of movement. The user sends each one (the video and
+two analytics screenshots); save them in `failed/marko/`, work out exactly why it failed, add a note, and update the list
+of things to keep out. Do not edit the hit list when adding a failure.
+
+## Keep out of every Marko video
+
+1. **A question about something you can't see on Jake in the first frame.** Bank, net worth, art collection and Ferrari all
+   failed: there is nothing on screen that the question points at.
+2. **Jake with no chain on.** Every failure has no chain except the belt video, which fails on 3 and 5.
+3. **A face under 40% of the screen width, or not looking into the lens.** Belt 0.20, jet ski 0.18, bank 0.31, Ferrari
+   0.31 (side-on, driving), art 0.34. The hits are 0.44 and 0.64.
+4. **Money questions with a "More than…" answer.** "Whats in your bank" (4.2K) and "How much you worth" (395 so far).
+5. **Wide shots and action shots.** Belt at the jet, jet ski.
+6. **Something you win or earn rather than buy** in a "Wrong tax bracket" video. (Championship belt.)
+7. **A dim, static opener.** (Bank: indoors, low light, sat still.)
+8. **BALLERSZN on Marko.** Belt and jet ski used it; both hits are on USE HEADSET.
+9. **Trimming the end off.** The bank video was posted at 7.45 s; both hits run the full 9.37 s.
+
+## Notes
+
+### Fail 1 — 4,192 views — "Whats in your bank Marko? 😂" → "More than yours."
+- Ours: `batches/marko_011/mk13_05_bank`, posted trimmed to 7.45 s on 27 Nov 2026, 2:22 PM. Video and both analytics
+  screenshots are in `failed/marko/`.
+- 38 likes, 1 comment, 2 shares, 2 saves, 0 followers. Avg watch 6.2 s (84%), 34.8% watched it all, 33% left at 0:07.
+  Peaked at about 850 views an hour in hours 6–8, then flat from hour 10.
+- Opener: Jake indoors in dim light, hand on his chin, sat still, no jewellery. Face 31% of the screen width.
+- Why it failed: the people who stayed watched about as much as on hit 2 (34.8% finished vs 36.7%), so the Marko clips and
+  the ending are fine. It never got pushed because the opener gives no reason to stop: small dim face, nothing flashy on
+  him, and the question is about a bank balance you can't see.
+
+The five below were seeded on 29 Nov 2026 from the page grid (views only). Add the analytics when the user sends them.
+
+### Fail 2 — 5,386 views — "Where's your championship belt Marko? 😂"
+- Ours: `marko/videos/mk01_belt`. 10.2 s, BALLERSZN, boxing footage of Marko after the drop.
+- Opener: wide shot of Jake at his jet holding a belt, pearls on. Face 20% of the screen width.
+- Why it failed: wide shot, tiny face, the belt is won not bought, the payoff has no cars, different sound from the hits.
+
+### Fail 3 — 4,080 views — "Where's your jet ski Marko? 😂"
+- Ours: `batches/marko_003/mk3_07_jetski`. 10.2 s, BALLERSZN.
+- Opener: Jake riding a jet ski, looking away from the camera. Face 18% of the screen width.
+- Why it failed: action shot, no eye contact, no chain, different sound from the hits.
+
+### Fail 4 — 1,905 views — "Where's your Ferrari Marko? 😂"
+- Ours: `batches/marko_007/mk7_05_tattoos` with the caption changed. 9.37 s, USE HEADSET.
+- Opener: Jake shirtless driving, filmed from the side. Face 31% of the screen width, eyes on the road.
+- Why it failed: side-on with no eye contact, no chain, and the Ferrari in the question is barely in shot.
+
+### Fail 5 — 885 views — "Where's your art collection Marko? 😂"
+- Ours: `batches/marko_010/mk12_02_art`. 9.37 s, USE HEADSET.
+- Opener: Jake selfie in a grey tee, one painting on the wall behind. Face 34% of the screen width.
+- Why it failed: face under 40%, no chain, and one painting in the background doesn't read as the thing being asked about.
+
+### Watching — 395 views when last seen — "How much you worth Marko? 😂" → "More then you"
+- Ours: `batches/marko_012/mk14_10_worth`. 9.37 s, USE HEADSET. Not confirmed past 12 hours yet.
+- Opener: Jake's face fills the screen (58%) and he looks into the lens, but no chain and nothing on screen to ask about.
+- If it stays flat: this is the clearest sign that a big face alone isn't enough; the chain and a question that names it
+  are needed too.
+
+## Checklist to run on every Marko video before sending
+
+- [ ] Chain on Jake, visible in the first frame, and the question names it
+- [ ] Face 40%+ of the screen width in the first second, looking into the lens (run facescan)
+- [ ] Not a wide shot, not an action shot, not side-on, not dim
+- [ ] "Where's your <chain> Marko? 😂" → "Wrong tax bracket lil bro"; no money questions
+- [ ] USE HEADSET, full 9.37 s (or 8.87 s with the short opener)

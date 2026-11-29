@@ -2,6 +2,8 @@
 
 **Read the hit list first: `TJR_HITS.md` for TJR, `MARKO_HITS.md` for Marko. Every video must include everything in that list's recipe. When the user sends a new hit, add a note to the list and update the recipe.**
 
+**Then read the failed list: `TJR_FAILED.md` / `MARKO_FAILED.md`. No video may contain anything in its "Keep out" section. A post is failed when it reaches 12 hours with no movement; when the user sends one (video + two analytics screenshots), save them in `failed/<account>/`, add a note saying exactly why it failed, and update "Keep out". Never edit a hit list when adding a failure.**
+
 The user runs the TJR and Marko accounts by saying short commands. This is what each one means. Work from
 `tjr_videos/autopilot/` on branch `claude/tjr-video-series-6y4umc`. Commit and push after every batch, post and stats run.
 
