@@ -334,13 +334,21 @@ def main() -> None:
     tmp = Path(tempfile.mkdtemp(prefix="vo_", dir=str(cache)))
 
     words = m.transcribe(speaker, args.start, end, "small", cache)
-    keep = m.build_keep_ranges(words, args.start, end, True)
+    keep = m.build_keep_ranges(words, args.start, end, True, max_gap=0.6, keep_gap=0.3)
+    vpath = Path(args.voice) if args.voice else out.with_suffix(".voice.wav")
+    vocals = None
+    if not vpath.exists():
+        # separate the voice first: cut points are found on the voice alone (the music bed hides the gaps)
+        from strip_music import isolate_voice
+        mix = tmp / "mix.wav"
+        m.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", speaker, "-vn", "-ac", "2", "-ar", "44100", str(mix)])
+        vocals = str(isolate_voice(mix, tmp / "sep"))
+    keep = m.snap_ranges(vocals or speaker, keep, args.start, min(sp["dur"], end + 0.6))  # cut in silence, not mid-word
     f = m.src_to_out(keep)
     for w in words:
         w.out_start, w.out_end = f(w.start), f(w.end)
-    vpath = Path(args.voice) if args.voice else out.with_suffix(".voice.wav")
     if not vpath.exists():
-        shutil.copy(m.render_audio(speaker, keep, tmp, False, True, words, 0.0), vpath)
+        shutil.copy(m.render_audio(speaker, keep, tmp, False, True, words, 0.0, vocals=vocals), vpath)
     voice = read_audio(str(vpath))
     total = min(sum(b - a for a, b in keep), len(voice) / SR)
 

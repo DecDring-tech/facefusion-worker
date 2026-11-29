@@ -164,6 +164,47 @@ def build_keep_ranges(words: list[Word], start: float, end: float, tighten: bool
     return [(a, b) for a, b in ranges if b - a > 0.05]
 
 
+def snap_ranges(path: str, ranges: list[tuple[float, float]], lo: float, hi: float,
+                reach_out: float = 0.6, reach_in: float = 0.08) -> list[tuple[float, float]]:
+    """Move every cut point to real silence: word timestamps run short, so cutting on them clips words.
+    Starts move back (and ends forward) until the audio drops below speech level - 26 dB."""
+    import numpy as np
+    if not ranges:
+        return ranges
+    sr = 16000
+    raw = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-ss", f"{lo:.3f}", "-t", f"{hi - lo + 0.05:.3f}",
+                          "-i", path, "-f", "s16le", "-ac", "1", "-ar", str(sr), "-"], capture_output=True).stdout
+    x = np.frombuffer(raw, np.int16).astype(np.float32) / 32768
+    hop = sr // 100  # 10 ms frames
+    n = len(x) // hop
+    if n < 5:
+        return ranges
+    rms = 20 * np.log10(np.sqrt((x[: n * hop].reshape(n, hop) ** 2).mean(1)) + 1e-9)
+    rms = np.convolve(rms, np.ones(3) / 3, "same")
+    quiet = np.percentile(rms, 90) - 26
+    idx = lambda t: int(np.clip(round((t - lo) * 100), 0, n - 1))
+
+    def find(t: float, step: int, reach: float) -> float:
+        i = idx(t)
+        js = [i + step * k for k in range(int(reach * 100) + 1) if 0 <= i + step * k < n]
+        for j in js:
+            if rms[j] < quiet:
+                return lo + j / 100
+        # no real silence (he runs straight into the next word): cut in the quietest gap nearby instead
+        near = [j for j in js if abs(j - i) <= 35] or js
+        return lo + min(near, key=lambda j: rms[j]) / 100 if near else t
+
+    out = []
+    for a, b in ranges:
+        a2 = a if a <= lo + 0.01 else max(lo, find(min(a + reach_in, b), -1, reach_out + reach_in))
+        b2 = min(hi, find(max(b - reach_in, a), +1, reach_out + reach_in) + 0.04)
+        if out and a2 <= out[-1][1]:
+            out[-1] = (out[-1][0], b2)
+        else:
+            out.append((a2, b2))
+    return out
+
+
 def src_to_out(keep: list[tuple[float, float]]):
     offs = []
     acc = 0.0
@@ -632,10 +673,11 @@ def gate_chain(words: list["Word"], total: float, pad: float = 0.12, min_gap: fl
 
 
 def render_audio(speaker: str, keep: list[tuple[float, float]], tmp: Path, denoise: bool,
-                 isolate: bool = True, words: list["Word"] | None = None, echo: float = 1.0) -> str:
+                 isolate: bool = True, words: list["Word"] | None = None, echo: float = 1.0,
+                 vocals: str | None = None) -> str:
     out = tmp / "voice.wav"
-    src = speaker
-    if isolate:
+    src = vocals or speaker
+    if isolate and not vocals:
         # TikTok sources carry a music bed under the speech: keep only the vocal stem
         from strip_music import isolate_voice  # same two-pass fine-tuned separation as strip_music.py
         mix = tmp / "mix.wav"
@@ -651,7 +693,8 @@ def render_audio(speaker: str, keep: list[tuple[float, float]], tmp: Path, denoi
     if denoise:
         post += "afftdn=nf=-28:nr=10,"
     post += "acompressor=threshold=-18dB:ratio=2.5:attack=8:release=120"
-    post += (gate_chain(words, total) if words else "") + "[g]"
+    # soft level-based gate: word timestamps run short, so a word-timed hard mute chopped word tails
+    post += (",agate=threshold=0.008:ratio=2:attack=15:release=350:range=0.3" if words else "") + "[g]"
     mix = echo_chain(words or [], total, echo)
     fin = f"[mix]atrim=0:{total + 1.2:.3f},loudnorm=I=-14:TP=-1.5:LRA=9[out]"
     fc = ";".join(parts + [chain, post, mix, fin])
