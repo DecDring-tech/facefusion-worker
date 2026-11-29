@@ -32,6 +32,9 @@ Each item is tagged with its source, e.g. [f01]. "Likely" means the evidence poi
 - [ ] NO money figure arriving late. It must be in the first ~1s, not at 3s. [f02]
 - [ ] NO small figure when a bigger real one exists (£400 lost, £2,400 hit). [f02]
 - [ ] NO unflattering first frame: hood up, eyes closed, hand rubbing his face. [f04]
+- [ ] NO opening that refers to something the viewer never saw ("Everyone was slating me in the comments about…",
+      "people keep asking me…"). A new viewer has no context. Start on the claim itself. [f06]
+- [ ] NO starting mid-sentence or mid-thought ("And…", "But then…", "Like…"). [f06]
 
 ### Script
 - [ ] NO re-posting the same message within days. "If I can make £X today, so can you" went out 3 times in ~28h
@@ -39,18 +42,25 @@ Each item is tagged with its source, e.g. [f01]. "Likely" means the evidence poi
 - [ ] NO two or three ideas in one video (money AND gym AND learn a trade; stop scrolling AND do it now AND your sign). [f01, f03]
 - [ ] NO cliché or weak endings: "This is literally your sign", "The chance is now". [f01, f03]
 - [ ] NO vulgar or jarring last line ("Stand up, dick!"). [f05]
-- [ ] Likely: NO heavy swearing. The hit has zero swear words; f02 and f04 swear, and f05 swears 3× plus "dick". [f02, f04, f05]
+- [ ] NO ending mid-argument or on an analogy ("Burger King weren't saying that when McDonald's was up and coming").
+      It must end on a clean payoff / command like "so can you. Lock in." [f06]
+- [ ] NO niche topics that only speak to a few people: starting social media, clipping GTA 6, trading.
+      Money, discipline and "18-year-old making £X" speak to everyone. [f04, f06]
+- [ ] Likely: NO heavy swearing. The hit has zero swear words; f02, f04, f05 and f06 all swear. [f02, f04, f05, f06]
+- [ ] Good retention alone is NOT enough. f05 and f06 matched the hit's watch-through but got 0 shares and 0 comments,
+      and both died after the first ~2 hours. The video needs a line people want to send to a mate. [f05, f06]
 
 ### Edit / length
 - [ ] NO videos over ~19s. The two longest (19.0s, 22.1s) had the worst retention (26% watched, 4–7% full). [f01, f04]
 
 ### Posting
+- [ ] Likely: NO late-night posting. f06 went up at 9:50 PM; the hit went up at 10:44 AM. Not proven, because f01 also posted in the morning and failed. [f06]
 - [ ] NO car clip as the cover / thumbnail. f01's cover was a car with "THIS IS", with no face, and it got
       the lowest For You share (58.5% vs 96.6% on the hit). The cover must be Marko's face plus the hook caption. [f01]
 
 ### Not the cause (ruled out, so don't "fix" these)
 - Format, captions, car b-roll and sound: all 5 fails used the same Anton captions, noir look, car cuts and "two faced" sound as the hit.
-- Posting time: f01 went up at 10:14 AM, 30 min before the hit, on the same day.
+- Posting time on its own: f01 went up at 10:14 AM, 30 min before the hit, on the same day (late night is still a "likely" factor, see f06).
 - Brightness: fails were both darker and brighter than the hit.
 - The 0:01 drop: the hit has it too. The difference is how many stayed after it (hit 53% watched vs 26–50%).
 
@@ -74,20 +84,20 @@ Then merge each "Avoid next time" item into the MASTER AVOID LIST, tagged [fNN].
 
 ## Side by side vs the hit (h01)
 
-| | h01 HIT | f01 | f02 | f03 | f04 | f05 |
-|---|---|---|---|---|---|---|
-| Posted | Nov 25 10:44 | Nov 25 ~10:14 | Nov 26 10:50 | Nov 26 14:06 | Nov 27 12:16 | Nov 28 15:23 |
-| Length | 17.9s | 19.0s | 15.0s | 14.0s | 22.1s | 14.6s |
-| Views | **4,711** | 510 | 584 | 361 | 212 | 216 |
-| Avg watched | **53%** (9.6s) | 26% (4.9s) | 40% (6.0s) | 36% (5.1s) | 26% (5.8s) | 50% (7.3s) |
-| Watched full | **22.5%** | 4.1% | 12.5% | 9.8% | 7.1% | 20.2% |
-| Likes | 143 | 23 | 30 | 21 | 11 | 16 |
-| Shares / saves | 2 / 6 | 0 / 2 | 0 / 3 | 0 / 3 | 0 / 2 | 0 / 1 |
-| Comments | 0 | 0 | 0 | 0 | 0 | 0 |
-| For You share | **96.6%** | 58.5% | 83.7% | 78.9% | 83.7% | 92.7% |
-| First words | "An 18-year-old like myself can make £2,400 today" | "Bro, stop scrolling" | "Listen here pipsqueak, stop fucking scrolling" | "It's time to make some flipping money" | "You know, I really want to start social media" | "I just can't get any women and my life is so shit" |
-| Number in 1st sec | £2,400 | none | none (£400 at 3.1s) | none ("few hundred quid" at 2s) | none | none |
-| Swearing | none | none | 2× | none ("flipping") | 1× | 3× + "dick" |
+| | h01 HIT | f01 | f02 | f03 | f04 | f05 | f06 |
+|---|---|---|---|---|---|---|---|
+| Posted | Nov 25 10:44 | Nov 25 ~10:14 | Nov 26 10:50 | Nov 26 14:06 | Nov 27 12:16 | Nov 28 15:23 | Nov 28 21:50 |
+| Length | 17.9s | 19.0s | 15.0s | 14.0s | 22.1s | 14.6s | 19.8s |
+| Views | **4,711** | 510 | 584 | 361 | 212 | 216 | 382 |
+| Avg watched | **53%** (9.6s) | 26% (4.9s) | 40% (6.0s) | 36% (5.1s) | 26% (5.8s) | 50% (7.3s) | 43% (8.5s) |
+| Watched full | **22.5%** | 4.1% | 12.5% | 9.8% | 7.1% | 20.2% | 23.3% |
+| Likes | 143 | 23 | 30 | 21 | 11 | 16 | 20 |
+| Shares / saves | 2 / 6 | 0 / 2 | 0 / 3 | 0 / 3 | 0 / 2 | 0 / 1 | 0 / 2 |
+| Comments | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| For You share | **96.6%** | 58.5% | 83.7% | 78.9% | 83.7% | 92.7% | 98.4% |
+| First words | "An 18-year-old like myself can make £2,400 today" | "Bro, stop scrolling" | "Listen here pipsqueak, stop fucking scrolling" | "It's time to make some flipping money" | "You know, I really want to start social media" | "I just can't get any women and my life is so shit" | "Everyone was like kind of slating me in the comments" |
+| Number in 1st sec | £2,400 | none | none (£400 at 3.1s) | none ("few hundred quid" at 2s) | none | none | none (10k at 4.2s) |
+| Swearing | none | none | 2× | none ("flipping") | 1× | 3× + "dick" | 2× |
 
 ---
 
@@ -275,6 +285,46 @@ It died because **the first test audience didn't expand it**:
 
 ### Avoid next time
 Negative / in-character first line · women as the main topic · heavy swearing · vulgar last line.
+
+---
+
+## f06 — "Everyone was like kind of slating me in the comments about me saying how to make your first 10k month"
+- Posted: Nov 28 2026, 9:50 PM
+- This is our own edit `c04_first10kClipping` from the "Marko in car Tate style" batch (made before the failed list existed).
+- Files: `f06/video.mp4`, `f06/analytics_overview.png`, `f06/analytics_retention.png`, `f06/frames.jpg`
+- Length: 19.8s. Sound: "two faced" – purc.
+
+### Analytics
+| Metric | Value |
+|---|---|
+| Views | 382 |
+| Likes / comments / shares / saves | 20 / 0 / 0 / 2 |
+| Total play time | 56m 34s |
+| Avg watch time | 8.5s (43%) |
+| Watched full | 23.25% (higher than the hit's 22.5%) |
+| New followers | 0 |
+| Biggest drop | 0:01 |
+| Retention at 0:17 | 20% |
+| For You / profile | 98.4% / 0.8% |
+| Hourly curve | peak ~190 views in hour 2, almost nothing from hour 4 to hour 16, so the first test batch was not expanded |
+
+### Script
+> 0.0 Everyone was like kind of slating me in the comments about me saying how to make your first 10k month 4.9 without knowing anything. All you have to do is start clipping shit. 9.0 GTA 6, hot topic right now. Everyone's saying, oh, it's over-saturated. I mean, I'm not being fucking funny, Burger King weren't saying that when McDonald's was up and coming.
+
+### Timeline
+Face (puffer jacket, in car) 0–3.4 ("EVERYONE WAS / SLATING ME IN / SAYING HOW TO"), car 3.4–4.6 ("FIRST 10K"), face 4.6–10.4 ("MONTH WITHOUT / ANYTHING / JUST START / CLIPPING SHIT / GTA 6 HOT"), car 10.4–12.2 ("NOW"), face 12.2–18.0 ("OH / I MEAN / FUCKING FUNNY / BURGER KING / SAYING THAT"), car 18.0–19.8 ("COMING").
+
+### Why it flopped
+The people who watched it stayed (43% watched, 23% full, as good as the hit), but TikTok stopped pushing it after ~2 hours:
+1. **Context-dependent opening.** "Everyone was slating me in the comments about…" refers to a previous video and comments the new viewer never saw. The first second gives no reason to care, and "10k" only arrives at 4.2s.
+2. **Niche topic.** "Start clipping GTA 6" only means something to people who already know what clipping is. The hit's "18-year-old makes £2,400" speaks to anyone.
+3. **No payoff.** It ends mid-argument on a Burger King / McDonald's analogy. There's no "so can you / lock in" to finish on and nothing worth sharing: 0 shares, 0 comments, 0 followers.
+4. **Swearing** ("shit", "fucking"). The hit has none.
+5. **Late-night post** (9:50 PM) vs the hit at 10:44 AM. A likely factor, not proven.
+6. **Near the length limit** (19.8s).
+
+### Avoid next time
+Openings that refer to past comments or videos · number later than 1s · niche topics (clipping / GTA 6) · ending on an analogy instead of a payoff · swearing · late-night posting.
 
 ---
 
