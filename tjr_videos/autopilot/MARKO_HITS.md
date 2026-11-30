@@ -77,8 +77,9 @@ from the cloud session), or the user's go-ahead to reuse the two hit clips with 
 scanned for the first 45 s), the one new post (28 Nov) was checked, and 467 more fan reposts were pulled from 15 hashtag
 feeds. Nothing usable: the long posts are subtitled, FaceTime or duets, and every fan repost is subtitled or low
 resolution. TikTok keyword search (tikwm `feed/search`) is blocked. `marko_018` used the last ten unposted clips that pass
-the lists; `marko_019` is three older unposted clips with a nameable item (gold watch, his brand, mansion), none with a
-chain on show as the subject. Don't run this search again; more Marko videos need new Jake footage from the user or a
+the lists; `marko_019` is ten older unposted clips rebuilt with the new end clips (the user asked for the full ten): gold watch,
+his brand, mansion, diamond chain, chains at the jet, headquarters, designer shirt, designer hat, custom chain, Cuban link.
+YouTube now lists his 586 Shorts but downloads are stopped by its bot check, and the Shorts mirror his TikTok posts. Don't run this search again; more Marko videos need new Jake footage from the user or a
 rule change from the user.
 
 
