@@ -457,6 +457,7 @@ Style: T,{args.font},{args.font_size},&H00FFFFFF,&H00FFFFFF,&H00000000,&H8C00000
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """]
     cs = chunks(words)
+    front = np.zeros(n + 2, bool)
     for i, ch in enumerate(cs):
         txt = " ".join(clean(w.text) for w in ch)
         a = ch[0].out_start
@@ -472,6 +473,9 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         # line box bottom ≈ baseline + 0.2·size; tuck `overlap` of the caps behind the head
         y = t_here + args.overlap * cap + 0.2 * size
         y = max(y, 70 + cap + 0.2 * size)  # never off the top
+        cap_top = y - 0.2 * size - cap
+        if t_here < cap_top + 0.6 * cap:  # close-up: the head would hide most of the words, so draw them in front
+            front[int(a * FPS):int(min(b, total) * FPS) + 1] = True
         lines.append(f"Dialogue: 0,{m.fmt_ass(a)},{m.fmt_ass(min(b, total))},T,,0,0,0,,"
                      f"{{\\an2\\pos({W // 2},{y:.0f})\\blur0.8}}{txt}\n")
     ass = tmp / "captions.ass"
@@ -497,7 +501,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         p = np.frombuffer(p, np.uint8).reshape(H, W, 3).astype(np.float32)
         c = np.frombuffer(c, np.uint8).reshape(H, W, 3).astype(np.float32)
         delta = (c - p) * tex
-        if face[i]:
+        if face[i] and not front[i]:
             rows = np.flatnonzero(np.abs(c - p).max(2).max(1) > 2)
             if len(rows):
                 y0, y1 = max(0, rows[0] - 40), min(H, rows[-1] + 41)
