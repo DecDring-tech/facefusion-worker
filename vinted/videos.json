@@ -1,0 +1,317 @@
+{
+ "sound": "footage/ref_walk.mp4",
+ "clips": {
+  "hook": {
+   "file": "footage/ref_walk.mp4",
+   "start": 0.0,
+   "end": 2.5,
+   "wipe": [
+    225,
+    815,
+    630,
+    145
+   ]
+  },
+  "box": {
+   "file": "footage/ref_walk.mp4",
+   "start": 2.62,
+   "end": 4.7,
+   "wipe": [
+    315,
+    835,
+    450,
+    100
+   ]
+  },
+  "lacoste": {
+   "file": "footage/ref_walk.mp4",
+   "start": 4.8,
+   "end": 6.08,
+   "wipe": [
+    315,
+    835,
+    450,
+    100
+   ]
+  },
+  "lv": {
+   "file": "footage/ref_walk.mp4",
+   "start": 6.17,
+   "end": 7.2,
+   "wipe": [
+    315,
+    835,
+    450,
+    100
+   ]
+  },
+  "monaco": {
+   "file": "footage/ref_walk.mp4",
+   "start": 7.29,
+   "end": 8.2,
+   "wipe": [
+    315,
+    835,
+    450,
+    100
+   ]
+  },
+  "hotel": {
+   "file": "footage/ref_walk.mp4",
+   "start": 8.29,
+   "end": 8.8,
+   "wipe": [
+    315,
+    835,
+    450,
+    100
+   ]
+  },
+  "heli": {
+   "file": "footage/ref_walk.mp4",
+   "start": 8.87,
+   "end": 9.95,
+   "wipe": [
+    315,
+    835,
+    450,
+    100
+   ]
+  },
+  "carwatch": {
+   "file": "footage/ref_podcast.mp4",
+   "start": 20.3,
+   "end": 20.72
+  },
+  "cash": {
+   "file": "footage/ref_podcast.mp4",
+   "start": 20.8,
+   "end": 21.8
+  },
+  "suitwalk": {
+   "file": "footage/ref_podcast.mp4",
+   "start": 21.87,
+   "end": 22.88
+  }
+ },
+ "videos": [
+  {
+   "name": "vinted_01_mates_said_dead",
+   "segments": [
+    {
+     "clip": "hook",
+     "caption": "my mates said vinted reselling is dead"
+    },
+    {
+     "clip": "box",
+     "dur": 1.2,
+     "amount": -150
+    },
+    {
+     "clip": "lacoste",
+     "dur": 1.0,
+     "amount": -22
+    },
+    {
+     "clip": "cash",
+     "dur": 1.0,
+     "amount": 35
+    },
+    {
+     "clip": "lv",
+     "dur": 1.0,
+     "amount": 96
+    },
+    {
+     "clip": "monaco",
+     "amount": 410
+    },
+    {
+     "clip": "hotel",
+     "amount": 2740
+    },
+    {
+     "clip": "heli",
+     "amount": 9860
+    }
+   ]
+  },
+  {
+   "name": "vinted_02_first_bundle",
+   "segments": [
+    {
+     "clip": "hook",
+     "flip": true,
+     "zoom": 1.08,
+     "caption": "bought my first bundle from a supplier to flip on vinted"
+    },
+    {
+     "clip": "box",
+     "offset": 0.6,
+     "dur": 1.2,
+     "flip": true,
+     "amount": -120
+    },
+    {
+     "clip": "lacoste",
+     "dur": 1.0,
+     "flip": true,
+     "amount": -8
+    },
+    {
+     "clip": "lv",
+     "dur": 1.0,
+     "amount": 54
+    },
+    {
+     "clip": "carwatch",
+     "amount": 230
+    },
+    {
+     "clip": "monaco",
+     "amount": 870
+    },
+    {
+     "clip": "suitwalk",
+     "amount": 4180
+    },
+    {
+     "clip": "heli",
+     "amount": 11320
+    }
+   ]
+  },
+  {
+   "name": "vinted_03_19_with_200",
+   "segments": [
+    {
+     "clip": "hook",
+     "zoom": 1.05,
+     "caption": "19 and trying vinted reselling with £200"
+    },
+    {
+     "clip": "box",
+     "dur": 1.1,
+     "amount": -200
+    },
+    {
+     "clip": "lv",
+     "dur": 1.0,
+     "flip": true,
+     "amount": -12
+    },
+    {
+     "clip": "lacoste",
+     "dur": 0.9,
+     "amount": 31
+    },
+    {
+     "clip": "cash",
+     "dur": 1.0,
+     "amount": 188
+    },
+    {
+     "clip": "monaco",
+     "flip": true,
+     "amount": 940
+    },
+    {
+     "clip": "hotel",
+     "amount": 3310
+    },
+    {
+     "clip": "heli",
+     "flip": true,
+     "amount": 12450
+    }
+   ]
+  },
+  {
+   "name": "vinted_04_not_worth_it",
+   "segments": [
+    {
+     "clip": "hook",
+     "flip": true,
+     "caption": "everyone says vinted reselling isnt worth it anymore"
+    },
+    {
+     "clip": "box",
+     "offset": 0.3,
+     "dur": 1.2,
+     "amount": -175
+    },
+    {
+     "clip": "lacoste",
+     "dur": 1.0,
+     "amount": -19
+    },
+    {
+     "clip": "carwatch",
+     "amount": 42
+    },
+    {
+     "clip": "lv",
+     "dur": 1.0,
+     "flip": true,
+     "amount": 160
+    },
+    {
+     "clip": "cash",
+     "dur": 1.0,
+     "amount": 1290
+    },
+    {
+     "clip": "suitwalk",
+     "amount": 5620
+    },
+    {
+     "clip": "heli",
+     "amount": 15900
+    }
+   ]
+  },
+  {
+   "name": "vinted_05_mum_said",
+   "segments": [
+    {
+     "clip": "hook",
+     "zoom": 1.1,
+     "caption": "my mum said id lose money reselling on vinted"
+    },
+    {
+     "clip": "box",
+     "dur": 1.2,
+     "flip": true,
+     "amount": -140
+    },
+    {
+     "clip": "lv",
+     "dur": 1.0,
+     "amount": -25
+    },
+    {
+     "clip": "lacoste",
+     "dur": 1.0,
+     "flip": true,
+     "amount": 18
+    },
+    {
+     "clip": "carwatch",
+     "amount": 310
+    },
+    {
+     "clip": "monaco",
+     "amount": 1450
+    },
+    {
+     "clip": "hotel",
+     "amount": 4020
+    },
+    {
+     "clip": "heli",
+     "amount": 13780
+    }
+   ]
+  }
+ ]
+}
