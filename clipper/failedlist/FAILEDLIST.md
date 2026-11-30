@@ -1,7 +1,7 @@
 # Marko Failed List
 
 Every Marko video that flopped, why it flopped, and the combined list of things
-**no new Marko / TJR video may contain**. This works alongside the hit list
+**no new Marko video may contain**. This works alongside the hit list
 (`clipper/hitlist/HITLIST.md`). Read both before making any video, including each video in a batch of 10.
 
 What counts as failed: at the **12-hour mark** after posting, the video shows no signs of movement

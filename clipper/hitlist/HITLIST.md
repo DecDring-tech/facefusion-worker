@@ -1,7 +1,7 @@
 # Marko Hit List
 
 Every Marko video that blew up, why it blew up, and the combined checklist that
-**every new Marko / TJR video must follow** — every item from every hit, in every
+**every new Marko video must follow** — every item from every hit, in every
 video, even when making a batch of 10.
 
 How it works:
