@@ -1,0 +1,256 @@
+{
+ "series": "marko",
+ "batch": "marko_018",
+ "items": [
+  {
+   "slot": 1,
+   "video": "mk20_01_diamondchains.mp4",
+   "caption": "Logan Paul's chains vs Marko's Ferrari 🥱 #loganpaul #marko #boxing #jakepaul",
+   "features": {
+    "series": "marko",
+    "batch": "marko_018",
+    "sound": "S7_useheadset",
+    "sound_name": "som original – 𝑼𝑺𝑬 𝑯𝑬𝑨𝑫𝑺𝑬𝑻 (SANYA TEKK Ultra Slowed)",
+    "bait": "b25_diamonds",
+    "bait_person": "Jake Paul",
+    "cap1": "Where's your diamond chains Marko? 😂",
+    "cap2": "Wrong tax bracket lil bro",
+    "rage_bait": true,
+    "switch_s": 3.57,
+    "length_s": 9.37,
+    "shots": 4,
+    "sources": [
+     "m_f1b",
+     "m_f2door",
+     "m_f3urus",
+     "m_urusr2"
+    ]
+   }
+  },
+  {
+   "slot": 2,
+   "video": "mk20_02_icedoutchain.mp4",
+   "caption": "Logan Paul's chain vs Marko's Ferrari 😭 #loganpaul #marko #boxing #jakepaul",
+   "features": {
+    "series": "marko",
+    "batch": "marko_018",
+    "sound": "S7_useheadset",
+    "sound_name": "som original – 𝑼𝑺𝑬 𝑯𝑬𝑨𝑫𝑺𝑬𝑻 (SANYA TEKK Ultra Slowed)",
+    "bait": "b25_helmet",
+    "bait_person": "Jake Paul",
+    "cap1": "Where's your iced out chain Marko? 😂",
+    "cap2": "Wrong tax bracket lil bro",
+    "rage_bait": true,
+    "switch_s": 3.57,
+    "length_s": 9.37,
+    "shots": 4,
+    "sources": [
+     "m_f4b",
+     "m_f1out",
+     "m_pov2",
+     "m_urusb1"
+    ]
+   }
+  },
+  {
+   "slot": 3,
+   "video": "mk20_03_richardmille.mp4",
+   "caption": "Logan Paul's watch vs Marko's Ferrari 💀 #loganpaul #marko #boxing #jakepaul",
+   "features": {
+    "series": "marko",
+    "batch": "marko_018",
+    "sound": "S7_useheadset",
+    "sound_name": "som original – 𝑼𝑺𝑬 𝑯𝑬𝑨𝑫𝑺𝑬𝑻 (SANYA TEKK Ultra Slowed)",
+    "bait": "b18_watch",
+    "bait_person": "Jake Paul",
+    "cap1": "Where's your Richard Mille Marko? 😂",
+    "cap2": "Wrong tax bracket lil bro",
+    "rage_bait": true,
+    "switch_s": 3.57,
+    "length_s": 9.37,
+    "shots": 4,
+    "sources": [
+     "m_f2a",
+     "m_f4out",
+     "m_conv3",
+     "m_urusr2"
+    ]
+   }
+  },
+  {
+   "slot": 4,
+   "video": "mk20_04_designershades.mp4",
+   "caption": "Logan Paul gets brutally car Mogged by Marko #loganpaul #marko #boxing #jakepaul",
+   "features": {
+    "series": "marko",
+    "batch": "marko_018",
+    "sound": "S7_short",
+    "sound_name": "som original – 𝑼𝑺𝑬 𝑯𝑬𝑨𝑫𝑺𝑬𝑻 (SANYA TEKK Ultra Slowed) (starts 0.5 s later, 3.08 s opener)",
+    "bait": "b24_aviators",
+    "bait_person": "Jake Paul",
+    "cap1": "Where's your designer shades Marko? 😂",
+    "cap2": "Wrong tax bracket lil bro",
+    "rage_bait": true,
+    "switch_s": 3.07,
+    "length_s": 8.87,
+    "shots": 4,
+    "sources": [
+     "m_f1b",
+     "m_f3a",
+     "m_f3urus",
+     "m_urusb1"
+    ]
+   }
+  },
+  {
+   "slot": 5,
+   "video": "mk20_05_shades.mp4",
+   "caption": "Wrong tax bracket Logan 🥱 #loganpaul #marko #boxing #jakepaul",
+   "features": {
+    "series": "marko",
+    "batch": "marko_018",
+    "sound": "S7_useheadset",
+    "sound_name": "som original – 𝑼𝑺𝑬 𝑯𝑬𝑨𝑫𝑺𝑬𝑻 (SANYA TEKK Ultra Slowed)",
+    "bait": "b18_shades",
+    "bait_person": "Jake Paul",
+    "cap1": "Where's your shades Marko? 😂",
+    "cap2": "Wrong tax bracket lil bro",
+    "rage_bait": true,
+    "switch_s": 3.57,
+    "length_s": 9.37,
+    "shots": 4,
+    "sources": [
+     "m_f2b",
+     "m_f1a",
+     "m_f3urus",
+     "m_urusb1"
+    ]
+   }
+  },
+  {
+   "slot": 6,
+   "video": "mk20_06_jet.mp4",
+   "caption": "Logan Paul's jet vs Marko's Ferrari 😭 #loganpaul #marko #boxing #jakepaul",
+   "features": {
+    "series": "marko",
+    "batch": "marko_018",
+    "sound": "S7_useheadset",
+    "sound_name": "som original – 𝑼𝑺𝑬 𝑯𝑬𝑨𝑫𝑺𝑬𝑻 (SANYA TEKK Ultra Slowed)",
+    "bait": "b16_jet",
+    "bait_person": "Jake Paul",
+    "cap1": "Where's your jet Marko? 😂",
+    "cap2": "Wrong tax bracket lil bro",
+    "rage_bait": true,
+    "switch_s": 3.57,
+    "length_s": 9.37,
+    "shots": 4,
+    "sources": [
+     "m_f4a",
+     "m_f1b",
+     "m_pov1",
+     "m_urusr2"
+    ]
+   }
+  },
+  {
+   "slot": 7,
+   "video": "mk20_07_bodyguards.mp4",
+   "caption": "Logan Paul's bodyguards vs Marko's Ferrari 💀 #loganpaul #marko #boxing #jakepaul",
+   "features": {
+    "series": "marko",
+    "batch": "marko_018",
+    "sound": "S7_useheadset",
+    "sound_name": "som original – 𝑼𝑺𝑬 𝑯𝑬𝑨𝑫𝑺𝑬𝑻 (SANYA TEKK Ultra Slowed)",
+    "bait": "b14_security",
+    "bait_person": "Jake Paul",
+    "cap1": "Where's your bodyguards Marko? 😂",
+    "cap2": "Wrong tax bracket lil bro",
+    "rage_bait": true,
+    "switch_s": 3.57,
+    "length_s": 9.37,
+    "shots": 4,
+    "sources": [
+     "m_f1b",
+     "m_f2door",
+     "m_conv3",
+     "m_urusb1"
+    ]
+   }
+  },
+  {
+   "slot": 8,
+   "video": "mk20_08_designerjacket.mp4",
+   "caption": "Logan Paul's jacket vs Marko's Ferrari 🥱 #loganpaul #marko #boxing #jakepaul",
+   "features": {
+    "series": "marko",
+    "batch": "marko_018",
+    "sound": "S7_short",
+    "sound_name": "som original – 𝑼𝑺𝑬 𝑯𝑬𝑨𝑫𝑺𝑬𝑻 (SANYA TEKK Ultra Slowed) (starts 0.5 s later, 3.08 s opener)",
+    "bait": "b24_jacket",
+    "bait_person": "Jake Paul",
+    "cap1": "Where's your designer jacket Marko? 😂",
+    "cap2": "Wrong tax bracket lil bro",
+    "rage_bait": true,
+    "switch_s": 3.07,
+    "length_s": 8.87,
+    "shots": 4,
+    "sources": [
+     "m_f2a",
+     "m_f4out",
+     "m_f3urus",
+     "m_urusr2"
+    ]
+   }
+  },
+  {
+   "slot": 9,
+   "video": "mk20_09_arena.mp4",
+   "caption": "Logan Paul's arena vs Marko's Ferrari 😭 #loganpaul #marko #boxing #jakepaul",
+   "features": {
+    "series": "marko",
+    "batch": "marko_018",
+    "sound": "S7_useheadset",
+    "sound_name": "som original – 𝑼𝑺𝑬 𝑯𝑬𝑨𝑫𝑺𝑬𝑻 (SANYA TEKK Ultra Slowed)",
+    "bait": "b15_arena",
+    "bait_person": "Jake Paul",
+    "cap1": "Where's your sold out arena Marko? 😂",
+    "cap2": "Wrong tax bracket lil bro",
+    "rage_bait": true,
+    "switch_s": 3.57,
+    "length_s": 9.37,
+    "shots": 4,
+    "sources": [
+     "m_f4b",
+     "m_f1out",
+     "m_pov2",
+     "m_urusb1"
+    ]
+   }
+  },
+  {
+   "slot": 10,
+   "video": "mk20_10_indoorcourt.mp4",
+   "caption": "Logan Paul's court vs Marko's Ferrari 💀 #loganpaul #marko #boxing #jakepaul",
+   "features": {
+    "series": "marko",
+    "batch": "marko_018",
+    "sound": "S7_useheadset",
+    "sound_name": "som original – 𝑼𝑺𝑬 𝑯𝑬𝑨𝑫𝑺𝑬𝑻 (SANYA TEKK Ultra Slowed)",
+    "bait": "b22_court",
+    "bait_person": "Jake Paul",
+    "cap1": "Where's your indoor court Marko? 😂",
+    "cap2": "Wrong tax bracket lil bro",
+    "rage_bait": true,
+    "switch_s": 3.57,
+    "length_s": 9.37,
+    "shots": 4,
+    "sources": [
+     "m_f3a",
+     "m_f2b",
+     "m_pov1",
+     "m_urusr2"
+    ]
+   }
+  }
+ ]
+}
