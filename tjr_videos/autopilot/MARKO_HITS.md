@@ -73,6 +73,14 @@ used: hit 1's clip, hit 2's clip, and the diamonds, pendant, helmet-chain, mirro
 recipe items 1–3 need new Jake selfie footage with a chain (his Instagram stories or Snapchat, which can't be reached
 from the cloud session), or the user's go-ahead to reuse the two hit clips with different moments or captions.
 
+**Search on 30 Nov 2026 (after `marko_018`):** his 66 posts longer than 45 s were scanned end to end (they had only been
+scanned for the first 45 s), the one new post (28 Nov) was checked, and 467 more fan reposts were pulled from 15 hashtag
+feeds. Nothing usable: the long posts are subtitled, FaceTime or duets, and every fan repost is subtitled or low
+resolution. TikTok keyword search (tikwm `feed/search`) is blocked. `marko_018` used the last ten unposted clips that pass
+the lists; `marko_019` is three older unposted clips with a nameable item (gold watch, his brand, mansion), none with a
+chain on show as the subject. Don't run this search again; more Marko videos need new Jake footage from the user or a
+rule change from the user.
+
 
 **Reuse rule (user, 28 Nov 2026):** reusing a Jake clip is fine, including the two hit clips, as long as each video is a
 visibly different shot. Never use the same shot moved a few seconds earlier or later as a "new" clip. There are five
