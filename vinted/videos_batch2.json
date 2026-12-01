@@ -1,0 +1,830 @@
+{
+ "sound": "footage/ref_walk.mp4",
+ "clips": {
+  "m00_0": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/young-man-on-the-street-typing-on-his-cell-phone-4837.mp4",
+   "start": 3.67,
+   "end": 6.27,
+   "x": 0.5
+  },
+  "m06_0": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/man-in-his-living-room-finishes-packing-a-box-to-31218.mp4",
+   "start": 6.01,
+   "end": 8.61,
+   "x": 0.5
+  },
+  "m16_0": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/sweaters-hanging-on-the-coat-rack-of-a-clothing-store-33167.mp4",
+   "start": 2.88,
+   "end": 5.48,
+   "x": 0.5
+  },
+  "m21_0": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/hands-counting-money-14891.mp4",
+   "start": 10.13,
+   "end": 12.73,
+   "x": 0.5
+  },
+  "m28_0": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/business-entrepreneur-man-putting-on-a-watch-33029.mp4",
+   "start": 2.94,
+   "end": 5.54,
+   "x": 0.5
+  },
+  "m31_0": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/blue-luxury-sports-car-in-a-garage-35577.mp4",
+   "start": 4.81,
+   "end": 7.41,
+   "x": 0.5
+  },
+  "m36_0": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/a-luxury-yacht-during-a-dusk-in-a-port-4446.mp4",
+   "start": 4.32,
+   "end": 6.92,
+   "x": 0.5
+  },
+  "m44_0": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/landscape-of-the-palm-jumeirah-in-dubai-30985.mp4",
+   "start": 2.92,
+   "end": 5.52,
+   "x": 0.5
+  },
+  "m01_0": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/young-man-walking-listening-to-music-from-his-headphones-4855.mp4",
+   "start": 3.6,
+   "end": 6.2,
+   "x": 0.5
+  },
+  "m10_0": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/hands-of-two-people-sealing-a-package-with-tape-42137.mp4",
+   "start": 4.24,
+   "end": 6.84,
+   "x": 0.5
+  },
+  "m17_0": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/t-shirts-on-hangers-at-fashion-store-34707.mp4",
+   "start": 3.96,
+   "end": 6.56,
+   "x": 0.5
+  },
+  "m22_0": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/hands-flipping-through-a-wad-of-dollars-seen-very-close-18304.mp4",
+   "start": 3.58,
+   "end": 6.18,
+   "x": 0.5
+  },
+  "m29_0": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/elegant-man-in-suit-checks-the-time-on-his-luxurious-28888.mp4",
+   "start": 4.12,
+   "end": 6.72,
+   "x": 0.5
+  },
+  "m32_0": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/luxury-white-sports-car-in-the-highway-at-sunset-35540.mp4",
+   "start": 4.03,
+   "end": 6.63,
+   "x": 0.6
+  },
+  "m41_0": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/luxury-hotel-room-panning-shot-4196.mp4",
+   "start": 6.4,
+   "end": 9.0,
+   "x": 0.5
+  },
+  "m45_0": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/dubai-city-skyline-from-the-boat-30994.mp4",
+   "start": 2.18,
+   "end": 4.78,
+   "x": 0.5
+  },
+  "m02_0": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/footsteps-of-a-young-man-walking-down-the-street-4893.mp4",
+   "start": 1.13,
+   "end": 3.73,
+   "x": 0.5
+  },
+  "m12_0": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/man-loading-packages-on-dolly-31998.mp4",
+   "start": 1.5,
+   "end": 4.1,
+   "x": 0.4
+  },
+  "m15_0": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/hand-selecting-through-clothes-23327.mp4",
+   "start": 2.84,
+   "end": 5.44,
+   "x": 0.5
+  },
+  "m23_0": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/man-counting-a-wad-of-bills-seen-very-closely-18296.mp4",
+   "start": 3.02,
+   "end": 5.62,
+   "x": 0.5
+  },
+  "m30_0": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/watch-on-a-mans-wrist-in-a-very-close-shot-28896.mp4",
+   "start": 3.89,
+   "end": 6.49,
+   "x": 0.5
+  },
+  "m33_0": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/accelerating-car-dashboard-64.mp4",
+   "start": 5.57,
+   "end": 8.17,
+   "x": 0.5
+  },
+  "m42_0": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/luxury-swimming-pool-4045.mp4",
+   "start": 3.11,
+   "end": 5.71,
+   "x": 0.5
+  },
+  "m46_0": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/dubai-marina-traffic-at-night-30971.mp4",
+   "start": 2.24,
+   "end": 4.84,
+   "x": 0.5
+  },
+  "m04_0": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/young-man-lying-on-his-bed-checking-his-smartphone-31413.mp4",
+   "start": 4.46,
+   "end": 7.06,
+   "x": 0.5
+  },
+  "m06_1": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/man-in-his-living-room-finishes-packing-a-box-to-31218.mp4",
+   "start": 12.59,
+   "end": 15.19,
+   "x": 0.5
+  },
+  "m19_0": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/walking-through-a-clothing-store-with-shopping-bags-21330.mp4",
+   "start": 3.6,
+   "end": 6.2,
+   "x": 0.5
+  },
+  "m24_0": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/money-counting-machine-counting-up-money-45703.mp4",
+   "start": 7.21,
+   "end": 9.81,
+   "x": 0.5
+  },
+  "m28_1": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/business-entrepreneur-man-putting-on-a-watch-33029.mp4",
+   "start": 5.97,
+   "end": 8.57,
+   "x": 0.5
+  },
+  "m31_1": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/blue-luxury-sports-car-in-a-garage-35577.mp4",
+   "start": 9.99,
+   "end": 12.59,
+   "x": 0.5
+  },
+  "m38_0": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/two-men-shaking-hands-on-a-luxury-yacht-49419.mp4",
+   "start": 4.62,
+   "end": 7.22,
+   "x": 0.55
+  },
+  "m47_0": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/night-view-of-burj-kalifa-and-the-city-of-dubai-39451.mp4",
+   "start": 2.18,
+   "end": 4.78,
+   "x": 0.5
+  },
+  "m08_0": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/urban-man-walking-on-the-train-tracks-33412.mp4",
+   "start": 4.55,
+   "end": 7.15,
+   "x": 0.5
+  },
+  "m13_0": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/disappointed-man-opening-a-package-36435.mp4",
+   "start": 2.57,
+   "end": 5.17,
+   "x": 0.45
+  },
+  "m16_1": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/sweaters-hanging-on-the-coat-rack-of-a-clothing-store-33167.mp4",
+   "start": 5.84,
+   "end": 8.44,
+   "x": 0.5
+  },
+  "m25_0": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/man-picking-up-100-bills-from-the-table-31135.mp4",
+   "start": 74.8,
+   "end": 77.4,
+   "x": 0.5
+  },
+  "m29_1": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/elegant-man-in-suit-checks-the-time-on-his-luxurious-28888.mp4",
+   "start": 8.53,
+   "end": 11.13,
+   "x": 0.5
+  },
+  "m32_1": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/luxury-white-sports-car-in-the-highway-at-sunset-35540.mp4",
+   "start": 8.32,
+   "end": 10.92,
+   "x": 0.6
+  },
+  "m36_1": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/a-luxury-yacht-during-a-dusk-in-a-port-4446.mp4",
+   "start": 8.95,
+   "end": 11.55,
+   "x": 0.5
+  },
+  "m44_1": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/landscape-of-the-palm-jumeirah-in-dubai-30985.mp4",
+   "start": 5.93,
+   "end": 8.53,
+   "x": 0.5
+  },
+  "m18_0": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/man-shopping-and-clothing-store-23249.mp4",
+   "start": 14.2,
+   "end": 16.8,
+   "x": 0.65
+  },
+  "m10_1": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/hands-of-two-people-sealing-a-package-with-tape-42137.mp4",
+   "start": 8.78,
+   "end": 11.38,
+   "x": 0.5
+  },
+  "m20_0": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/tying-sneakers-before-running-15059.mp4",
+   "start": 5.65,
+   "end": 8.25,
+   "x": 0.5
+  },
+  "m26_0": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/euros-and-dollars-falling-to-the-table-14895.mp4",
+   "start": 5.89,
+   "end": 8.49,
+   "x": 0.5
+  },
+  "m30_1": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/watch-on-a-mans-wrist-in-a-very-close-shot-28896.mp4",
+   "start": 8.01,
+   "end": 10.61,
+   "x": 0.5
+  },
+  "m33_1": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/accelerating-car-dashboard-64.mp4",
+   "start": 11.63,
+   "end": 14.23,
+   "x": 0.5
+  },
+  "m43_0": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/indoor-pool-with-a-great-view-4641.mp4",
+   "start": 5.19,
+   "end": 7.79,
+   "x": 0.5
+  },
+  "m45_1": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/dubai-city-skyline-from-the-boat-30994.mp4",
+   "start": 4.32,
+   "end": 6.92,
+   "x": 0.5
+  },
+  "m00_1": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/young-man-on-the-street-typing-on-his-cell-phone-4837.mp4",
+   "start": 7.54,
+   "end": 10.14,
+   "x": 0.5
+  },
+  "m12_1": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/man-loading-packages-on-dolly-31998.mp4",
+   "start": 2.85,
+   "end": 5.45,
+   "x": 0.4
+  },
+  "m17_1": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/t-shirts-on-hangers-at-fashion-store-34707.mp4",
+   "start": 8.17,
+   "end": 10.77,
+   "x": 0.5
+  },
+  "m21_1": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/hands-counting-money-14891.mp4",
+   "start": 21.49,
+   "end": 24.09,
+   "x": 0.5
+  },
+  "m29_2": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/elegant-man-in-suit-checks-the-time-on-his-luxurious-28888.mp4",
+   "start": 1.73,
+   "end": 4.33,
+   "x": 0.5
+  },
+  "m31_2": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/blue-luxury-sports-car-in-a-garage-35577.mp4",
+   "start": 1.98,
+   "end": 4.58,
+   "x": 0.5
+  },
+  "m42_1": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/luxury-swimming-pool-4045.mp4",
+   "start": 6.32,
+   "end": 8.92,
+   "x": 0.5
+  },
+  "m47_1": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/night-view-of-burj-kalifa-and-the-city-of-dubai-39451.mp4",
+   "start": 4.32,
+   "end": 6.92,
+   "x": 0.5
+  },
+  "m01_1": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/young-man-walking-listening-to-music-from-his-headphones-4855.mp4",
+   "start": 7.4,
+   "end": 10.0,
+   "x": 0.5
+  },
+  "m06_2": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/man-in-his-living-room-finishes-packing-a-box-to-31218.mp4",
+   "start": 2.42,
+   "end": 5.02,
+   "x": 0.5
+  },
+  "m15_1": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/hand-selecting-through-clothes-23327.mp4",
+   "start": 5.76,
+   "end": 8.36,
+   "x": 0.5
+  },
+  "m23_1": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/man-counting-a-wad-of-bills-seen-very-closely-18296.mp4",
+   "start": 6.13,
+   "end": 8.73,
+   "x": 0.5
+  },
+  "m28_2": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/business-entrepreneur-man-putting-on-a-watch-33029.mp4",
+   "start": 1.29,
+   "end": 3.89,
+   "x": 0.5
+  },
+  "m32_2": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/luxury-white-sports-car-in-the-highway-at-sunset-35540.mp4",
+   "start": 1.69,
+   "end": 4.29,
+   "x": 0.6
+  },
+  "m38_1": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/two-men-shaking-hands-on-a-luxury-yacht-49419.mp4",
+   "start": 9.59,
+   "end": 12.19,
+   "x": 0.55
+  },
+  "m46_1": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/mixkit/dubai-marina-traffic-at-night-30971.mp4",
+   "start": 4.45,
+   "end": 7.05,
+   "x": 0.5
+  }
+ },
+ "videos": [
+  {
+   "name": "vinted_06_quit_my_job",
+   "segments": [
+    {
+     "clip": "m00_0",
+     "dur": 2.5,
+     "caption": "quit my job to do vinted reselling full time"
+    },
+    {
+     "clip": "m06_0",
+     "dur": 1.03,
+     "amount": -180,
+     "zoom": 1.01
+    },
+    {
+     "clip": "m16_0",
+     "dur": 1.11,
+     "amount": -24,
+     "zoom": 1.01
+    },
+    {
+     "clip": "m21_0",
+     "dur": 0.96,
+     "amount": 45,
+     "zoom": 1.03
+    },
+    {
+     "clip": "m28_0",
+     "dur": 0.86,
+     "amount": 310,
+     "zoom": 1.04
+    },
+    {
+     "clip": "m31_0",
+     "dur": 0.86,
+     "amount": 1980,
+     "zoom": 1.03
+    },
+    {
+     "clip": "m36_0",
+     "dur": 0.86,
+     "amount": 7450,
+     "zoom": 1.01
+    },
+    {
+     "clip": "m44_0",
+     "dur": 0.93,
+     "amount": 16300,
+     "zoom": 1.07
+    }
+   ]
+  },
+  {
+   "name": "vinted_07_uni_student",
+   "segments": [
+    {
+     "clip": "m01_0",
+     "dur": 2.5,
+     "caption": "uni student trying vinted reselling with my loan"
+    },
+    {
+     "clip": "m10_0",
+     "dur": 0.98,
+     "amount": -210,
+     "zoom": 1.02
+    },
+    {
+     "clip": "m17_0",
+     "dur": 1.11,
+     "amount": -15,
+     "zoom": 1.08
+    },
+    {
+     "clip": "m22_0",
+     "dur": 0.97,
+     "amount": 62,
+     "zoom": 1.03
+    },
+    {
+     "clip": "m29_0",
+     "dur": 1.05,
+     "amount": 480,
+     "zoom": 1.0
+    },
+    {
+     "clip": "m32_0",
+     "dur": 1.02,
+     "amount": 2650,
+     "zoom": 1.02
+    },
+    {
+     "clip": "m41_0",
+     "dur": 0.88,
+     "amount": 8900,
+     "zoom": 1.01
+    },
+    {
+     "clip": "m45_0",
+     "dur": 0.91,
+     "amount": 14750,
+     "zoom": 1.07
+    }
+   ]
+  },
+  {
+   "name": "vinted_08_dad_laughed",
+   "segments": [
+    {
+     "clip": "m02_0",
+     "dur": 2.5,
+     "caption": "my dad laughed when i started reselling on vinted"
+    },
+    {
+     "clip": "m12_0",
+     "dur": 1.0,
+     "amount": -160,
+     "zoom": 1.05
+    },
+    {
+     "clip": "m15_0",
+     "dur": 1.11,
+     "amount": -30,
+     "zoom": 1.03
+    },
+    {
+     "clip": "m23_0",
+     "dur": 0.96,
+     "amount": 27,
+     "zoom": 1.01
+    },
+    {
+     "clip": "m30_0",
+     "dur": 0.86,
+     "amount": 390,
+     "zoom": 1.02
+    },
+    {
+     "clip": "m33_0",
+     "dur": 0.99,
+     "amount": 3120,
+     "zoom": 1.03
+    },
+    {
+     "clip": "m42_0",
+     "dur": 0.91,
+     "amount": 9640,
+     "zoom": 1.05
+    },
+    {
+     "clip": "m46_0",
+     "dur": 0.94,
+     "amount": 18200,
+     "zoom": 1.02
+    }
+   ]
+  },
+  {
+   "name": "vinted_09_supplier_stock",
+   "segments": [
+    {
+     "clip": "m04_0",
+     "dur": 2.5,
+     "caption": "found a cheap supplier and bought my first stock"
+    },
+    {
+     "clip": "m06_1",
+     "dur": 1.15,
+     "amount": -250,
+     "zoom": 1.06,
+     "flip": true
+    },
+    {
+     "clip": "m19_0",
+     "dur": 1.01,
+     "amount": -11,
+     "zoom": 1.05
+    },
+    {
+     "clip": "m24_0",
+     "dur": 0.96,
+     "amount": 88,
+     "zoom": 1.07
+    },
+    {
+     "clip": "m28_1",
+     "dur": 1.0,
+     "amount": 540,
+     "zoom": 1.02,
+     "flip": true
+    },
+    {
+     "clip": "m31_1",
+     "dur": 1.05,
+     "amount": 4100,
+     "zoom": 1.01,
+     "flip": true
+    },
+    {
+     "clip": "m38_0",
+     "dur": 0.93,
+     "amount": 10800,
+     "zoom": 1.06
+    },
+    {
+     "clip": "m47_0",
+     "dur": 0.88,
+     "amount": 21500,
+     "zoom": 1.04
+    }
+   ]
+  },
+  {
+   "name": "vinted_10_last_200",
+   "segments": [
+    {
+     "clip": "m08_0",
+     "dur": 2.5,
+     "caption": "spent my last £200 on vinted stock"
+    },
+    {
+     "clip": "m13_0",
+     "dur": 0.96,
+     "amount": -200,
+     "zoom": 1.05
+    },
+    {
+     "clip": "m16_1",
+     "dur": 1.14,
+     "amount": -18,
+     "zoom": 1.05,
+     "flip": true
+    },
+    {
+     "clip": "m25_0",
+     "dur": 1.03,
+     "amount": 39,
+     "zoom": 1.03
+    },
+    {
+     "clip": "m29_1",
+     "dur": 0.99,
+     "amount": 260,
+     "zoom": 1.05,
+     "flip": true
+    },
+    {
+     "clip": "m32_1",
+     "dur": 0.97,
+     "amount": 2210,
+     "zoom": 1.04,
+     "flip": true
+    },
+    {
+     "clip": "m36_1",
+     "dur": 1.02,
+     "amount": 6980,
+     "zoom": 1.08,
+     "flip": true
+    },
+    {
+     "clip": "m44_1",
+     "dur": 0.94,
+     "amount": 13400,
+     "zoom": 1.05,
+     "flip": true
+    }
+   ]
+  },
+  {
+   "name": "vinted_11_said_its_saturated",
+   "segments": [
+    {
+     "clip": "m18_0",
+     "dur": 2.5,
+     "caption": "everyone said vinted is saturated"
+    },
+    {
+     "clip": "m10_1",
+     "dur": 0.97,
+     "amount": -145,
+     "zoom": 1.06,
+     "flip": true
+    },
+    {
+     "clip": "m20_0",
+     "dur": 1.11,
+     "amount": -9,
+     "zoom": 1.08
+    },
+    {
+     "clip": "m26_0",
+     "dur": 1.01,
+     "amount": 71,
+     "zoom": 1.02
+    },
+    {
+     "clip": "m30_1",
+     "dur": 0.93,
+     "amount": 620,
+     "zoom": 1.05,
+     "flip": true
+    },
+    {
+     "clip": "m33_1",
+     "dur": 0.85,
+     "amount": 3480,
+     "zoom": 1.04,
+     "flip": true
+    },
+    {
+     "clip": "m43_0",
+     "dur": 0.88,
+     "amount": 9910,
+     "zoom": 1.01
+    },
+    {
+     "clip": "m45_1",
+     "dur": 0.86,
+     "amount": 17650,
+     "zoom": 1.06,
+     "flip": true
+    }
+   ]
+  },
+  {
+   "name": "vinted_12_16_reselling",
+   "segments": [
+    {
+     "clip": "m00_1",
+     "dur": 2.5,
+     "caption": "16 and started reselling on vinted",
+     "flip": true
+    },
+    {
+     "clip": "m12_1",
+     "dur": 0.98,
+     "amount": -120,
+     "zoom": 1.02,
+     "flip": true
+    },
+    {
+     "clip": "m17_1",
+     "dur": 1.05,
+     "amount": -26,
+     "zoom": 1.07,
+     "flip": true
+    },
+    {
+     "clip": "m21_1",
+     "dur": 0.87,
+     "amount": 33,
+     "zoom": 1.04,
+     "flip": true
+    },
+    {
+     "clip": "m29_2",
+     "dur": 0.96,
+     "amount": 350,
+     "zoom": 1.07
+    },
+    {
+     "clip": "m31_2",
+     "dur": 1.01,
+     "amount": 2890,
+     "zoom": 1.07
+    },
+    {
+     "clip": "m42_1",
+     "dur": 0.91,
+     "amount": 8120,
+     "zoom": 1.03,
+     "flip": true
+    },
+    {
+     "clip": "m47_1",
+     "dur": 0.92,
+     "amount": 15200,
+     "zoom": 1.07,
+     "flip": true
+    }
+   ]
+  },
+  {
+   "name": "vinted_13_one_bundle",
+   "segments": [
+    {
+     "clip": "m01_1",
+     "dur": 2.5,
+     "caption": "one bundle from a supplier changed everything",
+     "flip": true
+    },
+    {
+     "clip": "m06_2",
+     "dur": 1.19,
+     "amount": -190,
+     "zoom": 1.01
+    },
+    {
+     "clip": "m15_1",
+     "dur": 0.99,
+     "amount": -14,
+     "zoom": 1.02,
+     "flip": true
+    },
+    {
+     "clip": "m23_1",
+     "dur": 0.9,
+     "amount": 58,
+     "zoom": 1.04,
+     "flip": true
+    },
+    {
+     "clip": "m28_2",
+     "dur": 0.97,
+     "amount": 440,
+     "zoom": 1.02
+    },
+    {
+     "clip": "m32_2",
+     "dur": 0.85,
+     "amount": 3760,
+     "zoom": 1.03
+    },
+    {
+     "clip": "m38_1",
+     "dur": 0.92,
+     "amount": 11900,
+     "zoom": 1.05,
+     "flip": true
+    },
+    {
+     "clip": "m46_1",
+     "dur": 1.04,
+     "amount": 19800,
+     "zoom": 1.06,
+     "flip": true
+    }
+   ]
+  }
+ ]
+}

@@ -53,7 +53,7 @@ def build(video, clips, sound, out):
         zoom = seg.get("zoom", 1.0)
         f = (f"[{srcs[c['file']]}:v]trim={start}:{start + dur},setpts=PTS-STARTPTS,fps={FPS},"
              f"scale={int(W * zoom)}:{int(H * zoom)}:force_original_aspect_ratio=increase,"
-             f"crop={W}:{H},setsar=1")
+             f"crop={W}:{H}:(iw-{W})*{c.get('x', 0.5)}:(ih-{H})/2,setsar=1")
         if "wipe" in c:  # cover text burned into the source footage
             x, y, w, h = c["wipe"]
             f = f.replace(f"setpts=PTS-STARTPTS,", f"setpts=PTS-STARTPTS,delogo=x={x}:y={y}:w={w}:h={h},", 1)
