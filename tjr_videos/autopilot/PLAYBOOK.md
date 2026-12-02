@@ -140,3 +140,19 @@ Posted since the lists were last updated (seen on the pages, not sent as failure
 Marko designer hat 543, indoor court 498, pool 440, the three Marko ones trimmed to 6.3–7.8 s. Those start clips are now on
 the pages. `marko_020` reuses unposted Jake start clips from `marko_018`/`marko_019` with new questions and Marko shot
 orders, because no unused Jake clip exists; the user asked for ten regardless.
+
+## User rules from 2 Dec 2026 (these override anything older above)
+
+The user called `marko_020` and `tjr_014` bad. What they asked for instead:
+
+- **Start clips:** if it's a close-up of Jake, it must be a real close-up of his face, or him holding the camera close to
+  his own face. No talking clips that look zoomed in, and no clips filmed by someone else from a distance.
+- **TJR uses Jake clips**, not Jack. `tjr_014` was mostly Jack and the user rejected it.
+- **TJR sounds:** a wide range of the account's sounds (S1–S9 and `A_flexx`), not the same two or three. `plan_t26.json`
+  has all of them. Marko's sound (USE HEADSET) is fine as it is.
+- **Marko edits:** never end on the white Lamborghini (`m_urusr1`, `m_urusr2`: don't use them at all), and vary the edit
+  after the start clip from video to video. A spec can now carry its own `"pattern"` (beats per shot), e.g. `[3,2,3]`,
+  `[4,2,2]`, `[2,3,3]`; `build9.py` uses it instead of the plan's pattern.
+
+There are only about 20 clean close-up Jake selfies on his whole TikTok page and all are cut (see `jk7` scan notes above),
+so new batches reuse them. `tjr_015` and `marko_021` follow these rules.

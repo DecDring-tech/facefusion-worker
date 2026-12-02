@@ -66,6 +66,11 @@ Championship belt 5.4K (wide shot at the jet) · jet ski 4.1K (action shot, look
 - **A new start clip for every video.** Marko's clips can repeat with small changes. Never resend a start clip already sent.
 - **What makes it go viral overrules any other production rule.**
 
+- **(2 Dec 2026) No white Lamborghini at the end.** The user asked for the white Lamborghini shot to go and for the edit
+  after the start clip to vary. This replaces the "last shot is the white Lamborghini" part of recipe item 6 and the checklist.
+- **(2 Dec 2026) Start clips are real selfies:** his face close, or him holding the camera close to his own face. Not a
+  talking clip that looks zoomed in.
+
 ## Footage status
 
 Every post on @jakepaul (about 620) has been screened and face-scanned. Every clip where he is face-on **with a chain** is

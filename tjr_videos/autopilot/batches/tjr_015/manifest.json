@@ -1,0 +1,258 @@
+{
+ "series": "tjr",
+ "batch": "tjr_015",
+ "items": [
+  {
+   "slot": 1,
+   "video": "t26_01_pool.mp4",
+   "caption": "Logan Paul gets brutally car Mogged by TJR #TJR #mogged #loganpaul #jakepaul",
+   "features": {
+    "series": "tjr",
+    "batch": "tjr_015",
+    "sound": "S4_404oskar",
+    "sound_name": "original sound – 404oskar",
+    "bait": "b_hottub",
+    "bait_person": "Jake Paul",
+    "cap1": "What colours your Ferari TJR? 😂",
+    "cap2": "It's Red.",
+    "rage_bait": true,
+    "switch_s": 3.4,
+    "length_s": 8.93,
+    "shots": 3,
+    "sources": [
+     "c_tjrcar",
+     "d_street",
+     "n_door"
+    ]
+   }
+  },
+  {
+   "slot": 2,
+   "video": "t26_02_carwithgirl.mp4",
+   "caption": "It's red Logan 🥱 #TJR #mogged #loganpaul #jakepaul",
+   "features": {
+    "series": "tjr",
+    "batch": "tjr_015",
+    "sound": "S3_salman",
+    "sound_name": "الصوت الأصلي – Salman (Don't Like.1 sped up)",
+    "bait": "b18_shades",
+    "bait_person": "Jake Paul",
+    "cap1": "What colours your Ferari TJR? 😂",
+    "cap2": "It's Red.",
+    "rage_bait": true,
+    "switch_s": 3.63,
+    "length_s": 9.3,
+    "shots": 5,
+    "sources": [
+     "n_tjr",
+     "d_e",
+     "c_tjrcar",
+     "spot2",
+     "n_tjr2"
+    ]
+   }
+  },
+  {
+   "slot": 3,
+   "video": "t26_03_rings.mp4",
+   "caption": "Next time Logan 🥱 #TJR #mogged #loganpaul #jakepaul",
+   "features": {
+    "series": "tjr",
+    "batch": "tjr_015",
+    "sound": "S1_ballerszn",
+    "sound_name": "original sound – 𝐵𝐴𝐿𝐿𝐸𝑅𝑆𝑍𝑁",
+    "bait": "b18_watch",
+    "bait_person": "Jake Paul",
+    "cap1": "What colours your Ferari TJR? 😂",
+    "cap2": "It's Red.",
+    "rage_bait": true,
+    "switch_s": 3.07,
+    "length_s": 8.2,
+    "shots": 4,
+    "sources": [
+     "n_tjr2",
+     "d_door",
+     "c_cabin",
+     "g_pan"
+    ]
+   }
+  },
+  {
+   "slot": 4,
+   "video": "t26_04_goldwatch.mp4",
+   "caption": "Logan Paul gets brutally car Mogged by TJR 😭 #TJR #mogged #loganpaul #jakepaul",
+   "features": {
+    "series": "tjr",
+    "batch": "tjr_015",
+    "sound": "S7_useheadset",
+    "sound_name": "som original – 𝑼𝑺𝑬 𝑯𝑬𝑨𝑫𝑺𝑬𝑻 (SANYA TEKK Ultra Slowed)",
+    "bait": "b21_goldwatch",
+    "bait_person": "Jake Paul",
+    "cap1": "What colours your Ferari TJR? 😂",
+    "cap2": "It's Red.",
+    "rage_bait": true,
+    "switch_s": 3.57,
+    "length_s": 8.63,
+    "shots": 3,
+    "sources": [
+     "c_tjrcar",
+     "n_door",
+     "d_street"
+    ]
+   }
+  },
+  {
+   "slot": 5,
+   "video": "t26_05_rollsnight.mp4",
+   "caption": "We're not the same Logan #TJR #mogged #loganpaul #jakepaul",
+   "features": {
+    "series": "tjr",
+    "batch": "tjr_015",
+    "sound": "S6_luxuryxsh",
+    "sound_name": "origineel geluid – 𝐥𝐮𝐱𝐮𝐫𝐲𝐱𝐬𝐡",
+    "bait": "b18_rm",
+    "bait_person": "Jake Paul",
+    "cap1": "What colours your Ferari TJR? 😂",
+    "cap2": "It's Red.",
+    "rage_bait": true,
+    "switch_s": 3.4,
+    "length_s": 8.4,
+    "shots": 3,
+    "sources": [
+     "c_tjrcar",
+     "n_door",
+     "d_e"
+    ]
+   }
+  },
+  {
+   "slot": 6,
+   "video": "t26_06_rollsday.mp4",
+   "caption": "It's red Logan 💀 #TJR #mogged #loganpaul #jakepaul",
+   "features": {
+    "series": "tjr",
+    "batch": "tjr_015",
+    "sound": "S2_bannu",
+    "sound_name": "original sound – Bannu (Stanley Earl – ASN JAYBOOG)",
+    "bait": "b18_driver",
+    "bait_person": "Jake Paul",
+    "cap1": "What colours your Ferari TJR? 😂",
+    "cap2": "It's Red.",
+    "rage_bait": true,
+    "switch_s": 3.3,
+    "length_s": 8.67,
+    "shots": 4,
+    "sources": [
+     "n_tjr",
+     "d_street",
+     "c_tjrcar",
+     "spot2"
+    ]
+   }
+  },
+  {
+   "slot": 7,
+   "video": "t26_07_yellowferrari.mp4",
+   "caption": "Quality over quantity Logan 🥱 #TJR #mogged #loganpaul #jakepaul",
+   "features": {
+    "series": "tjr",
+    "batch": "tjr_015",
+    "sound": "S8_calebgordenn",
+    "sound_name": "original sound – calebgordenn® (Keep Knockin)",
+    "bait": "b13_yellowcar",
+    "bait_person": "Jake Paul",
+    "cap1": "Where's your car collection TJR? 😂",
+    "cap2": "Quality over quantity lil bro",
+    "rage_bait": true,
+    "switch_s": 3.03,
+    "length_s": 8.27,
+    "shots": 5,
+    "sources": [
+     "c_tjrcar",
+     "d_d",
+     "n_tjr",
+     "g_pan",
+     "n_door"
+    ]
+   }
+  },
+  {
+   "slot": 8,
+   "video": "t26_08_bluelambo.mp4",
+   "caption": "Logan Paul gets brutally car Mogged by TJR 🥱 #TJR #mogged #loganpaul #jakepaul",
+   "features": {
+    "series": "tjr",
+    "batch": "tjr_015",
+    "sound": "S9_northpole",
+    "sound_name": "North Pole (Cynnmixx) – prodbyCyn",
+    "bait": "b12_bluecar",
+    "bait_person": "Jake Paul",
+    "cap1": "What colours your Ferari TJR? 😂",
+    "cap2": "It's Red.",
+    "rage_bait": true,
+    "switch_s": 3.2,
+    "length_s": 8.23,
+    "shots": 5,
+    "sources": [
+     "n_tjr",
+     "c_cabin",
+     "d_door",
+     "c_tjrcar",
+     "spot2"
+    ]
+   }
+  },
+  {
+   "slot": 9,
+   "video": "t26_09_whitesuit.mp4",
+   "caption": "Next time Logan 😭 #TJR #mogged #loganpaul #jakepaul",
+   "features": {
+    "series": "tjr",
+    "batch": "tjr_015",
+    "sound": "S5_gsgroup",
+    "sound_name": "original sound – 🃑𝔾𝕊♢.𝔾ℝ♢𝕌ℙ🃑 (Walk – DJ Collo)",
+    "bait": "b14_whitesuit",
+    "bait_person": "Jake Paul",
+    "cap1": "What colours your Ferari TJR? 😂",
+    "cap2": "It's Red.",
+    "rage_bait": true,
+    "switch_s": 4.0,
+    "length_s": 9.73,
+    "shots": 5,
+    "sources": [
+     "n_tjr",
+     "d_e",
+     "c_cabin",
+     "n_door",
+     "c_tjrcar"
+    ]
+   }
+  },
+  {
+   "slot": 10,
+   "video": "t26_10_hypercars.mp4",
+   "caption": "Quality over quantity Logan 💀 #TJR #mogged #loganpaul #jakepaul",
+   "features": {
+    "series": "tjr",
+    "batch": "tjr_015",
+    "sound": "A_flexx",
+    "sound_name": "original sound – flexx (flexx.vfx) — the sound on your \"It's red lil bro\" post 7692440483733474562",
+    "bait": "b31_jake_hypercars",
+    "bait_person": "Jake Paul",
+    "cap1": "Where's your car collection TJR? 😂",
+    "cap2": "Quality over quantity lil bro",
+    "rage_bait": true,
+    "switch_s": 3.07,
+    "length_s": 8.57,
+    "shots": 5,
+    "sources": [
+     "c_tjrcar",
+     "d_street",
+     "n_tjr",
+     "d_door",
+     "g_pan"
+    ]
+   }
+  }
+ ]
+}

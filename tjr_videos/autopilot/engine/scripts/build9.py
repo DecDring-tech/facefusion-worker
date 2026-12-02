@@ -12,7 +12,8 @@ def seg(src, start_f, n, idx):
                     "-c:v","libx264","-crf","15","-preset","medium","-pix_fmt","yuv420p",out],check=True)
     return out
 def build(sp):
-    name, snd = sp["name"], sp["sound"]; pl = P[snd]
+    name, snd = sp["name"], sp["sound"]; pl = dict(P[snd])
+    if "pattern" in sp: pl["pattern"] = sp["pattern"]          # per-video shot pattern (beats per shot)
     off = pl["offset"]; per = pl["period"]; drop_s = B7[snd]["drop"]; pad = pl.get("pad", 0.0)
     drop = drop_s - off + pad
     f_drop = int(drop*FPS)

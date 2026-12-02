@@ -57,6 +57,12 @@ What the flops on the same page lack (1.3K–3K views each): "What colours your 
   interior close (1.03 s) → TJR again (1.05 s).
 - Why it worked: same line and sound as hit 1 with a brand-new opener that still has a car in it.
 
+## Standing rules from the user (2 Dec 2026)
+
+- **Jake start clips for TJR**, close selfies where possible (in a car, with cars). The user rejected a mostly-Jack batch.
+- **A wide range of the account's sounds**, not only BALLERSZN, North Pole and Bannu. This replaces recipe item 6 and the
+  sound line in the checklist.
+
 ## Checklist to run on every TJR video before sending
 
 - [ ] Supercar visible in the opener (or he's sat in one), daylight, one take, 3.1–5.1 s
