@@ -181,3 +181,13 @@ The user asked for 10 TJR and 10 Marko, every start clip never used. Only five c
 - @drankiewicz (his videographer) is fast-cut music edits. X's public timeline is rate-limited; YouTube lists his
   Shorts but blocks downloads; Instagram and Snapchat show nothing without a login.
 - Gotcha: in a `while read` download loop, ffmpeg eats the loop's stdin. Use `for i in $(cat ids)` or `</dev/null`.
+
+## User feedback, late 2 Dec 2026
+
+- **"The Marko footage after the start clip is great, don't touch it."** Keep `sources_marko_v3.json` and the mixed edits
+  (no white Lamborghini) exactly as in `marko_021`. Do not pull new Marko footage or rebuild the end-clip library.
+- **"The start clips for the Marko videos aren't good enough."** Every Jake start clip on hand is on the numbered sheets in
+  `pick/jake_start_clips_1–3.jpg` (`pick/index.json` maps number → clip). The user was asked to name the numbers that are
+  good enough; build Marko batches only from those. Don't send another Marko batch of the same clips before they answer.
+- TJR page: the white-suit video (`t26_09`) was posted 2 Dec. `tjr_017` is the ten remaining Jake car clips with a new
+  sound and edit on each.
