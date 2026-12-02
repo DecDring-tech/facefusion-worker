@@ -1,0 +1,81 @@
+{
+ "series": "tjr",
+ "batch": "tjr_016",
+ "items": [
+  {
+   "slot": 1,
+   "video": "t27_01_yellowferrari.mp4",
+   "caption": "Logan Paul gets brutally car Mogged by TJR #TJR #mogged #loganpaul #jakepaul",
+   "features": {
+    "series": "tjr",
+    "batch": "tjr_016",
+    "sound": "S1_ballerszn",
+    "sound_name": "original sound – 𝐵𝐴𝐿𝐿𝐸𝑅𝑆𝑍𝑁",
+    "bait": "b32_jake_yellowferrari",
+    "bait_person": "Jake Paul",
+    "cap1": "What colours your Ferari TJR? 😂",
+    "cap2": "It's Red.",
+    "rage_bait": true,
+    "switch_s": 3.07,
+    "length_s": 8.2,
+    "shots": 4,
+    "sources": [
+     "n_tjr2",
+     "c_tjrcar",
+     "d_street",
+     "spot2"
+    ]
+   }
+  },
+  {
+   "slot": 2,
+   "video": "t27_02_bluelambo.mp4",
+   "caption": "It's red Logan 🥱 #TJR #mogged #loganpaul #jakepaul",
+   "features": {
+    "series": "tjr",
+    "batch": "tjr_016",
+    "sound": "S9_northpole",
+    "sound_name": "North Pole (Cynnmixx) – prodbyCyn",
+    "bait": "b32_jake_bluelambo",
+    "bait_person": "Jake Paul",
+    "cap1": "What colours your Ferari TJR? 😂",
+    "cap2": "It's Red.",
+    "rage_bait": true,
+    "switch_s": 3.2,
+    "length_s": 8.23,
+    "shots": 5,
+    "sources": [
+     "n_tjr",
+     "d_door",
+     "c_cabin",
+     "c_tjrcar",
+     "g_pan"
+    ]
+   }
+  },
+  {
+   "slot": 3,
+   "video": "t27_03_ferrariscooter.mp4",
+   "caption": "Next time Logan 😭 #TJR #mogged #loganpaul #jakepaul",
+   "features": {
+    "series": "tjr",
+    "batch": "tjr_016",
+    "sound": "S4_404oskar",
+    "sound_name": "original sound – 404oskar",
+    "bait": "b32_jake_scooterferrari",
+    "bait_person": "Jake Paul",
+    "cap1": "What colours your Ferari TJR? 😂",
+    "cap2": "It's Red.",
+    "rage_bait": true,
+    "switch_s": 3.4,
+    "length_s": 8.93,
+    "shots": 3,
+    "sources": [
+     "c_tjrcar",
+     "d_street",
+     "d_e"
+    ]
+   }
+  }
+ ]
+}

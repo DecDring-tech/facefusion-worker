@@ -161,3 +161,23 @@ so new batches reuse them. `tjr_015` and `marko_021` follow these rules.
 `b31_jake_hypercars` it was taken out by inpainting only the caption's pixels (static text, static camera, flat wall behind):
 find pixels that stay white in every frame inside the caption's rows, dilate, `cv2.inpaint`, with a tighter mask where
 the text crosses his cap. Only do this when the text sits on a plain background; otherwise don't use the clip.
+
+## "All new start clips, never used before" (2 Dec 2026): what exists
+
+The user asked for 10 TJR and 10 Marko, every start clip never used. Only five could be built (`tjr_016`: 3,
+`marko_022`: 2). How "never used" was checked, so it doesn't need redoing:
+
+- `scripts/fingerprint.py <clip> <out.npy> <fps>` makes a small greyscale fingerprint per frame. All 177 start clips ever
+  cut were fingerprinted and compared with every take in all 602 Jake videos; anything matching at 0.9+ counts as used.
+- `scripts/carscan.py <clip>` (YOLOX from OpenCV Zoo, `models/yolox_s.onnx`, downloaded from the same place as YuNet)
+  finds frames with a car and a person, for TJR start clips.
+- Result on @jakepaul: 86 face-on takes from 2020 on have never been cut, but almost all are subtitled, duets, FaceTime
+  screens, other people, or dim. Clean and usable: the orange-glasses selfie with chains (`b32_jake_orangeglasses`) and
+  the massage-table selfie (`b32_jake_massage`). Unused car moments that are clean: the yellow Ferrari on the driveway
+  (`b32_jake_yellowferrari`), running to the blue Lambo (`b32_jake_bluelambo`), on the scooter by the yellow Ferrari
+  (`b32_jake_scooterferrari`). The Bugatti and Ferrari-gift posts have takes under 2 s.
+- @paulfamilyranch is Jake's own vlog page: 195 videos, HD, lots of close selfies, **every shot subtitled word by word**
+  over moving background, so the text can't be inpainted out. Usable only if the user accepts subtitles on a start clip.
+- @drankiewicz (his videographer) is fast-cut music edits. X's public timeline is rate-limited; YouTube lists his
+  Shorts but blocks downloads; Instagram and Snapchat show nothing without a login.
+- Gotcha: in a `while read` download loop, ffmpeg eats the loop's stdin. Use `for i in $(cat ids)` or `</dev/null`.

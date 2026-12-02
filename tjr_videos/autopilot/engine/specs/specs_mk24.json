@@ -1,0 +1,80 @@
+[
+ {
+  "name": "mk24_01_chains",
+  "bait": "b32_jake_orangeglasses",
+  "sound": "S7_short",
+  "y": 0.66,
+  "cap1": "Where's your chains\nMarko? 😂",
+  "cap2": "Wrong tax bracket\nlil bro",
+  "sources": [
+   [
+    "m_f1b",
+    1,
+    0.6
+   ],
+   [
+    "m_f2door",
+    1,
+    0.4
+   ],
+   [
+    "m_pov2",
+    1,
+    1.4
+   ]
+  ],
+  "bait_person": "Jake Paul",
+  "post_caption": "Logan Paul's chains vs Marko's Ferrari 💀",
+  "rage_bait": true,
+  "hashtags": [
+   "#loganpaul",
+   "#marko",
+   "#boxing",
+   "#jakepaul"
+  ],
+  "pattern": [
+   2,
+   3,
+   3
+  ]
+ },
+ {
+  "name": "mk24_02_tattoos",
+  "bait": "b32_jake_massage",
+  "sound": "S7_short",
+  "y": 0.66,
+  "cap1": "Where's your tattoos\nMarko? 😂",
+  "cap2": "Wrong tax bracket\nlil bro",
+  "sources": [
+   [
+    "m_f4b",
+    1,
+    0.6
+   ],
+   [
+    "m_f2b",
+    1,
+    0.2
+   ],
+   [
+    "m_urusb1",
+    1
+   ]
+  ],
+  "bait_person": "Jake Paul",
+  "post_caption": "Wrong tax bracket Logan 🥱",
+  "rage_bait": true,
+  "hashtags": [
+   "#loganpaul",
+   "#marko",
+   "#boxing",
+   "#jakepaul"
+  ],
+  "pattern": [
+   3,
+   2,
+   3
+  ],
+  "bait_start": 1.15
+ }
+]
