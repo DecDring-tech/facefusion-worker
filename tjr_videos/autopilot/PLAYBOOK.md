@@ -156,3 +156,8 @@ The user called `marko_020` and `tjr_014` bad. What they asked for instead:
 
 There are only about 20 clean close-up Jake selfies on his whole TikTok page and all are cut (see `jk7` scan notes above),
 so new batches reuse them. `tjr_015` and `marko_021` follow these rules.
+
+**Text already on a start clip (2 Dec 2026):** the user wants the original post's caption removed, not left in. For
+`b31_jake_hypercars` it was taken out by inpainting only the caption's pixels (static text, static camera, flat wall behind):
+find pixels that stay white in every frame inside the caption's rows, dilate, `cv2.inpaint`, with a tighter mask where
+the text crosses his cap. Only do this when the text sits on a plain background; otherwise don't use the clip.
