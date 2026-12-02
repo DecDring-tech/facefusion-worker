@@ -17,9 +17,15 @@ How it works:
 
 Source hit is shown in brackets.
 
+> Conflicts with the failed list (flagged to the user, failed list left unchanged): h03 swears 3 times in the first 6s and has
+> no money figure in the first second, yet it has the best retention and shares of any video. So swearing is not a
+> cause of failure, and a bold opening line can replace the money-in-first-second rule.
+
 ### Hook (0–1s) — the most viewers leave at 0:01, so this decides everything
 - [ ] First word is spoken on frame 1. No silence, no intro, no "yo guys". [h01]
-- [ ] A **specific money figure inside the first second** ("£2,400" at 0.5s [h01], "£5 million" at 0.5s [h02]).
+- [ ] The first line grabs on its own: EITHER a **specific money figure inside the first second** ("£2,400" at 0.5s [h01],
+      "£5 million" at 0.5s [h02]), OR a **bold, unapologetic statement** that makes people need the rest
+      ("I'm not in this game for legacy, I don't give a fuck about belts", with the money payoff coming later). [h03]
 - [ ] Opening line is a **flex with a twist** that makes the viewer wait for the rest: either
       age + money + "you can too" ("If an 18-year-old like myself can make £2,400 today…") [h01],
       or a concession + bold claim ("I may not have £5 million in my account, but I'm a lot happier than most billionaires") [h02].
@@ -33,16 +39,24 @@ Source hit is shown in brackets.
 - [ ] Relatable, broad message anyone can agree or argue with: "so can you" [h01], or "you don't need
       a Lamborghini at 18, stop measuring success by social media" [h02]. A bold opinion gets comments (h02: 2, h01: 0). [h02]
 - [ ] The last line echoes the opening number ("£5 million" opens and closes h02), so the loop feels seamless. [h02]
+- [ ] **End on a question viewers answer and send to mates**, ideally a would-you-rather with a big number
+      ("Would you rather fight a kid for a million quid, or fight a lion for a million quid?"). h03 got 28 shares and
+      7 comments in 3h, the most of any hit. [h03]
+- [ ] Honest, polarising opinion in Marko's own voice ("I'm in this game for money, and then I'm gonna bounce"):
+      people agree or argue, which drives comments and shares. [h02, h03]
 - [ ] Repetition and rhythm: the same sentence frame twice ("Not every single 18-year-old in the world needs to…"). [h02]
 - [ ] Ends on a short command / CTA: "so can you. Lock in." Motivational grindset, not a story or rant. [h01]
-- [ ] Length 15–20s (both hits are 17.8–17.9s). Never over ~22s. [h01, h02]
+- [ ] Length 15–20s (all hits are 17.8–18.0s). Never over ~22s. [h01, h02, h03]
 
 ### Edit / pacing
-- [ ] First car cut at ~3.4–3.5s, landing on the money / flex line ("£2,400" → supercar [h01], "a lot happier than billionaires" → dark night road [h02]). [h01, h02]
+- [ ] **The talking is ONE continuous take**: Marko's own sentences in his own order, starting at the start of a
+      sentence and ending at the end of one, with nothing spliced or cut from the middle. h03 was the first fully
+      continuous edit and has the best retention of any video (67% average watched, 41% watched in full). [h03]
+- [ ] First car cut at ~3.0–3.5s (h03: 3.0s), landing on the money / flex line ("£2,400" → supercar [h01], "a lot happier than billionaires" → dark night road [h02]). [h01, h02]
 - [ ] Car clips land on key words; cut every ~1–5s (hit cuts: 3.4, 4.8, 5.3, 10.4, 11.5, 12.3, 16.1). [h01]
 - [ ] Car clips are short (0.6–2s each), then straight back to his face. [h01, h02]
 - [ ] The last line goes over a car clip and the video ends ~0.9s after it. No outro, so it loops. [h01, h02]
-      (h02 ends on a Marko-in-car night clip on "each month", 16.9s → end 17.8s.)
+      (h02 ends on a Marko-in-car night clip on "each month", 16.9s → end 17.8s; h03 on "a million quid?", ending at 18.0s.)
 
 ### Look
 - [ ] Dark, desaturated noir / dark Tate filter on everything (h01 mean brightness ≈ 29/255; h02 talking ≈ 75, car clips ≈ 5–30). [h01, h02]
@@ -141,7 +155,7 @@ Then merge each "why" reason into the MASTER CHECKLIST, tagged [hNN].
 ### Analytics
 | Metric | Value |
 |---|---|
-| Views | 3,200 (1.6K at 4h, still climbing steeply at ~3.7h) |
+| Views | 3,200 at ~3.7h → **32.7K at 47h** |
 | Likes | 126 (3.9%) |
 | Comments | 2 |
 | Shares | 1 |
@@ -154,6 +168,22 @@ Then merge each "why" reason into the MASTER CHECKLIST, tagged [hNN].
 | Biggest drop-off | 0:01 |
 | Retention at 0:17 | 15% |
 | View curve | slow first 2h, then the FYP pushed it hard from ~3h |
+
+### Analytics at 47h (`h02/analytics_overview_47h.png`, `h02/analytics_retention_47h.png`)
+| Metric | Value |
+|---|---|
+| Views | 32.7K |
+| Likes | 1,262 (3.9%) |
+| Comments | 6 |
+| Shares | 17 |
+| Saves | 59 |
+| Avg watch time | 9.3s (52% of video) |
+| Watched full video | 21.53% |
+| Total play time | 87h 58m 19s (≈9.7s per view, so it loops more than it did at 3.7h) |
+| New followers | 24 |
+| Traffic | For You 99.1%, profile 0.8% |
+| Retention at 0:16 | 20% |
+| View curve | three separate FYP pushes: ~2h, ~20h and ~26–28h. It kept getting re-tested on new batches for 2 days. |
 
 ### Script (Whisper)
 > 0.0 I may not have £5 million in my account, but I'm sure a lot f***ing happier than most billionaires in the world right now.
@@ -190,4 +220,65 @@ Then merge each "why" reason into the MASTER CHECKLIST, tagged [hNN].
 - Still lost most viewers at 0:01, and average watch was 44% (h01: 53%).
 - Play time per view (7.4s) is below average watch time (7.9s), so it looped less than h01.
 - Two "f***ing"s didn't stop it going viral, so swearing alone isn't a deal-breaker, but neither hit swears in the first 3s.
+
+---
+
+## h03 — "I'm not in this game for legacy… Would you rather fight a kid for a million quid, or a lion for a million quid?"
+
+- Posted: Dec 2 2026, 1:42 PM
+- Files: `h03/video.mp4`, `h03/analytics_overview.png`, `h03/analytics_retention.png`, `h03/frames.jpg`
+- Length: 18.0s, 576×1024
+- Our render: `n04_millionQuid` (v27 batch), "Marko in car Tate style", one continuous take from source 7703973610871983393 (14.0–32.75s)
+- Sound: voice only in the file (sound added in-app)
+
+### Analytics (at ~3h)
+| Metric | Value |
+|---|---|
+| Views | 7,659 (4.4K at 3h, still accelerating) |
+| Likes | 272 (3.6%) |
+| Comments | 7 |
+| Shares | **28** (best of any video) |
+| Saves | 10 |
+| Avg watch time | **12.1s (67% of video)** (best of any video) |
+| Watched full video | **41.23%** (best of any video) |
+| Total play time | 19h 47m 15s |
+| New followers | 4 |
+| Traffic | For You 99.2%, profile 0.4% |
+| Biggest drop-off | 0:01 |
+| Retention at 0:16 | 36% (h02: 20%, h01: ~23%) |
+
+### Script (Whisper)
+> 0.0 I'm not in this game for legacy, I don't give a fuck about belts, I don't give a fuck about record, I don't care about any of that shit.
+> 5.8 I am in this game for money, and then I'm gonna bounce.
+> 9.2 If I can get the same money fighting someone shit than me fighting someone good…
+> 13.6 What would you rather: fight a kid for a million quid, or fight a lion for a million quid?
+
+### Timeline
+| Time | Shot |
+|---|---|
+| 0.0–3.0 | Tight dark close-up of his face, mouth moving from frame 1: "I'M NOT IN / THIS GAME FOR / LEGACY / I DON'T GIVE / A FUCK ABOUT / BELTS" |
+| 3.0–4.5 | **Dark car at night** on "I DON'T GIVE / RECORD" |
+| 4.5–5.5 | **Marko walking to his car at night** (white top) on "ABOUT ANY OF" |
+| 5.5–9.0 | Face: "THAT SHIT / I AM IN / THIS GAME FOR / MONEY AND / THEN I'M / GONNA BOUNCE" |
+| 9.0–10.5 | **Night road / cars** on "IF I CAN / GET THE SAME" |
+| 10.5–11.0 | **Marko in car** on "FIGHTING" |
+| 11.0–15.0 | Face: "SOMEONE SHIT / THEN ME / FIGHTING / SOMEONE GOOD / WHAT WOULD / YOU RATHER / FIGHT A KID / FOR A MILLION / QUID OR FIGHT / A LION FOR" |
+| 15.0–18.0 | **Marko in car at night** on "A MILLION / QUID", then the video ends |
+
+### Why it went viral
+1. **A would-you-rather at the end.** "A kid for a million quid, or a lion for a million quid?" Everyone has an answer,
+   so people comment and send it to mates: 28 shares and 7 comments in 3h, more than every other video combined.
+2. **People watch to the end for the punchline.** The question only lands at 13.6–17s. 41% watched in full and
+   36% were still there at 0:16, the best of any video.
+3. **One clean continuous take.** It's Marko's own sentences in his own order, with no splices, so it makes complete sense
+   and sounds natural. Average watch went up to 67% (h01 53%, h02 44–52%).
+4. **Bold, honest, polarising hook.** "I'm not in this game for legacy, I don't give a fuck about belts" makes the viewer
+   want to know why. Then "I'm in it for the money, then I'm gonna bounce" is a hot take people agree or argue with.
+5. **One idea.** The whole video is "I fight for money, not glory", and the question sums it up.
+6. **Big money number as the payoff.** "A million quid" is said twice in the last 4s, over a Marko-in-car night clip.
+7. **Same proven edit.** First car cut at 3.0s, short car clips, the last line over a car, ending ~0.9s after the last word, 18.0s long, posted in the early afternoon.
+
+### Weak spots (to beat next time, not to copy)
+- Still the biggest drop at 0:01. The first frame is a very dark face, so a brighter, sharper first frame could hold more.
+- Only 4 new followers. Nothing tells people to follow, and there's no reason to check the profile.
 
