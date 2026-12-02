@@ -43,6 +43,7 @@ TikTok shows each post to about 150–250 people in the first hour and decides f
 | Art, ice | 76% | 22.7%, 31.1% |
 | Pendant | 63% | 25.4% |
 | Worth | 58% | 19.1% |
+| Headquarters (203 at 2 h) | 66% | 31.9% |
 
 Every post that averaged under about 85% watched was dropped after the first hour. So the target for any new Marko video is
 the first test audience watching 90% or more, which means nobody leaving in the first three seconds.
@@ -50,6 +51,11 @@ the first test audience watching 90% or more, which means nobody leaving in the 
 12. **An opener people leave in the first three seconds.** Indoor, cluttered or dim frames, a hand or object between his
     face and the lens, or a face that isn't doing anything. Both hits are outdoors or brightly lit, with him moving and
     grinning straight into the lens.
+
+13. **A selfie at arm's length where he looks away.** (Headquarters: his face is 31% of the screen width, sunglasses hide
+    his eyes, and by one second he has turned side-on to point at the building. "Most viewers stopped watching at 0:01";
+    about half were gone by 3 s.) A real selfie is not enough: his face has to be close and stay on the lens until the drop.
+    This video also broke items 2 and 3 (no chain, face under 40%).
 
 ## Notes
 
@@ -122,3 +128,20 @@ The five below were seeded on 29 Nov 2026 from the page grid (views only). Add t
 - [ ] Jake clip has never been on this page before
 - [ ] Marko shots and their order differ from the last few posts
 - [ ] Nothing odd comes into shot before the drop (bottles, other people's products)
+
+### Fail 9 — 203 views at 2 h — "Where's your headquarters Marko? 😂" → "Wrong tax bracket lil bro"
+- Ours: `batches/marko_021/mk23_10_headquarters`, posted 2 Dec 2026 trimmed to 8.2 s (sent at 8.87 s). The user sent it at
+  two hours and asked for it to go on the list; video and both screenshots are in `failed/marko/`.
+- 4 likes, 0 comments, 0 shares, 1 save, 0 followers. Avg watch 5.4 s (66%), 31.9% watched it all, 33% left at 0:07.
+  For You 95.7%. About 150 views in the first two hours.
+- Opener (3.08 s): Jake in sunglasses and a checked shirt outside a glass office building, holding the phone at arm's
+  length. Face 31% of the screen width. He points at the building and turns side-on within the first second. No chain.
+- After the drop: Marko in the yellow Urus → Marko in the Ferrari → the Urus through the window → Marko stepping out.
+  No white Lamborghini; this was the first batch with the new mixed edits.
+- Why it failed: the retention curve falls from the first frame, "most viewers stopped watching at 0:01", and roughly
+  half had left by 3 s, before the drop. That is the same early drop as the pendant and worth videos, so it's the opener
+  again, not the Marko half: the third of viewers who reached the drop mostly stayed to the end (33% at 0:07, 31.9%
+  finished). The opener has none of what the two hits have: his face is small and his eyes are hidden, he looks away from
+  the lens almost at once, there's no chain, and an office building doesn't read as a flex in one second. The start clip
+  had also been sent in earlier batches, and I had flagged it as one of the two furthest-back faces in this one.
+
