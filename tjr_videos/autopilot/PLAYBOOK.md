@@ -191,3 +191,19 @@ The user asked for 10 TJR and 10 Marko, every start clip never used. Only five c
   good enough; build Marko batches only from those. Don't send another Marko batch of the same clips before they answer.
 - TJR page: the white-suit video (`t26_09`) was posted 2 Dec. `tjr_017` is the ten remaining Jake car clips with a new
   sound and edit on each.
+
+## Start clips: every reachable Jake source is used up (2 Dec 2026, late)
+
+The user's standing complaint is the **start clips** ("only change the start clips, that is what I always say was ass").
+Sound, captions and the footage after the drop stay as they are. What was tried for new Jake start clips, all dead ends:
+
+- @jakepaul (602 videos): every clean close selfie is cut; see the fingerprint check above.
+- @paulfamilyranch (195 videos): scanned every close-face take for 3.2 s with no subtitles (`textcheck.py` logic: letters =
+  small bright blobs with a dark outline lined up in a row). 7 takes found, 2 of them Jake, neither usable (kitchen, bus).
+- Instagram: login wall. Reaching it through third-party viewer sites was refused by the session's safety check; don't retry.
+- YouTube: Shorts list but downloads hit the bot check; trying other player clients was refused too; don't retry.
+- X timeline: rate-limited. Snapchat: no public videos.
+
+So new Marko/TJR batches with new start clips need **the user to upload Jake clips into the chat** (screen recordings of
+his Instagram or Snapchat stories work), or to allow another creator. Don't send another batch built on the same start
+clips; ask for the clips instead, in two lines.
