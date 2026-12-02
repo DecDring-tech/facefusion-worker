@@ -125,3 +125,18 @@ body pass, the first road shot, the steering-wheel close-up; Marko: the Ferrari 
   `m_f3urus` (the yellow Urus through the Ferrari window).
 - Rules: first TJR shot after the drop is TJR himself (`n_tjr`, `n_tjr2`, `c_tjrcar`); first two Marko shots show his face
   (`face: true`). Mix reused and new shots and change the order from video to video.
+
+## Finding start clips when the pages look used up (2 Dec 2026)
+
+`scripts/facescan.py` keeps only the best face-on moment per video. `scripts/facescan_all.py <clip>` writes every take of
+3.25 s or longer with a close face (to `facescan_all/<id>.json`), so a post with several takes gives several distinct shots.
+Run on 2 Dec across all 602 Jake videos and all 337 Jack videos:
+
+- Jake: nothing new. The extra takes are other moments of clips already cut, or subtitled.
+- Jack: three new clean shots with the blue Lambos, cut as `b30_jack_ferrarihoodie`, `b30_jack_blackhoodie` and
+  `b30_jack_blackhoodie2` (used in `tjr_014`). His other Lambo takes have comment stickers or burned-in subtitles.
+
+Posted since the lists were last updated (seen on the pages, not sent as failures): TJR painted-McLaren video 273 views;
+Marko designer hat 543, indoor court 498, pool 440, the three Marko ones trimmed to 6.3–7.8 s. Those start clips are now on
+the pages. `marko_020` reuses unposted Jake start clips from `marko_018`/`marko_019` with new questions and Marko shot
+orders, because no unused Jake clip exists; the user asked for ten regardless.

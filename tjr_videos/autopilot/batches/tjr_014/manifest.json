@@ -1,0 +1,258 @@
+{
+ "series": "tjr",
+ "batch": "tjr_014",
+ "items": [
+  {
+   "slot": 1,
+   "video": "t25_01_jack_ferrarihoodie.mp4",
+   "caption": "TJR brutally car mogs Jack 💀 #tjr #mogged #jackdoherty",
+   "features": {
+    "series": "tjr",
+    "batch": "tjr_014",
+    "sound": "S1_ballerszn",
+    "sound_name": "original sound – 𝐵𝐴𝐿𝐿𝐸𝑅𝑆𝑍𝑁",
+    "bait": "b30_jack_ferrarihoodie",
+    "bait_person": "Jack Doherty",
+    "cap1": "What colours your Ferari TJR? 😂",
+    "cap2": "It's Red.",
+    "rage_bait": false,
+    "switch_s": 3.07,
+    "length_s": 8.2,
+    "shots": 4,
+    "sources": [
+     "n_tjr",
+     "c_tjrcar",
+     "d_d",
+     "spot2"
+    ]
+   }
+  },
+  {
+   "slot": 2,
+   "video": "t25_02_jack_blackhoodie.mp4",
+   "caption": "TJR brutally car mogs Jack 🥱 #tjr #mogged #jackdoherty",
+   "features": {
+    "series": "tjr",
+    "batch": "tjr_014",
+    "sound": "S9_hit",
+    "sound_name": "North Pole (Cynnmixx) – prodbyCyn (from the start of the sound, 5.03 s opener, as on TJR hit 2)",
+    "bait": "b30_jack_blackhoodie",
+    "bait_person": "Jack Doherty",
+    "cap1": "Where's your car collection TJR? 😂",
+    "cap2": "Quality over quantity lil bro",
+    "rage_bait": false,
+    "switch_s": 5.0,
+    "length_s": 10.03,
+    "shots": 5,
+    "sources": [
+     "c_tjrcar",
+     "d_street",
+     "n_door",
+     "g_pan",
+     "n_tjr"
+    ]
+   }
+  },
+  {
+   "slot": 3,
+   "video": "t25_03_jack_lambosbehind.mp4",
+   "caption": "TJR brutally car mogs Jack 😭 #tjr #mogged #jackdoherty",
+   "features": {
+    "series": "tjr",
+    "batch": "tjr_014",
+    "sound": "S2_bannu",
+    "sound_name": "original sound – Bannu (Stanley Earl – ASN JAYBOOG)",
+    "bait": "b30_jack_blackhoodie2",
+    "bait_person": "Jack Doherty",
+    "cap1": "What colours your Ferari TJR? 😂",
+    "cap2": "It's Red.",
+    "rage_bait": false,
+    "switch_s": 3.3,
+    "length_s": 8.67,
+    "shots": 4,
+    "sources": [
+     "n_tjr",
+     "d_e",
+     "c_tjrcar",
+     "spot2"
+    ]
+   }
+  },
+  {
+   "slot": 4,
+   "video": "t25_04_jack_window.mp4",
+   "caption": "TJR brutally car mogs Jack 💀 #tjr #mogged #jackdoherty",
+   "features": {
+    "series": "tjr",
+    "batch": "tjr_014",
+    "sound": "S1_ballerszn",
+    "sound_name": "original sound – 𝐵𝐴𝐿𝐿𝐸𝑅𝑆𝑍𝑁",
+    "bait": "b26_jack_window",
+    "bait_person": "Jack Doherty",
+    "cap1": "Where's your car collection TJR? 😂",
+    "cap2": "Quality over quantity lil bro",
+    "rage_bait": false,
+    "switch_s": 3.07,
+    "length_s": 8.2,
+    "shots": 4,
+    "sources": [
+     "c_tjrcar",
+     "d_door",
+     "n_tjr2",
+     "c_cabin"
+    ]
+   }
+  },
+  {
+   "slot": 5,
+   "video": "t25_05_jack_driveway.mp4",
+   "caption": "TJR brutally car mogs Jack 😭 #TJR #mogged #jackdoherty",
+   "features": {
+    "series": "tjr",
+    "batch": "tjr_014",
+    "sound": "S1_ballerszn",
+    "sound_name": "original sound – 𝐵𝐴𝐿𝐿𝐸𝑅𝑆𝑍𝑁",
+    "bait": "b26_jack_lambo",
+    "bait_person": "Jack Doherty",
+    "cap1": "Where's your car collection TJR? 😂",
+    "cap2": "Quality over quantity lil bro",
+    "rage_bait": false,
+    "switch_s": 3.07,
+    "length_s": 8.2,
+    "shots": 4,
+    "sources": [
+     "n_tjr2",
+     "g_tjr",
+     "c_tjrcar",
+     "d_d"
+    ]
+   }
+  },
+  {
+   "slot": 6,
+   "video": "t25_06_jack_lambowalk.mp4",
+   "caption": "TJR brutally car mogs Jack #TJR #mogged #jackdoherty",
+   "features": {
+    "series": "tjr",
+    "batch": "tjr_014",
+    "sound": "S2_bannu",
+    "sound_name": "original sound – Bannu (Stanley Earl – ASN JAYBOOG)",
+    "bait": "b26_jack_garage",
+    "bait_person": "Jack Doherty",
+    "cap1": "What colours your Ferari TJR? 😂",
+    "cap2": "It's Red.",
+    "rage_bait": false,
+    "switch_s": 3.3,
+    "length_s": 8.67,
+    "shots": 4,
+    "sources": [
+     "c_tjrcar",
+     "n_door",
+     "d_street",
+     "n_tjr2"
+    ]
+   }
+  },
+  {
+   "slot": 7,
+   "video": "t25_07_jack_bluelambo.mp4",
+   "caption": "TJR brutally car mogs Jack 🥱 #TJR #mogged #jackdoherty",
+   "features": {
+    "series": "tjr",
+    "batch": "tjr_014",
+    "sound": "S9_northpole",
+    "sound_name": "North Pole (Cynnmixx) – prodbyCyn",
+    "bait": "b11_lambo",
+    "bait_person": "Jack Doherty",
+    "cap1": "What colours your Ferari TJR? 😂",
+    "cap2": "It's Red.",
+    "rage_bait": false,
+    "switch_s": 3.2,
+    "length_s": 8.23,
+    "shots": 5,
+    "sources": [
+     "n_tjr",
+     "c_cabin",
+     "d_door",
+     "c_tjrcar",
+     "spot2"
+    ]
+   }
+  },
+  {
+   "slot": 8,
+   "video": "t25_08_jack_bluelambos.mp4",
+   "caption": "TJR brutally car mogs Jack #tjr #mogged #jackdoherty",
+   "features": {
+    "series": "tjr",
+    "batch": "tjr_014",
+    "sound": "S2_bannu",
+    "sound_name": "original sound – Bannu (Stanley Earl – ASN JAYBOOG)",
+    "bait": "b26_jack_lambos",
+    "bait_person": "Jack Doherty",
+    "cap1": "Where's your car collection TJR? 😂",
+    "cap2": "Quality over quantity lil bro",
+    "rage_bait": false,
+    "switch_s": 3.3,
+    "length_s": 8.67,
+    "shots": 4,
+    "sources": [
+     "n_tjr",
+     "d_street",
+     "c_tjrcar",
+     "g_pan"
+    ]
+   }
+  },
+  {
+   "slot": 9,
+   "video": "t25_09_bluesupercar.mp4",
+   "caption": "Logan Paul gets brutally car Mogged by TJR 🥱 #TJR #mogged #loganpaul #jakepaul",
+   "features": {
+    "series": "tjr",
+    "batch": "tjr_014",
+    "sound": "S2_bannu",
+    "sound_name": "original sound – Bannu (Stanley Earl – ASN JAYBOOG)",
+    "bait": "b12_bluecar",
+    "bait_person": "Jake Paul",
+    "cap1": "What colours your Ferari TJR? 😂",
+    "cap2": "It's Red.",
+    "rage_bait": true,
+    "switch_s": 3.3,
+    "length_s": 8.67,
+    "shots": 4,
+    "sources": [
+     "c_tjrcar",
+     "d_door",
+     "n_door",
+     "n_tjr2"
+    ]
+   }
+  },
+  {
+   "slot": 10,
+   "video": "t25_10_pool.mp4",
+   "caption": "Logan Paul gets brutally car Mogged by TJR #TJR #mogged #loganpaul #jakepaul",
+   "features": {
+    "series": "tjr",
+    "batch": "tjr_014",
+    "sound": "S2_bannu",
+    "sound_name": "original sound – Bannu (Stanley Earl – ASN JAYBOOG)",
+    "bait": "b_hottub",
+    "bait_person": "Jake Paul",
+    "cap1": "Where's your car collection TJR? 😂",
+    "cap2": "Quality over quantity lil bro",
+    "rage_bait": true,
+    "switch_s": 3.3,
+    "length_s": 8.67,
+    "shots": 4,
+    "sources": [
+     "n_tjr",
+     "c_tjrcar",
+     "d_e",
+     "spot2"
+    ]
+   }
+  }
+ ]
+}

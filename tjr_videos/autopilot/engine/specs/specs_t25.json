@@ -1,0 +1,353 @@
+[
+ {
+  "name": "t25_01_jack_ferrarihoodie",
+  "bait": "b30_jack_ferrarihoodie",
+  "sound": "S1_ballerszn",
+  "y": 0.66,
+  "cap1": "What colours your Ferari\nTJR? 😂",
+  "cap2": "It's Red.",
+  "sources": [
+   [
+    "n_tjr",
+    1
+   ],
+   [
+    "c_tjrcar",
+    1
+   ],
+   [
+    "d_d",
+    1
+   ],
+   [
+    "spot2",
+    1
+   ]
+  ],
+  "bait_person": "Jack Doherty",
+  "post_caption": "TJR brutally car mogs Jack 💀",
+  "rage_bait": false,
+  "hashtags": [
+   "#tjr",
+   "#mogged",
+   "#jackdoherty"
+  ]
+ },
+ {
+  "name": "t25_02_jack_blackhoodie",
+  "bait": "b30_jack_blackhoodie",
+  "sound": "S9_hit",
+  "y": 0.66,
+  "cap1": "Where's your car collection\nTJR? 😂",
+  "cap2": "Quality over quantity\nlil bro",
+  "sources": [
+   [
+    "c_tjrcar",
+    1
+   ],
+   [
+    "d_street",
+    1
+   ],
+   [
+    "n_door",
+    1
+   ],
+   [
+    "g_pan",
+    1
+   ],
+   [
+    "n_tjr",
+    1
+   ]
+  ],
+  "bait_person": "Jack Doherty",
+  "post_caption": "TJR brutally car mogs Jack 🥱",
+  "rage_bait": false,
+  "hashtags": [
+   "#tjr",
+   "#mogged",
+   "#jackdoherty"
+  ]
+ },
+ {
+  "name": "t25_03_jack_lambosbehind",
+  "bait": "b30_jack_blackhoodie2",
+  "sound": "S2_bannu",
+  "y": 0.66,
+  "cap1": "What colours your Ferari\nTJR? 😂",
+  "cap2": "It's Red.",
+  "sources": [
+   [
+    "n_tjr",
+    1
+   ],
+   [
+    "d_e",
+    1
+   ],
+   [
+    "c_tjrcar",
+    1
+   ],
+   [
+    "spot2",
+    1
+   ]
+  ],
+  "bait_person": "Jack Doherty",
+  "post_caption": "TJR brutally car mogs Jack 😭",
+  "rage_bait": false,
+  "hashtags": [
+   "#tjr",
+   "#mogged",
+   "#jackdoherty"
+  ]
+ },
+ {
+  "name": "t25_04_jack_window",
+  "bait": "b26_jack_window",
+  "sound": "S1_ballerszn",
+  "y": 0.66,
+  "cap1": "Where's your car collection\nTJR? 😂",
+  "cap2": "Quality over quantity\nlil bro",
+  "sources": [
+   [
+    "c_tjrcar",
+    1
+   ],
+   [
+    "d_door",
+    1
+   ],
+   [
+    "n_tjr2",
+    1
+   ],
+   [
+    "c_cabin",
+    1
+   ]
+  ],
+  "bait_person": "Jack Doherty",
+  "post_caption": "TJR brutally car mogs Jack 💀",
+  "rage_bait": false,
+  "hashtags": [
+   "#tjr",
+   "#mogged",
+   "#jackdoherty"
+  ]
+ },
+ {
+  "name": "t25_05_jack_driveway",
+  "bait": "b26_jack_lambo",
+  "sound": "S1_ballerszn",
+  "y": 0.66,
+  "cap1": "Where's your car collection\nTJR? 😂",
+  "cap2": "Quality over quantity\nlil bro",
+  "sources": [
+   [
+    "n_tjr2",
+    1
+   ],
+   [
+    "g_tjr",
+    1
+   ],
+   [
+    "c_tjrcar",
+    1
+   ],
+   [
+    "d_d",
+    1
+   ]
+  ],
+  "bait_person": "Jack Doherty",
+  "post_caption": "TJR brutally car mogs Jack 😭",
+  "rage_bait": false,
+  "hashtags": [
+   "#TJR",
+   "#mogged",
+   "#jackdoherty"
+  ]
+ },
+ {
+  "name": "t25_06_jack_lambowalk",
+  "bait": "b26_jack_garage",
+  "sound": "S2_bannu",
+  "y": 0.66,
+  "cap1": "What colours your Ferari\nTJR? 😂",
+  "cap2": "It's Red.",
+  "sources": [
+   [
+    "c_tjrcar",
+    1
+   ],
+   [
+    "n_door",
+    1
+   ],
+   [
+    "d_street",
+    1
+   ],
+   [
+    "n_tjr2",
+    1
+   ]
+  ],
+  "bait_person": "Jack Doherty",
+  "post_caption": "TJR brutally car mogs Jack",
+  "rage_bait": false,
+  "hashtags": [
+   "#TJR",
+   "#mogged",
+   "#jackdoherty"
+  ]
+ },
+ {
+  "name": "t25_07_jack_bluelambo",
+  "bait": "b11_lambo",
+  "sound": "S9_northpole",
+  "y": 0.66,
+  "cap1": "What colours your Ferari\nTJR? 😂",
+  "cap2": "It's Red.",
+  "sources": [
+   [
+    "n_tjr",
+    1
+   ],
+   [
+    "c_cabin",
+    1
+   ],
+   [
+    "d_door",
+    1
+   ],
+   [
+    "c_tjrcar",
+    1
+   ],
+   [
+    "spot2",
+    1
+   ]
+  ],
+  "bait_person": "Jack Doherty",
+  "post_caption": "TJR brutally car mogs Jack 🥱",
+  "rage_bait": false,
+  "hashtags": [
+   "#TJR",
+   "#mogged",
+   "#jackdoherty"
+  ],
+  "bait_start": 0.1
+ },
+ {
+  "name": "t25_08_jack_bluelambos",
+  "bait": "b26_jack_lambos",
+  "sound": "S2_bannu",
+  "y": 0.66,
+  "cap1": "Where's your car collection\nTJR? 😂",
+  "cap2": "Quality over quantity\nlil bro",
+  "sources": [
+   [
+    "n_tjr",
+    1
+   ],
+   [
+    "d_street",
+    1
+   ],
+   [
+    "c_tjrcar",
+    1
+   ],
+   [
+    "g_pan",
+    1
+   ]
+  ],
+  "bait_person": "Jack Doherty",
+  "post_caption": "TJR brutally car mogs Jack",
+  "rage_bait": false,
+  "hashtags": [
+   "#tjr",
+   "#mogged",
+   "#jackdoherty"
+  ]
+ },
+ {
+  "name": "t25_09_bluesupercar",
+  "bait": "b12_bluecar",
+  "sound": "S2_bannu",
+  "y": 0.66,
+  "cap1": "What colours your Ferari\nTJR? 😂",
+  "cap2": "It's Red.",
+  "sources": [
+   [
+    "c_tjrcar",
+    1
+   ],
+   [
+    "d_door",
+    1
+   ],
+   [
+    "n_door",
+    1
+   ],
+   [
+    "n_tjr2",
+    1
+   ]
+  ],
+  "bait_person": "Jake Paul",
+  "post_caption": "Logan Paul gets brutally car Mogged by TJR 🥱",
+  "rage_bait": true,
+  "hashtags": [
+   "#TJR",
+   "#mogged",
+   "#loganpaul",
+   "#jakepaul"
+  ]
+ },
+ {
+  "name": "t25_10_pool",
+  "bait": "b_hottub",
+  "sound": "S2_bannu",
+  "y": 0.66,
+  "cap1": "Where's your car collection\nTJR? 😂",
+  "cap2": "Quality over quantity\nlil bro",
+  "sources": [
+   [
+    "n_tjr",
+    1
+   ],
+   [
+    "c_tjrcar",
+    1
+   ],
+   [
+    "d_e",
+    1
+   ],
+   [
+    "spot2",
+    1
+   ]
+  ],
+  "bait_person": "Jake Paul",
+  "post_caption": "Logan Paul gets brutally car Mogged by TJR",
+  "rage_bait": true,
+  "hashtags": [
+   "#TJR",
+   "#mogged",
+   "#loganpaul",
+   "#jakepaul"
+  ]
+ }
+]
