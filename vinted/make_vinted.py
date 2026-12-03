@@ -56,7 +56,7 @@ def build(video, clips, sound, out):
              f"crop={W}:{H}:(iw-{W})*{c.get('x', 0.5)}:(ih-{H})/2,setsar=1")
         if "wipe" in c:  # cover text burned into the source footage
             x, y, w, h = c["wipe"]
-            f = f.replace(f"setpts=PTS-STARTPTS,", f"setpts=PTS-STARTPTS,delogo=x={x}:y={y}:w={w}:h={h},", 1)
+            f += f",delogo=x={x}:y={y}:w={w}:h={h}"  # coords in the 1080x1920 output frame
         if seg.get("flip"):
             f += ",hflip"
         if "caption" in seg:

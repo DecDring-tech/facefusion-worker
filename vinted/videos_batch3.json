@@ -1,0 +1,943 @@
+{
+ "sound": "footage/ref_walk.mp4",
+ "clips": {
+  "cr187": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/richess/7561196136531348758.mp4",
+   "start": 8.15,
+   "end": 8.82,
+   "wipe": [
+    455,
+    1680,
+    170,
+    55
+   ]
+  },
+  "cr103": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/richess/7557869015075523873.mp4",
+   "start": 5.71,
+   "end": 6.42,
+   "wipe": [
+    455,
+    1680,
+    170,
+    55
+   ]
+  },
+  "cr53": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/richess/7555994694396726550.mp4",
+   "start": 9.78,
+   "end": 10.47,
+   "wipe": [
+    455,
+    1680,
+    170,
+    55
+   ]
+  },
+  "cr181": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/richess/7561196136531348758.mp4",
+   "start": 2.55,
+   "end": 4.02,
+   "wipe": [
+    455,
+    1680,
+    170,
+    55
+   ]
+  },
+  "cr111": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/richess/7558245692112669984.mp4",
+   "start": 2.41,
+   "end": 3.08,
+   "wipe": [
+    455,
+    1680,
+    170,
+    55
+   ]
+  },
+  "cr80": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/richess/7557111726815071520.mp4",
+   "start": 6.38,
+   "end": 7.05,
+   "wipe": [
+    455,
+    1680,
+    170,
+    55
+   ]
+  },
+  "cr20": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/richess/7555238195646991638.mp4",
+   "start": 0.08,
+   "end": 0.82,
+   "wipe": [
+    455,
+    1680,
+    170,
+    55
+   ]
+  },
+  "cr101": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/richess/7557869015075523873.mp4",
+   "start": 4.11,
+   "end": 4.78,
+   "wipe": [
+    455,
+    1680,
+    170,
+    55
+   ]
+  },
+  "cr136": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/richess/7558979337295318304.mp4",
+   "start": 5.68,
+   "end": 6.35,
+   "wipe": [
+    455,
+    1680,
+    170,
+    55
+   ]
+  },
+  "cr110": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/richess/7558245692112669984.mp4",
+   "start": 0.88,
+   "end": 2.28,
+   "wipe": [
+    455,
+    1680,
+    170,
+    55
+   ]
+  },
+  "cr107": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/richess/7557869015075523873.mp4",
+   "start": 9.08,
+   "end": 9.78,
+   "wipe": [
+    455,
+    1680,
+    170,
+    55
+   ]
+  },
+  "cr108": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/richess/7557869015075523873.mp4",
+   "start": 9.91,
+   "end": 10.54,
+   "wipe": [
+    455,
+    1680,
+    170,
+    55
+   ]
+  },
+  "cr154": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/richess/7559744988486077728.mp4",
+   "start": 3.25,
+   "end": 3.92,
+   "wipe": [
+    455,
+    1680,
+    170,
+    55
+   ]
+  },
+  "cr166": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/richess/7560439690608872726.mp4",
+   "start": 2.35,
+   "end": 7.85,
+   "wipe": [
+    455,
+    1680,
+    170,
+    55
+   ]
+  },
+  "cr125": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/richess/7558604489683455265.mp4",
+   "start": 4.91,
+   "end": 5.58,
+   "wipe": [
+    455,
+    1680,
+    170,
+    55
+   ]
+  },
+  "cr69": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/richess/7556741093019176214.mp4",
+   "start": 5.75,
+   "end": 6.45,
+   "wipe": [
+    455,
+    1680,
+    170,
+    55
+   ]
+  },
+  "cr142": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/richess/7559293989933894945.mp4",
+   "start": 0.08,
+   "end": 1.65,
+   "wipe": [
+    455,
+    1680,
+    170,
+    55
+   ]
+  },
+  "cr7": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/richess/7554530410928049430.mp4",
+   "start": 8.11,
+   "end": 9.58,
+   "wipe": [
+    455,
+    1680,
+    170,
+    55
+   ]
+  },
+  "cr254": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/richess/7565220071769967894.mp4",
+   "start": 12.31,
+   "end": 13.14,
+   "wipe": [
+    455,
+    1680,
+    170,
+    55
+   ]
+  },
+  "cr60": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/richess/7556383962986204438.mp4",
+   "start": 6.55,
+   "end": 7.18,
+   "wipe": [
+    455,
+    1680,
+    170,
+    55
+   ]
+  },
+  "cr78": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/richess/7557111726815071520.mp4",
+   "start": 3.95,
+   "end": 4.65,
+   "wipe": [
+    455,
+    1680,
+    170,
+    55
+   ]
+  },
+  "cr55": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/richess/7556383962986204438.mp4",
+   "start": 2.48,
+   "end": 3.22,
+   "wipe": [
+    455,
+    1680,
+    170,
+    55
+   ]
+  },
+  "cr117": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/richess/7558245692112669984.mp4",
+   "start": 7.95,
+   "end": 8.58,
+   "wipe": [
+    455,
+    1680,
+    170,
+    55
+   ]
+  },
+  "cr31": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/richess/7555238195646991638.mp4",
+   "start": 9.55,
+   "end": 10.35,
+   "wipe": [
+    455,
+    1680,
+    170,
+    55
+   ]
+  },
+  "cr127": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/richess/7558604489683455265.mp4",
+   "start": 6.58,
+   "end": 7.22,
+   "wipe": [
+    455,
+    1680,
+    170,
+    55
+   ]
+  },
+  "cr90": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/richess/7557493177188388129.mp4",
+   "start": 4.15,
+   "end": 4.85,
+   "wipe": [
+    455,
+    1680,
+    170,
+    55
+   ]
+  },
+  "cr205": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/richess/7561943429907811606.mp4",
+   "start": 3.91,
+   "end": 5.25,
+   "wipe": [
+    455,
+    1680,
+    170,
+    55
+   ]
+  },
+  "cr180": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/richess/7561196136531348758.mp4",
+   "start": 1.75,
+   "end": 2.42,
+   "wipe": [
+    455,
+    1680,
+    170,
+    55
+   ]
+  },
+  "cr41": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/richess/7555622730658319638.mp4",
+   "start": 7.41,
+   "end": 8.12,
+   "wipe": [
+    455,
+    1680,
+    170,
+    55
+   ]
+  },
+  "cr105": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/richess/7557869015075523873.mp4",
+   "start": 7.35,
+   "end": 8.08,
+   "wipe": [
+    455,
+    1680,
+    170,
+    55
+   ]
+  },
+  "cr170": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/richess/7560799001390599446.mp4",
+   "start": 0.95,
+   "end": 1.58,
+   "wipe": [
+    455,
+    1680,
+    170,
+    55
+   ]
+  },
+  "cr88": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/richess/7557493177188388129.mp4",
+   "start": 2.55,
+   "end": 3.25,
+   "wipe": [
+    455,
+    1680,
+    170,
+    55
+   ]
+  },
+  "cr32": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/richess/7555622730658319638.mp4",
+   "start": 0.08,
+   "end": 0.82,
+   "wipe": [
+    455,
+    1680,
+    170,
+    55
+   ]
+  },
+  "cr145": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/richess/7559293989933894945.mp4",
+   "start": 3.35,
+   "end": 4.78,
+   "wipe": [
+    455,
+    1680,
+    170,
+    55
+   ]
+  },
+  "cr64": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/richess/7556741093019176214.mp4",
+   "start": 0.08,
+   "end": 0.82,
+   "wipe": [
+    455,
+    1680,
+    170,
+    55
+   ]
+  },
+  "cr263": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/richess/7565229776164769046.mp4",
+   "start": 15.15,
+   "end": 16.02,
+   "wipe": [
+    455,
+    1680,
+    170,
+    55
+   ]
+  },
+  "cr222": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/richess/7565075892184124694.mp4",
+   "start": 10.45,
+   "end": 11.35,
+   "wipe": [
+    455,
+    1680,
+    170,
+    55
+   ]
+  },
+  "cr179": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/richess/7561196136531348758.mp4",
+   "start": 0.95,
+   "end": 1.62,
+   "wipe": [
+    455,
+    1680,
+    170,
+    55
+   ]
+  },
+  "cr94": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/richess/7557493177188388129.mp4",
+   "start": 8.28,
+   "end": 8.92,
+   "wipe": [
+    455,
+    1680,
+    170,
+    55
+   ]
+  },
+  "cr12": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/richess/7554865392594717974.mp4",
+   "start": 3.28,
+   "end": 3.92,
+   "wipe": [
+    455,
+    1680,
+    170,
+    55
+   ]
+  },
+  "hs27": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/stock/6899107131887469573_7705153193008729377.mp4",
+   "start": 11.73,
+   "end": 12.92
+  },
+  "ls147": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/stock/7178869583247885317_7703533426325933334.mp4",
+   "start": 19.6,
+   "end": 22.1
+  },
+  "ls158": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/stock/7178869583247885317_7703533426325933334.mp4",
+   "start": 60.73,
+   "end": 63.23
+  },
+  "hs29": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/stock/6899107131887469573_7705153193008729377.mp4",
+   "start": 14.87,
+   "end": 17.37
+  },
+  "ls156": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/stock/7178869583247885317_7703533426325933334.mp4",
+   "start": 52.73,
+   "end": 55.23
+  },
+  "ls160": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/stock/7178869583247885317_7703533426325933334.mp4",
+   "start": 68.73,
+   "end": 70.42
+  },
+  "hs146": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/stock/7178869583247885317_7703533426325933334.mp4",
+   "start": 15.6,
+   "end": 18.1
+  },
+  "ls159": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/stock/7178869583247885317_7703533426325933334.mp4",
+   "start": 64.73,
+   "end": 67.23
+  },
+  "ls144": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/stock/7178869583247885317_7703533426325933334.mp4",
+   "start": 9.77,
+   "end": 12.27
+  },
+  "hs164": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/stock/7178869583247885317_7703533426325933334.mp4",
+   "start": 84.73,
+   "end": 87.23
+  },
+  "ls149": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/stock/7178869583247885317_7703533426325933334.mp4",
+   "start": 27.6,
+   "end": 30.1
+  },
+  "ls28": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/stock/6899107131887469573_7705153193008729377.mp4",
+   "start": 13.07,
+   "end": 14.72
+  },
+  "hs73": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/stock/6899107131887469573_7707252997184687392.mp4",
+   "start": 14.83,
+   "end": 17.33
+  },
+  "ls75": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/stock/6899107131887469573_7707252997184687392.mp4",
+   "start": 21.2,
+   "end": 23.7
+  },
+  "ls163": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/stock/7178869583247885317_7703533426325933334.mp4",
+   "start": 83.07,
+   "end": 84.58
+  },
+  "hs30": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/stock/6899107131887469573_7705153193008729377.mp4",
+   "start": 19.07,
+   "end": 21.57
+  },
+  "ls162": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/stock/7178869583247885317_7703533426325933334.mp4",
+   "start": 79.07,
+   "end": 81.57
+  },
+  "ls148": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/stock/7178869583247885317_7703533426325933334.mp4",
+   "start": 23.6,
+   "end": 26.1
+  },
+  "hs157": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/stock/7178869583247885317_7703533426325933334.mp4",
+   "start": 56.73,
+   "end": 59.23
+  },
+  "ls143": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/stock/7178869583247885317_7703533426325933334.mp4",
+   "start": 5.77,
+   "end": 8.27
+  },
+  "ls151": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/stock/7178869583247885317_7703533426325933334.mp4",
+   "start": 35.6,
+   "end": 38.1
+  },
+  "hs116": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/stock/6899107131887469573_7709208954856951073.mp4",
+   "start": 7.03,
+   "end": 8.28
+  },
+  "ls155": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/stock/7178869583247885317_7703533426325933334.mp4",
+   "start": 49.63,
+   "end": 52.13
+  },
+  "ls150": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/stock/7178869583247885317_7703533426325933334.mp4",
+   "start": 31.6,
+   "end": 34.1
+  },
+  "cr59": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/richess/7556383962986204438.mp4",
+   "start": 5.78,
+   "end": 6.42,
+   "wipe": [
+    455,
+    1680,
+    170,
+    55
+   ]
+  },
+  "ls165": {
+   "file": "/tmp/claude-0/-home-user-facefusion-worker/d7abe405-620a-5c86-8797-c3b83bce14c0/scratchpad/ugc/stock/7178869583247885317_7703533426325933334.mp4",
+   "start": 88.73,
+   "end": 91.23
+  }
+ },
+ "videos": [
+  {
+   "name": "vinted_14_heard_its_easy",
+   "segments": [
+    {
+     "clip": "hs27",
+     "dur": 1.19,
+     "caption": "im gonna try vinted reselling i heard its easy"
+    },
+    {
+     "clip": "ls147",
+     "dur": 1.15,
+     "amount": -170
+    },
+    {
+     "clip": "ls158",
+     "dur": 1.15,
+     "amount": -16
+    },
+    {
+     "clip": "cr187",
+     "dur": 0.67,
+     "amount": 28
+    },
+    {
+     "clip": "cr103",
+     "dur": 0.71,
+     "amount": 124
+    },
+    {
+     "clip": "cr53",
+     "dur": 0.69,
+     "amount": 860
+    },
+    {
+     "clip": "cr181",
+     "dur": 1.0,
+     "amount": 3856
+    },
+    {
+     "clip": "cr111",
+     "dur": 0.67,
+     "amount": 14032
+    }
+   ]
+  },
+  {
+   "name": "vinted_15_quit_my_job",
+   "segments": [
+    {
+     "clip": "hs29",
+     "dur": 2.5,
+     "caption": "quit my job to do vinted reselling full time"
+    },
+    {
+     "clip": "ls156",
+     "dur": 1.15,
+     "amount": -180
+    },
+    {
+     "clip": "ls160",
+     "dur": 1.15,
+     "amount": -24
+    },
+    {
+     "clip": "cr80",
+     "dur": 0.67,
+     "amount": 45
+    },
+    {
+     "clip": "cr20",
+     "dur": 0.74,
+     "amount": 310
+    },
+    {
+     "clip": "cr101",
+     "dur": 0.67,
+     "amount": 1980
+    },
+    {
+     "clip": "cr136",
+     "dur": 0.67,
+     "amount": 7450
+    },
+    {
+     "clip": "cr59",
+     "dur": 0.64,
+     "amount": 16300
+    }
+   ]
+  },
+  {
+   "name": "vinted_16_dad_laughed",
+   "segments": [
+    {
+     "clip": "hs146",
+     "dur": 2.5,
+     "caption": "my dad laughed when i started reselling on vinted"
+    },
+    {
+     "clip": "ls159",
+     "dur": 1.15,
+     "amount": -160
+    },
+    {
+     "clip": "ls165",
+     "dur": 1.15,
+     "amount": -30
+    },
+    {
+     "clip": "cr107",
+     "dur": 0.7,
+     "amount": 27
+    },
+    {
+     "clip": "cr108",
+     "dur": 0.63,
+     "amount": 390
+    },
+    {
+     "clip": "cr154",
+     "dur": 0.67,
+     "amount": 3120
+    },
+    {
+     "clip": "cr166",
+     "dur": 1.0,
+     "amount": 9640
+    },
+    {
+     "clip": "cr125",
+     "dur": 0.67,
+     "amount": 18200
+    }
+   ]
+  },
+  {
+   "name": "vinted_17_supplier_stock",
+   "segments": [
+    {
+     "clip": "hs164",
+     "dur": 2.5,
+     "caption": "found a cheap supplier and bought my first stock"
+    },
+    {
+     "clip": "ls149",
+     "dur": 1.15,
+     "amount": -250
+    },
+    {
+     "clip": "ls28",
+     "dur": 1.15,
+     "amount": -11
+    },
+    {
+     "clip": "cr69",
+     "dur": 0.7,
+     "amount": 88
+    },
+    {
+     "clip": "cr142",
+     "dur": 1.0,
+     "amount": 540
+    },
+    {
+     "clip": "cr7",
+     "dur": 1.0,
+     "amount": 4100
+    },
+    {
+     "clip": "cr254",
+     "dur": 0.83,
+     "amount": 10800
+    },
+    {
+     "clip": "cr60",
+     "dur": 0.63,
+     "amount": 21500
+    }
+   ]
+  },
+  {
+   "name": "vinted_18_last_200",
+   "segments": [
+    {
+     "clip": "hs73",
+     "dur": 2.5,
+     "caption": "spent my last £200 on vinted stock"
+    },
+    {
+     "clip": "ls75",
+     "dur": 1.15,
+     "amount": -200
+    },
+    {
+     "clip": "ls163",
+     "dur": 1.15,
+     "amount": -18
+    },
+    {
+     "clip": "cr78",
+     "dur": 0.7,
+     "amount": 39
+    },
+    {
+     "clip": "cr55",
+     "dur": 0.74,
+     "amount": 260
+    },
+    {
+     "clip": "cr117",
+     "dur": 0.63,
+     "amount": 2210
+    },
+    {
+     "clip": "cr31",
+     "dur": 0.8,
+     "amount": 6980
+    },
+    {
+     "clip": "cr127",
+     "dur": 0.64,
+     "amount": 13400
+    }
+   ]
+  },
+  {
+   "name": "vinted_19_saturated",
+   "segments": [
+    {
+     "clip": "hs30",
+     "dur": 2.5,
+     "caption": "everyone said vinted is saturated"
+    },
+    {
+     "clip": "ls162",
+     "dur": 1.15,
+     "amount": -145
+    },
+    {
+     "clip": "ls148",
+     "dur": 1.15,
+     "amount": -9
+    },
+    {
+     "clip": "cr90",
+     "dur": 0.7,
+     "amount": 71
+    },
+    {
+     "clip": "cr205",
+     "dur": 1.0,
+     "amount": 620
+    },
+    {
+     "clip": "cr180",
+     "dur": 0.67,
+     "amount": 3480
+    },
+    {
+     "clip": "cr41",
+     "dur": 0.71,
+     "amount": 9910
+    },
+    {
+     "clip": "cr105",
+     "dur": 0.73,
+     "amount": 17650
+    }
+   ]
+  },
+  {
+   "name": "vinted_20_16_reselling",
+   "segments": [
+    {
+     "clip": "hs157",
+     "dur": 2.5,
+     "caption": "16 and started reselling on vinted"
+    },
+    {
+     "clip": "ls143",
+     "dur": 1.15,
+     "amount": -120
+    },
+    {
+     "clip": "ls151",
+     "dur": 1.15,
+     "amount": -26
+    },
+    {
+     "clip": "cr170",
+     "dur": 0.63,
+     "amount": 33
+    },
+    {
+     "clip": "cr88",
+     "dur": 0.7,
+     "amount": 350
+    },
+    {
+     "clip": "cr32",
+     "dur": 0.74,
+     "amount": 2890
+    },
+    {
+     "clip": "cr145",
+     "dur": 1.0,
+     "amount": 8120
+    },
+    {
+     "clip": "cr64",
+     "dur": 0.74,
+     "amount": 15200
+    }
+   ]
+  },
+  {
+   "name": "vinted_21_one_bundle",
+   "segments": [
+    {
+     "clip": "hs116",
+     "dur": 1.25,
+     "caption": "one bundle from a supplier changed everything"
+    },
+    {
+     "clip": "ls155",
+     "dur": 1.15,
+     "amount": -190
+    },
+    {
+     "clip": "ls150",
+     "dur": 1.15,
+     "amount": -14
+    },
+    {
+     "clip": "cr263",
+     "dur": 0.87,
+     "amount": 58
+    },
+    {
+     "clip": "cr222",
+     "dur": 0.9,
+     "amount": 440
+    },
+    {
+     "clip": "cr179",
+     "dur": 0.67,
+     "amount": 3760
+    },
+    {
+     "clip": "cr94",
+     "dur": 0.64,
+     "amount": 11900
+    },
+    {
+     "clip": "cr12",
+     "dur": 0.64,
+     "amount": 19800
+    }
+   ]
+  }
+ ]
+}
