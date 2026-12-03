@@ -292,6 +292,7 @@ def main() -> None:
     ap.add_argument("--remix", help="only rebuild the audio of this finished video (uses its plan + voice)")
     ap.add_argument("--first-cut", type=float, default=5.4)
     ap.add_argument("--talk-max", type=float, default=29.0)
+    ap.add_argument("--max-gap", type=float, default=9.0, help="cut pauses longer than this (s). Default keeps his speech untouched: Whisper word times can be off, and trimming by them cut real words")
     ap.add_argument("--talk-end", type=float, default=None)
     ap.add_argument("--tail", type=float, default=0.30)
     ap.add_argument("--out", required=True)
@@ -334,7 +335,7 @@ def main() -> None:
     tmp = Path(tempfile.mkdtemp(prefix="vo_", dir=str(cache)))
 
     words = m.transcribe(speaker, args.start, end, "small", cache)
-    keep = m.build_keep_ranges(words, args.start, end, True, max_gap=0.6, keep_gap=0.3)
+    keep = m.build_keep_ranges(words, args.start, end, True, max_gap=args.max_gap, keep_gap=0.3)
     vpath = Path(args.voice) if args.voice else out.with_suffix(".voice.wav")
     vocals = None
     if not vpath.exists():
