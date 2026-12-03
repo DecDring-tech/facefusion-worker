@@ -230,3 +230,19 @@ frame static and the inpaint wrecks it).
 What the rest was, so it isn't re-checked: **AI fakes** (many carry a "Sora" watermark; Jake's face on invented scenes,
 never use), podcast close-ups with headphones and a mic (the "talking clip" the user rejected), Logan, stitched reaction
 videos with another face in front, and subtitled interviews. Nothing new with supercars for TJR.
+
+## Standing order (3 Dec 2026): always deliver the full 10 and 10
+
+The user came back in a rush to post and found two videos instead of twenty. Rule from now on (also in `CLAUDE.md`):
+"make 10 TJR and 10 Marko" means twenty finished videos in that turn, built from the best start clips on hand, sent
+before anything else. No questions back, no footage requests in place of videos, no long searches first.
+`marko_024` and `tjr_018` are the first batches under this rule.
+
+- Marko default ten (chain selfies first): `b33_jake_whitecap`, `b32_jake_orangeglasses`, `b25_diamonds`, `b25_helmet`,
+  `b21_cuban`, `b21_pearls`, `b21_jetchain`, `b18_watch`, `b21_goldwatch`, `b24_aviators`. Not `b21_rings` (jump cut
+  inside the clip), nor any clip already posted on the page.
+- TJR default ten (Jake with cars): `b_hottub`, `b18_watch`, `b21_goldwatch`, `b18_rm`, `b18_driver`, `b13_yellowcar`,
+  `b12_bluecar`, `b31_jake_hypercars`, `b32_jake_yellowferrari`, `b32_jake_scooterferrari`.
+- Change the question, sound (TJR) and shot order each time so no finished video repeats an earlier one.
+- Build the two batches **one after the other**: `build9.py` uses one shared `tmp/` folder and two runs at once corrupt
+  each other.
