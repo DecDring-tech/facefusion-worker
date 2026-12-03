@@ -207,3 +207,26 @@ Sound, captions and the footage after the drop stay as they are. What was tried 
 So new Marko/TJR batches with new start clips need **the user to upload Jake clips into the chat** (screen recordings of
 his Instagram or Snapchat stories work), or to allow another creator. Don't send another batch built on the same start
 clips; ask for the clips instead, in two lines.
+
+## Fan-repost hunt for Jake start clips (3 Dec 2026)
+
+The user insisted there is more Jake footage, so the search went wide: 303 Jake hashtags (top 45 paged) plus 12 fan
+accounts, about 3,900 clips of 4–40 s. Tools, in `engine/scripts/`:
+
+- `hunt_gather.py` lists hashtag feeds through tikwm `challenge/search` + `challenge/posts` (tikwm `feed/search` and
+  `user/posts` are blocked; list accounts with yt-dlp and resolve each post through `scripts/ttdl.py`, **one at a time**:
+  four in parallel hit tikwm's 1-request-a-second limit and every lookup fails).
+- `hunt_filter.py <id> <play_url>` keeps a take only if: vertical, 540 px wide or more, a take of 3.3 s+, face 26%+ of
+  the width, **the face matches Jake** (OpenCV SFace, `models/sface.onnx`, against reference frames from our own Jake
+  clips; 0.33+ is Jake, Jack and others score 0.1–0.2, but **Logan scores up to 0.6** so check by eye), no subtitle text
+  (`textcheck.py`), and no fingerprint match with a start clip already cut.
+
+Result: about 210 takes kept, **2 usable**: `b33_jake_whitecap` (white cap, chains, girl beside him) and
+`b33_jake_tvroom` (selfie in his TV room, peace sign), both from @janitorslunchhour, both in `marko_023`. That account
+stamps a gold "LH" ring logo top right; it was removed by masking the gold pixels that stay put, a fitted ring, and the
+faint white mark inside it, then `cv2.inpaint` (don't use a "whatever stays still" mask: a steady selfie makes half the
+frame static and the inpaint wrecks it).
+
+What the rest was, so it isn't re-checked: **AI fakes** (many carry a "Sora" watermark; Jake's face on invented scenes,
+never use), podcast close-ups with headphones and a mic (the "talking clip" the user rejected), Logan, stitched reaction
+videos with another face in front, and subtitled interviews. Nothing new with supercars for TJR.
