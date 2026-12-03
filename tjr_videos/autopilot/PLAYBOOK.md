@@ -246,3 +246,24 @@ before anything else. No questions back, no footage requests in place of videos,
 - Change the question, sound (TJR) and shot order each time so no finished video repeats an earlier one.
 - Build the two batches **one after the other**: `build9.py` uses one shared `tmp/` folder and two runs at once corrupt
   each other.
+
+## Subtitled clips are usable: remove the subtitles (3 Dec 2026)
+
+The user's point: "you can remove titles". Earlier notes here that call subtitled footage unusable are **wrong**; this
+replaces them. `engine/scripts/desub.py <src> <start> <dur> <out.mp4> [y0 y1]` paints burned-in word-by-word subtitles out
+frame by frame and prints the height of the text line. Set the spec's `"y"` to that height so our own caption sits over
+the soft patch that's left (0.575 for the ranch page, about 0.64–0.66 for @jakepaul's own subtitled posts).
+
+- It finds thin letter strokes (white, or yellow/red/green highlight words) with a dark outline, lined up in a row on the
+  line where text appears most. `BAND=80` widens the strip for big two-line or bouncing words.
+- Check the result frame by frame: a stray word can survive for a few frames (start the clip earlier or use `S7_short`).
+  It does not handle a second fixed caption block (e.g. a title card under the subtitles): skip those clips.
+- Sources this opens up: **@paulfamilyranch** (195 videos, list in `ranch/`, close-face takes via `facescan_all.py` +
+  the Jake face match) and the subtitled close-ups on @jakepaul (`jk7/never.json`). `marko_025` is ten start clips made
+  this way, none used before: `b34_jake_aj`, `_shades`, `_girl`, `_kitchen`, `_celsius`, `_table`, `_atv`, `_motocross`,
+  `_garage`, `_whitetee`.
+- Still to mine with this: more ranch takes (39 close-ish takes in 28 videos were found; ten used), and car moments on the
+  ranch page for TJR (not searched yet).
+
+Lesson recorded at the user's request: before saying footage has run out, list every way a blocked source could be made
+usable (remove text, remove a logo, crop, pick another take, another account) and try them.

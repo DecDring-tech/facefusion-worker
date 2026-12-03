@@ -13,3 +13,7 @@ number asked for, every time, in that same turn, built from the best start clips
 a question, or with a request for footage instead of the videos. Don't spend the turn hunting for new start clips: the
 searches are done and recorded in `tjr_videos/autopilot/PLAYBOOK.md`. Send the videos first; put anything else in one or
 two lines after.
+
+**Before saying something can't be done or footage has run out, try every workaround first** (user, 3 Dec 2026): e.g.
+subtitles and logos can be removed (`engine/scripts/desub.py`), clips can be re-cut from another take. Only report a
+dead end after the workarounds have been tried, and still deliver the full count.
