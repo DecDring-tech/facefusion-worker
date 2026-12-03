@@ -35,6 +35,12 @@ Source hit is shown in brackets.
 - [ ] Caption is on screen from frame 1 (the first 2–3 words, e.g. "IF AN 18"). [h01]
 
 ### Script / structure
+- [ ] **COLD TONE: the #1 reason h03 blew up (60K+ views).** Marko says something ruthless, mercenary and unapologetic,
+      in short, flat, repeated punches: "I'm not in this game for legacy. I don't give a fuck about belts. I don't give
+      a fuck about record. I am in this game for money, and then I'm gonna bounce." Then a savage, funny would-you-rather.
+      User's words: "that is EXACTLY why he went viral… get him saying cold shit EXACTLY like that."
+      NO soft content: no gratitude, God, "support your friends", life-is-short, feel-good motivation. Those are the
+      "shit videos". [h03]
 - [ ] One single complete thought, a build-up, then the payoff line at the very end. [h01, h02]
 - [ ] Relatable, broad message anyone can agree or argue with: "so can you" [h01], or "you don't need
       a Lamborghini at 18, stop measuring success by social media" [h02]. A bold opinion gets comments (h02: 2, h01: 0). [h02]
