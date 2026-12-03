@@ -20,3 +20,7 @@ Two b-roll styles:
 Editing rule (from user feedback): every talking part must be ONE continuous stretch of Marko speaking, in his
 own order, starting at the start of a sentence and ending at the end of one. Never reorder his sentences and never
 cut words (swears included) out of the middle of a sentence; it sounds wrong and doesn't make sense.
+
+Source rule (from user feedback): NEVER reuse a source video or a speech. Every new Marko video must come from a
+TikTok ID that is not in `clipper/used_sources.txt`, and must not repeat a speech already used (Marko sometimes
+re-posts the same speech under a new ID, so check the words too). Add each new source ID to that file once used.
