@@ -1,0 +1,427 @@
+[
+ {
+  "name": "t30_01_pool",
+  "bait": "b_hottub",
+  "sound": "S1_ballerszn",
+  "y": 0.66,
+  "cap1": "What colours your Ferari\nTJR? 😂",
+  "cap2": "It's Red.",
+  "pattern": [
+   1,
+   2,
+   1,
+   1
+  ],
+  "sources": [
+   [
+    "n_tjr",
+    1
+   ],
+   [
+    "d_door",
+    1
+   ],
+   [
+    "c_cabin",
+    1
+   ],
+   [
+    "spot2",
+    1
+   ]
+  ],
+  "bait_person": "Jake Paul",
+  "post_caption": "Logan Paul gets brutally car Mogged by TJR",
+  "rage_bait": true,
+  "hashtags": [
+   "#TJR",
+   "#mogged",
+   "#loganpaul",
+   "#jakepaul"
+  ]
+ },
+ {
+  "name": "t30_02_ferrariscooter",
+  "bait": "b32_jake_scooterferrari",
+  "sound": "S9_northpole",
+  "y": 0.66,
+  "cap1": "What colours your Ferari\nTJR? 😂",
+  "cap2": "It's Red.",
+  "pattern": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "sources": [
+   [
+    "n_tjr2",
+    1
+   ],
+   [
+    "c_tjrcar",
+    1
+   ],
+   [
+    "d_street",
+    1
+   ],
+   [
+    "g_pan",
+    1
+   ],
+   [
+    "n_door",
+    1
+   ]
+  ],
+  "bait_person": "Jake Paul",
+  "post_caption": "It's red Logan 🥱",
+  "rage_bait": true,
+  "hashtags": [
+   "#TJR",
+   "#mogged",
+   "#loganpaul",
+   "#jakepaul"
+  ]
+ },
+ {
+  "name": "t30_03_rings",
+  "bait": "b18_watch",
+  "sound": "S3_salman",
+  "y": 0.66,
+  "cap1": "What colours your Ferari\nTJR? 😂",
+  "cap2": "It's Red.",
+  "pattern": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "sources": [
+   [
+    "c_tjrcar",
+    1
+   ],
+   [
+    "d_e",
+    1
+   ],
+   [
+    "n_tjr",
+    1
+   ],
+   [
+    "g_pan",
+    1
+   ],
+   [
+    "n_door",
+    1
+   ]
+  ],
+  "bait_person": "Jake Paul",
+  "post_caption": "It's red Logan 💀",
+  "rage_bait": true,
+  "hashtags": [
+   "#TJR",
+   "#mogged",
+   "#loganpaul",
+   "#jakepaul"
+  ]
+ },
+ {
+  "name": "t30_04_goldwatch",
+  "bait": "b21_goldwatch",
+  "sound": "S9_northpole",
+  "y": 0.66,
+  "cap1": "What colours your Ferari\nTJR? 😂",
+  "cap2": "It's Red.",
+  "pattern": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "sources": [
+   [
+    "n_tjr",
+    1
+   ],
+   [
+    "d_door",
+    1
+   ],
+   [
+    "c_tjrcar",
+    1
+   ],
+   [
+    "d_d",
+    1
+   ],
+   [
+    "spot2",
+    1
+   ]
+  ],
+  "bait_person": "Jake Paul",
+  "post_caption": "Next time Logan 😭",
+  "rage_bait": true,
+  "hashtags": [
+   "#TJR",
+   "#mogged",
+   "#loganpaul",
+   "#jakepaul"
+  ]
+ },
+ {
+  "name": "t30_05_rollsnight",
+  "bait": "b18_rm",
+  "sound": "S2_bannu",
+  "y": 0.66,
+  "cap1": "What colours your Ferari\nTJR? 😂",
+  "cap2": "It's Red.",
+  "pattern": [
+   2,
+   2,
+   2,
+   1.5
+  ],
+  "sources": [
+   [
+    "c_tjrcar",
+    1
+   ],
+   [
+    "d_street",
+    1
+   ],
+   [
+    "n_door",
+    1
+   ],
+   [
+    "n_tjr2",
+    1
+   ]
+  ],
+  "bait_person": "Jake Paul",
+  "post_caption": "It's red Logan 🥱",
+  "rage_bait": true,
+  "hashtags": [
+   "#TJR",
+   "#mogged",
+   "#loganpaul",
+   "#jakepaul"
+  ]
+ },
+ {
+  "name": "t30_06_rollsday",
+  "bait": "b18_driver",
+  "sound": "S1_ballerszn",
+  "y": 0.66,
+  "cap1": "What colours your Ferari\nTJR? 😂",
+  "cap2": "It's Red.",
+  "pattern": [
+   1,
+   2,
+   1,
+   1
+  ],
+  "sources": [
+   [
+    "n_tjr",
+    1
+   ],
+   [
+    "c_tjrcar",
+    1
+   ],
+   [
+    "d_e",
+    1
+   ],
+   [
+    "g_pan",
+    1
+   ]
+  ],
+  "bait_person": "Jake Paul",
+  "post_caption": "We're not the same Logan",
+  "rage_bait": true,
+  "hashtags": [
+   "#TJR",
+   "#mogged",
+   "#loganpaul",
+   "#jakepaul"
+  ]
+ },
+ {
+  "name": "t30_07_yellowferrari",
+  "bait": "b13_yellowcar",
+  "sound": "S9_northpole",
+  "y": 0.66,
+  "cap1": "What colours your Ferari\nTJR? 😂",
+  "cap2": "It's Red.",
+  "pattern": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "sources": [
+   [
+    "n_tjr2",
+    1
+   ],
+   [
+    "c_cabin",
+    1
+   ],
+   [
+    "d_street",
+    1
+   ],
+   [
+    "c_tjrcar",
+    1
+   ],
+   [
+    "spot2",
+    1
+   ]
+  ],
+  "bait_person": "Jake Paul",
+  "post_caption": "Logan Paul gets brutally car Mogged by TJR 🥱",
+  "rage_bait": true,
+  "hashtags": [
+   "#TJR",
+   "#mogged",
+   "#loganpaul",
+   "#jakepaul"
+  ]
+ },
+ {
+  "name": "t30_08_bluelambo",
+  "bait": "b12_bluecar",
+  "sound": "S2_bannu",
+  "y": 0.66,
+  "cap1": "What colours your Ferari\nTJR? 😂",
+  "cap2": "It's Red.",
+  "pattern": [
+   2,
+   2,
+   2,
+   1.5
+  ],
+  "sources": [
+   [
+    "n_tjr",
+    1
+   ],
+   [
+    "d_door",
+    1
+   ],
+   [
+    "c_tjrcar",
+    1
+   ],
+   [
+    "spot2",
+    1
+   ]
+  ],
+  "bait_person": "Jake Paul",
+  "post_caption": "It's red Logan 😭",
+  "rage_bait": true,
+  "hashtags": [
+   "#TJR",
+   "#mogged",
+   "#loganpaul",
+   "#jakepaul"
+  ]
+ },
+ {
+  "name": "t30_09_hypercars",
+  "bait": "b31_jake_hypercars",
+  "sound": "S4_404oskar",
+  "y": 0.66,
+  "cap1": "Where's your car collection\nTJR? 😂",
+  "cap2": "Quality over quantity\nlil bro",
+  "pattern": [
+   2,
+   3,
+   2
+  ],
+  "sources": [
+   [
+    "c_tjrcar",
+    1
+   ],
+   [
+    "d_street",
+    1
+   ],
+   [
+    "n_door",
+    1
+   ]
+  ],
+  "bait_person": "Jake Paul",
+  "post_caption": "Quality over quantity Logan 💀",
+  "rage_bait": true,
+  "hashtags": [
+   "#TJR",
+   "#mogged",
+   "#loganpaul",
+   "#jakepaul"
+  ]
+ },
+ {
+  "name": "t30_10_ferraridriveway",
+  "bait": "b32_jake_yellowferrari",
+  "sound": "S2_bannu",
+  "y": 0.66,
+  "cap1": "What colours your Ferari\nTJR? 😂",
+  "cap2": "It's Red.",
+  "pattern": [
+   2,
+   2,
+   2,
+   1.5
+  ],
+  "sources": [
+   [
+    "n_tjr",
+    1
+   ],
+   [
+    "d_e",
+    1
+   ],
+   [
+    "c_tjrcar",
+    1
+   ],
+   [
+    "g_pan",
+    1
+   ]
+  ],
+  "bait_person": "Jake Paul",
+  "post_caption": "Next time Logan 🥱",
+  "rage_bait": true,
+  "hashtags": [
+   "#TJR",
+   "#mogged",
+   "#loganpaul",
+   "#jakepaul"
+  ]
+ }
+]

@@ -1,0 +1,258 @@
+{
+ "series": "tjr",
+ "batch": "tjr_020",
+ "items": [
+  {
+   "slot": 1,
+   "video": "t31_01_lamboselfie.mp4",
+   "caption": "Logan Paul gets brutally car Mogged by TJR #TJR #mogged #loganpaul #jakepaul",
+   "features": {
+    "series": "tjr",
+    "batch": "tjr_020",
+    "sound": "S1_ballerszn",
+    "sound_name": "original sound – 𝐵𝐴𝐿𝐿𝐸𝑅𝑆𝑍𝑁",
+    "bait": "b36_jake_performante",
+    "bait_person": "Jake Paul",
+    "cap1": "What colours your Ferari TJR? 😂",
+    "cap2": "It's Red.",
+    "rage_bait": true,
+    "switch_s": 3.07,
+    "length_s": 8.2,
+    "shots": 4,
+    "sources": [
+     "n_tjr",
+     "d_door",
+     "c_cabin",
+     "spot2"
+    ]
+   }
+  },
+  {
+   "slot": 2,
+   "video": "t31_02_inthelambo.mp4",
+   "caption": "It's red Logan 🥱 #TJR #mogged #loganpaul #jakepaul",
+   "features": {
+    "series": "tjr",
+    "batch": "tjr_020",
+    "sound": "S1_ballerszn",
+    "sound_name": "original sound – 𝐵𝐴𝐿𝐿𝐸𝑅𝑆𝑍𝑁",
+    "bait": "b36_jake_inlambo",
+    "bait_person": "Jake Paul",
+    "cap1": "What colours your Ferari TJR? 😂",
+    "cap2": "It's Red.",
+    "rage_bait": true,
+    "switch_s": 3.07,
+    "length_s": 8.2,
+    "shots": 4,
+    "sources": [
+     "n_tjr2",
+     "c_tjrcar",
+     "d_street",
+     "g_pan"
+    ]
+   }
+  },
+  {
+   "slot": 3,
+   "video": "t31_03_lambodoorup.mp4",
+   "caption": "Next time Logan 😭 #TJR #mogged #loganpaul #jakepaul",
+   "features": {
+    "series": "tjr",
+    "batch": "tjr_020",
+    "sound": "S1_ballerszn",
+    "sound_name": "original sound – 𝐵𝐴𝐿𝐿𝐸𝑅𝑆𝑍𝑁",
+    "bait": "b36_jake_exitlambo",
+    "bait_person": "Jake Paul",
+    "cap1": "What colours your Ferari TJR? 😂",
+    "cap2": "It's Red.",
+    "rage_bait": true,
+    "switch_s": 3.07,
+    "length_s": 8.2,
+    "shots": 4,
+    "sources": [
+     "c_tjrcar",
+     "d_e",
+     "n_door",
+     "spot2"
+    ]
+   }
+  },
+  {
+   "slot": 4,
+   "video": "t31_04_gasstation.mp4",
+   "caption": "It's red Logan 💀 #TJR #mogged #loganpaul #jakepaul",
+   "features": {
+    "series": "tjr",
+    "batch": "tjr_020",
+    "sound": "S1_ballerszn",
+    "sound_name": "original sound – 𝐵𝐴𝐿𝐿𝐸𝑅𝑆𝑍𝑁",
+    "bait": "b36_jake_gasstation",
+    "bait_person": "Jake Paul",
+    "cap1": "What colours your Ferari TJR? 😂",
+    "cap2": "It's Red.",
+    "rage_bait": true,
+    "switch_s": 3.07,
+    "length_s": 8.2,
+    "shots": 4,
+    "sources": [
+     "n_tjr",
+     "c_tjrcar",
+     "d_d",
+     "g_pan"
+    ]
+   }
+  },
+  {
+   "slot": 5,
+   "video": "t31_05_lambocans.mp4",
+   "caption": "Quality over quantity Logan 🥱 #TJR #mogged #loganpaul #jakepaul",
+   "features": {
+    "series": "tjr",
+    "batch": "tjr_020",
+    "sound": "S1_ballerszn",
+    "sound_name": "original sound – 𝐵𝐴𝐿𝐿𝐸𝑅𝑆𝑍𝑁",
+    "bait": "b36_jake_cans",
+    "bait_person": "Jake Paul",
+    "cap1": "Where's your car collection TJR? 😂",
+    "cap2": "Quality over quantity lil bro",
+    "rage_bait": true,
+    "switch_s": 3.07,
+    "length_s": 8.2,
+    "shots": 4,
+    "sources": [
+     "n_tjr",
+     "d_street",
+     "c_cabin",
+     "n_door"
+    ]
+   }
+  },
+  {
+   "slot": 6,
+   "video": "t31_06_lambodoors.mp4",
+   "caption": "We're not the same Logan #TJR #mogged #loganpaul #jakepaul",
+   "features": {
+    "series": "tjr",
+    "batch": "tjr_020",
+    "sound": "S2_bannu",
+    "sound_name": "original sound – Bannu (Stanley Earl – ASN JAYBOOG)",
+    "bait": "b36_jake_povlambo",
+    "bait_person": "Jake Paul",
+    "cap1": "What colours your Ferari TJR? 😂",
+    "cap2": "It's Red.",
+    "rage_bait": true,
+    "switch_s": 3.3,
+    "length_s": 8.67,
+    "shots": 4,
+    "sources": [
+     "n_tjr",
+     "d_door",
+     "c_tjrcar",
+     "spot2"
+    ]
+   }
+  },
+  {
+   "slot": 7,
+   "video": "t31_07_gwagon.mp4",
+   "caption": "Quality over quantity Logan 💀 #TJR #mogged #loganpaul #jakepaul",
+   "features": {
+    "series": "tjr",
+    "batch": "tjr_020",
+    "sound": "S9_northpole",
+    "sound_name": "North Pole (Cynnmixx) – prodbyCyn",
+    "bait": "b32_jake_gwagon",
+    "bait_person": "Jake Paul",
+    "cap1": "Where's your car collection TJR? 😂",
+    "cap2": "Quality over quantity lil bro",
+    "rage_bait": true,
+    "switch_s": 3.2,
+    "length_s": 8.23,
+    "shots": 5,
+    "sources": [
+     "c_tjrcar",
+     "d_e",
+     "n_tjr",
+     "g_pan",
+     "n_door"
+    ]
+   }
+  },
+  {
+   "slot": 8,
+   "video": "t31_08_incar.mp4",
+   "caption": "It's red Logan 😭 #TJR #mogged #loganpaul #jakepaul",
+   "features": {
+    "series": "tjr",
+    "batch": "tjr_020",
+    "sound": "S2_bannu",
+    "sound_name": "original sound – Bannu (Stanley Earl – ASN JAYBOOG)",
+    "bait": "b34_jake_whitetee",
+    "bait_person": "Jake Paul",
+    "cap1": "What colours your Ferari TJR? 😂",
+    "cap2": "It's Red.",
+    "rage_bait": true,
+    "switch_s": 3.3,
+    "length_s": 8.67,
+    "shots": 4,
+    "sources": [
+     "n_tjr",
+     "d_street",
+     "c_tjrcar",
+     "g_pan"
+    ]
+   }
+  },
+  {
+   "slot": 9,
+   "video": "t31_09_buggy.mp4",
+   "caption": "Next time Logan 🥱 #TJR #mogged #loganpaul #jakepaul",
+   "features": {
+    "series": "tjr",
+    "batch": "tjr_020",
+    "sound": "S1_ballerszn",
+    "sound_name": "original sound – 𝐵𝐴𝐿𝐿𝐸𝑅𝑆𝑍𝑁",
+    "bait": "b34_jake_girl",
+    "bait_person": "Jake Paul",
+    "cap1": "What colours your Ferari TJR? 😂",
+    "cap2": "It's Red.",
+    "rage_bait": true,
+    "switch_s": 3.07,
+    "length_s": 8.2,
+    "shots": 4,
+    "sources": [
+     "n_tjr",
+     "d_door",
+     "c_cabin",
+     "spot2"
+    ]
+   }
+  },
+  {
+   "slot": 10,
+   "video": "t31_10_quad.mp4",
+   "caption": "Logan Paul gets brutally car Mogged by TJR 😭 #TJR #mogged #loganpaul #jakepaul",
+   "features": {
+    "series": "tjr",
+    "batch": "tjr_020",
+    "sound": "S9_northpole",
+    "sound_name": "North Pole (Cynnmixx) – prodbyCyn",
+    "bait": "b34_jake_atv",
+    "bait_person": "Jake Paul",
+    "cap1": "What colours your Ferari TJR? 😂",
+    "cap2": "It's Red.",
+    "rage_bait": true,
+    "switch_s": 3.2,
+    "length_s": 8.23,
+    "shots": 5,
+    "sources": [
+     "c_tjrcar",
+     "d_d",
+     "n_tjr",
+     "d_street",
+     "spot2"
+    ]
+   }
+  }
+ ]
+}

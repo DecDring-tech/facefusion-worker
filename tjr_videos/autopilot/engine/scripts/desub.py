@@ -38,6 +38,7 @@ if len(ys)<5: print("no text found"); cy=None
 else:
     hist,edges=np.histogram(ys,bins=max(1,(Y1-Y0)//16),range=(0,Y1-Y0)); b=int(hist.argmax())
     cy=float(np.median([y for y in ys if edges[max(0,b-1)]<=y<=edges[min(len(edges)-1,b+2)]])); print(f"text line at y={(cy+Y0)/H:.3f} of height ({len(ys)} rows seen)")
+if os.environ.get("LINE"): cy=float(os.environ["LINE"])*H-Y0      # text line given by hand
 enc=subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","bgr24","-s",f"{W}x{H}","-r","30","-i","-","-vf","scale=1080:1920:flags=lanczos","-an","-c:v","libx264","-crf","14","-pix_fmt","yuv420p",out],stdin=subprocess.PIPE)
 K=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(9,9)); masks=[]
 for i in range(n):
