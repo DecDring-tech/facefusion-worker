@@ -1,0 +1,11 @@
+m03_boss_wont_make_you_rich  (25.6s, no sound - add your voice-over)
+
+  0.0s -   3.1s   Your boss will never make you rich!
+  3.1s -   7.3s   He pays you just enough to come back on Monday.
+  7.3s -   8.8s   Reselling is different.
+  8.8s -  12.7s   Every item you flip is profit in your pocket.
+ 12.7s -  15.7s   Ten sales a day at fifteen quid
+ 15.7s -  20.4s   is more than most of your mates earn in a month.
+ 20.4s -  22.2s   Stop renting your time.
+ 22.2s -  23.7s   Start owning it.
+ 23.7s -  25.2s   Hit the follow.
