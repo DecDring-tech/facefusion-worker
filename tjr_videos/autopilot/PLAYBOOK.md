@@ -267,3 +267,25 @@ the soft patch that's left (0.575 for the ranch page, about 0.64–0.66 for @jak
 
 Lesson recorded at the user's request: before saying footage has run out, list every way a blocked source could be made
 usable (remove text, remove a logo, crop, pick another take, another account) and try them.
+
+## 4 Dec 2026: no blur patch, and never the same TJR start clips again
+
+Two complaints from the user, both now rules:
+
+1. **"Where you blurred the title you can clearly see a see-through patch."** `desub.py` (OpenCV inpaint) leaves that
+   patch. Use **`engine/scripts/desub2.py`** instead: same detection, but the hole is filled by the LaMa model
+   (`models/lama_fp32.onnx`, from huggingface.co/Carve/LaMa-ONNX, needs `onnxruntime`) and then colour-matched to the
+   surroundings, so beard stays beard. About 4–8 minutes per 3.2 s clip on 4 cores; run **one at a time** and don't render
+   videos at the same moment. Env: `LINE=0.575` (set the text line by hand; always do this, auto-detect can pick the wrong
+   line), `BAND=80` for big words, `NOSUB=1 EXTRA="x0,y0,x1,y1"` to fill a fixed band (e.g. `0.0,0.622,1.0,0.69` for the
+   gas-station video's caption line), `COLOR=yellow REGION=…` for a yellow title. A big fixed box over a title card near
+   his face went wrong twice (`shaved`, `garden`): check the box against a real frame first, or skip the clip.
+2. **"Every time I ask for a TJR batch you make the same videos."** TJR batches must use start clips not used on TJR
+   before. `tjr_020` did it with Jake's two Lamborghini videos (`jake/dl/7380840573315370282`, `cu/7293940560371453226`,
+   every long take, subtitles removed): `b36_jake_performante`, `_inlambo`, `_exitlambo`, `_gasstation`, `_cans`,
+   `_povlambo`, plus `b32_jake_gwagon` and three ranch/selfie clips. Those are now used. Next TJR sources to mine: the
+   ranch page's vehicle clips (trucks, buggies, the "$600,000" car video), his Tesla/Corvette/beater posts
+   (`cars/_new2.json`), other long takes in subtitled car posts. `tjr_019` (sent earlier the same day) was the old set and
+   the user rejected it.
+
+`marko_026`: ten start clips with no blur patch (`b35_jake_*` are the LaMa-filled versions of the `b34` clips).
