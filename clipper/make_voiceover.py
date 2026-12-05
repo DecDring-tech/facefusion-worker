@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import random
 import re
 import shutil
@@ -343,7 +344,7 @@ def main() -> None:
         from strip_music import isolate_voice
         mix = tmp / "mix.wav"
         m.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", speaker, "-vn", "-ac", "2", "-ar", "44100", str(mix)])
-        vocals = str(isolate_voice(mix, tmp / "sep"))
+        vocals = str(isolate_voice(mix, tmp / "sep", passes=int(os.environ.get("SEP_PASSES", "2")), shifts=int(os.environ.get("SEP_SHIFTS", "2"))))
     keep = m.snap_ranges(vocals or speaker, keep, args.start, min(sp["dur"], end + 0.6))  # cut in silence, not mid-word
     f = m.src_to_out(keep)
     for w in words:
