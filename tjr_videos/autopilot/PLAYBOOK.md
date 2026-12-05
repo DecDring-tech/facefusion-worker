@@ -289,3 +289,22 @@ Two complaints from the user, both now rules:
    the user rejected it.
 
 `marko_026`: ten start clips with no blur patch (`b35_jake_*` are the LaMa-filled versions of the `b34` clips).
+
+## 5 Dec 2026: "no blur block under the text" — use desub3.py
+
+The user still saw a block where subtitles had been (`tjr_020`, `marko_026`): `desub2.py` filled the whole rectangle
+around a line of text, and a fixed band on the gas-station clips. **Use `engine/scripts/desub3.py`**: it masks only the
+letter shapes (grown by `GROW` px to take their outline) and fills those with LaMa at native resolution. Checked at full
+size on all 14 clips: no block. `tjr_021` and `marko_027` are the same 20 videos rebuilt this way (`b37_jake_*` clips).
+
+Settings that worked (always give `LINE`; check 5+ frames at full size before building):
+- Ranch page (white words, soft shadow): `LINE=0.575 GROW=13`.
+- @jakepaul yellow words with a black outline: `LINE=0.636 GROW=21` (`aj`), `LINE=0.583 GROW=21` (`povlambo`).
+- Big coloured words (`celsius`): `LINE=0.657 BAND=80 GROW=23`.
+- Gas-station video (comic font, white/yellow, thick outline): `LINE=0.655 BAND=50 GROW=23 MINH=3 MINA=5 MINW=10`
+  (the low minimums catch the "..." dots; a later dots-only pass needs `GROW=27`).
+- Yellow title anywhere (`performante`): `COLOR=yellow YSAT=175 REGION="0.0,0.03,1.0,0.56" GROW=17`. A big title over
+  trees still leaves a faint haze; prefer clips where the text sits on skin, beard, clothes, car paint or tarmac.
+- Leftover specks: second pass on the output with `MINH=2 MINA=3 MINW=3 SINGLE=1`.
+- It also erases real white lettering that passes through the text line (shorts logo, shirt print) for a few frames.
+- About 5–9 minutes per clip; fourteen clips took two hours. Run the fills first, alone, then build.
