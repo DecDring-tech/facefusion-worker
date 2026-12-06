@@ -308,3 +308,29 @@ Settings that worked (always give `LINE`; check 5+ frames at full size before bu
 - Leftover specks: second pass on the output with `MINH=2 MINA=3 MINW=3 SINGLE=1`.
 - It also erases real white lettering that passes through the text line (shorts logo, shirt print) for a few frames.
 - About 5–9 minutes per clip; fourteen clips took two hours. Run the fills first, alone, then build.
+
+## 6 Dec 2026: `tjr_022` and `marko_028` (20 new start clips, sent in one message)
+
+The user asked for "10 new ones of each and send it me in 1": send all 20 in **one** file message, not two.
+
+New start clips, all cleaned with `desub3.py` (`b38_jake_*` in `engine/bait_src/`), now used:
+- TJR: `beetle` (leaning out of a rusty Beetle), `frunk` (bags into the Lambo boot), `greyferrari`, `knock` (in the Lambo
+  through the window), `frunkopen` (Lambo boot full of cans), `brabus` (hand showing Lambo then Brabus G-Wagon), `creek`
+  (truck stuck in a creek), `mudtruck` (stood on a sunk car), `carpark`, `carbon` (hand on the Lambo splitter).
+- Marko: `necklace` (diamond chain by the jet), `woods`, `tattoo`, `cologne`, `dodge`, `lake`, `facemask`, `truck2`,
+  `sofa`, `night`.
+
+What the clean-up can and can't do (learned this run):
+- Works: ranch white text (`LINE=0.575 GROW=15`), yellow outlined words on skin/shirt/tarmac (`GROW=21–27`), two text
+  layers (run twice with two `LINE`s, e.g. dodge 0.573 then 0.677), three caption lines over a wall
+  (`LINE=0.233 BAND=110 GROW=19`), yellow titles on a car bonnet (`COLOR=yellow REGION=…`, `BLUE=1` for blue words).
+- Fails, don't retry: thick black-outlined words on a plain light tee (`company`: leaves grey bars), text on a patterned
+  gown (`hospital`) or pinstripe shirt (`doctor`), italic white text on the purple-lit Betr clip (`pink`: not detected),
+  the blurry purple selfie. `GROW` too small leaves dark letter outlines (seen at 9–13 on outlined fonts).
+- `scripts/lineof.py <clip> <start>` measures the text line; **confirm it on a frame with a ruler** before a 9-minute
+  fill (it was wrong for clips with a second caption layer).
+- Time: about 9 minutes a clip; two at once (`THREADS=2` each) is the most 4 cores take. Twenty clips took about 3.5
+  hours including re-runs. Don't run other heavy jobs (car scans, renders) at the same time.
+- Disk: the ranch page download is 1.7 GB; delete `ranch/dl` after scanning or the fills die with a broken pipe.
+- Ranch page is now thin: only 5 more close Jake takes (face 0.2+) are left unused, and 11 vehicle moments were found
+  (`rcars/_r.json`), of which `mudtruck` is used.

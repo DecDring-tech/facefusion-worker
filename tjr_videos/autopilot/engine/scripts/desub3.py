@@ -12,6 +12,7 @@ KE=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(19,19)); KG=cv2.getStructuringEl
 MINH=int(os.environ.get("MINH","6")); MINA=int(os.environ.get("MINA","12")); MINW=int(os.environ.get("MINW","40"))
 LINE=float(os.environ["LINE"]) if os.environ.get("LINE") else None
 CREG=[float(v) for v in os.environ["REGION"].split(",")] if os.environ.get("COLOR")=="yellow" else None
+EX=[[float(v) for v in e.split(",")] for e in os.environ.get("EXTRA","").split(";") if e]
 def rows_of(m,minn):
     k,lab,st,cen=cv2.connectedComponentsWithStats(cv2.morphologyEx(m,cv2.MORPH_CLOSE,np.ones((3,3),np.uint8)),8); C=[]
     for i in range(1,k):
@@ -29,6 +30,7 @@ def mask_of(fr):
         a,b=int(LINE*H-HW),int(LINE*H+HW); roi=fr[a:b]; g=cv2.cvtColor(roi,cv2.COLOR_BGR2GRAY); hsv=cv2.cvtColor(roi,cv2.COLOR_BGR2HSV); h,s,v=hsv[...,0],hsv[...,1],hsv[...,2]
         th=cv2.morphologyEx(g,cv2.MORPH_TOPHAT,KE); bh=cv2.morphologyEx(g,cv2.MORPH_BLACKHAT,KE)
         col=((h>=18)&(h<=40)&(s>60)&(v>200))|(((h<=7)|(h>=173))&(s>170)&(v>175))|((h>=55)&(h<=95)&(s>110)&(v>140)&(th>4))
+        if os.environ.get("BLUE"): col=col|((h>=98)&(h<=128)&(s>110)&(v>140)&(th>4))
         fill=(((v>222)&(s<48)&(th>16))|((s>125)&(v>195)&(th>8))|col).astype(np.uint8); edge=(bh>42).astype(np.uint8)
         k,lab,st,cen=cv2.connectedComponentsWithStats(fill,8); C=[i for i in range(1,k) if MINH<=st[i][3]<=84 and st[i][4]>=MINA and st[i][2]<=440]
         rows=[]
@@ -43,8 +45,11 @@ def mask_of(fr):
         rg=np.zeros((H,W),np.uint8); rg[int(CREG[1]*H):int(CREG[3]*H),int(CREG[0]*W):int(CREG[2]*W)]=255; yl&=rg
         yl=cv2.morphologyEx(yl,cv2.MORPH_OPEN,np.ones((2,2),np.uint8))
         if cv2.countNonZero(yl)>30: m|=cv2.dilate(yl,np.ones((5,5),np.uint8))
-    return cv2.dilate(m,KG) if m.any() else m
+    m=cv2.dilate(m,KG) if m.any() else m
+    for e in EX: m[int(e[1]*H):int(e[3]*H),int(e[0]*W):int(e[2]*W)]=255      # EXTRA: small fixed boxes (a corner logo)
+    return m
 M=[mask_of(F[i]) for i in range(n)]
+SMOOTH=bool(os.environ.get("SMOOTH"))
 so=ort.SessionOptions(); so.intra_op_num_threads=int(os.environ.get("THREADS","4")); S=ort.InferenceSession("models/lama_fp32.onnx",so,providers=["CPUExecutionProvider"])
 def lama(img,mask):
     o=S.run(None,{"image":(img[...,::-1].astype(np.float32)/255).transpose(2,0,1)[None],"mask":(mask>0).astype(np.float32)[None,None]})[0][0]
@@ -58,6 +63,7 @@ for i in range(n):
     fr=F[i]
     if m.any():
         tot+=1; o=fr.copy(); todo=m.copy(); guard=0
+        if SMOOTH: o=cv2.inpaint(fr,m,9,cv2.INPAINT_TELEA); todo[:]=0      # plain backgrounds: smooth fill, no model
         while todo.any() and guard<3:
             guard+=1; ys,xs=np.where(todo>0); cx=int(np.clip(xs.min()-24,0,W-512)); cy=int(np.clip((ys.min()+ys.max())//2-256,0,H-512))
             sub=m[cy:cy+512,cx:cx+512]; o[cy:cy+512,cx:cx+512]=np.where(sub[...,None]>0,lama(o[cy:cy+512,cx:cx+512],sub),o[cy:cy+512,cx:cx+512]); todo[cy:cy+512,cx:cx+512]=0
