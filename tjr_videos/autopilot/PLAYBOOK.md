@@ -334,3 +334,27 @@ What the clean-up can and can't do (learned this run):
 - Disk: the ranch page download is 1.7 GB; delete `ranch/dl` after scanning or the fills die with a broken pipe.
 - Ranch page is now thin: only 5 more close Jake takes (face 0.2+) are left unused, and 11 vehicle moments were found
   (`rcars/_r.json`), of which `mudtruck` is used.
+
+## 7 Dec 2026: `tjr_023` and `marko_029` (20 more new start clips)
+
+Sent as two messages of 10 (a single 20-file message did not show for the user on 6 Dec).
+
+New start clips (`b39_jake_*` in `engine/bait_src/`), now used:
+- TJR: `carwatch` (selfie in a car, girl, iced watch and chain), `jetrolls` (running off his jet past a Rolls),
+  `bonnet` (shutting the Lambo bonnet), `truckgirl` (back seat with his girl), `maroon` (driveway, maroon SUV), `studio`
+  (white convertible on a shoot), `buggy`, `quadsnow`, `firetruck` (pulling a fire truck), `cubes` (truck with cubes).
+- Marko: `pinktee`, `jet` (selfie on his jet), `restaurant`, `glasses`, `hospital`, `valet`, `shirtless`, `greentee`,
+  `whitetank`, `arena`. Six of these needed no text removal at all.
+
+Notes for next time:
+- `jk7/left.json` lists every unused 2020+ take on @jakepaul with a `line` field (text line, or null). **null is not
+  proof of no text**: `jetrolls` had a caption at the top for its first second. Always look at 8 frames of the cut clip.
+- **Check it's Jake, not Logan**, by eye. The sunglasses selfies in `cu/7614912989493218573` are Logan (the face match
+  scores him as Jake); the same goes for takes #10, #14, #15, #21, #23 in `jk7/left.json`.
+- The chain selfie in `cu/7142157574614322474` pans to a scooter after 1.3 s: unusable as a face clip.
+- @juttaleerdam was scanned for Jake (first 102 of 561 posts): 4 stretches, none with a car, all captioned. Not worth
+  finishing.
+- A worker restart kills background jobs: after any long gap, check `pgrep` and the logs before waiting on them.
+- Still unused and plausible: ranch vehicle clips `rcars/_r.json` #0 #1 #4 (heavily cut, short takes), the engaged-ring
+  selfie (`jake/dl/7487231657200717087`, text plus emoji on his cheek), the burger clip, the bucket-hat selfie (dim).
+  @jakepaul is now close to exhausted for both pages; the next batches need a new source or reuse.

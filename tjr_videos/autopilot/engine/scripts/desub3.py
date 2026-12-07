@@ -30,6 +30,7 @@ def mask_of(fr):
         a,b=int(LINE*H-HW),int(LINE*H+HW); roi=fr[a:b]; g=cv2.cvtColor(roi,cv2.COLOR_BGR2GRAY); hsv=cv2.cvtColor(roi,cv2.COLOR_BGR2HSV); h,s,v=hsv[...,0],hsv[...,1],hsv[...,2]
         th=cv2.morphologyEx(g,cv2.MORPH_TOPHAT,KE); bh=cv2.morphologyEx(g,cv2.MORPH_BLACKHAT,KE)
         col=((h>=18)&(h<=40)&(s>60)&(v>200))|(((h<=7)|(h>=173))&(s>170)&(v>175))|((h>=55)&(h<=95)&(s>110)&(v>140)&(th>4))
+        if os.environ.get("PURPLE"): col=col|((h>=122)&(h<=165)&(s>70)&(v>150)&(th>4))
         if os.environ.get("BLUE"): col=col|((h>=98)&(h<=128)&(s>110)&(v>140)&(th>4))
         fill=(((v>222)&(s<48)&(th>16))|((s>125)&(v>195)&(th>8))|col).astype(np.uint8); edge=(bh>42).astype(np.uint8)
         k,lab,st,cen=cv2.connectedComponentsWithStats(fill,8); C=[i for i in range(1,k) if MINH<=st[i][3]<=84 and st[i][4]>=MINA and st[i][2]<=440]
