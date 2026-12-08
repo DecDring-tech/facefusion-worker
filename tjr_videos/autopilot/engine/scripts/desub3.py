@@ -30,6 +30,7 @@ def mask_of(fr):
         a,b=int(LINE*H-HW),int(LINE*H+HW); roi=fr[a:b]; g=cv2.cvtColor(roi,cv2.COLOR_BGR2GRAY); hsv=cv2.cvtColor(roi,cv2.COLOR_BGR2HSV); h,s,v=hsv[...,0],hsv[...,1],hsv[...,2]
         th=cv2.morphologyEx(g,cv2.MORPH_TOPHAT,KE); bh=cv2.morphologyEx(g,cv2.MORPH_BLACKHAT,KE)
         col=((h>=18)&(h<=40)&(s>60)&(v>200))|(((h<=7)|(h>=173))&(s>170)&(v>175))|((h>=55)&(h<=95)&(s>110)&(v>140)&(th>4))
+        if os.environ.get("PALE"): col=col|((h>=14)&(h<=42)&(s>22)&(v>205)&(th>10))
         if os.environ.get("PURPLE"): col=col|((h>=122)&(h<=165)&(s>70)&(v>150)&(th>4))
         if os.environ.get("BLUE"): col=col|((h>=98)&(h<=128)&(s>110)&(v>140)&(th>4))
         fill=(((v>222)&(s<48)&(th>16))|((s>125)&(v>195)&(th>8))|col).astype(np.uint8); edge=(bh>42).astype(np.uint8)
@@ -65,8 +66,8 @@ for i in range(n):
     if m.any():
         tot+=1; o=fr.copy(); todo=m.copy(); guard=0
         if SMOOTH: o=cv2.inpaint(fr,m,9,cv2.INPAINT_TELEA); todo[:]=0      # plain backgrounds: smooth fill, no model
-        while todo.any() and guard<3:
-            guard+=1; ys,xs=np.where(todo>0); cx=int(np.clip(xs.min()-24,0,W-512)); cy=int(np.clip((ys.min()+ys.max())//2-256,0,H-512))
+        while todo.any() and guard<5:
+            guard+=1; ys,xs=np.where(todo>0); cx=int(np.clip(xs.min()-24,0,W-512)); cy=int(np.clip((ys.min()+ys.max())//2-256,0,H-512)) if ys.max()-ys.min()<460 else int(np.clip(ys.min()-24,0,H-512))
             sub=m[cy:cy+512,cx:cx+512]; o[cy:cy+512,cx:cx+512]=np.where(sub[...,None]>0,lama(o[cy:cy+512,cx:cx+512],sub),o[cy:cy+512,cx:cx+512]); todo[cy:cy+512,cx:cx+512]=0
         # colour safety: keep the model's texture, take the broad tone from a smooth fill of the surroundings
         ys,xs=np.where(m>0); ya,yb,xa,xb=max(0,ys.min()-30),min(H,ys.max()+31),max(0,xs.min()-30),min(W,xs.max()+31)

@@ -358,3 +358,31 @@ Notes for next time:
 - Still unused and plausible: ranch vehicle clips `rcars/_r.json` #0 #1 #4 (heavily cut, short takes), the engaged-ring
   selfie (`jake/dl/7487231657200717087`, text plus emoji on his cheek), the burger clip, the bucket-hat selfie (dim).
   @jakepaul is now close to exhausted for both pages; the next batches need a new source or reuse.
+
+## 8 Dec 2026: `tjr_024` and `marko_030`
+
+Jake's own page is used up (84 "unused" 2020+ takes left in `jk7/left2.json`, almost all duets, product ads, Logan or
+captioned boxes; his 2016–17 posts are 540p and he looks like a teenager). So these batches are part new, part reuse:
+
+- New start clips (`b40_jake_*`): `rollsnight` (night selfie with his girl in the Rolls, star ceiling; cleaned,
+  `LINE=0.485 BAND=40`), `carseat` (passenger seat, text-free from 3.4 s), `jetkhaled` (selfie on his jet, from the fan
+  account; logo + two subtitle colours), `buckethat` (close selfie, text-free from 5.3 s), `sofa` (white sofa, watch on).
+- Reused, never posted: the Lambo set (`b37_jake_performante/exitlambo/gasstation/cans`, `b38_jake_frunkopen`,
+  `b39_jake_bonnet`), `b39_jake_carwatch`, `b39_jake_jetrolls`; for Marko the chain selfies (`b33_jake_whitecap`,
+  `b32_jake_orangeglasses`, `b38_jake_necklace`, `b25_diamonds`, `b21_cuban`, `b25_helmet`) and `b37_jake_aj`, each with
+  a question, sound or edit it hasn't had.
+
+What the user actually posts (downloaded 8 Dec): they **re-cut the end themselves** with their own TJR/Marko footage and
+keep only our start clip and captions. So the start clip and caption are what matter; don't over-invest in end clips.
+Posted this week: TJR `knock`, `creek`, `beetle`, `truckgirl`, `quadsnow`; Marko `kitchen`, `facemask`, `sofa` (b38).
+All under 2.3K. Keep those start clips out of future batches.
+
+Fan account @janitorslunchhour (842 posts, Jake news page, Jun 2020–Sep 2023): `scripts/fan_scan.py <clip>` keeps takes
+with Jake's face, a text count and a car score (results in `fan/res/`, sheets with `fan_sheet.py`). First 303 (newest)
+scanned: mostly Impaulsive/BS podcast clips (talking with headphones: the user rejects those) and Logan. Selfies are rare
+(`jetkhaled` came from it). The remaining ~500 older posts are unscanned; the scan needs ~40 minutes alone on the machine.
+
+`desub3.py` fixes: a mask spanning more than 460 px (logo at top + subtitles lower) was never filled because the crop was
+centred between them; now it walks top-down. New switches `PALE=1` (pale-yellow subtitles), `PURPLE=1`, `BLUE=1`.
+Sound/opener lengths: Bannu needs a 3.32 s clip, North Pole 3.23, 404 Oskar 3.43, Luxuryxsh 3.42, Salman 3.66,
+BALLERSZN/FLEXX 3.08, Caleb Gordenn 3.05 — check clip length before choosing the sound.

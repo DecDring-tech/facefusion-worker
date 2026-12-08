@@ -1,0 +1,427 @@
+[
+ {
+  "name": "t35_01_rollsnight",
+  "bait": "b40_jake_rollsnight",
+  "sound": "S2_bannu",
+  "y": 0.62,
+  "cap1": "What colours your Ferari\nTJR? 😂",
+  "cap2": "It's Red.",
+  "pattern": [
+   2,
+   2,
+   2,
+   1.5
+  ],
+  "sources": [
+   [
+    "n_tjr",
+    1
+   ],
+   [
+    "d_door",
+    1
+   ],
+   [
+    "c_tjrcar",
+    1
+   ],
+   [
+    "spot2",
+    1
+   ]
+  ],
+  "bait_person": "Jake Paul",
+  "post_caption": "Logan Paul gets brutally car Mogged by TJR",
+  "rage_bait": true,
+  "hashtags": [
+   "#TJR",
+   "#mogged",
+   "#loganpaul",
+   "#jakepaul"
+  ]
+ },
+ {
+  "name": "t35_02_passengerseat",
+  "bait": "b40_jake_carseat",
+  "sound": "S4_404oskar",
+  "y": 0.66,
+  "cap1": "What colours your Ferari\nTJR? 😂",
+  "cap2": "It's Red.",
+  "pattern": [
+   2,
+   3,
+   2
+  ],
+  "sources": [
+   [
+    "c_tjrcar",
+    1
+   ],
+   [
+    "d_street",
+    1
+   ],
+   [
+    "n_door",
+    1
+   ]
+  ],
+  "bait_person": "Jake Paul",
+  "post_caption": "It's red Logan 🥱",
+  "rage_bait": true,
+  "hashtags": [
+   "#TJR",
+   "#mogged",
+   "#loganpaul",
+   "#jakepaul"
+  ]
+ },
+ {
+  "name": "t35_03_lamboselfie",
+  "bait": "b37_jake_performante",
+  "sound": "A_flexx",
+  "y": 0.66,
+  "cap1": "Where's your car collection\nTJR? 😂",
+  "cap2": "Quality over quantity\nlil bro",
+  "pattern": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "sources": [
+   [
+    "n_tjr",
+    1
+   ],
+   [
+    "d_street",
+    1
+   ],
+   [
+    "c_tjrcar",
+    1
+   ],
+   [
+    "g_pan",
+    1
+   ],
+   [
+    "n_door",
+    1
+   ]
+  ],
+  "bait_person": "Jake Paul",
+  "post_caption": "Quality over quantity Logan 🥱",
+  "rage_bait": true,
+  "hashtags": [
+   "#TJR",
+   "#mogged",
+   "#loganpaul",
+   "#jakepaul"
+  ]
+ },
+ {
+  "name": "t35_04_lambodoorup",
+  "bait": "b37_jake_exitlambo",
+  "sound": "S1_ballerszn",
+  "y": 0.66,
+  "cap1": "What colours your Ferari\nTJR? 😂",
+  "cap2": "It's Red.",
+  "pattern": [
+   1,
+   2,
+   1,
+   1
+  ],
+  "sources": [
+   [
+    "n_tjr2",
+    1
+   ],
+   [
+    "c_tjrcar",
+    1
+   ],
+   [
+    "d_d",
+    1
+   ],
+   [
+    "spot2",
+    1
+   ]
+  ],
+  "bait_person": "Jake Paul",
+  "post_caption": "Next time Logan 😭",
+  "rage_bait": true,
+  "hashtags": [
+   "#TJR",
+   "#mogged",
+   "#loganpaul",
+   "#jakepaul"
+  ]
+ },
+ {
+  "name": "t35_05_gasstation",
+  "bait": "b37_jake_gasstation",
+  "sound": "S8_calebgordenn",
+  "y": 0.66,
+  "cap1": "Where's your car collection\nTJR? 😂",
+  "cap2": "Quality over quantity\nlil bro",
+  "pattern": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "sources": [
+   [
+    "c_tjrcar",
+    1
+   ],
+   [
+    "d_e",
+    1
+   ],
+   [
+    "n_tjr",
+    1
+   ],
+   [
+    "spot2",
+    1
+   ],
+   [
+    "n_tjr2",
+    1
+   ]
+  ],
+  "bait_person": "Jake Paul",
+  "post_caption": "Quality over quantity Logan 💀",
+  "rage_bait": true,
+  "hashtags": [
+   "#TJR",
+   "#mogged",
+   "#loganpaul",
+   "#jakepaul"
+  ]
+ },
+ {
+  "name": "t35_06_lambocans",
+  "bait": "b37_jake_cans",
+  "sound": "S1_ballerszn",
+  "y": 0.66,
+  "cap1": "What colours your Ferari\nTJR? 😂",
+  "cap2": "It's Red.",
+  "pattern": [
+   1,
+   2,
+   1,
+   1
+  ],
+  "sources": [
+   [
+    "n_tjr",
+    1
+   ],
+   [
+    "d_door",
+    1
+   ],
+   [
+    "c_cabin",
+    1
+   ],
+   [
+    "g_pan",
+    1
+   ]
+  ],
+  "bait_person": "Jake Paul",
+  "post_caption": "It's red Logan 💀",
+  "rage_bait": true,
+  "hashtags": [
+   "#TJR",
+   "#mogged",
+   "#loganpaul",
+   "#jakepaul"
+  ]
+ },
+ {
+  "name": "t35_07_lambofrunk",
+  "bait": "b38_jake_frunkopen",
+  "sound": "S9_northpole",
+  "y": 0.66,
+  "cap1": "Where's your car collection\nTJR? 😂",
+  "cap2": "Quality over quantity\nlil bro",
+  "pattern": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "sources": [
+   [
+    "n_tjr",
+    1
+   ],
+   [
+    "d_e",
+    1
+   ],
+   [
+    "c_tjrcar",
+    1
+   ],
+   [
+    "d_street",
+    1
+   ],
+   [
+    "spot2",
+    1
+   ]
+  ],
+  "bait_person": "Jake Paul",
+  "post_caption": "We're not the same Logan",
+  "rage_bait": true,
+  "hashtags": [
+   "#TJR",
+   "#mogged",
+   "#loganpaul",
+   "#jakepaul"
+  ]
+ },
+ {
+  "name": "t35_08_lambobonnet",
+  "bait": "b39_jake_bonnet",
+  "sound": "S9_northpole",
+  "y": 0.62,
+  "cap1": "Where's your car collection\nTJR? 😂",
+  "cap2": "Quality over quantity\nlil bro",
+  "pattern": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "sources": [
+   [
+    "c_tjrcar",
+    1
+   ],
+   [
+    "d_d",
+    1
+   ],
+   [
+    "n_tjr",
+    1
+   ],
+   [
+    "g_pan",
+    1
+   ],
+   [
+    "n_door",
+    1
+   ]
+  ],
+  "bait_person": "Jake Paul",
+  "post_caption": "Quality over quantity Logan 😭",
+  "rage_bait": true,
+  "hashtags": [
+   "#TJR",
+   "#mogged",
+   "#loganpaul",
+   "#jakepaul"
+  ]
+ },
+ {
+  "name": "t35_09_carwithgirl",
+  "bait": "b39_jake_carwatch",
+  "sound": "S1_ballerszn",
+  "y": 0.66,
+  "cap1": "What colours your Ferari\nTJR? 😂",
+  "cap2": "It's Red.",
+  "pattern": [
+   1,
+   2,
+   1,
+   1
+  ],
+  "sources": [
+   [
+    "c_tjrcar",
+    1
+   ],
+   [
+    "d_street",
+    1
+   ],
+   [
+    "n_door",
+    1
+   ],
+   [
+    "spot2",
+    1
+   ]
+  ],
+  "bait_person": "Jake Paul",
+  "post_caption": "It's red Logan 😭",
+  "rage_bait": true,
+  "hashtags": [
+   "#TJR",
+   "#mogged",
+   "#loganpaul",
+   "#jakepaul"
+  ]
+ },
+ {
+  "name": "t35_10_jetrolls",
+  "bait": "b39_jake_jetrolls",
+  "sound": "S2_bannu",
+  "y": 0.66,
+  "cap1": "What colours your Ferari\nTJR? 😂",
+  "cap2": "It's Red.",
+  "pattern": [
+   2,
+   2,
+   2,
+   1.5
+  ],
+  "sources": [
+   [
+    "n_tjr",
+    1
+   ],
+   [
+    "c_tjrcar",
+    1
+   ],
+   [
+    "d_e",
+    1
+   ],
+   [
+    "g_pan",
+    1
+   ]
+  ],
+  "bait_person": "Jake Paul",
+  "post_caption": "Logan Paul gets brutally car Mogged by TJR 🥱",
+  "rage_bait": true,
+  "hashtags": [
+   "#TJR",
+   "#mogged",
+   "#loganpaul",
+   "#jakepaul"
+  ]
+ }
+]
