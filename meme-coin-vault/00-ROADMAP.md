@@ -1,0 +1,149 @@
+# 🐸 Meme Coin Knowledge Vault — ROADMAP
+
+> **Purpose:** A complete zero-to-expert knowledge base on meme coins. Claude reads this roadmap
+> (and the relevant section files) before answering any meme-coin question.
+>
+> **Not financial advice.** Meme coins are extremely high-risk. Most go to zero. This vault exists to
+> educate, to spot scams, and to manage risk — not to promise profits.
+>
+> **Freshness:** Written December 2026. Platforms, fees, laws and "metas" change fast. Anything marked
+> ⏳ is time-sensitive: verify it before relying on it.
+
+## How the vault is organised
+
+```
+Vault → Sections (16) → Topics (numbered X.Y) → Notes inside each topic
+```
+
+Every topic uses the same note template:
+
+| Field | Meaning |
+|---|---|
+| **Level** | 🟢 Zero · 🔵 Beginner · 🟡 Intermediate · 🟠 Advanced · 🔴 Expert |
+| **What it is** | Plain-English explanation from zero |
+| **What it's used for** | Why it exists / when you meet it |
+| **How to use it** | Step-by-step practical usage |
+| **Why it's good** | Benefits / upside |
+| **Why it's bad / risks** | Downsides, dangers, how people lose money |
+| **Expert notes** | Nuance, edge cases, pro-level insight |
+| **Related** | Links to other topics |
+
+## Learning path (suggested order)
+
+1. 🟢 **Zero:** Sections 01 → 02 → 03
+2. 🔵 **Beginner:** Sections 04 → 05 → 09 (scams — read early!)
+3. 🟡 **Intermediate:** Sections 06 → 07 → 14
+4. 🟠 **Advanced:** Sections 08 → 11 → 12
+5. 🔴 **Expert:** Sections 10 → 13 → 16
+6. 📖 **Always:** Section 15 (Glossary) as reference
+
+---
+
+## Section index
+
+### [01 — Foundations: Crypto & Meme Coins from Zero](01-foundations.md)
+1.1 What money is & why crypto exists · 1.2 What a blockchain is · 1.3 Coins vs tokens ·
+1.4 What a meme coin is · 1.5 Meme coins vs "utility" coins · 1.6 The history of meme coins (2013 → today) ·
+1.7 Why meme coins exist (attention economy, gambling, community) · 1.8 Core numbers: price, supply, market cap, FDV ·
+1.9 Liquidity explained · 1.10 Volume explained · 1.11 What makes a meme coin go up or down ·
+1.12 Realistic expectations: odds, returns, losses · 1.13 The meme coin lifecycle · 1.14 Who's who: devs, snipers, whales, KOLs, retail
+
+### [02 — Wallets, Security & OpSec](02-wallets-security.md)
+2.1 Custodial vs self-custodial · 2.2 Seed phrases & private keys · 2.3 Hot vs cold wallets ·
+2.4 Phantom · 2.5 MetaMask & Rabby · 2.6 Other wallets (Solflare, Backpack, Trust, Coinbase Wallet) ·
+2.7 Hardware wallets (Ledger, Trezor etc.) · 2.8 Wallet architecture: vault / trading / burner wallets ·
+2.9 Token approvals & revoking them · 2.10 Wallet drainers · 2.11 Phishing & fake sites ·
+2.12 Address poisoning · 2.13 Malicious airdrops & dust · 2.14 SIM swaps, 2FA & account security ·
+2.15 Device & browser hygiene · 2.16 What to do if you're hacked
+
+### [03 — Blockchains & Ecosystems](03-blockchains-ecosystems.md)
+3.1 Why the chain matters · 3.2 Solana · 3.3 Ethereum mainnet · 3.4 Base · 3.5 BNB Chain ·
+3.6 Tron · 3.7 TON · 3.8 Other chains (Sui, Avalanche, Arbitrum, Hyperliquid, etc.) ·
+3.9 Gas & transaction fees · 3.10 Bridging between chains · 3.11 Getting funds on-chain (on-ramps) ·
+3.12 Choosing a chain for your goals · 3.13 RPCs & block explorers
+
+### [04 — How Meme Coins Are Created & Launched](04-creation-launch.md)
+4.1 Token standards (ERC-20, SPL, Token-2022) · 4.2 Deploying a token · 4.3 Supply & tokenomics design ·
+4.4 Launchpads overview · 4.5 pump.fun & bonding curves · 4.6 Graduation/migration to a DEX ·
+4.7 Other launchpads (LetsBonk, Moonshot, Believe, Four.meme, Zora, Clanker, etc.) ·
+4.8 Fair launch vs presale vs stealth launch · 4.9 Liquidity pools & how they're seeded ·
+4.10 LP burning & locking · 4.11 Mint authority, freeze authority & renouncing ·
+4.12 Buy/sell taxes & contract features · 4.13 Dev allocations, team wallets & vesting ·
+4.14 Community takeovers (CTO) · 4.15 Creator fees & revenue models
+
+### [05 — Buying, Selling & Execution](05-buying-selling.md)
+5.1 CEX vs DEX · 5.2 Buying meme coins on a CEX · 5.3 How a DEX swap works ·
+5.4 DEX aggregators (Jupiter, 1inch, etc.) · 5.5 Major DEXs (Raydium, Orca, Meteora, PumpSwap, Uniswap, Aerodrome, PancakeSwap) ·
+5.6 Trading terminals (Photon, BullX, GMGN, Axiom, etc.) · 5.7 Telegram trading bots ·
+5.8 Slippage · 5.9 Priority fees & tips · 5.10 MEV, sandwich attacks & protection ·
+5.11 Price impact & thin liquidity · 5.12 Limit orders, DCA & automated orders ·
+5.13 How to sell properly · 5.14 Failed transactions & troubleshooting · 5.15 Cashing out to fiat
+
+### [06 — Research & Analysis (DYOR)](06-research-analysis.md)
+6.1 The DYOR mindset · 6.2 DexScreener · 6.3 Birdeye, DEXTools, GeckoTerminal ·
+6.4 Block explorers (Solscan, Etherscan, Basescan) · 6.5 Contract & token safety checkers (RugCheck, Token Sniffer, GoPlus, Honeypot.is) ·
+6.6 Holder distribution analysis · 6.7 Bubblemaps & cluster analysis · 6.8 Dev wallet & deployer history ·
+6.9 Liquidity analysis · 6.10 Volume authenticity & wash trading · 6.11 Chart reading for meme coins ·
+6.12 Social analysis (X, Telegram, Discord) · 6.13 Narrative & meme strength analysis ·
+6.14 Smart-money & wallet-tracking tools (GMGN, Cielo, Arkham, Nansen) · 6.15 The full research checklist
+
+### [07 — Market Dynamics & Narratives](07-market-dynamics.md)
+7.1 The attention economy · 7.2 Narratives & metas · 7.3 History of metas (dogs, frogs, cats, AI agents, PolitiFi, celebrity, etc.) ·
+7.4 Market cycles & meme seasons · 7.5 Correlation with BTC/ETH/SOL · 7.6 Liquidity rotation ·
+7.7 Market-cap tiers & what they mean · 7.8 KOLs & influencers · 7.9 Whales & insiders ·
+7.10 CEX listings & their effect · 7.11 Celebrity & political tokens · 7.12 News & catalyst trading ·
+7.13 Why most meme coins die · 7.14 What separates long-lasting meme coins
+
+### [08 — Trading Strategies](08-trading-strategies.md)
+8.1 Defining your edge · 8.2 Position sizing · 8.3 Risk management rules · 8.4 Entry strategies ·
+8.5 Exit strategies & take-profit ladders · 8.6 Initials out & moonbags · 8.7 Stop losses in meme coins ·
+8.8 Sniping new launches · 8.9 Trading the bonding curve · 8.10 Momentum / breakout trading ·
+8.11 Dip buying & second-leg plays · 8.12 Copy trading & wallet tracking · 8.13 Narrative / meta rotation ·
+8.14 Holding "blue-chip" memes long-term · 8.15 Expected value & win-rate math · 8.16 Trade journaling & review
+
+### [09 — Scams, Rugs & Risks](09-scams-risks.md)
+9.1 Overview: how people lose money · 9.2 Hard rug pulls · 9.3 Soft rugs & slow rugs · 9.4 Honeypots ·
+9.5 Pump & dumps · 9.6 Bundled launches & insider supply · 9.7 Sniper & dev-insider dumps ·
+9.8 Fake volume & fake holders · 9.9 Fake socials, bots & paid shills · 9.10 Celebrity & impersonation scams ·
+9.11 Telegram & Discord scams · 9.12 Fake support & recovery scams · 9.13 Malicious contracts & hidden functions ·
+9.14 Platform & counterparty risk · 9.15 The master red-flag checklist
+
+### [10 — Advanced & Expert On-Chain Knowledge](10-advanced-onchain.md)
+10.1 Reading raw transactions · 10.2 AMM math (x·y=k) · 10.3 Bonding curve math ·
+10.4 Price impact calculations · 10.5 Concentrated liquidity & DLMM · 10.6 MEV in depth (Jito, Flashbots) ·
+10.7 Bundle detection forensics · 10.8 Smart contract red flags (code review basics) ·
+10.9 On-chain analytics (Dune, Arkham, Nansen, Flipside) · 10.10 APIs for data (DexScreener, Birdeye, Helius, etc.) ·
+10.11 Building your own alerts & bots · 10.12 RPC nodes & infrastructure · 10.13 Market making & volume bots (and why they're problematic) ·
+10.14 Launching a token responsibly · 10.15 Cross-chain & perps on meme coins
+
+### [11 — Community, Marketing & Culture](11-community-marketing.md)
+11.1 Why community is everything · 11.2 Meme culture & lore · 11.3 X (Twitter) · 11.4 Telegram ·
+11.5 Discord · 11.6 Raids & engagement farming · 11.7 KOL marketing (paid promotion) · 11.8 Running a CTO ·
+11.9 Branding, website & art · 11.10 DexScreener profiles, boosts & ads · 11.11 CoinGecko & CoinMarketCap listings ·
+11.12 Getting CEX listings · 11.13 Ethics & disclosure
+
+### [12 — Tax, Legal & Regulation](12-tax-legal.md)
+12.1 Why tax matters even for small trades · 12.2 UK tax (HMRC, CGT, income) · 12.3 US tax (IRS) ·
+12.4 EU & other jurisdictions · 12.5 Record-keeping · 12.6 Crypto tax software · 12.7 Regulators' view of meme coins (SEC, FCA, MiCA) ·
+12.8 Market manipulation & insider-trading law · 12.9 KYC/AML on exchanges & off-ramps ·
+12.10 Legal risk for token creators · 12.11 Legal risk for promoters/KOLs
+
+### [13 — Case Studies & History](13-case-studies.md)
+13.1 Dogecoin · 13.2 Shiba Inu · 13.3 PEPE · 13.4 BONK · 13.5 dogwifhat (WIF) · 13.6 POPCAT, MEW & the cat meta ·
+13.7 BOME & presale mania · 13.8 GOAT & the AI-agent meta · 13.9 Fartcoin · 13.10 TRUMP & MELANIA ·
+13.11 LIBRA scandal · 13.12 Squid Game token (honeypot) · 13.13 SafeMoon · 13.14 HAWK TUAH ·
+13.15 MOODENG, PNUT & animal news tokens · 13.16 pump.fun's rise · 13.17 Lessons across all case studies
+
+### [14 — Mindset, Psychology & Bankroll](14-mindset-bankroll.md)
+14.1 Why psychology matters most · 14.2 FOMO · 14.3 FUD · 14.4 Greed & round-tripping ·
+14.5 Revenge trading & tilt · 14.6 Sunk-cost & bag-holding · 14.7 Confirmation bias & echo chambers ·
+14.8 Gambling addiction warning signs · 14.9 Bankroll management · 14.10 Rules & routines ·
+14.11 Dealing with big wins · 14.12 Dealing with big losses
+
+### [15 — Glossary A–Z](15-glossary.md)
+Every term, slang word and acronym (ape, ATH, bags, bonding curve, CTO, dev, FDV, jeet, KOL, LP, mcap, moonbag, rug, sniper, etc.)
+
+### [16 — Expert Checklists & Cheat Sheets](16-checklists.md)
+16.1 Pre-buy checklist · 16.2 60-second rug check · 16.3 Wallet security checklist ·
+16.4 Exit plan template · 16.5 Trade journal template · 16.6 Daily routine · 16.7 Launch checklist (for creators) ·
+16.8 "I've been scammed" emergency checklist · 16.9 Quick decision flowchart
