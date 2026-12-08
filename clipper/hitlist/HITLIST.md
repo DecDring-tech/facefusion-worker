@@ -20,12 +20,16 @@ Source hit is shown in brackets.
 > Conflicts with the failed list (flagged to the user, failed list left unchanged): h03 swears 3 times in the first 6s and has
 > no money figure in the first second, yet it has the best retention and shares of any video. So swearing is not a
 > cause of failure, and a bold opening line can replace the money-in-first-second rule.
+> h04 conflicts too: it opens "So listen…" (avoid list: no "Listen here"), has no number in the first second, swears in
+> the first 3s, and went up at 8:02 PM (avoid list: "likely" no late-night posting), yet it is the biggest hit so far (34.8K).
 
 ### Hook (0–1s) — the most viewers leave at 0:01, so this decides everything
 - [ ] First word is spoken on frame 1. No silence, no intro, no "yo guys". [h01]
 - [ ] The first line grabs on its own: EITHER a **specific money figure inside the first second** ("£2,400" at 0.5s [h01],
       "£5 million" at 0.5s [h02]), OR a **bold, unapologetic statement** that makes people need the rest
-      ("I'm not in this game for legacy, I don't give a fuck about belts", with the money payoff coming later). [h03]
+      ("I'm not in this game for legacy, I don't give a fuck about belts", with the money payoff coming later) [h03],
+      OR a **cold, threatening call-out aimed straight at "you"** ("So listen, if you're watching this, stop fucking
+      ignoring my messages. Either pay me the money…"). Every viewer feels spoken to and needs to know what happens. [h04]
 - [ ] Opening line is a **flex with a twist** that makes the viewer wait for the rest: either
       age + money + "you can too" ("If an 18-year-old like myself can make £2,400 today…") [h01],
       or a concession + bold claim ("I may not have £5 million in my account, but I'm a lot happier than most billionaires") [h02].
@@ -41,6 +45,12 @@ Source hit is shown in brackets.
       User's words: "that is EXACTLY why he went viral… get him saying cold shit EXACTLY like that."
       NO soft content: no gratitude, God, "support your friends", life-is-short, feel-good motivation. Those are the
       "shit videos". [h03]
+      h04 (34.8K views, the biggest hit) is the same cold tone as a menacing threat: "Either pay me the money, or I swear on
+      my life I know exactly where your warehouse is… I'll get my money back, don't worry about that." Calm, flat, dead
+      serious, straight to camera. [h04]
+- [ ] **Drama / beef people want to gossip about.** A complete mini-story (someone owes him money → threat → "I'll get my
+      money back") with the who and why left out, so the comments fill it in (h04: 22 comments, 59 shares, 36 followers,
+      all the best of any video). It must still make sense on its own: the viewer knows exactly what is happening. [h04]
 - [ ] One single complete thought, a build-up, then the payoff line at the very end. [h01, h02]
 - [ ] Relatable, broad message anyone can agree or argue with: "so can you" [h01], or "you don't need
       a Lamborghini at 18, stop measuring success by social media" [h02]. A bold opinion gets comments (h02: 2, h01: 0). [h02]
@@ -52,7 +62,7 @@ Source hit is shown in brackets.
       people agree or argue, which drives comments and shares. [h02, h03]
 - [ ] Repetition and rhythm: the same sentence frame twice ("Not every single 18-year-old in the world needs to…"). [h02]
 - [ ] Ends on a short command / CTA: "so can you. Lock in." Motivational grindset, not a story or rant. [h01]
-- [ ] Length 15–20s (all hits are 17.8–18.0s). Never over ~22s. [h01, h02, h03]
+- [ ] Length 14–20s (hits: 14.8s, 17.8s, 17.9s, 18.0s). Shorter + cold = h04's 83% average watched, the best yet. Never over ~22s. [h01, h02, h03, h04]
 
 ### Edit / pacing
 - [ ] **The talking is ONE continuous take**: Marko's own sentences in his own order, starting at the start of a
@@ -62,7 +72,9 @@ Source hit is shown in brackets.
 - [ ] Car clips land on key words; cut every ~1–5s (hit cuts: 3.4, 4.8, 5.3, 10.4, 11.5, 12.3, 16.1). [h01]
 - [ ] Car clips are short (0.6–2s each), then straight back to his face. [h01, h02]
 - [ ] The last line goes over a car clip and the video ends ~0.9s after it. No outro, so it loops. [h01, h02]
-      (h02 ends on a Marko-in-car night clip on "each month", 16.9s → end 17.8s; h03 on "a million quid?", ending at 18.0s.)
+      (h02 ends on a Marko-in-car night clip on "each month", 16.9s → end 17.8s; h03 on "a million quid?", ending at 18.0s;
+      h04 on "don't worry about that" over Marko with his mates at night, ending at 14.8s.)
+- [ ] The final line is a cold money payoff that closes the story ("I'll get my money back, don't worry about that"). [h03, h04]
 
 ### Look
 - [ ] Dark, desaturated noir / dark Tate filter on everything (h01 mean brightness ≈ 29/255; h02 talking ≈ 75, car clips ≈ 5–30). [h01, h02]
@@ -287,4 +299,65 @@ Then merge each "why" reason into the MASTER CHECKLIST, tagged [hNN].
 ### Weak spots (to beat next time, not to copy)
 - Still the biggest drop at 0:01. The first frame is a very dark face, so a brighter, sharper first frame could hold more.
 - Only 4 new followers. Nothing tells people to follow, and there's no reason to check the profile.
+
+---
+
+## h04 — "So listen, if you're watching this, stop fucking ignoring my messages. Either pay me the money…"
+
+- Posted: Dec 7 2026, 8:02 PM
+- Files: `h04/video.mp4`, `h04/analytics_overview.png`, `h04/analytics_retention.png`, `h04/frames.jpg`
+- Length: 14.8s, 576×1024 (shortest hit)
+- Our render: `k07_payMeMyMoney` (v37 batch), "Marko in car Tate style", one continuous take from source 7560345213819047190 (39.75–53.65s)
+- Sound: voice only in the file (sound added in-app)
+
+### Analytics (at ~20h)
+| Metric | Value |
+|---|---|
+| Views | **34.8K** (biggest hit so far; hourly views still ~2.3K at 20h after peaking ~3.5K) |
+| Likes | 667 (1.9%) |
+| Comments | **22** (best of any video) |
+| Shares | **59** (best of any video) |
+| Saves | **41** (best of any video) |
+| Avg watch time | **12.2s (83% of video)** (best of any video) |
+| Watched full video | **43.75%** (best of any video) |
+| Total play time | 126h 46m |
+| New followers | **36** (best of any video) |
+| Traffic | For You 98.3%, profile 1.5% |
+| Biggest drop-off | 0:01 |
+| Retention at 0:05 | 51%, then almost flat to ~45% at 0:14 |
+
+### Script (Whisper)
+> 0.0 So listen, if you're watching this, stop fucking ignoring my messages.
+> 4.3 Either pay me the money, or I swear on my life I know exactly where your warehouse is, since I've been there.
+> 9.5 And I promise you I'm gonna do a lot worse for what them fellas done.
+> 12.2 I'll get my money back, don't worry about that.
+
+### Timeline
+| Time | Shot |
+|---|---|
+| 0.0–3.1 | Close-up of his face straight to camera, white tee, dark background, mouth moving from frame 1: "SO LISTEN IF / YOU'RE / WATCHING THIS / STOP FUCKING" |
+| 3.1–5.0 | **Marko by his car at night / in the car** on "IGNORING MY / MESSAGES / EITHER PAY ME" |
+| 5.0–12.9 | Face: "THE MONEY OR / I SWEAR ON / MY LIFE I / KNOW EXACTLY / WHERE YOUR / WAREHOUSE IS / SINCE I'VE / BEEN THERE / AND I PROMISE / YOU I'M GONNA / WORSE FOR / WHAT THEM / FELLAS DONE / I'LL GET MY / MONEY BACK" |
+| 12.9–14.8 | **Marko with mates at night** on "DON'T WORRY / ABOUT THAT", then the video ends |
+
+Mean brightness ≈ 51/255. Cover: "EITHER PAY ME" over the dark car clip.
+
+### Why it went viral
+1. **Cold, menacing tone.** Calm, flat, dead-serious threat: "Either pay me the money, or I swear on my life I know exactly where
+   your warehouse is." It's the h03 cold tone pushed further, and it drove the best numbers on every metric.
+2. **It talks straight to "you".** "If you're watching this, stop fucking ignoring my messages" makes every viewer feel called
+   out, so they stay to hear the rest (51% still there at 0:05, then the curve is almost flat).
+3. **Drama people gossip and tag mates on.** Who owes him? What did "them fellas" do? The story is complete, but the details
+   are left open, so people comment (22) and send it to mates who owe them money (59 shares, 41 saves).
+4. **Short and tight.** At 14.8s it's the shortest hit, with one idea from start to finish, so 83% average watch time and
+   43.75% watched in full.
+5. **One continuous take**, his own sentences in his own order, so it sounds real, not edited.
+6. **Money payoff at the end.** "I'll get my money back, don't worry about that" over a night clip of Marko with his mates,
+   then it ends and loops.
+7. **People want to know who he is.** 36 new followers and 1.5% from the profile (h03: 4 and 0.4%): the drama makes people check him out.
+8. **Same proven edit.** First car cut at 3.1s, short car clips, last line over a night clip, ending straight after.
+
+### Weak spots (to beat next time, not to copy)
+- Still the biggest drop at 0:01 (≈100% → ~75%). The cover is a dark car clip with "EITHER PAY ME", not his face.
+- Like rate is only 1.9% (h03 3.6%): people watch and share, but don't like a threat as much. A stronger last line could fix it.
 
