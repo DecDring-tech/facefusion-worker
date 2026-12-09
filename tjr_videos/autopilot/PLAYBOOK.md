@@ -386,3 +386,23 @@ scanned: mostly Impaulsive/BS podcast clips (talking with headphones: the user r
 centred between them; now it walks top-down. New switches `PALE=1` (pale-yellow subtitles), `PURPLE=1`, `BLUE=1`.
 Sound/opener lengths: Bannu needs a 3.32 s clip, North Pole 3.23, 404 Oskar 3.43, Luxuryxsh 3.42, Salman 3.66,
 BALLERSZN/FLEXX 3.08, Caleb Gordenn 3.05 — check clip length before choosing the sound.
+
+## 9 Dec 2026: `tjr_025` and `marko_031`
+
+- Posted since 8 Dec: TJR `firetruck`; Marko `b40_jake_sofa` (watch) and `b38_jake_necklace` (VVS chain). Keep those out.
+- Fan account scan reached 592 of 810: still almost all podcast clips and Logan, no car clips at all. Two usable Jake
+  clips came out of it, both now Marko start clips (`b41_jake_*`): `closet` (shirtless selfie in his walk-in closet,
+  post `6993044280906386694`, text-free from 14.4 s; cut 17.4–21.2) and `gym` (close-up in glasses and a Boxing Bullies
+  tee, post `6992305245191736581`, no subtitles; cut 1.0–4.8).
+- **Corner logos: never fill a box.** `EXTRA=` boxes over the fan logo left a soft smudge across Jake's hair (the blur
+  block the user rejects). Use `scripts/logomask.py <out.png> <x0,y0,x1,y1> <the same video>` instead: it averages the
+  high-pass of every frame, so only the logo's own lines survive, and writes a 720x1280 mask. Build it **per video** (the
+  logo sits a few pixels differently in each post; use `FPS=30` on short clips), close the ring with a fitted circle if it
+  comes out broken, then `MASKPNG=<mask.png> python3 scripts/desub3.py …`. Mask is ~1.9% of the frame instead of 8.3%
+  and hair keeps its texture.
+- TJR: no new car footage of Jake exists in any source searched. `tjr_025` is ten car clips the user has been sent
+  once or more but never posted, each with a caption/sound pair it hasn't had (`used_combos` check). `b32_jake_gwagon`
+  and `b38_jake_carpark` were built and dropped: Jake is small in frame (keep-out 3 and 7). Face-only Jake selfies can't
+  go to TJR (keep-out 1: no supercar in the opener).
+- Ranch vehicle moments `rcars/_r.json` #0–#4 re-checked: gas-station mini-bike (2.6 s over two angles), truck close-up
+  (cut every second), go-kart selfie (longest clean run 1.8 s). All too short for the shortest opener (3.05 s). Done.

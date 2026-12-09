@@ -1,0 +1,401 @@
+[
+ {
+  "name": "mk33_01_closet",
+  "bait": "b41_jake_closet",
+  "sound": "S7_useheadset",
+  "y": 0.66,
+  "cap1": "Where's your walk in closet\nMarko? 😂",
+  "cap2": "Wrong tax bracket\nlil bro",
+  "sources": [
+   [
+    "m_f1b",
+    1,
+    0.2
+   ],
+   [
+    "m_f4out",
+    1,
+    0.8
+   ],
+   [
+    "m_f3urus",
+    1
+   ],
+   [
+    "m_urusb1",
+    1,
+    0.6
+   ]
+  ],
+  "bait_person": "Jake Paul",
+  "post_caption": "Logan Paul's closet vs Marko's Ferrari 💀",
+  "rage_bait": true,
+  "hashtags": [
+   "#loganpaul",
+   "#marko",
+   "#boxing",
+   "#jakepaul"
+  ],
+  "pattern": [
+   2,
+   2,
+   2,
+   2
+  ]
+ },
+ {
+  "name": "mk33_02_gym",
+  "bait": "b41_jake_gym",
+  "sound": "S7_useheadset",
+  "y": 0.66,
+  "cap1": "Where's your boxing gym\nMarko? 😂",
+  "cap2": "Wrong tax bracket\nlil bro",
+  "sources": [
+   [
+    "m_f2b",
+    1,
+    0.2
+   ],
+   [
+    "m_f1b",
+    1,
+    1.6
+   ],
+   [
+    "m_pov2",
+    1,
+    2.0
+   ]
+  ],
+  "bait_person": "Jake Paul",
+  "post_caption": "Logan Paul's gym vs Marko's Ferrari 💀",
+  "rage_bait": true,
+  "hashtags": [
+   "#loganpaul",
+   "#marko",
+   "#boxing",
+   "#jakepaul"
+  ],
+  "pattern": [
+   3,
+   2,
+   3
+  ]
+ },
+ {
+  "name": "mk33_03_pearls",
+  "bait": "b21_pearls",
+  "sound": "S7_useheadset",
+  "y": 0.66,
+  "cap1": "Where's your pearls\nMarko? 😂",
+  "cap2": "Wrong tax bracket\nlil bro",
+  "sources": [
+   [
+    "m_f2b",
+    1,
+    0.6
+   ],
+   [
+    "m_f4a",
+    1,
+    0.8
+   ],
+   [
+    "m_pov2",
+    1,
+    2.8
+   ],
+   [
+    "m_conv3",
+    1,
+    0.4
+   ]
+  ],
+  "bait_person": "Jake Paul",
+  "post_caption": "Logan Paul's pearls vs Marko's Ferrari 💀",
+  "rage_bait": true,
+  "hashtags": [
+   "#loganpaul",
+   "#marko",
+   "#boxing",
+   "#jakepaul"
+  ],
+  "pattern": [
+   2,
+   2,
+   2,
+   2
+  ]
+ },
+ {
+  "name": "mk33_04_icedoutchain",
+  "bait": "b21_jetchain",
+  "sound": "S7_short",
+  "y": 0.66,
+  "bait_start": 0.6,
+  "cap1": "Where's your iced out chain\nMarko? 😂",
+  "cap2": "Wrong tax bracket\nlil bro",
+  "sources": [
+   [
+    "m_f4b",
+    1,
+    1.2
+   ],
+   [
+    "m_f1out",
+    1,
+    1.2
+   ],
+   [
+    "m_f3a",
+    1,
+    0.4
+   ]
+  ],
+  "bait_person": "Jake Paul",
+  "post_caption": "Logan Paul's chain vs Marko's Ferrari 💀",
+  "rage_bait": true,
+  "hashtags": [
+   "#loganpaul",
+   "#marko",
+   "#boxing",
+   "#jakepaul"
+  ],
+  "pattern": [
+   2,
+   2,
+   4
+  ]
+ },
+ {
+  "name": "mk33_05_earrings",
+  "bait": "b39_jake_restaurant",
+  "sound": "S7_useheadset",
+  "y": 0.66,
+  "cap1": "Where's your diamond earrings\nMarko? 😂",
+  "cap2": "Wrong tax bracket\nlil bro",
+  "sources": [
+   [
+    "m_f2door",
+    1,
+    0.6
+   ],
+   [
+    "m_f1b",
+    1,
+    2.8
+   ],
+   [
+    "m_pov2",
+    1,
+    0.4
+   ]
+  ],
+  "bait_person": "Jake Paul",
+  "post_caption": "Logan Paul's diamonds vs Marko's Ferrari 💀",
+  "rage_bait": true,
+  "hashtags": [
+   "#loganpaul",
+   "#marko",
+   "#boxing",
+   "#jakepaul"
+  ],
+  "pattern": [
+   2,
+   3,
+   3
+  ]
+ },
+ {
+  "name": "mk33_06_mansion",
+  "bait": "b39_jake_glasses",
+  "sound": "S7_useheadset",
+  "y": 0.66,
+  "cap1": "Where's your mansion\nMarko? 😂",
+  "cap2": "Wrong tax bracket\nlil bro",
+  "sources": [
+   [
+    "m_f4b",
+    1,
+    0.2
+   ],
+   [
+    "m_f2a",
+    1,
+    0.8
+   ],
+   [
+    "m_conv3",
+    1
+   ]
+  ],
+  "bait_person": "Jake Paul",
+  "post_caption": "Logan Paul's mansion vs Marko's Ferrari 💀",
+  "rage_bait": true,
+  "hashtags": [
+   "#loganpaul",
+   "#marko",
+   "#boxing",
+   "#jakepaul"
+  ],
+  "pattern": [
+   4,
+   2,
+   2
+  ]
+ },
+ {
+  "name": "mk33_07_sunglasses",
+  "bait": "b37_jake_shades",
+  "sound": "S7_useheadset",
+  "y": 0.575,
+  "cap1": "Where's your sunglasses\nMarko? 😂",
+  "cap2": "Wrong tax bracket\nlil bro",
+  "sources": [
+   [
+    "m_f1b",
+    1,
+    3.6
+   ],
+   [
+    "m_f2b",
+    1,
+    1.0
+   ],
+   [
+    "m_f3urus",
+    1
+   ]
+  ],
+  "bait_person": "Jake Paul",
+  "post_caption": "Logan Paul's sunglasses vs Marko's Ferrari 💀",
+  "rage_bait": true,
+  "hashtags": [
+   "#loganpaul",
+   "#marko",
+   "#boxing",
+   "#jakepaul"
+  ],
+  "pattern": [
+   3,
+   3,
+   2
+  ]
+ },
+ {
+  "name": "mk33_08_arena",
+  "bait": "b39_jake_arena",
+  "sound": "S7_short",
+  "y": 0.66,
+  "cap1": "Where's your sold out arena\nMarko? 😂",
+  "cap2": "Wrong tax bracket\nlil bro",
+  "sources": [
+   [
+    "m_f2door",
+    1,
+    0.2
+   ],
+   [
+    "m_f2b",
+    1,
+    0.8
+   ],
+   [
+    "m_f4out",
+    1,
+    0.2
+   ]
+  ],
+  "bait_person": "Jake Paul",
+  "post_caption": "Logan Paul's arena vs Marko's Ferrari 💀",
+  "rage_bait": true,
+  "hashtags": [
+   "#loganpaul",
+   "#marko",
+   "#boxing",
+   "#jakepaul"
+  ],
+  "pattern": [
+   3,
+   2,
+   3
+  ]
+ },
+ {
+  "name": "mk33_09_jet",
+  "bait": "b39_jake_jet",
+  "sound": "S7_useheadset",
+  "y": 0.68,
+  "cap1": "Where's your jet\nMarko? 😂",
+  "cap2": "Wrong tax bracket\nlil bro",
+  "sources": [
+   [
+    "m_f2door",
+    1,
+    0.2
+   ],
+   [
+    "m_f4b",
+    1,
+    2.2
+   ],
+   [
+    "m_f2a",
+    1,
+    1.6
+   ]
+  ],
+  "bait_person": "Jake Paul",
+  "post_caption": "Logan Paul's jet vs Marko's Ferrari 💀",
+  "rage_bait": true,
+  "hashtags": [
+   "#loganpaul",
+   "#marko",
+   "#boxing",
+   "#jakepaul"
+  ],
+  "pattern": [
+   2,
+   3,
+   3
+  ]
+ },
+ {
+  "name": "mk33_10_ranch",
+  "bait": "b38_jake_woods",
+  "sound": "S7_short",
+  "y": 0.66,
+  "cap1": "Where's your ranch\nMarko? 😂",
+  "cap2": "Wrong tax bracket\nlil bro",
+  "sources": [
+   [
+    "m_f4b",
+    1,
+    0.6
+   ],
+   [
+    "m_f1b",
+    1,
+    4.0
+   ],
+   [
+    "m_f3urus",
+    1
+   ]
+  ],
+  "bait_person": "Jake Paul",
+  "post_caption": "Logan Paul's ranch vs Marko's Ferrari 💀",
+  "rage_bait": true,
+  "hashtags": [
+   "#loganpaul",
+   "#marko",
+   "#boxing",
+   "#jakepaul"
+  ],
+  "pattern": [
+   3,
+   3,
+   2
+  ]
+ }
+]

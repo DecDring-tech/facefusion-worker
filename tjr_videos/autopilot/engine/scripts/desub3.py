@@ -13,6 +13,7 @@ MINH=int(os.environ.get("MINH","6")); MINA=int(os.environ.get("MINA","12")); MIN
 LINE=float(os.environ["LINE"]) if os.environ.get("LINE") else None
 CREG=[float(v) for v in os.environ["REGION"].split(",")] if os.environ.get("COLOR")=="yellow" else None
 EX=[[float(v) for v in e.split(",")] for e in os.environ.get("EXTRA","").split(";") if e]
+SM=cv2.imread(os.environ["MASKPNG"],0) if os.environ.get("MASKPNG") else None      # MASKPNG: a fixed 720x1280 mask (a logo's own lines, from logomask.py)
 def rows_of(m,minn):
     k,lab,st,cen=cv2.connectedComponentsWithStats(cv2.morphologyEx(m,cv2.MORPH_CLOSE,np.ones((3,3),np.uint8)),8); C=[]
     for i in range(1,k):
@@ -48,6 +49,7 @@ def mask_of(fr):
         yl=cv2.morphologyEx(yl,cv2.MORPH_OPEN,np.ones((2,2),np.uint8))
         if cv2.countNonZero(yl)>30: m|=cv2.dilate(yl,np.ones((5,5),np.uint8))
     m=cv2.dilate(m,KG) if m.any() else m
+    if SM is not None: m|=SM
     for e in EX: m[int(e[1]*H):int(e[3]*H),int(e[0]*W):int(e[2]*W)]=255      # EXTRA: small fixed boxes (a corner logo)
     return m
 M=[mask_of(F[i]) for i in range(n)]
