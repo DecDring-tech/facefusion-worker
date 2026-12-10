@@ -224,3 +224,207 @@ function _authorizeUpgrade(address newImpl) internal override onlyOwner {}
 **Related:** → 4.12 Taxes & contract features · → 9.4 Honeypots · → 9.13 Malicious contracts · → 10.8 Smart contract red flags · → 13.12 Squid Game · → 13.13 SafeMoon · → 17.8 Honeypot detection · → 17.25 Fake renounces
 
 ---
+
+## 17.19 — Solana-specific risks: Token-2022 extensions (transfer hooks, permanent delegate, transfer fees)
+
+**Level:** 🟠 Advanced
+
+**What it is**
+- Solana has two shared token programs. Classic **SPL Token** (`TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA`) and **Token-2022**, also called **Token Extensions** (`TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb`). A token is a mint account owned by one of them, and nobody can add custom code to either program.
+- Token-2022 adds optional **extensions**. Some live on the mint and apply to everyone. Others live on each holder's token account. They were built for legitimate uses (stablecoins, compliance, royalties, loyalty points), and several of them give the issuer powers that classic SPL never had.
+- Mint extensions are chosen when the mint is created, so the *set* of extensions is essentially fixed from then on. What can change later is each extension's **settings**, if its **authority** is still live ⏳. The question is always "which extensions, and who still controls them?"
+- Being on Token-2022 is **not** a red flag by itself. Some projects and launchpads use it mainly for its built-in metadata ⏳. The red flags are specific extensions plus live authorities.
+- The base mint fields still exist in Token-2022: **mint authority** and **freeze authority** work exactly as in classic SPL (→ 17.6).
+- **Transfer fee (TransferFeeConfig):** a built-in tax in basis points (max 10,000 = 100%) with a per-transfer **maximum fee** cap in token units. The fee is withheld in the *recipient's* token account and later collected by the **withdraw-withheld authority**.
+- **Transfer-fee changes are delayed:** the **transfer-fee-config authority** can set a new rate, but it only takes effect two epochs later. Epochs are roughly two to three days each, so that's roughly four to six days ⏳. That delay is your built-in exit window.
+- **Transfer hook:** the mint names a **hook program** that Token-2022 calls on every transfer. If the hook returns an error, the transfer fails. The **hook authority** can point the mint at a different program, and the hook program may itself be upgradeable.
+- **Permanent delegate:** one address with unlimited delegate rights over **every token account of this mint**. It can transfer or burn anyone's tokens at any time, with no approval from the holder. It's meant for regulated clawbacks. In a meme coin it is a kill switch on your balance.
+- **Default account state:** new token accounts can start **frozen**, so the issuer (via the freeze authority) must thaw each one before it can move. With a live freeze authority this makes trading whitelist-only, which is a honeypot by design.
+- **Pausable** ⏳ (a newer extension): a pause authority can halt transfers, minting and burning for everyone at once.
+- **Non-transferable:** the token can't move at all ("soulbound"). Such a token can't be traded, so a "meme coin" with this extension is either broken or a display trick.
+- **Interest-bearing and scaled-UI-amount** ⏳: these change the *displayed* amount in wallets without changing raw balances. They can make balances, "yield" and even market cap look different from reality.
+- **Confidential transfers:** amounts are encrypted. That's legitimate for privacy, but in a meme coin it blinds holder and volume analysis. Rare in practice ⏳.
+- **Metadata pointer / token metadata:** name, symbol and image stored on the mint. A live **update authority** can rename or re-image the token (bait-and-switch, impersonation).
+- **Mint close authority:** lets the mint account be closed once supply is zero. Low direct risk for a trading meme coin.
+- Account-level extensions such as **immutable owner**, **CPI guard** and **required memo** mostly *protect* holders, so they aren't rug signals.
+
+**What it's used for**
+- Catching Solana tokens that pass the classic "mint revoked, freeze revoked" check but still let the issuer tax, block, freeze or confiscate.
+- Judging whether a Token-2022 extension is a harmless technical choice or a hidden rug lever.
+- Monitoring held Token-2022 positions for pending fee changes, hook upgrades or delegate activity.
+
+**How to spot & avoid it**
+1. **Check the owner program** on the token's Solscan page (or another explorer): "Token Program" (classic) or "Token-2022 / Token Extensions" ⏳ (labels vary by explorer).
+2. **If Token-2022, list every extension** shown on the explorer's extensions panel. Cross-check with RugCheck, which flags permanent delegate, transfer fee and transfer hook ⏳.
+3. **For a precise, read-only view,** run the Solana CLI: `spl-token display <MINT>` prints the mint's extensions and their authorities.
+4. **For every extension, write down its authority:** "none/disabled" or an address. An extension with a live authority is a power someone still holds.
+5. **Transfer fee:** note the current basis points, the maximum fee and any **pending "newer" fee** with its effective epoch. Price the *maximum* possible fee into your decision, not the current one.
+6. **Transfer hook:** note the hook program ID. Check on the explorer whether that program is verified, whether it is **upgradeable** (and by whom), and whether the hook authority is live.
+7. **Permanent delegate:** note the delegate address, then search its history for transfers or burns from holders. Any meme coin with an active permanent delegate is a pass for most traders.
+8. **Default account state:** if new accounts start frozen, confirm whether ordinary buyers have actually been able to sell. Look for successful sells from many unrelated wallets.
+9. **Check metadata update authority.** Live is common and usually harmless, but it lets the token be renamed or re-imaged later.
+10. **Test routing:** does Jupiter quote both a buy *and* a sell ⏳? A buy quote with no sell route, or many failed sell transactions on the explorer, points to a hook or freeze problem.
+11. **Check real sells, not just quotes:** recent successful sells from several unrelated wallets are better evidence than any scanner.
+12. **Apply a hard rule set,** such as: permanent delegate live = no; transfer hook with a live authority or upgradeable program = no unless independently verified; transfer fee with a live config authority = treat as up to 100% after the delay.
+
+**Why it's good**
+- Extensions are declared on-chain in a standard format, so unlike EVM code there is nothing to "read between the lines". Either the extension and its authority exist or they don't.
+- The extension set is fixed at mint creation, so a clean Token-2022 mint can't later grow a permanent delegate.
+- The two-epoch delay on transfer-fee changes gives holders who monitor the mint a real exit window.
+
+**Why it's bad / risks / limitations**
+- Wallets, terminals and scanners display extensions unevenly ⏳. A token can look normal in a trading UI while carrying a permanent delegate.
+- Transfer hooks run arbitrary program logic. Reviewing a hook means reviewing a Solana program, which is far harder than reading a list of authorities.
+- Newer extensions (pausable, scaled UI amount) may not be flagged by every scanner yet ⏳.
+- DEX and aggregator support for Token-2022 varies by extension ⏳. You may be able to buy through one route and find no working route to sell.
+- Withheld fees and UI-amount extensions make balances and P&L confusing, which helps scammers hide what's happening.
+
+**Expert notes**
+- **A permanent delegate reaches every token account of the mint**, including ones owned by AMM pools, lockers and vesting escrows. "Locked" or "pooled" tokens aren't safe from it either.
+- **Transfer hooks can tell buys from sells.** The hook sees the source and destination accounts, so it can allow pool → wallet (buys) and reject wallet → pool (sells), or allow only whitelisted wallets.
+- **The hook can't take your tokens directly.** Token-2022 passes the transfer's accounts to the hook as read-only and without signer rights. A hook's power is to *block*, not to steal; theft needs a permanent delegate or freeze tricks.
+- Hooks need an extra-accounts list (a PDA tied to the mint). A misconfigured hook can make **every** transfer fail by accident. For your money the outcome is the same as a malicious one.
+- The transfer fee's **maximum fee** cap means large trades may pay a lower effective percentage than small ones, until the authority raises the cap (also on the delay).
+- Watch the epoch boundary: if a "newer transfer fee" appears on the mint, you have until it activates to leave. Alerts on mint-account changes are worth setting for Token-2022 holdings (→ 10.11, 17.27).
+- Some AMM programs reject mints with certain extensions, so a token trading on a mainstream pool is *weak* evidence that its extensions are benign ⏳. Check the mint itself.
+- A Token-2022 meme coin with only metadata extensions and all authorities revoked is, contract-wise, about as safe as a classic SPL meme coin.
+- Classic Solana risks don't go away on Token-2022: mint and freeze authority, mutable metadata, LP structure (especially single-sided DLMM liquidity, → 17.23) and holder concentration still dominate real-world losses.
+- Interest-bearing or scaled-UI-amount tokens can show a market cap computed from UI amounts rather than raw supply on some sites ⏳. If the maths doesn't reconcile, trust raw supply.
+
+**Worked example** (hypothetical)
+- A Solana token "MOONFROG" shows mint revoked ✅ and freeze revoked ✅ on a quick-glance badge. The owner program is Token-2022.
+- `spl-token display` shows a transfer fee of 200 bps (2%) with the config authority live, a transfer hook pointing to an unverified program whose upgrade authority is the deployer, and a permanent delegate set to a wallet funded by the deployer.
+- Recent sells exist, so the hook currently allows them, but the deployer can upgrade the hook to block sells or use the delegate to move anyone's tokens at will.
+- A separate case: you hold a Token-2022 coin where the fee authority sets a "newer" fee of 9,900 bps effective two epochs out. Your mint-change alert fires, and you have several days to exit before every transfer loses 99%.
+- Decision: skip MOONFROG outright. In the second case, exit immediately rather than waiting for the deadline, because liquidity thins fast once others notice.
+
+**Related:** → 4.1 Token standards · → 4.11 Mint/freeze authority · → 9.13 Malicious contracts · → 10.8 Contract red flags (Solana checklist) · → 17.6 Authorities · → 17.25 Fake renounces · → 17.27 Monitoring & alerts
+
+---
+
+## 17.20 — Slow rugs, soft rugs & the dev who keeps selling
+
+**Level:** 🟠 Advanced
+
+**What it is**
+- A **soft rug** is an exit by *selling tokens*, with no contract trick and no LP pull: the team simply dumps its supply into buyers. A **slow rug** stretches that over days, weeks or months while promotion continues (→ 9.3).
+- "The dev who keeps selling" is the most common form: a steady drip of sells from the dev and linked wallets, often routed through fresh wallets so dashboards still show "dev holds X%".
+- Variants include **treasury or marketing-wallet drains**, **LP drip** (partial removal from unlocked or concentrated-liquidity positions), **vesting-unlock dumps**, and **"V2 migration" exits** where holders are asked to swap into a new token.
+- What separates normal selling from a slow rug is **proportion, transparency and concealment**. A disclosed, modest sale is profit-taking. A concealed, continuous sale timed to announcements is extraction.
+- Slow rugs are dangerous because every check from Parts 1–2 can pass: authorities revoked, LP burned, no honeypot. The rug is behavioural, not technical.
+
+**What it's used for**
+- Telling ordinary insider profit-taking from systematic extraction, so you neither panic-sell on noise nor hold through a drain.
+- Working out the **true float**: how much of the supply is likely to hit the market over your holding period.
+- Setting objective exit triggers based on insider behaviour rather than price alone.
+
+**How to spot & avoid it**
+1. **Build an "insider set" at entry:** deployer, its funders, every wallet the deployer sent tokens to, bundle and sniper wallets linked by funding (→ 17.10–17.13), and any declared team, treasury or marketing wallets.
+2. **Track net flow from the set,** not individual sells: tokens out per day as a percentage of supply, and native token (SOL/ETH/BNB) out to exchanges.
+3. **Flag "transfer then sell" chains.** Tokens moved to a brand-new wallet that sells within minutes or hours is a laundered dev sell.
+4. **Line up sell timestamps with announcements.** Sells clustered in the minutes after news, KOL posts, listings or trending placements are deliberate use of buy-side liquidity.
+5. **Look at sell size discipline.** Many sells of similar size, each a small fraction of pool liquidity and spaced at regular intervals, is algorithmic distribution designed to limit price impact.
+6. **Track the liquidity pool itself,** not just its USD value. Check whether LP tokens or concentrated-liquidity positions owned by team wallets are being withdrawn (→ 17.24).
+7. **Follow the proceeds.** Repeated transfers from insider wallets to CEX deposit addresses (labelled on Arkham or explorers ⏳) usually mean cashing out.
+8. **Compare vesting promises with reality.** If team tokens are "vested", find the vesting contract (Streamflow, Jupiter Lock, Sablier, UNCX and similar ⏳), read the schedule, and watch what happens at each unlock.
+9. **Separate creator-fee claims from token sells.** On fee-sharing launchpads a dev may live on fees and hold tokens. That's a different (better) profile from one who sells the bag.
+10. **Watch the community layer.** Slipping deadlines, fewer dev appearances, deleted roadmap items and bans for people asking about wallets often coincide with the drip.
+11. **Set alerts on the insider set** (Cielo, GMGN, Arkham or your own bot ⏳) so you see sells in real time rather than in hindsight (→ 10.11).
+12. **Pre-commit an exit rule,** for example: "If the insider set net-sells more than a fixed share of its holdings in 24 hours, or sells into two consecutive announcements, I cut the position."
+
+**Why it's good**
+- Slow rugs are slow. Unlike a hard rug, they leave days or weeks of visible signals for anyone tracking wallets.
+- Insider net flow is measurable from public data, which turns a vague feeling ("the dev seems shady") into a number.
+- Building the insider set once at entry makes ongoing monitoring cheap.
+
+**Why it's bad / risks / limitations**
+- Plausible deniability: "we sold to fund marketing" or "that's not our wallet" is hard to disprove, and legal recourse is rare.
+- Insiders can hide supply across dozens of wallets, CEX accounts and OTC deals, so your insider set is always incomplete.
+- False positives are real: early whales and snipers who aren't the team also sell, and misattributing them leads to bad exits.
+- Loyal communities attack anyone who posts wallet evidence ("FUD"), which delays the exit for holders who listen to the chat rather than the chain.
+- Sells routed through a CEX deposit show only the deposit on-chain. The actual sale is invisible.
+
+**Expert notes**
+- **Cost basis drives behaviour.** Insiders who got supply near zero are in profit at almost any price. Their rational strategy is to sell steadily for as long as buyers exist, whatever the roadmap says.
+- **Absorption, not selling, moves price.** A drip is invisible while organic buying exceeds it. When organic demand fades, the same drip produces a steady bleed, so falling organic buy volume is the early warning.
+- **"Buyback theatre":** a small, loudly announced dev buy or burn, while alt wallets sell many times more. Measure the net, never the announcement.
+- **Burn theatre:** burning a small percentage of supply looks committed but costs little when the cluster holds far more elsewhere.
+- **CEX deposits count as sells** for analysis. Treat any insider transfer to an exchange deposit address as supply leaving for the market.
+- **OTC exits:** insiders may sell a block off-market to a buyer who then dumps. On-chain you see a transfer, not a sale, so watch where large transfers go next.
+- **"V2" or migration announcements** are classic exit points: snapshots can be gamed, swap sites can be phishing, and the old LP can be pulled once holders move (→ 13.13 SafeMoon).
+- **Creator-fee incentives** reward *volume*, not price. A dev earning a share of volume may encourage volatility and new narratives without caring where the price ends up.
+- **The price fingerprint** of a slow rug is a series of lower highs on each news pump, with volume spikes that fade faster each time.
+- **Consider the timescale:** a team that sells 0.2% of supply a day sells about 6% a month, without a single dramatic candle.
+
+**Worked example** (hypothetical)
+- A Solana coin sits at an $8M market cap with $600k of pool liquidity. At entry you map an insider set of nine wallets holding 12% of supply.
+- Over 21 days the set's balance falls from 12% to 5.7%: about 0.3% of supply a day, in 40–80 sells of $150–$400 each, mostly in the hour after each "partnership" post.
+- Over the same period, six insider wallets send a combined ~1,900 SOL to two exchange deposit addresses.
+- Price is down 45%, while the Telegram calls it "an accumulation phase" and bans a member who posts the wallet list.
+- Decision: this is a slow rug in progress. Your pre-committed rule ("insider set net-sells >25% of its holdings in a fortnight → exit") triggered in week two, so you exited then rather than at −45%.
+
+**Related:** → 4.13 Dev allocations & vesting · → 6.8 Dev wallet history · → 9.3 Soft & slow rugs · → 13.13 SafeMoon · → 17.12 Dev wallet forensics · → 17.13 Cluster analysis · → 17.27 Monitoring · → 17.28 Exit protocols
+
+---
+
+## 17.21 — CTO traps & fake community takeovers
+
+**Level:** 🟠 Advanced
+
+**What it is**
+- A genuine **CTO (community takeover)** is when holders take over a coin after the original dev abandons or rugs it (→ 4.14, 11.8). A **CTO trap** uses the CTO label as marketing to restart buying so that insiders or opportunists can sell.
+- **Self-CTO:** the original dev visibly "abandons" (sells from the creator address), then returns as "the community" with alt wallets that still hold supply. Dashboards show "dev sold" while the same people still control a large bag.
+- **Graveyard CTO:** a group quietly accumulates a dead coin near its lows, announces a "CTO", pays for listing updates and raids, then sells into the revival. You are the exit liquidity.
+- **Donation or treasury CTO:** leaders ask holders to send funds to a personal wallet "for listings, boosts and marketing". Often the funds simply vanish.
+- **Relaunch or migration CTO:** a new token claims to be "the real CTO" or "V2" of a coin and asks holders to swap or migrate. This is often a phishing or second-token rug.
+- **Hijacked CTO:** genuine community channels get taken over (compromised admin accounts, rival groups), and the new admins push their own wallet, token or links.
+
+**What it's used for**
+- Telling a genuine revival (which can work: several well-known memes survived dev exits) from a re-packaged exit.
+- Recognising when "dev sold, CTO incoming" is a sales pitch rather than an event.
+- Protecting yourself from donation scams and migration phishing during takeovers.
+
+**How to spot & avoid it**
+1. **Verify the dev really exited:** check balances for the creator *and* its whole funding cluster (→ 17.12, 17.13), not just the creator address.
+2. **Identify the CTO leaders' wallets.** If they post one, check it. If they won't, that's information.
+3. **Check how leaders got their tokens.** Market buys (swap transactions) at various prices are healthy. Transfers from other wallets (especially the dev cluster), or accumulation shortly before the CTO announcement, are not.
+4. **Measure the leaders' combined share of supply** and look for funding links to the original dev (Bubblemaps, funding-source tracing).
+5. **Look for pre-announcement accumulation:** a dead coin whose volume and buys pick up days before the "CTO" announcement was probably loaded by the announcers.
+6. **Treat a DexScreener "Community Takeover" update as a paid profile change, not an endorsement** ⏳. It shows someone went through the process; it doesn't prove they are honest or representative.
+7. **Check any treasury:** is it a public multisig (Squads on Solana, Safe on EVM) with named or long-standing signers and visible spending? A personal wallet is not a treasury.
+8. **Refuse donation requests to personal wallets,** however friendly the leader. Genuine CTOs that need money usually fundraise transparently into a multisig with public accounting.
+9. **Never "migrate" or "swap to V2" through a link from chat.** Verify any new contract through several independent sources, and assume it's a scam until proven otherwise.
+10. **Check account and channel history:** renamed X accounts (handle history), new Telegram admins, wiped message history, and whether the same people ran earlier CTOs (and how those ended).
+11. **Judge the content:** organic memes and genuine holder enthusiasm vs paid raids, bot replies and copy-pasted shill threads (→ 17.15).
+
+**Why it's good**
+- Genuine CTOs exist and can work: with the dev's supply gone, a viral meme no longer has a dumping overhang.
+- CTO claims are checkable on-chain: who holds what, how they got it, and where community money goes.
+- Spotting fake CTOs early saves you from the most predictable exit-liquidity setups on revived coins.
+
+**Why it's bad / risks / limitations**
+- Nobody is accountable in a CTO. There is no company, no contract and often no real names, so promises are unenforceable.
+- Leaders can be genuinely well-meaning and still unable to compete with a cluster that holds more supply than they do.
+- Rival CTO factions split communities and liquidity, and each may accuse the others of being the scam.
+- Wallet-linking evidence is probabilistic, so a CTO leader may be wrongly accused, or a guilty one may look clean.
+
+**Expert notes**
+- **Signals of a healthy CTO:** a broad holder base at the time of takeover, leaders who are long-term holders with modest bags *bought on market*, transparent multisig spending, and output that's mostly organic content rather than paid placement.
+- **"Dev sold" can be staged.** Selling from the creator address while holding through alts lets a dev reset sentiment and come back as "the community".
+- **The graveyard play follows a pattern:** accumulate cheaply, announce the CTO, refresh the listing and branding, raid, and sell into the first wave of returning buyers. It isn't always illegal, but buyers in that first wave usually lose.
+- **Real CTOs rarely beg.** Most of the work is unpaid community effort. Repeated urgent requests for "listing money" or "CEX fees" are a strong warning, and paid CEX listings are themselves a separate red flag (→ 11.12).
+- **Watch who controls the brand assets:** the X handle, Telegram ownership, website domain and DexScreener profile. Whoever controls those controls where buyers are sent next.
+- **Migration requests are a top phishing vector.** "Swap your old tokens for V2 at this site" often leads to a drainer (→ 2.10) or to a new token the leaders hold most of.
+- **A CTO doesn't fix tokenomics.** If 40% of supply sits with dormant snipers from the original launch, a CTO just gives them a second exit.
+- Soliciting money with false claims about how it will be used can be **fraud**. In the UK, victims can report to Action Fraud or its replacement Report Fraud service ⏳ (→ 16.8), even though recovery is unlikely.
+
+**Worked example** (hypothetical)
+- A dog coin rugged by its dev three months ago trades at a $90k market cap. Over five days, volume rises from almost nothing to $40k a day before any public news.
+- Then an X account (renamed from an old crypto-giveaway account) announces "CTO LIVE 🚀", a DexScreener profile update appears and raids begin.
+- On-chain, eight wallets bought 22% of supply in the five days before the announcement, all funded from one wallet. Two of them were also early buyers in the original launch.
+- The "CTO lead" asks for 30 SOL to a personal wallet for "CEX listing fees".
+- Decision: avoid. This is a graveyard CTO with concentrated, pre-loaded supply and a donation ask. If you had bought, the funding links and the donation request are both exit triggers.
+
+**Related:** → 4.14 Community takeovers · → 11.8 Running a CTO · → 11.10 DexScreener profiles · → 2.10 Wallet drainers · → 9.9 Paid shills · → 17.12 Dev wallet forensics · → 17.13 Cluster analysis · → 17.15 Social due diligence
+
+---

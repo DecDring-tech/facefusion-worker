@@ -185,3 +185,167 @@
 **Related:** → 21.9 Velocity · → 21.11 Bots · → 21.27 Viral-event radar · → 6.12 Social analysis · → 11.3 X · → 11.4 Telegram · → 11.10 DexScreener boosts
 
 ---
+
+## 21.11 — Organic vs manufactured hype: bots, engagement farms & paid raids
+
+**Level:** 🟡 Intermediate
+
+**What it is:**
+- **Organic hype** is attention that people give freely because they find the meme funny, the story moving, or the trade interesting. Nobody paid them, and they would have posted anyway.
+- **Manufactured hype** is attention that was bought, scripted or automated to *look* organic. It exists to pull in buyers so the people behind it can sell to them.
+- **Bots** are automated or semi-automated accounts that post, reply, like and repost on command. Many now use AI to write varied, plausible text, so the old "identical spam" tell is less reliable ⏳.
+- **Engagement farms** are groups or services that sell likes, reposts, replies, views, followers and Telegram members in bulk. Some are bot networks. Others are low-paid humans working through many accounts.
+- **Paid raids** are coordinated swarms (often organised in Telegram "raid" groups with raid bots that post a target link and a checklist) that flood a post's replies, quote-posts and likes at the same moment so it looks viral (→ 11.6 explains raids from the community side).
+- **Undisclosed paid promotion** is a KOL or influencer posting about a coin they were paid in cash or tokens to promote, without saying so (→ 21.13, 11.7). In the UK, promoting cryptoassets without following the FCA financial-promotion rules can be a criminal offence ⏳. In the US, the SEC and FTC have acted against undisclosed paid crypto promotion (→ 21.31).
+- This topic teaches **detection only**. Buying bots, running raids for a token you hold or paying undisclosed promoters is market manipulation in spirit and often illegal in practice. The vault does not help with it (→ 11.13).
+
+**What it's used for:**
+- Avoiding being exit liquidity. Manufactured hype is very often timed with insider selling.
+- Discounting your velocity numbers (→ 21.9). If 60% of mentions are bots, the real velocity is 40% of what the counter shows.
+- Telling a coordinated-but-genuine community (a real fan base raiding together) from a bought campaign. Both look loud, and only one has people who will hold.
+- Identifying the shill accounts and KOLs who repeatedly promote rugs, so you can mute them or treat their posts as a warning.
+- Building the habit of checking *who* is posting before reacting to *how much* is being posted.
+
+**How to use it:** the **bot-vs-organic detection checklist** below. Sample at least 30–50 posts or replies. Score each account, then look at the whole crowd.
+
+*Account-level checks (per account):*
+1. **Account age:** created in the last 30–90 days, especially in a batch of the same month, is a strong bot/farm tell. Check the join date on the profile or ⏳ "About this account".
+2. **Handle pattern:** auto-generated handles (name followed by 6–8 digits), random letter strings, or near-copies of a famous account's handle.
+3. **Username history:** multiple username changes, or an old account renamed to the token's name. Bought or recycled accounts often keep old followers from an unrelated niche ⏳.
+4. **Profile picture:** AI-generated faces (odd earrings, melted backgrounds, perfect symmetry), stolen photos (reverse-image search them), or the same NFT/meme avatar across many accounts.
+5. **Bio:** generic crypto phrases ("Web3 enthusiast | 100x hunter | NFA"), lots of rocket emojis, a link to a "signals" Telegram, or nothing at all.
+6. **Follower/following ratio:** following thousands, followed by a handful, or a big follower count with near-zero engagement on their own posts.
+7. **Post history:** scroll back. Only ever posting about tokens, only replies (no original posts), sudden topic switch from a different language or niche, or a gap of months followed by intense crypto posting.
+8. **Cadence:** posting around the clock with no sleep pattern, or dozens of replies within a few minutes on different coins.
+9. **Region/language mismatch:** English-language "fans" whose earlier posts are all in another language, or ⏳ an "About this account" region that doesn't fit the claimed identity.
+10. **Paid badge used as camouflage:** a blue tick only means a paid subscription. Bot farms buy Premium for reply priority ⏳.
+
+*Content-level checks (per post/reply):*
+11. **Copy-paste or template wording:** the same phrases, emoji sequence or hashtag order across many accounts. AI-varied text often still shares the same *structure* ("This is the next 100x 🚀 Dev is based, community strong, chart looks 🔥").
+12. **Generic text that could fit any coin:** "LFG", "Huge potential", "Gem alert", "Early" with no reference to the actual meme. Real fans reference the joke, the lore or the art.
+13. **Irrelevant GIFs and images:** stock rocket/moon GIFs repeated across replies, rather than original edits of the meme.
+14. **Link drops:** replies pushing a "presale", "airdrop claim" or Telegram link. Often scam layers on top of the hype (→ 9.11).
+15. **Reply timing:** dozens of replies landing within the first one or two minutes of a post, many from accounts that don't follow the poster.
+
+*Crowd-level checks (the whole sample):*
+16. **Ratio of likes to replies to reposts:** organic viral posts usually get many more likes than replies. A post with 300 replies and 150 likes is often a reply raid.
+17. **Views versus engagement:** huge view counts with tiny engagement, or tiny views with hundreds of likes, both suggest purchased metrics.
+18. **Unique author share:** count distinct accounts in 50 mentions (→ 21.9). Low breadth plus heavy repetition means a small group is pretending to be a crowd.
+19. **Synchronised timing:** many KOLs or accounts posting about the same coin within the same 10–60 minutes, especially with similar wording or the same chart screenshot, points to a paid campaign.
+20. **Follower spikes:** a step of thousands of new followers on the token account or Telegram within minutes, rather than a curve, usually means a purchase. Telegram trackers show join history for public groups ⏳.
+21. **Telegram activity ratio:** members vs people actually chatting. A 20k group with the same 15 accounts talking is mostly ghosts.
+22. **Absence of independent creation:** no fan art, no video edits, no jokes from outsiders, only CA posts and shills. Real hype produces culture (→ 21.15).
+23. **Cross-check against on-chain:** heavy social plus flat or falling holder count, or a few wallets doing most buying, means the social is decoration (→ 6.6, 6.7, 6.10).
+
+*Scoring:* mark each sampled account 0 (looks real), 1 (unsure) or 2 (looks bot/farm/paid). If more than about a third score 2, treat the hype as mainly manufactured. This is a rule of thumb from experience, not a tested threshold.
+
+**Why it's good:**
+- It protects you from the most common trap in meme coins: buying because "everyone is talking about it" when "everyone" is a few hundred bought accounts.
+- The checks need no paid tools. A profile visit and five minutes of scrolling catch most cheap campaigns.
+- It sharpens your velocity measurement. Discounting bots gives you a more honest picture of real demand.
+- Over time you build a personal blacklist of accounts and KOLs who keep showing up in manufactured campaigns, which is a durable edge.
+- It also helps you spot the *genuinely* organic coins. A coin that passes these checks is rarer, and the market tends to reward that rarity.
+
+**Why it's bad / risks / limitations:**
+- Sophisticated operators use aged accounts, real human farm workers and AI-written varied replies, which pass many of the account-level checks ⏳.
+- Real communities also raid. A genuine fan base coordinating in a Telegram group can look like a paid raid, so raids alone aren't proof of fraud.
+- New real users look like bots. Plenty of honest newcomers have new accounts, default avatars and only crypto posts.
+- Organic hype can sit on top of a rug. A coin can have a real, delighted community and still have a dev who dumps (→ 20.1–20.9).
+- Manufactured hype sometimes works for a while. Bought attention can ignite real attention and push a coin higher before the insiders exit, so "it's botted" isn't a short signal.
+- Sampling bias. If you only look at the top replies, you see what X's ranking shows you, which may hide bots or hide real users ⏳.
+
+**Expert notes:**
+- The best single tell is **pre-existing reputation outside the coin**. Accounts with a history of posts, friends and arguments about other topics are expensive to fake at scale.
+- Look at **who replies to the replies**. Organic threads have back-and-forth disagreement. Bot threads are a list of one-way cheerleading with no conversation.
+- **Paid KOL waves have a timestamp signature**: posts appear in a tight window, usually shortly after a wallet linked to the promoter (or the dev) bought. On-chain sleuths regularly line up KOL post times with wallet buys (→ 6.14, 21.13).
+- **AI reply spam** became so heavy through 2025 that X itself cited "AI slop & reply spam" when cutting off posting-reward apps in January 2026 (reported) ⏳. Expect the tells to keep shifting, and update this checklist.
+- **"Engagement pods"** (groups of real accounts who agree to like and reply to each other's posts) produce real-looking engagement that is still not independent interest. The tell is the *same set* of accounts in every thread.
+- Check **quote-posts**, not just replies. Organic hype generates quote-posts with original jokes and opinions. Farms rarely bother with quotes because they're slower to fake well.
+- Deepfake endorsements (fake video of a celebrity "announcing" a coin) are a manufactured-hype category of their own and are covered in 21.30 ⏳.
+
+**Real examples:**
+- **LIBRA (Feb 2025):** Argentina's President Javier Milei posted about the token, and it ran to a multi-billion-dollar market cap within hours before collapsing (reported). The "endorsement" drove real organic panic-buying, but on-chain analysts reported that insider-linked wallets extracted large sums. It is a reminder that real attention and manipulation can coexist (→ 13.11).
+- **Celebrity token wave (mid-2024):** several celebrity launches drew accusations of coordinated KOL promotion and insider allocations. Sleuths compared promoter post times with wallet activity (reported, details vary by token) (→ 7.11).
+- **Kim Kardashian & EthereumMax (2022):** the SEC charged her with promoting a crypto token on Instagram without disclosing the $250,000 payment, and she agreed to pay roughly $1.26 million (SEC, Oct 2022). It is the best-known example of an undisclosed paid crypto promotion being punished.
+- **InfoFi era (2024 to Jan 2026):** posting-reward leaderboards produced huge volumes of AI-written "engagement" on crypto X. Much of the "mindshare" from that period reflected rewards rather than organic interest, which X's January 2026 ban acknowledged (reported) ⏳.
+- **Hypothetical illustration:** a new token's launch post gets 400 replies in 3 minutes, 180 likes, mostly from accounts created the same month with digit-suffix handles, all ending in 🚀. It scores high on items 1, 2, 11, 15 and 16, which strongly suggests a paid raid.
+
+**Related:** → 9.9 Fake socials, bots & paid shills · → 11.6 Raids & engagement farming · → 11.7 KOL marketing · → 11.13 Ethics & disclosure · → 21.13 KOL tiers · → 21.30 Manipulation & AI hype · → 21.31 Ethics & law
+
+---
+
+## 21.12 — Reading the replies: hand sentiment analysis
+
+**Level:** 🟡 Intermediate
+
+**What it is:**
+- **Hand sentiment analysis** means reading and categorising a sample of replies, quote-posts and Telegram messages yourself, rather than trusting an automated "bullish/bearish" score.
+- The reply section is where the crowd's real mood shows. The main post is what someone *wants* you to think. The replies show what people actually think, fear and ask.
+- It goes beyond positive vs negative. Useful categories include **excitement**, **memes/creativity**, **questions**, **doubt/FUD**, **complaints/losses**, **scam warnings**, **bot/shill spam** and **off-topic**.
+- The *mix* and the *change in mix* over time carry the information. A reply section shifting from "how do I buy?" to "dev sold?" tells you more than any single number.
+- It complements automated sentiment tools, which struggle with sarcasm, irony and slang, all of which crypto replies are full of (→ 15 glossary for slang).
+
+**What it's used for:**
+- Gauging where a coin sits in the hype lifecycle (→ 21.8): ignition replies sound different from mania replies, and both sound different from decay replies.
+- Catching problems early. Complaints about failed sells, tax changes, a dev wallet moving, or a copycat confusion often appear in replies before they show in the chart.
+- Measuring how real the community is (→ 21.11). Real communities argue, joke and ask specific questions.
+- Judging whether newcomers are arriving (→ 21.14). Beginner questions are a sign of fresh buyers, for better or worse.
+- Checking a KOL's audience. If a KOL's replies are full of "you dumped on us last time", that's information about the KOL (→ 21.13).
+
+**How to use it:**
+1. **Pick the posts to read.** The token's own latest posts, the top 3 posts about the coin by likes in the last 24 hours (`"$TICKER" min_faves:100 -filter:replies`), and one or two big KOL posts about it.
+2. **Switch reply sorting** if X lets you (e.g. to most recent) ⏳ so you're not only seeing the replies X chooses to rank highest.
+3. **Sample 50 replies** across those posts. Skip none, including spam. Spam share is part of the data.
+4. **Tag each reply** with one category using the tally sheet below.
+5. **Note specifics.** Write down any concrete claims ("dev wallet sold 3%", "can't sell", "CEX listing tomorrow") so you can verify them on-chain or via official sources.
+6. **Score the mix.** Calculate the share of each category, then compute a rough **real-sentiment ratio**: (excitement + memes + good questions) ÷ (doubt + complaints + scam warnings), using only replies you didn't tag as bots.
+7. **Repeat later.** Re-run the same 50-reply sample a few hours or a day later. The *shift* matters more than the level.
+8. **Check Telegram the same way.** Read the last 100 messages in the main group. Note how admins handle hard questions: honest answers, silence, or bans.
+9. **Cross-check claims on-chain** before acting on any of them (→ 6.4–6.9). Replies are full of rumours, deliberate FUD from competitors and deliberate pumping.
+
+| Category | Example tone (paraphrased) | Generally healthier when… |
+|---|---|---|
+| Excitement | "This is the one" | Present but not the only thing |
+| Memes / creativity | Original edits, jokes about the meme's lore | Rising over time |
+| Good questions | "Is the CA the one on the zoo's post?", "Is LP burned?" | Present, answered honestly |
+| Newbie questions | "How do I buy this?", "What's Phantom?" | Early-to-mid stage = fresh buyers. Very heavy = late mania (21.14) |
+| Doubt / FUD | "Top 10 hold 40%", "Copycat of the real one" | Specific and answered with evidence |
+| Complaints / losses | "Down 80%", "Can't sell", "Dev sold" | Rare, and not clustered in time |
+| Scam warnings | "Fake CA in this reply", "Impersonator account" | Rare. Many = active phishing around the coin |
+| Bot / shill spam | "100x gem 🚀🚀", link drops | Low share (21.11) |
+| Off-topic | Unrelated promos | Low share |
+
+**Why it's good:**
+- It's free, fast (10–15 minutes) and works for any coin on any platform.
+- It catches nuance that tools miss: sarcasm ("great, another 90% candle 🙂"), inside jokes, regional slang and irony.
+- Specific complaints are often the earliest warning of a rug, honeypot or dev sell (→ 20.1–20.9).
+- Reading replies trains your intuition. After a few dozen coins you'll recognise the "sound" of each lifecycle stage.
+- It gives you something to verify. Concrete claims in replies are leads you can check on-chain.
+
+**Why it's bad / risks / limitations:**
+- Small samples are noisy. Fifty replies can be dominated by one group chat or one raid.
+- Reply ranking is controlled by X's algorithm, which tends to boost paid-subscriber replies and may hide others ⏳. What you see first isn't a random sample.
+- Admins delete negative messages in Telegram. A clean, all-positive group is often *censored*, not happy.
+- FUD can be deliberate. Holders of a rival copycat may flood replies with "this is the fake one" to steer buyers (→ 21.22).
+- Positive sentiment doesn't stop a dump. Peak euphoria in replies has often coincided with local tops, because everyone who wanted to buy already has.
+- You bring your own bias. If you hold the coin you'll read doubt as "FUD" and excitement as "community". Have a rule for each category and stick to it.
+
+**Expert notes:**
+- The most useful single shift is **from "how/where do I buy" to "why is it dumping/can I sell"**. That flip often marks the turn from ignition/mania to decay.
+- **Specific doubt is a good sign** when it's answered well. A community that answers "who holds the supply?" with a Bubblemaps link is healthier than one that answers with "FUD, ser" (→ 6.7).
+- Watch the **ratio of "sold" to "bought" bragging**. Lots of "took profits at 5x, riding the rest" posts mean experienced holders are de-risking, which caps upside in the short term.
+- **Absence of complaints after a 50% dip** is unusual and suggests either strong conviction or heavy moderation. Telegram moderation logs and ban complaints on X tell you which.
+- Look at **quote-post sentiment** separately. Quote-posts are where critics, sleuths and comedians speak. Replies are where fans and bots speak.
+- **Language shifts** carry information: a wave of replies in a new language often means a new regional community (or a new regional shill campaign) has arrived.
+- When the subject of a meme (a person, a zoo, an artist) replies or is quoted in replies, read *their* tone carefully. Their attitude can make or break the token (→ 21.20).
+- Keep your tally sheets. Comparing your own reply-mix notes with what price did next is how you learn which categories actually mattered for your style of trading.
+
+**Real examples:**
+- **CHILLGUY (Nov 2024):** replies and quote-posts shifted sharply after the artist behind the "Just a Chill Guy" character, Phillip Banks, publicly objected to the token and said he would act on his copyright (reported). The token's price fell steeply around that time. Reading the creator's own posts and the reply reaction would have flagged the risk (→ 21.20).
+- **HAWK TUAH (Dec 2024):** reply sections moved within hours from excitement to complaints about the crash and accusations of insider selling, followed by lawsuits from buyers (reported) (→ 13.14).
+- **TRUMP (Jan 2025):** replies around launch included large numbers of beginners asking how to buy on Solana, alongside many people questioning whether the account had been hacked, before the launch was confirmed via other Trump channels (reported). Heavy beginner questions were consistent with the mainstream crossover covered in 21.14.
+- **Hypothetical illustration:** Day 1 tally on 50 replies is 14 excitement, 9 memes, 8 newbie questions, 4 doubt, 1 complaint and 14 bot. Day 3 is 6 excitement, 2 memes, 1 newbie question, 9 doubt, 12 complaints and 20 bot. The real-sentiment ratio fell from 31:5 to 9:21. That shift, more than the price, signals decay.
+
+**Related:** → 21.8 Hype lifecycle · → 21.11 Organic vs manufactured · → 21.14 Mainstream crossover · → 6.12 Social analysis · → 14.7 Cognitive biases · → 21.20 Source acknowledgement
+
+---

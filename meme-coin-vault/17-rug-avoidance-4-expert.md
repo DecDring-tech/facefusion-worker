@@ -217,7 +217,8 @@ def alert(level, msg):            # swap for the Telegram alert() from 10.11
 
 base_liq = liquidity_usd()
 base_auth = authorities()
-base_bal = {k: wallet_balance(v) for k, v in WATCH.items()}
+start_bal = {k: wallet_balance(v) for k, v in WATCH.items()}   # cumulative baseline (catches slow drips)
+last_bal = dict(start_bal)                                     # per-poll baseline (catches any movement)
 
 while True:
     try:
@@ -230,11 +231,11 @@ while True:
             alert("CRITICAL", "mint/freeze authority changed")
         for name, addr in WATCH.items():
             bal = wallet_balance(addr)
-            if bal < base_bal[name] * 0.75:
-                alert("CRITICAL", f"{name} balance down 25%+ ({bal:,.0f})")
-            elif bal < base_bal[name]:
+            if bal < start_bal[name] * 0.75:
+                alert("CRITICAL", f"{name} down 25%+ since entry ({bal:,.0f})")
+            elif bal < last_bal[name]:
                 alert("WARN", f"{name} moved tokens ({bal:,.0f})")
-            base_bal[name] = max(bal, 0)        # re-baseline after alerting to avoid repeats
+            last_bal[name] = bal                # only new movements re-trigger WARN
     except Exception as e:                      # network errors, 429s, schema changes
         alert("INFO", f"monitor error: {e}")
     time.sleep(POLL_S)

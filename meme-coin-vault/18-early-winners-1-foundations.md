@@ -238,7 +238,7 @@
 - **Coin A — "HATCAT"**: a cat wearing a hat, launched today, copying two existing metas. Meme known outside crypto? No (a mash-up). OG? No. Distribution: top 10 wallets hold 35%. External attention engine: none. Score: weak on traits 1, 3, 6 and 7 → reject or tiny lottery-sized bet.
 - **Coin B — "the zoo otter"**: a real otter clip with tens of millions of views this week, first credible ticker, broad holder growth, dev holds under 2%, two mid-sized accounts posting it organically. Hits traits 1, 2, 3, 6 and 7 at $800k mcap.
 - Even Coin B is more likely to fail than succeed — news memes decay within days — but it deserves deeper research in Part 2 and, if it passes, a small, pre-sized position with a written exit plan.
-- Recap arithmetic: if Coin B reached $80M (the scale of a strong animal-news runner), that's 100x from $800k. If it stalled at $8M, that's 10x — and you'd need to have sold some on the way, because news-driven coins often give back most of their gains.
+- Recap arithmetic: if Coin B reached $80M (a strong outcome, though far below MOODENG's ~$500M+ peak), that's 100x from $800k. If it stalled at $8M, that's 10x — and you'd need to have sold some on the way, because news-driven coins often give back most of their gains.
 
 **Related:** → 13.17 Lessons across case studies · 7.14 What separates long-lasting meme coins · 6.13 Narrative & meme strength · 18.4 The meme itself · 18.11 Holder growth signals
 
