@@ -271,3 +271,166 @@
 **Related:** → 21.19 Signals of the winner · 21.25 Copycat traps · 7.11 Celebrity & political tokens · 9.10 Celebrity & impersonation scams · 13.8 GOAT · 13.10 TRUMP & MELANIA · 13.14 HAWK TUAH
 
 ---
+## 21.21 — Liquidity gravity & Schelling points: why the leader keeps winning
+
+**Level:** 🟠 Advanced
+
+**What it is**
+- A **Schelling point** (from economist Thomas Schelling) is the answer people pick when they need to coordinate without talking — the "obvious" choice everyone expects everyone else to make.
+- In a copycat field, traders do not care which token is "best"; they want the one *other* buyers will pile into. So the version that already looks most obvious attracts more buyers, which makes it even more obvious.
+- **Liquidity gravity** is the on-chain side of the same thing: deeper liquidity means lower slippage, so bigger buyers, bots and later CEX/aggregator users prefer the leader, adding more liquidity again (→ 6.9).
+- Together these create **winner-takes-most** dynamics: the leader's share of total liquidity and volume across all versions tends to grow over time rather than shrink.
+- The effect is self-reinforcing but not permanent. It breaks when a stronger external stamp appears (source acknowledgement, CEX listing) or when the leader itself collapses (rug, dev dump) (→ 21.18).
+
+**What it's used for**
+- Explaining why "buy the cheaper copy, it has more room to run" usually fails: the copy is fighting gravity.
+- Explaining why a clear leader often keeps rising for a while after it is obvious — the lock-in is still happening.
+- Knowing which events can actually break gravity, so you watch for those rather than for small swings.
+- Setting realistic expectations for copies and cross-chain versions: most will move a little in sympathy and then fade (→ 21.26).
+
+**How to use it**
+1. After triage (→ 21.19), compute a rough **liquidity share**: leader liquidity ÷ total liquidity of the top 5 versions. Write it down.
+2. Recheck 15, 30 and 60 minutes later. A rising share means gravity is working; a falling share means the field is still open or the leader is weakening.
+3. Do the same for holders and 1h volume. When all three shares rise together, treat the leader as locked in for now.
+4. Identify the **gravity breakers** that could still happen: an unacknowledged source, a pending CEX decision, a dev with a large bag, a bundle that has not sold yet.
+5. If you hold a copy, decide in advance what would make you sell it (e.g. leader's liquidity share above some level you choose, or a source acknowledging the leader).
+6. Don't average down on a copy that is losing share; gravity rarely reverses without a new external event.
+
+**Why it's good**
+- It is a simple, measurable model that matches how most copycat fields have actually resolved.
+- It tells you to favour the liquid leader for both entry *and* exit — deep liquidity is also what lets you sell (→ 18.29).
+- It helps you stop chasing every sympathy pump on copies, which is a common way to bleed money.
+
+**Why it's bad / risks / limitations**
+- Gravity can be faked briefly: insiders can add liquidity or bundle-buy to make a version look like the leader, then remove it (→ 9.2, 9.6).
+- Being on the leader does not protect you from the whole narrative dying. Gravity decides *which* token, not *whether* the meme lasts (→ 21.8).
+- The leader is usually the most expensive version, so the upside left may be smaller than it feels.
+- Liquidity share is hard to compute cleanly across chains and pool types; numbers from different tools often disagree ⏳.
+
+**Expert notes**
+- Schelling points are driven by *salience*: the cleanest ticker, the most-shared CA, the version on the "main" chain, the one in the first viral post. Any of these can seed the focal point (→ 21.16).
+- A CEX listing or an aggregator page is a powerful salience boost because it creates a new, larger audience that never sees the copies.
+- Gravity is strongest for big, obvious names (one famous animal, one celebrity). Vague memes with several possible tickers can sustain two or three versions for longer (→ 21.22).
+- Gravity also works *against* the leader on the way down: when the leader drops, liquidity flees to stablecoins or the next narrative, not usually to the copies.
+- Observe the **arbitrage and routing bots**: aggregators route trades through the deepest pools, which quietly adds volume to the leader.
+- In contested fields, the community that organises fastest (a CTO group with a clear CA, art and an X account) often wins the Schelling contest even without the earliest deploy (→ 11.8).
+- Track gravity at the *chain* level too: in seasons where one chain dominates meme trading, cross-chain copies on other chains face double gravity (→ 21.23).
+
+**Real examples**
+- **MOODENG:** despite an Ethereum version and multiple Solana copies, the leading Solana token kept its position through autumn 2024; the Ethereum version's spike after the Vitalik Buterin sale did not pull the main liquidity across (→ 21.17).
+- **Kekius Maximus:** after Musk's name change, the existing Ethereum KEKIUS token became the focal point and reportedly reached roughly $380M market cap on 1 January 2025, while copies on other chains did not reach comparable size. When Musk switched his name back, the Ethereum token reportedly fell around 75% — showing gravity decides the version, not the durability.
+- **TRUMP:** official status created the strongest possible Schelling point; it pulled liquidity not only from fake TRUMP tokens but from the wider Solana meme market in the following days, as reported at the time (→ 7.6).
+
+**Related:** → 21.18 Canonical-token problem · 21.19 Signals of the winner · 7.6 Liquidity rotation · 6.9 Liquidity analysis · 18.29 Liquidity reality
+
+---
+
+## 21.22 — Ticker wars: same name, different contracts & chains
+
+**Level:** 🟠 Advanced
+
+**What it is**
+- A **ticker war** is a contest between several tokens using the same ticker or name, each with a community claiming to be the real one.
+- Wars happen *within* a chain (several Solana `$NEIRO`s) and *across* chains (a Solana version vs an Ethereum version vs a Base version).
+- They also happen over the **spelling and ticker itself**: `$MOODENG` vs `$MOODENG2`, uppercase vs lowercase names, "First X", "Real X", "X on Base", or a different ticker entirely for the same meme (→ 21.16).
+- Wars are usually decided by the signals in 21.19, but external events (a CEX listing, a source post) often settle them abruptly (→ 21.18).
+- On-chain, there is no tie-breaker: the contract address (CA) is the only identifier, and two tokens can be identical in name, symbol, image and description.
+
+**What it's used for**
+- Recognising that you are in a war (and not in a settled market), which changes how big and how long your position should be.
+- Avoiding buying the wrong token by ticker, which is one of the most common and painful beginner mistakes (→ 17.4).
+- Reading the arguments on X: ticker wars generate lots of noise, insults and "FUD", much of it from bag holders of each side.
+
+**How to use it**
+1. Always identify tokens by **CA**, never by ticker. Save the CA of anything you hold in your notes.
+2. When you see a ticker trending, check whether more than one version has significant liquidity. If yes, you are in a war.
+3. For each side, list: chain, liquidity, holders, age, CTO/dev status, aggregator listings, any CEX interest, any source acknowledgement.
+4. Check *who* is arguing for each side. Real communities post memes and art; paid campaigns post the same CA and the same text over and over (→ 21.11).
+5. Check whether any CEX already lists one version (spot or futures). CEX users often outnumber DEX traders and can settle the war on their own (→ 7.10).
+6. Size down. Wars produce larger swings and sudden 30–50% moves when news favours one side (heuristic, based on cases like Neiro).
+7. Do not hold both sides "to be safe" unless you have thought through that one side will likely go near zero.
+
+**Why it's good**
+- Understanding ticker wars stops you from treating ticker matches as identity, which prevents expensive mistakes.
+- Occasionally a war creates a mispricing: the side that is about to receive a stamp can be cheap relative to its odds, though predicting that is very hard.
+- Wars often leave a clear winner eventually, so patience can turn an unreadable market into a readable one (→ 21.24).
+
+**Why it's bad / risks / limitations**
+- Wars are noisy and emotional; most of the information you see is from people talking their own bags.
+- A CEX or aggregator can pick a side you did not expect, and your side can lose a large share of its value in a day.
+- Wallet apps and some aggregators may show the wrong token's logo or price, or display unverified tokens with the same name, making errors easy ⏳.
+- Scammers exploit wars by launching "the real one" again and again, and by posting swapped CAs in the middle of arguments (→ 21.25).
+
+**Expert notes**
+- The ticker that is easiest to *type* and *say* has an edge. If people search "moodeng", the token whose ticker is exactly MOODENG benefits (→ 21.16).
+- Names like "First", "OG" or "Real" are attempts to borrow legitimacy. Sometimes they win (Neiro shows a "First" token can be the one listed), so judge them on signals, not names.
+- Watch exchange behaviour: a CEX listing one version on futures and another on spot (as in the Neiro case) creates prolonged confusion. Know which product you are trading.
+- Ticker wars on *different chains* often both survive at smaller sizes, each with its own community. Wars on the *same chain* more often end with one clear winner.
+- A ticker war that lasts many days with no resolution usually means neither side has enough real demand; both often bleed together.
+- Data aggregators sometimes add a suffix or a different name to distinguish versions (e.g. "Moo Deng (moodengsol.com)" vs "MOO DENG (moodeng.vip)" on CoinMarketCap). Those labels are a quick way to see that a war exists.
+- In wars, follow **holder overlap**: if many wallets hold both versions, those holders are hedging; their exits can hit both tokens at once.
+
+**Real examples**
+- **Neiro (September 2024):** Binance listed one Neiro token ("First Neiro On Ethereum") on spot while a different Neiro token was already on its perpetual futures. The spot-listed one rose sharply; the rival fell roughly 37% in a day amid heated disputes and public accusations against the exchange, as reported. Other Neiro tokens on Solana and elsewhere continued separately (→ 21.18).
+- **Moo Deng:** several tokens named Moo Deng traded on Solana and Ethereum at the same time; aggregator pages labelled them with their website domains to tell them apart, a visible sign of an ongoing ticker war.
+- **Kekius Maximus:** tokens with the same name across Ethereum, Solana, BNB Chain and Base — the Ethereum version won the attention, the rest mostly did not (as reported).
+- **TRUMP:** before the official token, other tokens had already traded with a "TRUMP" ticker or Trump branding (for example, PolitiFi tokens during 2024). Once the official token launched, the ticker war was over instantly; source status beat every pre-existing claim (→ 13.10).
+
+**Related:** → 21.16 Tickers & names · 21.18 Canonical-token problem · 21.23 Which chain · 21.25 Copycat traps · 17.4 Verify the CA
+
+---
+
+## 21.23 — Which chain the winner lives on: following mindshare
+
+**Level:** 🟠 Advanced
+
+**What it is**
+- **Mindshare** here means where meme traders' attention, wallets and liquidity currently sit. A chain with high mindshare is where people look first when a new meme breaks.
+- In most recent viral waves, the canonical token for a *new* meme appeared on the chain with the most active meme launchpad at that moment. Through 2024–2025 that was mostly **Solana** (pump.fun and later LetsBonk), with **BNB Chain** (Four.meme) and **Base** (Zora, Clanker) taking bursts of attention at times ⏳ (→ 3, 18.21).
+- **Ethereum** tends to host versions of memes tied to the Ethereum world itself (Vitalik, older meme brands, "OG" Ethereum culture), and older or larger narratives with deeper pockets.
+- The source can override mindshare: if a celebrity launches on a given chain, that chain wins for that token regardless of current meme seasons (TRUMP on Solana).
+- Mindshare rotates. What is true at the time you read this may not be true in six months ⏳.
+
+**What it's used for**
+- Deciding which chain to search **first** when a meme breaks, saving precious minutes (→ 21.28).
+- Discounting cross-chain copies: a version on a chain with low current meme activity starts with a structural disadvantage.
+- Spotting rotation: if a new chain starts hosting the leaders of several viral moments in a row, that is a sign mindshare is moving (→ 7.6).
+- Having the right wallet, funds and bridges ready before a moment hits (→ 3, 5).
+
+**How to use it**
+1. Keep a simple running note of **where the last 5–10 viral-moment winners launched** (chain and launchpad). That is your mindshare map.
+2. Check chain-level meme activity regularly: launchpad volumes, DexScreener trending by chain, the chains your tracked wallets are trading on ⏳ (→ 18.17, 18.21).
+3. When a meme breaks, search the top-mindshare chain first, then the others.
+4. If two chains both have a strong version, compare each version's liquidity *relative to its chain's typical meme liquidity*, not just in dollars.
+5. Check whether the meme is "native" to a chain's culture (e.g. Ethereum-founder references often play best on Ethereum; Binance-ecosystem references often on BNB Chain).
+6. Keep funded wallets on your main two chains so you are not bridging in the middle of a fast move (→ 2).
+7. For cross-chain versions, check whether the bigger version is liquid and accessible via major wallets and CEXs; accessibility drives late buyers.
+
+**Why it's good**
+- It saves time, which is the scarce resource in news-driven memes.
+- It aligns your search with where liquidity is, which improves both entry and exit.
+- It helps explain past outcomes, e.g. why many cross-chain copies of a big meme stayed small.
+
+**Why it's bad / risks / limitations**
+- Mindshare shifts, sometimes quickly, so the map needs regular updating ⏳.
+- Chain choice can be decided by a single big event (a source launch, a CEX listing) that no mindshare map predicts.
+- Holding funds on several chains increases operational and security risk (bridges, more wallets, more approvals) (→ 2, 9.14).
+- Different chains have different safety defaults: launchpad tokens on one chain may have fixed supply and no freeze authority, while a raw-deployed token on another may have hidden functions (→ 9.13, 19).
+
+**Expert notes**
+- Launchpad competition matters: when a new launchpad offers better creator incentives or fees, deployers and traders can shift quickly, moving where new memes appear first ⏳ (→ 4).
+- A cross-chain version gets a temporary bump when the main version pumps ("sympathy"), then usually fades. Do not mistake that for the field being open.
+- Ethereum versions tend to have higher gas and fewer small buyers, so their holder counts look lower; compare like with like.
+- Bridged or "wrapped" versions of a canonical token are not copies — they are the same token on another chain via a bridge. Check whether a token is a bridge representation before treating it as a rival (→ 3).
+- Chain ecosystems and their foundations sometimes amplify memes on their chain; that can tip a contest but also signals coordinated promotion (→ 21.11).
+- Wallet-app support (e.g. a popular mobile wallet showing trending memes on a chain) can give one chain's version a stream of casual buyers ⏳.
+
+**Real examples**
+- **MOODENG (2024):** the Solana pump.fun version became the main one; an Ethereum version, launched about a week later by reports, gained a spike when Vitalik Buterin interacted with it, consistent with the "Ethereum-culture hook" pattern, but did not become the leader.
+- **Kekius Maximus (late 2024 / early 2025):** here the main version was on Ethereum — an existing token that captured the attention — while Solana copies did not get comparable traction, a counter-example to "Solana always wins".
+- **TRUMP (2025):** launched on Solana by the source; every non-Solana "TRUMP" token became irrelevant to the main narrative overnight.
+- **Neiro (2024):** both Ethereum and Solana versions existed; the CEX spot listing went to an Ethereum version, showing that CEX choice can trump launchpad mindshare.
+
+**Related:** → 18.21 Chain & launchpad rotation · 7.6 Liquidity rotation · 3 Blockchains & ecosystems · 21.22 Ticker wars · 21.28 Speed workflow
+
+---

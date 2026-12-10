@@ -471,3 +471,155 @@ if __name__ == "__main__":
 → 5.13 How to sell properly · → 8.5 TP ladders · → 8.6 Initials out & moonbags · → 8.7 Stop losses · → 14.4 Greed & round-tripping · → 14.11 Big wins · → 16.4 Exit plan template · → 17.28 Exit protocols on rug signals · → 18.29 Liquidity reality
 
 ---
+
+## 18.29 — Liquidity reality: can you actually sell at that market cap?
+
+**Level:** 🔴 Expert
+
+**What it is**
+- **Market cap is a paper number**: last traded price × supply. What you can actually *withdraw* is limited by the quote-side reserve of the pool (the SOL/ETH/USDC sitting in it) plus whatever new buyers bring in while you sell.
+- On a constant-product AMM (x·y=k, → 10.2), selling tokens worth **V** at spot into a pool with quote reserve **Q** returns **Q·V ÷ (Q + V)**, minus fees. The fraction you lose to price impact is **V ÷ (Q + V)**.
+- Screener "liquidity" (DexScreener, Birdeye ⏳) usually shows **both sides** of the pool in USD. For a standard 50/50 pool the quote side is roughly **half** the displayed figure. That half is what your sell draws on.
+- **Price impact** (your own trade moving the price) is different from **slippage** (price moving between quote and fill because of other trades). On exits during a panic you suffer both (→ 5.8, 5.11, 10.4).
+- This topic turns those formulas into exit planning: *at this size and this depth, what do I actually receive?*
+
+**Exit cost table: impact + 0.25% pool fee when selling all at once into a static constant-product pool**
+
+| Displayed liquidity (quote reserve ≈ half) | Sell $500 | Sell $2,000 | Sell $10,000 | Sell $50,000 |
+|---|---|---|---|---|
+| $20k | −5.0% (get ~$475) | −16.9% (~$1,663) | −50.1% (~$4,988) | −83.4% (~$8,313) |
+| $50k | −2.2% (~$489) | −7.6% (~$1,847) | −28.7% (~$7,125) | −66.8% (~$16,625) |
+| $100k | −1.2% (~$494) | −4.1% (~$1,918) | −16.9% (~$8,313) | −50.1% (~$24,938) |
+| $250k | −0.6% (~$497) | −1.8% (~$1,964) | −7.6% (~$9,236) | −28.7% (~$35,625) |
+| $1M | −0.3% (~$498) | −0.6% (~$1,987) | −2.2% (~$9,779) | −9.3% (~$45,341) |
+
+**Largest single sell for a target impact (V = Q·p ÷ (1 − p), fees excluded)**
+
+| Target impact | $20k liq | $50k liq | $100k liq | $250k liq | $1M liq |
+|---|---|---|---|---|---|
+| 1% | ~$100 | ~$250 | ~$505 | ~$1,260 | ~$5,050 |
+| 2% | ~$205 | ~$510 | ~$1,020 | ~$2,550 | ~$10,200 |
+| 5% | ~$525 | ~$1,315 | ~$2,630 | ~$6,580 | ~$26,300 |
+| 10% | ~$1,110 | ~$2,780 | ~$5,560 | ~$13,900 | ~$55,600 |
+
+**What it's used for**
+- Sizing entries so that the exit is possible: the G9 gate in 18.25 and the liquidity cap in 18.27.
+- Turning "my bag is worth $40k" into "my bag would realistically fetch $X today", the only figure worth planning around.
+- Designing exit ladders (→ 18.28): how big each rung can be, and whether you need to sell over hours rather than minutes.
+- Spotting fragile coins: a high **mcap ÷ liquidity** ratio means holders' paper wealth far exceeds what can be withdrawn.
+- Judging whether a "$10M coin" is really a $10M opportunity for *your* size, or a $200k pool wearing a costume.
+
+**How to use it**
+1. Open the main pool and read the **quote-side reserve** (on Solscan/Etherscan, or ≈ half of screener liquidity). Check whether liquidity is spread across several pools (DexScreener lists all pairs).
+2. Compute your position's spot value V and the impact V ÷ (Q + V). Add pool fee (often 0.25–1% ⏳), any token tax, bot/terminal fee and priority fee.
+3. Cross-check with a **live aggregator quote** (Jupiter on Solana, 1inch/Uniswap routing on EVM ⏳), which routes across pools and handles concentrated-liquidity shapes better than the simple formula.
+4. If impact on a full exit exceeds your limit (e.g. 3–5%), plan to **split the exit into buyer flow**: sell in clips of ~1–2% of Q, spaced so new buys refill the pool between them.
+5. Account for **buy-side impact too**. A round trip costs entry impact + exit impact + fees twice. On thin pools that alone can be 5–10%.
+6. Re-check at every milestone. Liquidity usually grows as mcap grows on healthy coins, but not always and not proportionally, and it can vanish instantly in a rug or panic.
+7. For pre-graduation bonding-curve coins, use the curve's own maths (→ 10.3). The sell price is set by the curve's virtual reserves, and early curves are extremely thin.
+
+**Why it's good**
+- It replaces the most dangerous illusion in meme trading, "I'm up $40k", with a number you can actually bank.
+- It forces the right sizing discipline at entry, when you still have options.
+- Knowing your exit capacity lets you plan exits calmly instead of discovering the problem mid-panic.
+- The mcap ÷ liquidity ratio is a fast, objective fragility screen that also flags many soft-rug setups (→ 17.20).
+
+**Why it's bad / risks / limitations**
+- The formula describes a **static** pool. In a real crash, everyone sells into the same pool at the same time, so your estimate is the **best case**.
+- Liquidity can be withdrawn (unlocked LP, → 17.7) or migrated, leaving your calculation stale within seconds.
+- **Concentrated liquidity** (Uniswap v3/v4, Meteora DLMM, Raydium CLMM ⏳) does not follow x·y=k: depth can be thick near the price and vanish a few percent away (→ 10.5). Use real quotes.
+- MEV and sandwich bots (→ 5.10, 10.6) can worsen your fill beyond the computed impact if your slippage tolerance is loose.
+- Screener liquidity figures can be wrong (mispriced quote tokens, fake pools, liquidity in a paired meme token rather than SOL/ETH).
+- Splitting a sell only helps if **new buyers arrive between clips**. On a static pool, splitting gives the same total (→ 10.4).
+
+**Expert notes**
+- **The extraction ceiling:** with no new buyers, *all holders combined* can never pull out more than the quote reserve Q, however many tokens they dump. A $10M-mcap coin with $400k liquidity has at most ~$200k of immediately extractable value.
+- Illustration (hypothetical, $10M mcap, $400k liquidity, Q = $200k, static pool): selling tokens worth 1% of mcap ($100k at spot) returns ~$66.7k (−33%); 5% ($500k) returns ~$143k (−71%); 20% ($2M) returns ~$182k (−91%). Large holders on high-mcap/low-liquidity coins hold **paper**.
+- **Spot drop from your own sell:** selling $10k into a pool with $50k displayed liquidity (Q = $25k) moves the spot price down about **49%**. The chart shows *you* as the rug to everyone watching.
+- **Flow-based exits:** the same $10k sold as five $2k clips, each after buyers refill the pool to its starting depth, loses ~7.4% to impact instead of ~28.7% in one go. Buyer flow is the real liquidity of a live coin.
+- A practical rule: **position ≤ 1–2% of Q** at entry means you can usually exit in a single transaction with low single-digit impact. Anything bigger needs a flow plan written before entry.
+- Track **liquidity ÷ mcap over time**. Healthy runners usually add liquidity as they grow (LP fees, new LPs, CEX books). If mcap rises 10x while liquidity is flat, the coin gets more fragile with every leg up.
+- **FDV vs circulating:** where large locked or vesting supply exists, mcap understates future sell pressure. Unlocks add sellers to the same thin pool (→ 7.7).
+- **CEX order books** can add real depth after listings (→ 7.10), but they can also be thin, and spoofed with orders placed and pulled to look deep. Check depth at ±2% rather than headline volume.
+- Factor **gas and priority fees during congestion**. On a crowded exit, priority fees can spike and failed transactions cost money and time (→ 5.9, 5.14).
+- If your size is a meaningful share of a pool, your exit is market-moving information. Avoid publicly announcing exits or "TP'd" posts before you've finished selling.
+
+**Worked example (hypothetical)**
+- You bought **$1,000** of a coin at $400k mcap with $60k liquidity (Q ≈ $30k), about 3.3% of Q, which is already above the 1–2% guideline (a mistake noted in the journal).
+- The coin hits **$4M mcap** (10x), so your bag shows $10,000 on the screener. Liquidity has grown, but only to **$180k** (Q ≈ $90k), and mcap ÷ liquidity has gone from ~6.7 to ~22. The coin is more fragile now than when you bought.
+- Selling all $10k at once: impact = 10,000 ÷ (90,000 + 10,000) = **10%**, plus a 0.25% fee → you receive ~$8,975, not $10,000.
+- Alternative: four clips of $2,500 over two hours while buy flow is strong. Impact per clip ≈ 2,500 ÷ 92,500 ≈ 2.7%, so if buyers refill between clips, the total loss is ~3% (~$300) instead of ~$1,025.
+- Bad-day scenario: a large holder dumps first, and Q falls from $90k to $50k before you act. On a constant-product pool the spot price scales with Q², so your bag is now worth ~$3,090 at spot (−69%) before you've clicked anything, and exiting still costs another ~5.8% in impact. Being second out of a thin pool is the real cost, and it's why "paper 10x" and "realised 10x" are different things.
+- Lesson recorded: next time, cap the entry at ~$500 (≈1.7% of Q) or accept a flow-based exit plan before buying.
+
+**Related**
+→ 5.8 Slippage · → 5.11 Price impact & thin liquidity · → 6.9 Liquidity analysis · → 10.2 AMM maths · → 10.3 Bonding-curve maths · → 10.4 Price impact calculations · → 10.5 Concentrated liquidity · → 18.2 Maths of a 100x · → 18.28 Exit planning
+
+---
+
+## 18.30 — Journaling & backtesting your discovery process
+
+**Level:** 🔴 Expert
+
+**What it is**
+- A **discovery journal** records every candidate your process touched, including the ones you rejected and the ones you watched but didn't buy, with a snapshot of the facts *at decision time* and outcome labels filled in later.
+- **Backtesting** means replaying your rules over that logged history to ask: would these rules, applied mechanically, have made money after realistic costs and exits?
+- **Forward-testing** (paper or tiny-size live trading on new data) is the honest second step. A rule only counts once it works on data it was *not* designed on.
+- It goes beyond the trade journal in → 8.16: that logs your trades, while this logs your whole **funnel** (seen → gated → scored → bought → exited), so you can tell which stage creates or destroys value.
+
+**What it's used for**
+- Finding out whether you have an edge at all, or whether results so far are luck plus survivorship.
+- Re-weighting the scorecard (→ 18.25) based on which factors actually separated winners from losers *in your data*.
+- Measuring **false negatives** (winners your gate rejected) and **false positives** (gate-passers that rugged), and tuning the trade-off deliberately.
+- Comparing discovery sources (pipeline vs KOL calls vs wallet alerts) by hit rate and realised EV.
+- Building the outcome distribution that powers your sizing maths (→ 18.27).
+
+**How to use it**
+1. **Log at decision time, not afterwards.** Fields: timestamp, chain, launchpad, CA, source, mcap, liquidity, holders, top-10 %, cluster %, gate results with reason codes, factor ratings with evidence, total score, band, action (buy/watch/reject), size, screenshot.
+2. **Schedule outcome snapshots** at fixed horizons (+1h, +24h, +7d, +30d): price, mcap, liquidity, holders, and whether it was rugged or unsellable.
+3. Label each candidate with **two outcomes**: *peak multiple* (the fantasy) and *realisable multiple* under your actual exit rules and liquidity (→ 18.28, 18.29). Backtest on the second.
+4. Compute funnel metrics weekly: gate pass rate, share of rugs among passes, hit rate (≥3x and ≥10x *realisable*) by band, average realised multiple by band, and costs.
+5. **Write a hypothesis before testing it**, e.g. "candidates with ≥3 independent proven wallets beat those without". Then test only that. Don't trawl 50 variables for the one that looks good.
+6. **Split your data in time:** design and tune on months 1–2, then test untouched on month 3. If performance collapses out-of-sample, the rule was curve-fitted.
+7. Forward-test changes at **reduced size** for at least 50–100 decisions before promoting them to full rules.
+8. Monthly review: change at most one or two things, document the change and the reason, and keep a version history of your rules.
+
+**Why it's good**
+- It is the only reliable way to tell skill from luck in a game dominated by variance and survivorship.
+- Logging rejects shows you whether your gate is too tight (killing winners) or too loose (letting rugs through). That is invisible from trades alone.
+- It produces *your* outcome distribution, so sizing stops depending on internet anecdotes.
+- Writing evidence at decision time makes hindsight rewriting ("I knew it would rug") impossible.
+- Over months, it builds genuine pattern recognition grounded in data rather than memorable screenshots.
+
+**Why it's bad / risks / limitations**
+- **Small samples.** Big winners are rare, so dozens of trades say almost nothing about the tail. Confidence intervals are enormous (see worked example).
+- **Survivorship in data sources:** dead pairs and rugged tokens often drop out of screeners and APIs. A backtest on "tokens that still have data" is biased towards survivors, so log everything yourself, at the time.
+- **Look-ahead bias:** using any number you couldn't have known at decision time, such as a holder count fetched an hour later, final Bubblemaps clusters or "it later got a CEX listing", inflates results.
+- **Unrealistic fills:** assuming you bought at the first price seen ignores latency, priority-fee wars and slippage. Add a realistic entry delay and cost.
+- **Regime change:** a rule that worked in a hot meme season can fail in a cold one, and launchpad mechanics change ⏳ (→ 18.21).
+- It takes discipline and time, and most people stop logging during losing streaks, which is exactly when the data is most valuable.
+
+**Expert notes**
+- **Base rates first.** Compute the ≥10x realisable rate of *all gate-passers* before crediting your scoring. Your edge is the improvement over that base rate, not the raw hit rate.
+- **Use confidence intervals** (e.g. Wilson intervals for proportions). "2 of 15 hit 10x" sounds like 13%, but the 95% interval is roughly 4–38%. Don't re-weight a scorecard on that.
+- **How much data you need:** at a ~3% base rate for a ≥10x, ~1,000 logged candidates yields ~30 events, enough for a rough interval (~2–4%). Comparing bands needs even more. That's why automated logging (→ 18.26) matters.
+- **Multiple-testing trap:** test 40 filters and about 2 will look "significant" at 5% by pure chance. Pre-register hypotheses, and confirm on fresh data.
+- **Process-quality score:** add a field for "followed the protocol? Y/N". Many traders find their off-protocol trades account for a disproportionate share of losses, which is the cheapest edge to recover.
+- **Counterfactual tracking:** for every rejected or watch-only coin, log what a standard unit would have made under your exit rules. Regret is data, not a reason to loosen gates.
+- **Attribution by stage:** if your gate-passers do well but your *bought* subset does worse, your discretionary picking is subtracting value. That happens more often than traders like to admit.
+- Keep raw snapshots (JSON) as well as summary fields. Later you'll want to test factors you didn't think of at the time, and you can only test them if the raw data exists.
+- **Tax overlap:** the same log, with timestamps, amounts, prices and fees, is the backbone of UK CGT records (→ 12.5). One system serves both.
+- Review **reason codes for rejects** monthly. Shifts there are an early warning that scam tactics or launchpad defaults have changed (→ 17.31).
+
+**Worked example (hypothetical, 8 weeks of logging)**
+- **400 candidates logged:** 290 rejected at the gate, 110 passed and were scored (A 15, B 40, C 55). Of the 290 rejects, 37 were confirmed rugs or unsellable within 24h, and 4 reached a ≥10x *peak* anyway (1.4%; 95% CI ~0.5–3.5%). Those four are the gate's false negatives.
+- **Realisable ≥10x by band:** A 2/15 (13%, CI ~4–38%) · B 3/40 (7.5%, CI ~3–20%) · C 2/55 (3.6%, CI ~1–12%). The ordering looks right (A > B > C > rejects), but the intervals overlap heavily, so **it's not yet evidence of an edge**.
+- **Peak vs realisable:** the two A-band "10x" coins peaked at 14x and 22x. Under the written ladder and liquidity constraints they realised ~6x and ~9x. A backtest on peaks would have overstated EV by more than 2x.
+- **False-negative review:** 3 of the 4 rejected 10x coins failed G7 (bundled supply). In two of them the bundle later distributed into the run; one was luck. Decision: keep the gate unchanged. Loosening G7 to catch rare winners would have let in many of the 37 rugs.
+- **Process check:** 9 trades were off-protocol (bought C-band or skipped the test sell). Together they lost ~2.5x as much as the on-protocol trades per unit. Action: hard rule, no C-band buys.
+- **Next step:** keep logging to ~1,000 candidates before changing any weights, and forward-test one pre-written hypothesis ("F5 ≥ 4 improves realisable ≥3x rate") over the next 100 gate-passers.
+
+**Related**
+→ 8.15 EV & win-rate maths · → 8.16 Trade journaling · → 12.5 Record-keeping · → 16.5 Trade journal template · → 17.29 Forensic post-mortems · → 18.1 Survivorship bias · → 18.25 Scorecard · → 18.26 Pipelines · → 18.27 Sizing
+
+---

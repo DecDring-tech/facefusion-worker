@@ -358,3 +358,247 @@ abstract contract OwnableSketch {
 **Related:** → 4.11 Mint/freeze authority & renouncing · → 17.6 Verifying authorities yourself · → 17.18 EVM contract red flags · → 17.25 Fake renounces · → 19.14 SPL & Token-2022 · → 19.21 Proxies · → 19.22 Reading code
 
 ---
+
+## 19.16 — Burning technically: burn instructions vs dead addresses
+
+**Level:** 🟠 Advanced
+
+**What it is**
+- "Burning" means making tokens permanently unspendable. There are two technically different ways: **destroying** them (supply decreases) or **parking** them at an address nobody controls (supply unchanged).
+- **EVM true burn:** the contract's `_burn(account, amount)` subtracts from the balance *and* from `totalSupply`, emitting `Transfer(account, address(0), amount)`. It needs the contract to expose a burn function (e.g. OpenZeppelin `ERC20Burnable.burn()`).
+- **EVM dead-address burn:** a normal `transfer` to `0x000000000000000000000000000000000000dEaD` (or another unowned address). Balance moves, `totalSupply` stays the same, and the tokens still count in every supply figure unless the data site subtracts them.
+- Sending to `address(0)` via `transfer` is blocked by OpenZeppelin-based tokens (`ERC20InvalidReceiver`), which is why "dead" addresses became the convention.
+- **Solana true burn:** the SPL `Burn`/`BurnChecked` instruction (index 8/15) reduces both the token account's `amount` and the mint's `supply`. Explorers label it "Burn".
+- **Solana parking:** sending tokens to an address with no known private key (people use the incinerator address `1nc1nerator11111111111111111111111111111111`) leaves supply unchanged; a true `Burn` is cleaner and verifiable.
+- **LP burning** applies the same idea to liquidity-provider tokens: destroying or parking the LP tokens means nobody can call `removeLiquidity` to withdraw the pool's reserves (→ 4.10).
+- On Uniswap V3/V4 and other concentrated-liquidity AMMs, positions are not fungible LP tokens. A V3 position is an ERC-721 NFT; "burning" it usually means transferring the NFT to a dead address or a permanent locker contract.
+
+**What it's used for**
+- Supply reduction for signalling ("dev burned 10% of supply") or deflationary token design.
+- Permanently locking pool liquidity so the deployer cannot rug it — the most common legitimate use for meme coins.
+- Removing dust: on Solana you burn leftover tokens so you can `CloseAccount` and reclaim rent.
+- Launchpads burn or permanently lock the graduation LP as part of their trust model (→ 19.17).
+
+**How to use it**
+1. For a supply burn claim on EVM, compare `totalSupply()` before and after the claimed transaction. True burn: it falls. Dead-address burn: it does not, but `balanceOf(0x…dEaD)` rises.
+2. Search the token's transfers for `to = 0x000…000` (true burns) and `to = 0x…dEaD` (parking). Sum both if you want "effectively burned".
+3. For an LP burn on Uniswap V2-style pools, open the **pair** contract (the LP token), check its `totalSupply()` and the top holders. If ~100% of LP tokens sit at `0x0`/`0x…dEaD`, the liquidity is permanently locked (except the tiny `MINIMUM_LIQUIDITY` that is always at `0x0`).
+4. For V3 positions, find the position NFT ID (from the `IncreaseLiquidity`/`Transfer` events of the NonfungiblePositionManager) and check `ownerOf(tokenId)`: dead address, locker contract, or a person?
+5. On Solana, open the transaction and look for a `Burn`/`BurnChecked` instruction on the right mint; confirm the mint's `supply` dropped by the same raw amount.
+6. For Solana LP, check the pool's **LP mint**: its supply and who holds it. Burned LP shows a `Burn` on the LP mint; Meteora-style pools may use permanent lock mechanisms instead of burns ⏳.
+
+```python
+# "Effectively burned" share for an EVM token (read-only, reuses call_uint() from 19.13)
+DEAD = "0x000000000000000000000000000000000000dEaD"
+ZERO = "0x0000000000000000000000000000000000000000"
+supply = call_uint(TOKEN, "0x18160ddd")
+parked = call_uint(TOKEN, "0x70a08231", DEAD) + call_uint(TOKEN, "0x70a08231", ZERO)
+print(f"parked at dead/zero: {parked / supply:.2%} of current totalSupply")
+# Note: true burns already reduced totalSupply, so they do not appear in `parked`.
+```
+
+**Why it's good**
+- A true burn is cryptographically final and leaves a clean on-chain record (event + supply change).
+- A fully burned V2 LP means the pool's reserves can only leave through swaps, never through a withdrawal by the deployer.
+- Burns are easy for anyone to verify with one or two reads, no trust in the dev required.
+
+**Why it's bad / risks / limitations**
+- A dead-address "burn" is only as good as the assumption that nobody holds that key; vanity "dead-looking" addresses (e.g. `0x…dEaD` look-alikes) can be ordinary wallets the dev controls. Check the exact address.
+- LP burned ≠ safe. The dev can still dump a large token bag into the pool and drain the *other* side through swaps — the economic effect is similar to a rug (→ 9.3).
+- Partial LP burns (e.g. 90% burned, 10% held) still let the holder withdraw a meaningful slice; scanners round these differently.
+- On V3, a dead-address NFT means the accumulated swap fees are also locked forever; on lockers, a fee-claim right usually remains with someone — read the locker.
+- "Burning supply" on a token whose contract can still mint (EVM owner mint, Solana mint authority present) is theatre: new supply can replace it.
+- Tax tokens can still become honeypots after an LP burn, because the trap is in the token's transfer logic, not in the pool.
+
+**Expert notes**
+- Uniswap V2 always mints `MINIMUM_LIQUIDITY = 1000` raw LP units to `address(0)` on the first deposit, so every V2 pair shows a tiny "burn". Don't count it as the dev's burn.
+- V2 LP tokens (`UniswapV2ERC20`) do not block transfers to `address(0)`, so LP can be sent to zero or to `0x…dEaD`; both are permanent.
+- V3's `NonfungiblePositionManager.burn(tokenId)` only works on positions with zero liquidity and no owed tokens; so a "burned" *live* V3 position is always a transfer of the NFT, never a call to `burn()`.
+- Uniswap V4 positions are also tracked by a position manager NFT ⏳; the same "who owns the position" question applies, and V4 hooks may add custom withdrawal logic — read the hook.
+- On Solana, burning reduces `supply` in the mint, so market-cap tools that read `supply` automatically reflect it; on EVM many sites read `totalSupply()` and will *not* subtract dead-address balances unless configured.
+- Buyback-and-burn (protocol revenue used to buy tokens then burn them) is a real mechanism; check the burns actually occur on-chain and in the stated size.
+- Some lockers support "lock forever" with a far-future unlock timestamp rather than a burn; read the lock's `unlockDate` and whether the owner can extend or migrate it (→ 17.25).
+- pump.fun's historic Raydium migrations burned the LP tokens; for PumpSwap-era graduations, check the pool's LP mint holders rather than assuming the mechanism ⏳.
+
+**Worked example**
+- *Hypothetical:* a Base token claims "50% supply burned, LP burned".
+- `totalSupply()` = 1,000,000,000e18 and `balanceOf(0x…dEaD)` = 500,000,000e18 → it was a dead-address park, not a true burn; DexScreener's FDV still counts it unless the site subtracts it.
+- The V2 pair's LP `totalSupply()` = 31,622,776e18 (≈ √(tokens × ETH) for the seed), and 31,622,775e18 sits at `0x…dEaD` with 1000 raw units at `0x0` → LP is genuinely burned.
+- But the deployer still holds 20% of the circulating tokens in three wallets. Burned LP stops a pool withdrawal; it does nothing to stop those wallets selling into the pool.
+- Net reading: supply claim was cosmetic, LP claim was real, and the remaining risk is concentration (→ 17.9).
+
+**Related:** → 4.10 LP burning & locking · → 17.7 Burned vs locked vs unlocked LP · → 17.25 Fake locks · → 19.10 LP tokens · → 19.11 Supply & FDV maths · → 19.18 AMM pools
+
+---
+
+## 19.17 — Launchpad program internals: bonding-curve state & graduation
+
+**Level:** 🔴 Expert
+
+**What it is**
+- A launchpad like pump.fun is an on-chain **program** that creates the mint, holds the tradable supply in a program-controlled account, prices every trade with a formula (the **bonding curve**), and at a threshold moves liquidity into an AMM pool (**graduation/migration**).
+- The pump.fun program (`6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P`) is an Anchor program; every account it owns begins with an 8-byte Anchor **discriminator** that identifies the account type.
+- Each coin has a **bonding-curve account** (a PDA, seeds `["bonding-curve", mint]`) storing the curve state. As documented in the public IDL, fields include `virtual_token_reserves`, `virtual_sol_reserves`, `real_token_reserves`, `real_sol_reserves`, `token_total_supply` (all u64), `complete` (bool), and in later versions a `creator` pubkey ⏳.
+- The tokens for sale live in the **associated bonding curve** — the ATA of the bonding-curve PDA for that mint. Real SOL paid by buyers sits as lamports in the bonding-curve account itself.
+- A singleton **Global** account stores platform parameters: initial virtual reserves, initial real token reserves, total supply, fee basis points, fee recipient(s), and an authority ⏳.
+- Core instructions (IDL names): `create` (new coin), `buy(amount, max_sol_cost)`, `sell(amount, min_sol_output)`, and a migration instruction used at graduation; newer versions add creator-fee collection ⏳.
+- Program **events** (Anchor `emit!`/`emit_cpi!`) such as `CreateEvent`, `TradeEvent` and `CompleteEvent` broadcast each step; terminals build live feeds from these (→ 19.23).
+- EVM launchpads (Four.meme on BNB, Base launchers such as Clanker or Zora) follow the same idea in Solidity: a factory deploys the token, a manager contract holds supply and prices trades or seeds a concentrated-liquidity position, and then hands off to PancakeSwap/Uniswap ⏳.
+
+```python
+# Read a pump.fun-style bonding-curve account (layout per the public IDL — verify before relying on it ⏳)
+import base64, struct, requests
+from solders.pubkey import Pubkey
+PUMP = Pubkey.from_string("6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P")
+
+def curve_state(rpc_url: str, mint: str) -> dict:
+    pda = Pubkey.find_program_address([b"bonding-curve", bytes(Pubkey.from_string(mint))], PUMP)[0]
+    r = requests.post(rpc_url, json={"jsonrpc": "2.0", "id": 1, "method": "getAccountInfo",
+                                     "params": [str(pda), {"encoding": "base64"}]}).json()
+    raw = base64.b64decode(r["result"]["value"]["data"][0])
+    vtok, vsol, rtok, rsol, total = struct.unpack_from("<5Q", raw, 8)   # skip 8-byte discriminator
+    complete = raw[48] == 1
+    price_sol = (vsol / 1e9) / (vtok / 1e6)        # SOL per token (SOL 9 dp, token 6 dp)
+    return {"virtual_tokens": vtok, "virtual_sol": vsol, "real_tokens": rtok, "real_sol": rsol,
+            "total_supply": total, "complete": complete, "price_sol": price_sol,
+            "mcap_sol": price_sol * total / 1e6}
+```
+
+**What it's used for**
+- Reading the *true* state of a curve coin instead of a terminal's progress bar: real SOL raised, tokens left, exact price, whether it has completed.
+- Computing exact fills for a buy/sell (constant product on virtual reserves, → 10.3) and therefore slippage and sniper advantage.
+- Detecting graduation the instant it happens (the `complete` flag flips / `CompleteEvent` fires) and finding the destination pool.
+- Distinguishing coins created by the real launchpad program from copycat programs or fake "pump" mints.
+
+**How to use it**
+1. Confirm the creating program: in the creation transaction, the outer instruction must be the launchpad's program ID. A mint ending in "pump" is a vanity convention, not proof ⏳.
+2. Derive the bonding-curve PDA from the mint and read it (code above). If the account doesn't exist, the coin was not created by that program.
+3. Progress ≈ `1 − real_token_reserves / initial_real_token_reserves` (historically 793.1M tokens for sale on pump.fun ⏳). SOL raised = `real_sol_reserves / 1e9`.
+4. Simulate a buy: `tokens_out = vtok − (vsol·vtok)/(vsol + sol_in_after_fee)` in raw units, then compare with the `amount` and `max_sol_cost` slippage bounds the instruction will enforce.
+5. Watch for `complete == True`: buys and sells on the curve now fail, and liquidity moves to the AMM. Find the new pool via the migration transaction's accounts.
+6. On EVM launchpads, read the manager contract's per-token struct (sold amount, raised amount, launch status) on the explorer's Read tab, and check whether token transfers are restricted before launch ⏳.
+
+**Why it's good**
+- The curve is deterministic and public: every participant can compute the price and remaining supply from on-chain state.
+- No individual owns the curve's liquidity; the dev cannot withdraw SOL from the curve, and mint authority is revoked at creation, so classic "pull LP" or "mint more" rugs are impossible during the curve phase.
+- Standardised templates (fixed 1B supply, same decimals, same parameters) make every coin comparable and scannable.
+- Graduation is automated by code, not by a dev's goodwill.
+
+**Why it's bad / risks / limitations**
+- The steep early part of the curve plus atomic bundles lets insiders take a large share of supply in the creation slot (→ 9.6, → 17.10). The program does not stop one person using many wallets.
+- Platform parameters (fees, virtual reserves, graduation thresholds, creator fees, destination AMM) have changed repeatedly; code or heuristics written for one version silently break ⏳.
+- Program upgrade authority means the platform itself can change rules; users trust the platform's key management and incentives (→ 9.14).
+- Account layouts can grow (e.g. new fields appended), so parsers that hard-code sizes can misread state ⏳.
+- Copycat launchpads exist; a lookalike program with a modified curve or withdraw function is a real risk.
+
+**Expert notes**
+- With the historically documented parameters (30 virtual SOL, 1.073B virtual tokens, 793.1M sellable), the curve completes at ≈ 85 real SOL and an implied ≈ 411 SOL market cap (→ 10.3 for the derivation) ⏳.
+- At creation, the program creates the mint with a program PDA as mint authority, mints the full supply to the bonding-curve ATA, then revokes mint authority, all in one transaction — so "mint authority: none" is set from block one.
+- Price is computed on *virtual* reserves; real reserves only track what can actually leave. That is why market cap on the curve exceeds the real SOL deposited by ~5×.
+- The `complete` flag is set when real token reserves hit zero; the final buy is usually capped at whatever tokens remain, refunding the excess SOL implicitly by charging less ⏳.
+- Historically, pump.fun graduations went to Raydium AMM v4 with a migration fee (reported as ~6 SOL) and an LP burn; since March 2025 they go to pump.fun's own **PumpSwap** AMM with no migration fee ⏳.
+- Other launchpads share the pattern with different engines: Raydium **LaunchLab** (used by LetsBonk) graduating to Raydium pools, Meteora **Dynamic Bonding Curve** (used by launchpads such as Believe) graduating to Meteora DAMM pools, Four.meme graduating to PancakeSwap ⏳.
+- Base launchers like Clanker skip the curve: they deploy the token and immediately add a single-sided Uniswap V3/V4 position above the current price and lock the position NFT, so the "curve" is the concentrated-liquidity range itself ⏳.
+- `TradeEvent` data (mint, SOL amount, token amount, is_buy, user, timestamp, post-trade virtual reserves ⏳) lets you rebuild the whole curve history without replaying every account.
+- Creator-fee mechanisms (introduced in 2025 ⏳) route a slice of trading fees to a creator vault PDA; dev wallets claiming from that vault are visible on-chain and are part of dev-behaviour analysis (→ 4.15).
+
+**Worked example**
+- *Hypothetical read using historical parameters:* `curve_state()` returns `virtual_sol = 55_000_000_000` (55 SOL) and `virtual_tokens = 585_272_727_272_727`.
+- Price = 55 / 585,272,727 ≈ 9.40 × 10⁻⁸ SOL per token → market cap ≈ 94 SOL. Real SOL raised ≈ 55 − 30 = 25 SOL.
+- Tokens sold so far ≈ 1,073M − 585.3M ≈ 487.7M, so progress ≈ 487.7 / 793.1 ≈ 61%.
+- A 2 SOL buy (fees ignored) gives `585,272,727 − (55 × 585,272,727) / 57 ≈ 20.5M` tokens; the same buy at 30 virtual SOL would have given ~66M. Early slots are worth 3× more tokens per SOL here.
+- When `complete` flips to true, your next buy on the curve fails; you must route through the AMM pool created by the migration transaction (→ 19.26).
+
+**Related:** → 4.5 pump.fun & bonding curves · → 4.6 Graduation · → 4.7 Other launchpads · → 8.9 Trading the curve · → 10.3 Bonding curve math · → 17.17 Launchpad rug patterns · → 18.10 Graduation dynamics · → 19.26 Full lifecycle
+
+---
+
+## 19.18 — AMM pools technically: Uniswap V2/V3/V4, Raydium, PumpSwap, Meteora
+
+**Level:** 🔴 Expert
+
+**What it is**
+- An AMM pool is a contract/program holding two token reserves and a pricing rule. Part 1 covered the concept (→ 19.10); here are the data structures and entry points of the pools meme coins actually trade in.
+- **Uniswap V2:** one `UniswapV2Pair` contract per pair, created by the factory with `CREATE2`, so the pair address is deterministic from `(factory, token0, token1)`. It stores `reserve0`, `reserve1` (uint112) and `blockTimestampLast` (uint32) in one slot, and is itself the ERC-20 LP token.
+- V2 core functions are `mint(to)` (add liquidity), `burn(to)` (remove), `swap(amount0Out, amount1Out, to, data)`, `skim(to)` and `sync()`. It uses an "optimistic" design: tokens are sent to the pair *first*, then `swap` checks the constant-product invariant with fees applied.
+- **Uniswap V3:** concentrated liquidity. Price is stored as `sqrtPriceX96` (√price × 2⁹⁶) in `slot0` with the current `tick`; liquidity `L` is active only within ranges; positions are ERC-721 NFTs from the NonfungiblePositionManager; fee tiers 0.01%/0.05%/0.3%/1%.
+- **Uniswap V4** (live since early 2025 ⏳): a singleton `PoolManager` holds every pool; a pool is identified by a `PoolKey` (currency0, currency1, fee, tickSpacing, hooks); it uses flash accounting (net balances settled at the end) and supports native ETH and **hooks** — external contracts called before/after swaps and liquidity changes.
+- **Raydium** (Solana): AMM v4 (legacy constant product, originally tied to an OpenBook market), **CPMM** (constant product without an order book, supports Token-2022), and **CLMM** (concentrated liquidity) ⏳.
+- **PumpSwap** (Solana): pump.fun's constant-product AMM used for graduated coins since March 2025, with fees split between LPs, protocol and (since 2025) coin creators ⏳.
+- **Meteora** (Solana): **DLMM** (liquidity in discrete price bins with dynamic fees), **DAMM v1/v2** (dynamic constant-product pools, often used for launchpad graduations) and **DBC** (bonding curves) ⏳.
+- On Solana, a pool is a state account plus **vault** token accounts owned by a pool-authority PDA; "reserves" are those vault balances (minus any fees the program tracks separately).
+
+```solidity
+// Uniswap V2 pricing (UniswapV2Library.getAmountOut) — the exact maths behind every V2 quote
+function getAmountOut(uint amountIn, uint reserveIn, uint reserveOut) internal pure returns (uint amountOut) {
+    require(amountIn > 0, 'UniswapV2Library: INSUFFICIENT_INPUT_AMOUNT');
+    require(reserveIn > 0 && reserveOut > 0, 'UniswapV2Library: INSUFFICIENT_LIQUIDITY');
+    uint amountInWithFee = amountIn.mul(997);                 // 0.3% fee stays in the pool
+    uint numerator = amountInWithFee.mul(reserveOut);
+    uint denominator = reserveIn.mul(1000).add(amountInWithFee);
+    amountOut = numerator / denominator;
+}
+// Inside UniswapV2Pair.swap the invariant check is (simplified):
+//   balance0Adjusted = balance0 * 1000 - amount0In * 3
+//   balance1Adjusted = balance1 * 1000 - amount1In * 3
+//   require(balance0Adjusted * balance1Adjusted >= reserve0 * reserve1 * 1000**2, 'UniswapV2: K');
+```
+
+```python
+# Price from a Uniswap V3 pool's slot0 (read-only)
+def v3_price(sqrt_price_x96: int, dec0: int, dec1: int) -> float:
+    raw = (sqrt_price_x96 / 2**96) ** 2          # token1 per token0 in raw units
+    return raw * 10 ** (dec0 - dec1)             # human units: token1 per 1 token0
+
+# V2 equivalent: price of token0 in token1 = (reserve1 / 10**dec1) / (reserve0 / 10**dec0)
+```
+
+**What it's used for**
+- Computing exact quotes, price impact and how much the pool can absorb before your sell moves price 10%, 30%, 50% (→ 10.4, → 18.29).
+- Knowing *which* pool type a meme coin trades in, because LP risk, fee capture and rug mechanics differ completely between V2 LP tokens, V3 NFTs, V4 hooks and Solana pool PDAs.
+- Spotting when "liquidity" on a screener is mostly out-of-range concentrated liquidity that won't help your fill.
+- Understanding graduation destinations and why some pools are safe from LP withdrawal (burned/locked) and others not.
+
+**How to use it**
+1. Identify the pool address on DexScreener/GeckoTerminal and open it on an explorer; note the program/contract (Uniswap V2 pair, V3 pool, V4 PoolManager + pool ID, Raydium CPMM, PumpSwap, Meteora DLMM…).
+2. V2: call `getReserves()` and `token0()`/`token1()`; compute price and run `getAmountOut` for your size. Remember token0 is the lower address, so "reserve0" may be WETH or the meme coin.
+3. V3: call `slot0()` for `sqrtPriceX96` and `tick`, and `liquidity()` for active L; use `v3_price()`. For depth, you need tick data (`ticks(i)`), not just the headline TVL.
+4. V4: pools live inside the PoolManager; read state via the StateView/lens helpers or an indexer ⏳, and **always** inspect the hooks address in the `PoolKey` — zero means no hooks.
+5. Solana: open the pool account on Solscan, find the two vault token accounts, read their balances, and identify the LP mint (if any) and who holds it.
+6. Check LP control: V2 LP token holders; V3/V4 position NFT owner; Solana LP mint holders or lock accounts (→ 19.16).
+
+**Why it's good**
+- V2-style constant-product pools are simple, predictable and impossible to "turn off": as long as reserves exist, you can trade against them.
+- Concentrated liquidity (V3, CLMM, DLMM) gives far deeper books near the current price for the same capital, which reduces slippage for normal-size trades.
+- Deterministic addresses (CREATE2 pairs, Solana PDAs) let anyone find the canonical pool for a pair without trusting a website.
+- V4 hooks and Meteora dynamic fees let launchers implement anti-sniper fees, creator fees or MEV capture transparently in code.
+
+**Why it's bad / risks / limitations**
+- V2 LP held by the deployer = full rug ability (`removeLiquidity` at any time).
+- Concentrated liquidity can vanish from the active range when price moves; TVL headlines overstate usable depth, and single-sided "liquidity" may contain no quote asset at all.
+- V4 hooks are arbitrary code: a malicious hook could block swaps, take extra fees or redirect funds. A V4 pool is only as safe as its hook.
+- Pools for the same token across many DEXs fragment liquidity; screeners may show the biggest pool while your aggregator routes through a thin one.
+- Solana pools on different programs follow different fee/authority models; some have admin-controlled parameters (fee rates, pausing) ⏳.
+- Fee-on-transfer and Token-2022 extension tokens break assumptions in some pool types (→ 19.20).
+
+**Expert notes**
+- Pair address (V2) = last 20 bytes of `keccak256(0xff ++ factory ++ keccak256(token0 ++ token1) ++ initCodeHash)`; Uniswap V2 mainnet's init code hash is `0x96e8ac4277198ff8b6f785478aa9a39f403cb768dd02cbee326c3e7da348845f`. Forks (PancakeSwap, SushiSwap…) use their own factories and hashes.
+- First V2 deposit mints `√(amount0 × amount1) − 1000` LP to the provider and locks 1000 raw units at `address(0)`, making the share price manipulation-resistant.
+- `skim` and `sync` exist because the pair's *balance* and its stored *reserves* can diverge (e.g. someone sends tokens directly, or a rebasing/fee token changes balances); attackers and tax tokens exploit that gap.
+- V2 also accumulates `price0CumulativeLast`/`price1CumulativeLast` for TWAP oracles; meme coins rarely matter for oracles but lending protocols that list them do.
+- V3 maths: liquidity within a range behaves like a V2 pool with *virtual* reserves `x = L/√P` and `y = L·√P`; crossing a tick changes `L` — the source of sudden slippage jumps.
+- Uniswap V3 pools check that the pool's balance increased by at least the owed amount after the swap callback; tokens that tax transfers *into* the pool therefore tend to fail on V3-style pools, which is one reason tax tokens cluster on V2 forks ⏳.
+- PumpSwap, Raydium CPMM and Meteora DAMM are all constant-product at heart; their differences are fees, LP/lock mechanics, Token-2022 support and who can change parameters ⏳.
+- Meteora DLMM's bins act like a stack of fixed-price ranges: inside a bin, price does not move at all (zero slippage) until the bin is exhausted, then it steps to the next bin with a dynamic fee ⏳.
+- JIT (just-in-time) liquidity on V3: a searcher adds concentrated liquidity right before a large swap and removes it after, capturing the fee — visible as mint/burn around a swap in the same block (→ 19.25).
+
+**Worked example**
+- *Hypothetical V2 pool:* `reserve0` = 400,000,000 FROG (18 dp), `reserve1` = 20 WETH; price = 20 / 400M = 5 × 10⁻⁸ ETH per FROG.
+- You sell 10M FROG: `amountInWithFee = 10M × 997`; `out = (9,970,000,000 × 20) / (400M × 1000 + 9,970,000,000) ≈ 0.4864 WETH`.
+- Spot value at the pre-trade price would have been 0.5 WETH, so you lose ~2.7% to fee + price impact; the new price is ≈ 19.51 / 410M ≈ 4.76 × 10⁻⁸ (−4.9%).
+- *Same token on a V3 1% pool* with most liquidity placed in a narrow range just above price: a large *buy* fills cheaply, but a large *sell* crosses ticks with little `L` and slips far more than the "TVL" suggests.
+- *Same token on a V4 pool* with a non-zero hooks address: before trading, read the hook's `beforeSwap`/`afterSwap` logic; if unverified, treat the pool as unknown code.
+
+**Related:** → 4.9 Pools & seeding · → 5.3 How a DEX swap works · → 5.5 Major DEXs · → 10.2 AMM math · → 10.4 Price impact · → 10.5 Concentrated liquidity & DLMM · → 19.10 Pools technically · → 19.19 Swap anatomy
+
+---

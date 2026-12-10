@@ -623,3 +623,135 @@
 → 6.12 Social analysis · → 9.9 Fake socials & paid shills · → 9.10 Celebrity & impersonation scams · → 9.11 Telegram & Discord scams · → 11.7 KOL marketing · → 11.13 Ethics & disclosure · → 12.11 Legal risk for promoters · → 17.15 Social due diligence · → 17.16 Website & community red flags · → 17.21 CTO traps
 
 ---
+
+## 20.9 — Launch-context & timing rug signals
+
+**Level:** 🟡 Intermediate → 🟠 Advanced
+
+**What it is**
+- Signals about *how, when and why* the coin was launched, rather than what is inside it: the launch format, its relationship to news, the calendar of unlocks, and the market mood around it.
+- Some contexts make rugs structurally more likely (presales without vesting, private early-access groups, news-jacked clones); others concentrate risk into specific time windows (lock expiry, vesting cliffs, graduation).
+- Timing signals answer "is now a dangerous moment to hold?", which matters even for coins whose other signals look clean.
+- This topic draws on launch mechanics (→ 4.4–4.8), celebrity and political launches (→ 7.11, 17.23) and lifecycle patterns (→ 1.13).
+
+**What it's used for**
+- Avoiding coin types where insiders get tokens far cheaper than you, with no restriction on when they can sell.
+- Choosing *which* of several same-name tokens (if any) is the real one in a news-driven launch rush.
+- Planning around known danger dates on coins you hold, instead of being surprised by them.
+
+**How to use it**
+1. Establish the launch format: launchpad (which one and its rules ⏳), presale, stealth deploy, or fair launch, and what each implies for insider access (→ 4.8).
+2. For news- or celebrity-linked coins, list all tokens with the same name/ticker, compare creation times and deployers, and verify which (if any) the subject officially endorses.
+3. Record every scheduled supply event: LP lock expiry, team or presale vesting cliffs, airdrop claim dates, and expected listing dates.
+4. Check how fast the coin moved from launch to its current market cap, and how many unique wallets drove that move.
+5. If it is a CTO or a relaunch, check what the original dev and early bundles still hold (→ 4.14, 17.21).
+6. Note the broader market mood: launch volume across launchpads, whether everything is pumping, and whether majors (SOL/ETH/BTC) are rising or falling (→ 7.4, 7.5).
+7. Put the danger dates in your calendar and decide in advance whether you will be out before each one (→ 16.4).
+
+**Why it's good**
+- Context signals are quick to check and catch structurally unfair launches before you spend time on deep forensics.
+- They convert time-based risk into concrete dates, which supports disciplined exits.
+- They help you avoid the most common news-cycle trap: buying a fake "official" token among dozens of clones.
+
+**Why it's bad / risks / limitations**
+- Context only shifts odds: many honest coins launch on news, and many rugs launch with impeccable-looking "fair launch" framing.
+- Launchpad rules change over time ⏳, so assumptions about what a launch format guarantees go stale quickly.
+- Vesting and allocation details for celebrity/political coins are often disclosed only partially, and the disclosure itself may be inaccurate.
+- Market-mood signals are about all coins at once; they tell you about risk level, not about this coin's honesty.
+- Being too strict on context rules out the early-stage coins that, rarely, become big winners (→ 18.1); the aim is sizing, not paralysis.
+
+**Expert notes**
+- News-jacking is a business: within minutes of a viral event, many tokens with the relevant name appear, frequently from serial deployers; the first one up is not necessarily the one that gets attention, and most die quickly (→ 13.15).
+- Celebrity and political launches have repeatedly shown large insider allocations, insider wallets buying before public announcement, or one-sided liquidity setups; treat "official" as a statement about branding, not fairness (→ 13.10, 13.11, 17.23).
+- Presales and private "early access" rounds give insiders a lower cost basis; without on-chain vesting, launch day is their exit (→ 13.7).
+- A bonding curve filled to graduation in seconds by a few wallets is not demand, it is a pre-arranged migration that gives those wallets a DEX market to sell into.
+- Lock expiry and vesting cliffs are visible in advance to everyone, including insiders, who often sell *ahead* of the date; danger starts before the calendar day.
+- "Relaunch" or "V2" coins by the same deployer after a rug use the first coin's community as a pre-built audience; the track record already tells you how it tends to end.
+- CTOs can be genuine community rescues, but a CTO where the original dev or bundle wallets still hold a large share gives them a fresh pump to sell into (→ 17.21).
+- Late-cycle euphoria raises rug *frequency* and lowers everyone's guard at the same time; that is when deal-breaker discipline matters most (→ 7.4, 14.2).
+
+**Worked example (hypothetical)**
+- A viral animal video trends; within 30 minutes there are dozens of tokens with the animal's name on one launchpad.
+- The one you see trending was created 12 minutes after the first clone, its deployer has created 40 tokens this month (R-101, R-103, links R-45), and its curve filled in under a minute from 15 wallets (R-110).
+- An "official" claim cites the video creator, but the creator's verified account has posted no contract address (R-89).
+- Verdict: 🟠 to 🔴 — structurally an insider-set-up clone; if you trade it at all, it is a tiny, pre-sized gamble with a planned exit.
+
+**Signal table**
+
+| ID | Signal | What you see & where to check | Strength | False alarm when… |
+|---|---|---|---|---|
+| R-101 | News-jacked launch by a serial deployer | Token created minutes after a viral event by a wallet with many prior launches (launchpad feed, dev history) | 🟡 | Deployer is the subject of the news or a known community builder; check endorsement |
+| R-102 | Opaque insider allocation (celebrity/political) | Large share in team/affiliate wallets with unclear or fast unlock schedule (project docs + on-chain holders) | 🟠 | Allocation is fully disclosed, held in verified vesting contracts with long cliffs |
+| R-103 | Not the original among clones | Same ticker, later creation time, different deployer from the coin the community actually uses | 🟠 | Community deliberately migrated to a later deploy (rare; verify widely) |
+| R-104 | Presale without vesting | Presale buyers received tokens at a discount, fully unlocked at launch (presale platform, on-chain claims) | 🟠 | Presale tokens are in an on-chain vesting contract with gradual release |
+| R-105 | Private "early access" before public launch | Invites to buy before announcement; wallets holding before the public pool exists | 🟠 | Openly documented, small allocation for builders with on-chain lockup |
+| R-106 | Lock expiry or vesting cliff ahead | Unlock dates within your intended holding period (locker/vesting contract) | 🟠 | Unlocked amount is small relative to circulating supply and holders are known long-termers |
+| R-107 | Relaunch / "V2" by the same deployer after a rug | New token by a deployer whose previous coin rugged or slow-rugged | 🟠 | Genuine technical migration with a snapshot and 1:1 swap verified on-chain (no link-based claims) |
+| R-108 | CTO with old insiders still holding | Community takeover while original dev or bundle wallets hold a large share | 🟡 | Old insiders have fully exited, or burned/sent their bag to the community |
+| R-109 | Shotgun launches | Same deployer or funder launched several near-identical tickers at once | 🟡 | Rare; an artist or community testing names openly |
+| R-110 | Bonding curve filled in seconds by few wallets | Graduation reached almost instantly, driven by a small, linked set of wallets | 🟠 | High-profile genuine launch with broad, independent wallet participation |
+| R-111 | Huge market cap minutes after launch | Coin less than an hour old already at a market cap far above peers, on few unique buyers | 🟡 | Genuine viral catalyst with many distinct buyers and real social pickup |
+| R-112 | Unconfirmed listing rumour pump | Pump on "CEX listing soon" with no exchange announcement | 🟠 | The exchange itself has announced the listing on its official channels |
+| R-113 | Launch-flood euphoria | Record launch counts, everything pumping, "can't lose" mood (launchpad stats ⏳, social tone) | ⚪ | Not a coin-specific signal; it raises overall risk rather than flagging this coin |
+| R-114 | Manual EVM deploy with owner-controlled trading switch | Stealth deploy outside a launchpad; owner enables trading after loading wallets | 🟡 | Switch is one-way, already flipped, ownership properly renounced and no early-loaded linked wallets |
+
+**Related**
+→ 1.13 The meme coin lifecycle · → 4.4 Launchpads overview · → 4.8 Fair launch vs presale vs stealth · → 4.14 Community takeovers · → 7.11 Celebrity & political tokens · → 7.12 News & catalyst trading · → 13.10 TRUMP & MELANIA · → 13.11 LIBRA scandal · → 17.17 Launchpad-specific rug patterns · → 17.21 CTO traps · → 17.23 Celebrity & political launches
+
+---
+
+## Part summary — key takeaways
+
+- Rug signals are evidence, not proof; they shift the odds on a coin whose base rate of failure is already high.
+- Use the four-step scale consistently: ⚪ Weak, 🟡 Moderate, 🟠 Strong, 🔴 Deal-breaker; any unexplained 🔴 means "no", regardless of upside.
+- Check in order of reliability: contract (20.2) → liquidity (20.3) → holders (20.4) → dev/insiders (20.5) → chart, volume, social, context (20.6–20.9).
+- Group correlated signals (one insider cluster can light up many rows) and count each underlying fact once.
+- A clean contract and burned LP remove only the technical rug; supply dumps by bundles, snipers and insiders are the dominant rug path on launchpad coins.
+- On Solana, active mint or freeze authority, a permanent delegate, or a frozen default account state are deal-breakers for a meme coin.
+- On EVM, unverified code, uncapped tax setters, hidden owners and failed sell simulations are deal-breakers; proxies with single-wallet admins are strong signals.
+- LP in a normal wallet, LP removal events, fake burns and "migrate to V2" requests are deal-breakers.
+- Disguised concentration (many small, identically funded or identically sized wallets) matters more than the headline top-10 percentage.
+- Dev history and funding links are the best predictors of behaviour; linked wallets selling on every pump is a slow rug in action.
+- "Only buys, no sells" and "sells only from privileged wallets" are honeypot signatures, whatever the scanner said.
+- Fake volume, dust-inflated holder counts and farmed "smart money" are lies used to recruit exit liquidity.
+- Impersonation, drainer links and deleted socials are deal-breakers; most other social signals are weak or moderate alone.
+- Context sets danger windows: presales without vesting, news-jacked clones, instant graduations, unlock dates and listing rumours.
+- Every signal has a false-alarm case; reading that column honestly prevents both FOMO buys and paranoid exits.
+- Static signals can change: re-check owners, authorities, LP and dev wallets while you hold.
+- Pair this library with Part 2 (moon signals) but never let moon signals argue you out of a deal-breaker.
+
+---
+
+## Quick-reference card
+
+**🔴 Deal-breakers — stop unless the false-alarm case clearly applies**
+
+| Area | IDs |
+|---|---|
+| Solana authorities & extensions | R-01 mint authority · R-02 freeze authority · R-03 permanent delegate · R-04 default-frozen accounts |
+| EVM contract | R-08 unverified · R-09 uncapped tax setter · R-11 hidden mint · R-13 fake renounce · R-15 sell sim fails |
+| Liquidity | R-17 LP in wallet · R-21 LP removals · R-23 liquidity falling faster than price · R-27 fake burn · R-28 "migrate" requests |
+| Holders & supply | R-33 bundled creation buys · R-35 shared funding · R-42 supply increased |
+| Dev & insiders | R-45 serial rugger · R-46 funding linked to rugs · R-49 linked wallets sell every pump |
+| Trading | R-59 no sells · R-60 privileged sellers only · R-61 hidden sell tax · R-69 crash + liquidity drop · R-72 failed sells reported |
+| Social | R-89 impersonation · R-91 drainer links · R-99 socials deleted |
+
+**Order of checks (≈5 minutes)**
+1. Contract address from an official source → explorer (→ 17.4).
+2. Safety checker ×2 → authorities, extensions, tax, sell simulation (R-01–R-16).
+3. LP owner, lock %, unlock date, all pools (R-17–R-30).
+4. Holders ex-contracts + bundle/sniper/insider % + cluster map (R-31–R-44).
+5. Dev history, funding, transfers out (R-45–R-58).
+6. Trade feed: sells succeeding? who is selling? (R-59–R-72).
+7. Volume vs liquidity vs unique wallets (R-73–R-86).
+8. Socials: account history, claims, how hard questions are handled (R-87–R-100).
+9. Launch format, clones, danger dates (R-101–R-114).
+
+**Heuristic tally (personal discipline tool, not a measured probability)**
+- ⚪ = 1 · 🟡 = 2 · 🟠 = 4 · 🔴 = automatic no. Group correlated signals first.
+- Example thresholds: ≥ 6 → skip · 3–5 → tiny pre-sized position with a written exit · < 3 → normal sizing. Set your own, in advance (→ 8.2, 17.26).
+
+**Mid-trade emergency triggers → act first, investigate after (→ 17.28)**
+- Liquidity falling (R-21, R-23) · dev/linked wallets dumping (R-49) · sells failing (R-72) · socials deleted (R-99) · supply increased (R-42).
+
+> Not financial advice. If you have already been rugged or drained, go to → 16.8 "I've been scammed" emergency checklist.

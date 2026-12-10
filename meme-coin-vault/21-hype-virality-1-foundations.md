@@ -275,3 +275,124 @@
 **Related:** → 11.3 X (Twitter) · → 6.12 Social analysis · → 7.8 KOLs & influencers · → 9.9 Fake socials & paid shills · → 9.10 Impersonation scams · → 21.10 Social tools · → 21.13 KOL tiers
 
 ---
+
+## 21.5 — How single posts move coins: big accounts, Elon-style tweets & "the tweet effect"
+
+**Level:** 🔵 Beginner
+
+**What it is**
+- The **tweet effect** is the sudden price move that follows a single post from a very influential account — a celebrity, a billionaire, an exchange founder, a top KOL — that mentions a coin, a word, an image or an animal.
+- The best-known source is **Elon Musk**, whose posts about Dogecoin and dog/frog memes have repeatedly moved prices within minutes. The effect is general, though: any account with a large, crypto-aware audience can trigger it.
+- A post does not need to **mention a coin** to move one. Musk changing his display name, posting a picture of his dog, or using a phrase has been enough for traders to buy existing tokens with that name or launch new ones.
+- The move happens in seconds because of **automation**: bots watch key accounts and buy matching tickers or launch new tokens the moment a post appears (→ 21.6). By the time humans read it, the first leg is often done.
+- Tweet-effect moves are usually **short-lived spikes**. Without follow-up posts or a lasting storyline, prices tend to fall back within hours or days.
+- **Reversal posts** — deleting a post, changing a name back, or saying "I don't hold this" — can crash the same coins just as fast.
+- Not all big posts are **genuine**. Hacked accounts, impersonators and fake screenshots are used to create fake tweet effects (→ 9.10, 21.25).
+
+**What it's used for**
+- Understanding **why a coin jumped** without any news about the coin itself.
+- Deciding **whether to ignore** a post-driven spike — the default for most beginners, because bots are faster and the decay is fast.
+- Judging whether a post has **lasting power** (it starts a storyline) or is a one-off (a joke the poster will forget tomorrow).
+- Spotting **fake catalysts**: posts that look like endorsements but come from hacked, spoofed or impersonating accounts.
+- Understanding which accounts' posts the market treats as catalysts, so you can recognise **insider risk** — people who know or guess a post is coming can buy beforehand.
+
+**How to use it**
+1. When a coin spikes, **find the post** that caused it. Check the account is genuine (handle, join date, past posts) and the post still exists.
+2. **Read exactly what was said.** Did they name a token and CA, or just a word or picture? A vague reference means many tokens will compete for the attention (→ 21.17).
+3. **Check timing.** How many minutes since the post? Most of the move often happens in the first minutes; buying an hour later usually means buying from earlier buyers.
+4. **Check for a storyline.** Is the poster likely to keep referring to this (a new pet, a long-running joke), or was it a passing remark?
+5. **Look for reversal risk.** Could the poster delete the post, change their name back or disown the token? Has this person done that before?
+6. **If you still want exposure**, size it as a lottery ticket and set an exit before you buy (→ 14 Bankroll). Expect most such trades to lose.
+
+**Why it's good**
+- It is one of the **clearest cause-and-effect patterns** in meme coins, which makes it a good teaching case for how attention becomes price.
+- Recognising it helps you **avoid chasing** spikes that are already over.
+- For experienced traders with fast tools, a **genuine, unexpected post** with a clear storyline has historically been one of the few repeatable catalysts.
+
+**Why it's bad / risks / limitations**
+- **You will almost never be first.** Bots and people with notifications on react in seconds.
+- **Decay is brutal.** Many tweet-driven coins have given back most of their gains within a day.
+- **Fakes are common.** Hacked celebrity accounts, look-alike handles and edited screenshots have all been used to sell fake tokens.
+- **Insider risk:** people close to a famous poster may know what's coming. Trading on that kind of information may be legally risky depending on the asset and jurisdiction (→ 12.8, 21.31).
+- **The poster owes you nothing.** Celebrities often post jokes with no intention of supporting a coin, and may mock or disown it.
+- **Regulatory angle:** paying or arranging for someone to post about a token without disclosure can breach advertising and financial-promotion rules, including the UK FCA's cryptoasset financial-promotion regime (in force since 8 October 2023) and US FTC endorsement guides ⏳ (→ 12, 21.31).
+
+**Expert notes**
+- The tweet effect has **diminished for repeated jokes**. Markets learn: Musk's later DOGE references generally moved price less than his 2021 posts, while *new* surprises (a logo change, a name change) still caused big spikes.
+- **Image-only and name-only signals** create the most chaos, because there is no single "official" token. Dozens of tokens compete, and the winner is often decided by liquidity and early KOL consensus rather than by who launched first (→ 21.18, 21.19).
+- **Second-order posts** matter. A celebrity's post moves coins; a second, independent big account confirming or amplifying it often decides whether the move lasts beyond an hour.
+- **Exchange founders and platform figures** create a related effect. When Binance co-founder Changpeng "CZ" Zhao posted about his dog Broccoli in February 2025, many Broccoli-named tokens appeared on BNB Chain, even though he said he would not launch one himself.
+- **Holding versus posting:** some public figures state that they don't hold the coins people associate with them. Treat such statements as information about reversal risk, not as a guarantee either way.
+- Watch the **reply section of the original post**: if the poster replies to people asking about tokens, or pins the post, the storyline is more likely to last.
+
+**Real examples**
+- **DOGE and Musk, 2021:** Musk's posts calling himself the "Dogefather" and promoting his appearance on *Saturday Night Live* helped push DOGE to an all-time high of roughly $0.70+ in early May 2021. During and after the 8 May 2021 SNL broadcast, where he joked that DOGE was "a hustle", the price reportedly fell around 30% — a classic "buy the rumour, sell the news" pattern (→ 13.1).
+- **Twitter logo change, April 2023:** on 3 April 2023 Twitter's bird logo was replaced by the Doge image on the website. DOGE reportedly rose roughly 20–35% within a day depending on the measurement, then partly fell back once the logo was reverted days later.
+- **Floki (2021):** Musk posted in mid-2021 that his Shiba Inu puppy would be called Floki; many "Floki" tokens appeared within hours, and FLOKI-branded tokens became an enduring meme family.
+- **Kekius Maximus (31 December 2024):** Musk changed his X display name to "Kekius Maximus" with a Pepe-style avatar. An existing Ethereum token called KEKIUS reportedly rose several hundred to over 1,000% within hours, peaking at a reported market cap of roughly $380 million; when he changed his name back on 1 January 2025 it reportedly fell around 75% (→ 13.3).
+- **SHIB and Vitalik Buterin (May 2021):** Ethereum co-founder Vitalik Buterin, who had been sent large amounts of SHIB by its creators, donated a large share to an India COVID-19 relief fund and sent most of the rest to a burn address. The SHIB price fell sharply around these moves — an example of a big name's *actions*, not just posts, moving a coin (→ 13.2).
+
+**Related:** → 7.11 Celebrity & political tokens · → 7.12 News & catalyst trading · → 9.10 Impersonation scams · → 13.1 Dogecoin · → 21.6 The news-to-coin pipeline · → 21.25 Copycat traps
+
+---
+
+## 21.6 — The news-to-coin pipeline: how events spawn coins in minutes
+
+**Level:** 🔵 Beginner
+
+**What it is**
+- The **news-to-coin pipeline** is the chain of steps that turns a real-world event — a viral animal, a celebrity moment, a political event, an AI launch, a death — into tradeable tokens, often within minutes of the news breaking.
+- It exists because **launching a token is now almost free and instant**. On launchpads like pump.fun, anyone can create a token with a name, ticker and picture in under a minute for a small fee (→ 4.5).
+- The pipeline typically runs: **event** → **first viral post** → **dozens or hundreds of tokens launched** → **traders and KOLs pick favourites** → **one or two tokens attract most liquidity** → **media and exchanges amplify** → **decay** (or, rarely, a durable community).
+- Much of the launching is done by **bots and serial deployers** who monitor news feeds and trending topics, then launch tokens automatically with the relevant name and image (→ 9.6 Bundled launches).
+- Most of these tokens are **pure copies** with no difference except who launched them. Many are launched by the same people repeatedly, hoping one catches liquidity before they sell.
+- The pipeline produces the **"1,000 versions" problem**: for one event there may be hundreds of tokens with the same or similar name and ticker, across several chains. Part 3 of this section covers how the market chooses one (→ 21.17–21.26).
+- Not every story enters the pipeline equally. **Stories with a character, an image and an emotional hook** (a cute or wronged animal, a famous face) produce far more launches and far bigger winners than dry headlines.
+
+**What it's used for**
+- Understanding why **a token exists at all** for almost every viral story you see.
+- Knowing that **"the" token for a news event usually does not exist** at first — the market decides which one becomes canonical, and it often isn't the first.
+- Recognising **when you are late**: by the time the story is on the evening news, the pipeline has usually run its main course.
+- Avoiding the **most common news-token traps**: copycats, fake "official" tokens, and tokens tied to stories that turn out to be false.
+- Building the base knowledge for **news-radar and speed workflows** covered in Part 4 (→ 21.27, 21.28).
+
+**How to use it**
+1. When a big story breaks, **assume tokens already exist**. Search DexScreener and launchpad pages for the obvious names and tickers (→ 6.2).
+2. **Count the copies.** Many competing tokens with similar volume means no winner yet; one with far more liquidity, holders and volume than the rest is pulling ahead (→ 21.19).
+3. **Check the story's staying power.** Will there be new developments tomorrow (an animal with daily videos, an ongoing trial, an election)? One-off headlines decay fastest (→ 7.12).
+4. **Check who is involved.** Has the subject of the story, their family, the zoo, the artist or the celebrity said anything about tokens? Objections can hurt a token; acknowledgement can crown one (→ 21.20).
+5. **Check the deployer and holders** of any candidate — a serial deployer with dozens of dead tokens or a heavily bundled supply is a common trap (→ 6.8, 18.15).
+6. **Verify the story itself.** Fake news, AI-generated images and doctored screenshots are used to start pipelines that only benefit the launchers (→ 21.30).
+7. If you can't tell which token is winning within your time limit, **do nothing**. Missing a trade costs nothing; buying the wrong copy usually costs everything.
+
+**Why it's good**
+- It explains the **flood of copycat tokens** you will see after every big story, so it doesn't confuse you.
+- It shows why **speed alone isn't enough**: the market rewards the token that gathers consensus, not necessarily the first one launched.
+- It highlights **ongoing storylines** as the strongest pipeline inputs, which is a usable filter.
+- It gives you a reason to **stay calm**: there will always be another story, so no single one is "the last chance".
+
+**Why it's bad / risks / limitations**
+- **Most news tokens go to zero**, often within hours. Even the winning version for a big story usually loses most of its peak value.
+- **Bots and insiders dominate the first minutes.** Serial deployers often hold large shares and sell into the first buyers (→ 9.6).
+- **Ethical problems:** many tokens profit from real people's tragedies, deaths or private lives, or from artists' work used without permission. Several subjects and creators have publicly objected.
+- **Legal risk:** using real names, brands and copyrighted art can lead to takedowns, delistings and legal disputes, which can hit the token's price (→ 11.13, 12).
+- **Misinformation:** the pipeline amplifies false or exaggerated stories because speed beats verification.
+- **Fake "official" tokens:** scammers claim a token is endorsed by the subject or a brand when it isn't (→ 21.25).
+
+**Expert notes**
+- **Pipelines differ by story type.** Animal stories (MOODENG, PNUT) have produced some of the biggest winners; celebrity-launched tokens often favour insiders (→ 7.11); AI and tech stories attract many fake "official" tokens.
+- **Brands and companies increasingly pre-empt** the pipeline by stating they have no token. In January 2025, AI company DeepSeek publicly warned that it had not issued any cryptocurrency after fake DeepSeek tokens appeared.
+- **Chain choice follows mindshare.** Since 2024 most news tokens have launched first on Solana, but BNB Chain, Base and others have taken bursts of attention at different times ⏳ (→ 18.21, 21.23).
+- **Second-day developments** often decide winners. A listing, a famous account's post or the subject's acknowledgement on day two can lift one copy far above the others.
+- **Tribute-token waves** follow deaths of internet-famous animals and people. When Kabosu, the Shiba Inu behind the original Doge meme, died on 24 May 2024, many tribute tokens appeared; later, tokens named after Neiro, a new dog adopted by Kabosu's owner, became a major ticker war across Ethereum and Solana in 2024.
+- **Political and breaking-news events** produce extreme volume but also extreme manipulation, because many people have strong emotions and little time.
+
+**Real examples**
+- **MOODENG (September 2024):** the hippo had been viral for weeks before a Solana token captured the attention. Many copies appeared; one became the dominant MOODENG and reached a reported market cap of roughly $500–600 million, while most copies died (→ 13.15).
+- **PNUT (November 2024):** within days of Peanut the squirrel's death on 30 October 2024, many PNUT tokens launched; one became dominant and was listed on Binance on 11 November 2024, after which it reportedly peaked above $2 billion market cap before falling steeply (→ 13.15).
+- **GROK tokens (November 2023):** after Musk's xAI announced its Grok chatbot, tokens named GROK appeared quickly; some saw large short-term moves even though xAI had no connection to them — an early example of tech-news pipelines.
+- **TRUMP copycats (January 2025):** when Donald Trump launched the official TRUMP token on 17 January 2025, many fake and look-alike TRUMP tokens already existed and more launched afterwards; buyers who didn't verify the official CA from his verified channels often bought worthless copies (→ 13.10).
+
+**Related:** → 7.12 News & catalyst trading · → 13.15 MOODENG, PNUT & animal tokens · → 4.5 pump.fun & bonding curves · → 21.17 Why copycats spawn · → 21.20 Source acknowledgement · → 21.27 Viral-event radar
+
+---

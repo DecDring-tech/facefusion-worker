@@ -435,7 +435,7 @@
 - **Organic CTOs are a strong social signal,** when a dead or abandoned coin gets revived by a transparent group with known members. CTO *traps*, though, use exactly this story (→ 17.21, 18.24).
 
 **Worked example (hypothetical):**
-- A token's X search shows 1,200 posts in 6 hours. Sampling 20 accounts, 14 were created within the last two months, 11 have a paid DexScreener-style "shill template" in their bio history, and replies are all "LFG". That points to raid/bot activity, so the social score is low.
+- A token's X search shows 1,200 posts in 6 hours. Sampling 20 accounts, 14 were created within the last two months, 11 post the same copy-pasted contract-address template, and replies are all "LFG". That points to raid/bot activity, so the social score is low.
 - A second token has only 180 posts, but from 160 different accounts. Most are years old with non-crypto histories, three TikTok videos about the meme have hundreds of thousands of views without mentioning the token, and the Telegram has 90 distinct speakers per hour discussing a holder bubble map.
 - The second token wins on M-53, M-54, M-57 and M-60 even though its raw numbers are smaller. You still check that the supply is clean (Part 1) before acting.
 
@@ -531,6 +531,197 @@
 | M-77 | Team stays active after the first big dump | Same people keep posting, building and answering after a −50%+ drop | 🟢 | Activity continues while the team quietly sells; check wallets alongside posts |
 | M-78 | Respected builders join publicly, unpaid | Known artists or community leaders join without an allocation | 🟡 | Joiners were given supply (paid marketing); claims of involvement are fabricated |
 
-**Related:** → 4.x Creation & launch (→ 04) · → 6.8 Dev wallet & deployer history · → 10.14 Launching a token responsibly · → 11.8 Running a CTO · → 11.13 Ethics & disclosure · → 17.6 Authorities verified yourself · → 17.12 Dev wallet forensics · → 18.15 Dev & team behaviour signals · → 20.2 Contract & authority rug signals · → 20.5 Dev & insider-wallet rug signals
+**Related:** → 04 Creation & launch · → 6.8 Dev wallet & deployer history · → 10.14 Launching a token responsibly · → 11.8 Running a CTO · → 11.13 Ethics & disclosure · → 17.6 Authorities verified yourself · → 17.12 Dev wallet forensics · → 18.15 Dev & team behaviour signals · → 20.2 Contract & authority rug signals · → 20.5 Dev & insider-wallet rug signals
 
 ---
+## 20.17 — Catalyst & market-context moon signals
+
+**Level:** 🟡 Intermediate → 🔴 Expert
+
+**What it is:**
+- **Catalysts** are events that can bring a sudden wave of new attention or buyers: a news story, a celebrity post, a scheduled event, an app integration, a mainstream article.
+- **Market context** is the backdrop: whether the meme sector and the host chain are in a risk-on phase, where liquidity is rotating, and how crowded the launch calendar is.
+- Context doesn't make a bad coin good. It changes how far a good setup can travel. In a cold market even strong signals stall, and in a hot market weak coins run (→ 7.4, 7.5).
+- Catalysts are double-edged by nature. The moment a catalyst lands is very often the local top ("buy the rumour, sell the news", → 7.12).
+
+**What it's used for:**
+- Adjusting how much weight to give the other M-signals. The same holder and volume read is worth more in a hot sector.
+- Anticipating attention spikes such as scheduled events, anniversaries and releases, and judging whether they're already priced in.
+- Deciding when *not* to play. Many experienced traders sit out or size down when sector context is cold.
+
+**How to use it:**
+1. **Check the sector.** Look at meme-sector indices and categories on CoinGecko/CMC, launchpad daily volumes and graduation counts on public Dune dashboards ⏳, and how the top memes on your chain are trending week over week.
+2. **Check the host chain.** Look at SOL/ETH/BNB price trend and on-chain DEX volume. Memes often amplify moves in their chain's native coin (→ 7.5).
+3. **Map rotation.** Which chain or launchpad is getting new attention this week (→ 18.21)? A rotation into the ecosystem helps every coin there.
+4. **Build a catalyst calendar** for the meme. Note film or game releases, anniversaries, sports events, elections, product launches, and dates tied to the meme's subject.
+5. **Verify every news catalyst at its source.** Use the official account, the original article or the exchange announcement page, not a screenshot (→ 9.10).
+6. **Ask "who hasn't heard yet?"** If the catalyst is already all over crypto X, the crypto buyers have mostly bought. The upside depends on whether it reaches new audiences.
+7. **Plan around the event.** Decide in advance whether to trim into the catalyst, since that's often where liquidity peaks (→ 8.5, 16.4).
+
+**Why it's good:**
+- Context is the largest single driver of what share of tokens run. Most "skill" in hot markets is really beta (→ 7.4).
+- Scheduled catalysts are known in advance, which allows planning instead of chasing.
+- Organic catalysts (an unprompted celebrity post, a mainstream news story) bring buyers from outside the trenches, the rarest and most valuable flow.
+- Watching context stops you blaming yourself or your method for losses that were really the market.
+
+**Why it's bad / risks / limitations:**
+- Catalysts are frequently fake: impersonated celebrities, hacked accounts, doctored screenshots and fake listing announcements (→ 9.10, 2.11).
+- Insiders front-run known catalysts, so retail buys the event and insiders sell into it.
+- Celebrity and political tokens have often had heavy insider allocations, and their catalysts can be the exit (→ 13.10, 13.11, 17.23).
+- Macro moves (rates, BTC, regulation) can override any coin-level signal overnight ⏳.
+- Context reads are lagging. By the time "meme season" is obvious, a lot of the move has happened (→ 7.4).
+
+**Expert notes:**
+- **Context is a multiplier, not a signal.** Treat sector heat as something that scales the weight of the coin-level signals, rather than a reason to buy on its own.
+- **Beta rotation within a meta.** When the leader of a theme pumps, money often spills into the second and third tokens of that theme. These moves are usually shorter and sharper, and they fade first.
+- **The biggest catalysts are unscheduled and organic.** A celebrity referencing a meme without being paid, or a mainstream outlet covering it, can't be calendared. You can only be positioned or not.
+- **Pre-announced catalysts are mostly priced in.** The edge is in judging *whether the reaction will exceed expectations*, which is hard. Often the best move is to trim into the event.
+- **Watch launch-calendar crowding.** Days with several hyped launches split attention and liquidity. Quiet periods let a single good meme take the stage.
+- **Chain-level events matter.** Large airdrops, ecosystem incentive programmes or app launches can put fresh capital into wallets on a chain, and some of it finds memes ⏳.
+- **Regulatory and platform news cuts both ways.** A launchpad fee change, an exchange delisting wave or an enforcement action can drain a whole ecosystem's flows ⏳ (→ 12, 9.14).
+
+**Worked example (hypothetical):**
+- A token based on a cartoon character trades at $6M. A new film featuring the character releases in 12 days, and the official trailer just passed tens of millions of views.
+- Context: SOL is up 20% on the month, launchpad volumes are rising on public dashboards, and the meme sector index is near monthly highs. That's M-79, M-80, M-81 and M-83.
+- You verify the release date on the studio's own site. You plan to trim a third a few days before release and another third on release weekend, and you hold a small remainder. You accept that if the film flops the token probably sells off, and you note the copyright and brand-disownment risk (M-12 false alarm).
+
+### Signal table — catalyst & market context
+
+| ID | Signal | What you see & where to check | Strength | False alarm when… |
+|---|---|---|---|---|
+| M-79 | Meme sector in a risk-on phase | Meme category market cap rising; launchpad volumes and graduations up (Dune ⏳) | 🟡 | Late-stage euphoria: sector heat peaks right before sharp reversals; data dashboards can lag or misclassify |
+| M-80 | Host chain's native coin trending up | SOL/ETH/BNB weekly trend up, rising chain DEX volume | 🟡 | Native coin rally pulls money *out* of memes into majors; correlation breaks down at times (→ 7.5) |
+| M-81 | Scheduled real-world event tied to the meme | Release dates, anniversaries, sports finals, elections on an official calendar | 🟡 | Sell-the-news: insiders front-run; event underwhelms; date changes |
+| M-82 | Early in a breaking viral news story | Story spreading on mainstream platforms, token early in its own run | 🟢 | Story is fake, reversed or fades within a day; another token captures the flow |
+| M-83 | Attention rotating into this chain/launchpad | New-pair counts, volumes and social chatter shifting toward the ecosystem (→ 18.21) | 🟡 | Rotation driven by one incentive programme that ends; rotation already mature |
+| M-84 | Unprompted celebrity or major-figure engagement | Post on the person's own verified, long-standing account referencing the meme/token | 🟢 | Impersonator, hacked account, AI fake; paid or allocation-backed endorsement; the person later deletes or disowns (→ 9.10, 13.10) |
+| M-85 | Meta leader pumping (beta spillover) | The leading token of the same theme making new highs; flows spilling into peers | 🟡 | Beta moves are short and fade first; dev of the beta token is farming the leader's attention |
+| M-86 | Light launch calendar / little competition | Few competing hyped launches; attention not split | ⚪ | Quiet because the whole market is cold; competition can appear within the hour |
+| M-87 | Macro risk-on backdrop | BTC strong, broad crypto inflows, positive macro news ⏳ | ⚪ | Macro shifts overnight; memes can lag or ignore macro entirely |
+| M-88 | Platform features surface it organically | Launchpad homepage features, organic trending (not paid boosts) ⏳ | ⚪ | Features gamed by volume bots or paid boosts; trending is a lagging popularity contest (→ 11.10) |
+| M-89 | Unpaid mainstream media coverage | Articles in non-crypto outlets about the meme or token | 🟡 | Coverage often marks the top; articles about scams/crashes also count as "coverage"; paid placements |
+| M-90 | Ecosystem adoption / integration | Apps on its chain integrating it (tips, mascots, payments, partnerships) with on-chain evidence | 🟢 | "Partnership" is a paid listing or a logo swap; integration announced but never shipped |
+| M-91 | Stacked independent catalysts | Several unrelated upcoming events or tailwinds in the same window | 🟡 | Catalysts aren't really independent; each one is individually priced in; insiders time exits around them |
+
+**Related:** → 7.4 Market cycles & meme seasons · → 7.5 Correlation with BTC/ETH/SOL · → 7.6 Liquidity rotation · → 7.11 Celebrity & political tokens · → 7.12 News & catalyst trading · → 8.13 Narrative/meta rotation · → 18.16 Catalyst hunting · → 18.21 Chain & launchpad rotation · → 20.9 Launch-context & timing rug signals
+
+---
+
+## 20.18 — Milestone & structural moon signals (graduation, listings, holder thresholds)
+
+**Level:** 🔵 Beginner → 🟠 Advanced
+
+**What it is:**
+- **Milestones** are thresholds a token crosses: bonding-curve graduation, holder counts, market-cap tiers, days survived.
+- **Structural signals** are changes to *where and how* the token can be bought: aggregator verification, data-site listings, CEX listings, perpetual futures markets, deeper liquidity.
+- Each milestone removes some risk or opens access to a new pool of buyers. Graduation means it's tradeable on an AMM. A tier-1 exchange listing means people who never touch a DEX can buy.
+- Almost every milestone is **already public** once it happens, so the price often moves *before* or *at* the milestone, and these are frequently sell-the-news events.
+
+**What it's used for:**
+- Tracking a token's progress through the lifecycle (→ 1.13, 18.22) and adjusting risk as it moves up tiers.
+- Judging survivability. A token that has held key levels and stayed liquid for weeks has a different risk profile from a two-hour-old token.
+- Anticipating access events (listings) and planning how to trade around them rather than chasing announcements.
+
+**How to use it:**
+1. **Know the graduation mechanics of your launchpad** ⏳ (→ 19.17, 8.9). On pump.fun, a token "graduates" once its bonding curve completes and liquidity migrates to an AMM (PumpSwap since 2025 ⏳). Other launchpads differ.
+2. **Check graduation quality.** Did it graduate with broad distribution, or did bundles and snipers push it over? A bundled graduation is a rug signal, not a moon signal (→ 20.4, 17.10).
+3. **Watch post-graduation behaviour.** The first hours after migration often bring heavy selling as curve buyers take profit. Holding above the graduation market cap for a day or more is the meaningful part.
+4. **Track holder thresholds** (→ 20.12) and check holder quality at each milestone, since round numbers are favourite targets for bot-inflation.
+5. **Track survival.** Is there still volume and an active community on day 7 and day 30? Most tokens are dead by then (→ 7.13).
+6. **Verify listings on official sources only:** the exchange's own announcement page or verified account, CoinGecko/CMC pages, aggregator token lists (→ 11.11, 11.12). Fake listing announcements are a common scam.
+7. **Test liquidity depth.** Use a swap quote (without sending) to see price impact for the size you'd need to sell (→ 5.11, 10.4).
+8. **Plan your listing trade.** Decide in advance whether you'll take profit into the listing.
+
+**Why it's good:**
+- Milestones are objective and verifiable, the least "vibes-based" signals in this Part.
+- Survival milestones remove the bulk of early-stage rug and fade risk, because most coins never reach them.
+- Structural access (CEX, perps, brokerage apps) is what lets a meme reach buyers outside on-chain crypto, the only route to the largest market caps (→ 7.10).
+- Liquidity-depth milestones directly improve your ability to exit.
+
+**Why it's bad / risks / limitations:**
+- Graduation is cheap to force with bundled wallets or a single well-funded buyer on many launchpads ⏳.
+- Listings are often sell-the-news. Prices have frequently peaked around major listing announcements, and listing can also bring perp shorts and CEX-side selling (→ 7.10).
+- Some smaller exchanges charge projects listing fees, so a tier-2/3 listing can mean "paid", not "earned" ⏳.
+- Data-site listings (CoinGecko/CMC) and aggregator verification are hygiene, not demand.
+- Milestones encourage "number go up" targeting. Communities and bots push towards round numbers, and the numbers then fall back.
+
+**Expert notes:**
+- **The milestone is less informative than the behaviour after it.** Graduation, $1M and 10k holders all matter mainly through whether the token *holds* them in the following hours and days.
+- **Market-cap tiers change who's buying** (→ 7.7, 18.22). Below ~$1M it's mostly trench traders and bots. $10M–$100M brings bigger wallets and possibly CEX interest. Each tier needs a new buyer pool, so ask whether one exists.
+- **Perps are double-edged.** A perp listing adds attention and leverage-driven volatility in *both* directions, and it gives large holders a way to hedge or short (→ 10.15).
+- **Exchange listing sequence matters** ⏳. Smaller exchanges and on-chain "alpha"-style listing programmes at big exchanges have sometimes preceded full spot listings, but there's no reliable pattern, and listing rumours are a scam favourite.
+- **Regional listings open specific buyer pools.** For example, listings on large Korean exchanges have been associated with strong Korean retail flows ⏳, but the effect varies and is often short-lived.
+- **A new all-time high after a deep drawdown** is among the strongest structural signals. It means the token survived the cycle that kills most memes and attracted fresh demand above the old highs. It's rare.
+- **Liquidity depth is the milestone most people ignore.** A $50M market cap with $400k of liquidity is structurally fragile. As a heuristic, compare liquidity with market cap and run quotes at your intended size.
+
+**Worked example (hypothetical):**
+- A token graduated from its bonding curve four days ago. Holder clusters were small at graduation and it dipped 35% in the first hour after migration, then reclaimed and held above the graduation level for three days.
+- It now has 6,500 holders with improving quality metrics, holds $3M as support, and has been listed on CoinGecko. A swap quote shows a $2k sell moves price about 1%.
+- That's M-92, M-93, M-94, M-96, M-101 and M-102. It's solid structural progress, but it's all visible to everyone, so the edge is smaller than it looks. You set a take-profit ladder (→ 8.5) rather than assume a CEX listing is coming.
+
+### Signal table — milestones & structure
+
+| ID | Signal | What you see & where to check | Strength | False alarm when… |
+|---|---|---|---|---|
+| M-92 | Clean bonding-curve graduation | Graduated with broad, unbundled distribution (launchpad page, terminal bundle view ⏳) | 🟡 | Bundles/snipers or one wallet pushed it over the line; graduation itself is cheap to force |
+| M-93 | Holds above graduation level for 24h+ | Price stays above migration market cap after the post-migration sell-off | 🟢 | Held up by a single supporting wallet or MM; thin post-migration liquidity hides lack of sellers and buyers alike |
+| M-94 | Crosses real holder thresholds (e.g. 1k → 5k → 10k) | Holder count at round numbers with healthy quality metrics (→ 20.12) | 🟡 | Bot/dust wallets pushed it over the round number; thresholds are heuristics with no magic |
+| M-95 | Survives day 7 and day 30 with volume | Active trading, community and liquidity weeks after launch | 🟢 | "Volume" is bots; community is team-only; slow-rug dev selling continues (→ 17.20) |
+| M-96 | Listed on CoinGecko/CMC | Token page on the data aggregators (→ 11.11) | ⚪ | Listing is an application process; many dead tokens are listed |
+| M-97 | Aggregator/wallet verification | Verified/strict-list status on Jupiter or wallet trust labels ⏳ | ⚪ | Verification criteria are about authenticity/hygiene, not demand; criteria change ⏳ |
+| M-98 | Tier-2/3 CEX listing | Official announcement on the exchange's own channels | 🟡 | Paid listing ⏳; low real volume there; sell-the-news; fake announcements |
+| M-99 | Tier-1 CEX spot listing (official) | Announcement on official pages of a major exchange ⏳ | 🟢 | Classic sell-the-news top; insider front-running; fake listing screenshots; listing brings CEX-held supply that can be sold |
+| M-100 | Perpetual futures listed on a major venue | Perps market on a large CEX or on-chain perps venue ⏳ | 🟡 | Enables shorting and leveraged liquidations both ways; often listed after a large move (→ 10.15) |
+| M-101 | Market-cap milestone broken and held as support | $1M/$10M/$100M crossed and retested successfully (→ 18.22) | 🟡 | Round-number pushes by bots; a single wallet defends the level; tier change without a new buyer pool |
+| M-102 | Liquidity depth milestone | Quoted price impact for a meaningful sell stays low (→ 10.4); liquidity/mcap ratio healthy (heuristic) | 🟢 | Liquidity is dev-supplied and removable; concentrated-liquidity ranges can thin suddenly when price moves (→ 10.5) |
+| M-103 | Third-party pools and routes appear | New pools/pairs created by unrelated wallets; aggregators route through several | ⚪ | Dev creates extra pools; fragmented liquidity raises slippage |
+| M-104 | New all-time high after a deep drawdown | ATH reclaimed after a −70%+ decline, with fresh holders (→ 18.23) | 💎 | Low-liquidity spike by a few wallets; insiders engineering a "second leg" to exit; reclaim fails quickly |
+
+**Related:** → 1.13 The meme coin lifecycle · → 7.7 Market-cap tiers · → 7.10 CEX listings & their effect · → 8.9 Trading the bonding curve · → 11.11 CoinGecko & CMC listings · → 11.12 Getting CEX listings · → 18.10 Graduation & migration dynamics · → 18.22 Market-cap milestones · → 18.29 Liquidity reality · → 19.17 Launchpad program internals
+
+---
+
+## Part summary — key takeaways
+
+- A moon signal **only raises odds** from a terrible base rate. Most coins showing good signals still go to zero (→ 20.10, 18.1).
+- **Gate with rug checks first.** A moon signal on a coin with a 🔴 rug flag is usually bait (→ 20.1–20.9, 16.2).
+- Rate signals with the scale ⚪ Weak · 🟡 Moderate · 🟢 Strong · 💎 Rare/strongest. These are editorial heuristics, not measured probabilities.
+- **Cost-to-fake is the master question.** Holder counts, volume, trending lists and post counts are cheap. Retention, absorption, independent smart money and mainstream virality are expensive.
+- **Independence beats quantity.** Five signals that one operator could produce are worth one signal. Look for confirmations across *different categories*.
+- **Meme & narrative (M-01–M-13):** a recognisable, OG, lore-generating meme with mainstream crossover is the deepest driver and the hardest to fake.
+- **Holders (M-14–M-26):** judge quality over count. Look for holders rising through dips, falling concentration, retention, and diverse aged funding.
+- **Order flow (M-27–M-39):** unique traders per dollar of volume, higher lows, absorbed sells and relative strength beat raw volume.
+- **Smart money (M-40–M-52):** use your own vetted, independent wallets. Platform "smart" labels are routinely farmed by insiders.
+- **Social (M-53–M-65):** unique aged authors, non-team content, cross-platform spread and community that survives a dump beat raw mentions.
+- **Dev & team (M-66–M-78):** hygiene is ⚪, a ticket to play, not a reason to buy. Staying and shipping after the first dump is the strong one.
+- **Catalyst & context (M-79–M-91):** context multiplies other signals. Catalysts are often the exit point, and fake catalysts are common.
+- **Milestones (M-92–M-104):** objective but public, so already priced in. The behaviour *after* a milestone matters more than the milestone.
+- Most strong signals are **lagging**. If a signal is obvious to everyone, assume it's priced in.
+- Signals expire. Re-check before acting, and treat reversing signals as a warning even if price hasn't moved.
+- Size for zero, plan the exit before entry, and remember that a paper 10x you can't sell isn't a 10x (→ 8.2, 16.4, 18.29).
+- Score coins *before* buying and journal the results so you learn which signals actually work for you (→ 8.16, 18.30).
+
+## Quick-reference card
+
+```
+MOON-SIGNAL QUICK CARD (Part 2)          Not financial advice. Rug-check FIRST.
+──────────────────────────────────────────────────────────────────────────────
+SCALE:  ⚪ weak/tiebreaker  🟡 needs confirmation  🟢 can anchor  💎 rare/best
+ASK OF EVERY SIGNAL:  (1) Could one actor fake it?  (2) What would it cost?
+                      (3) Is it independent of my other signals? (4) Priced in?
+
+TOP NON-FAKEABLE-ISH SIGNALS (look for 2+ from different rows)
+  Meme     M-02 accepted OG · M-07 organic lore · 💎 M-13 mainstream crossover
+  Holders  M-15 holders up on dips · M-17 no clusters · M-21 early holders stay
+  Flow     M-27 unique traders↑ · M-30 higher lows · M-33 sells absorbed · M-39 rel. strength
+  Smart    M-40 independent vetted wallets · M-41 adding on dips · M-52 meta hit-rate
+  Social   M-53 unique aged authors · M-54 non-team content · 💎 M-57 non-crypto creators
+  Team     M-77 stays & ships after dump  (M-66/M-67 = hygiene only ⚪)
+  Context  M-82 early in real viral story · M-84 unprompted celeb (VERIFY) · M-90 adoption
+  Struct.  M-93 holds post-graduation · M-95 alive day 30 · M-102 depth · 💎 M-104 ATH after −70%
+
+COMMON FAKES:  bot holders · wash volume · farmed "smart" wallets · raid/bot posts ·
+               boosted trending · fake celeb/listing screenshots · bundled graduation
+BEFORE BUYING: rug check (16.2) → score categories → size for zero → set exits (16.4)
+──────────────────────────────────────────────────────────────────────────────
+```
