@@ -308,3 +308,166 @@ if __name__ == "__main__":
 → 6.2 DexScreener · → 10.10 APIs for data · → 10.11 Alerts & bots · → 10.12 RPC infrastructure · → 18.6 Where new coins appear · → 18.7 Discovery setup · → 18.25 Scorecard · → 18.30 Backtesting
 
 ---
+
+## 18.27 — Sizing a gem portfolio: many small bets & power-law returns
+
+**Level:** 🔴 Expert
+
+**What it is**
+- Early-stage meme outcomes follow something close to a **power law**: most picks lose most or all of their stake, a few return a modest multiple, and a tiny number return 10–100x+. The average is driven almost entirely by that tiny tail.
+- A **gem portfolio** accepts this. Instead of a few big conviction bets, you make **many small, equal-ish bets**, each sized so its expected zero doesn't matter, so the portfolio gets enough "draws" to have a realistic chance of catching a tail outcome.
+- The key quantities are the **outcome distribution** (how often each multiple happens *after realistic exits*), **costs**, **bet size as % of bankroll** and the **number of bets**.
+- It is venture-capital logic at micro scale, with one crucial difference: VCs have diligence rights, lockups and legal recourse. You have none of those, and your "startups" can be rugs.
+- Honest framing: whether *your* distribution has positive expected value at all is unknown until your journal proves it (→ 18.30). The maths below shows how to survive and evaluate, not that profit is likely.
+
+**An illustrative outcome distribution (hypothetical, after realistic exits and stops)**
+
+| Outcome per bet | Realised multiple | Probability | Contribution to EV (× stake) |
+|---|---|---|---|
+| Rug / dead / unsellable | 0x | 55% | 0.000 |
+| Stopped or faded | 0.5x | 25% | 0.125 |
+| Scratch | 1x | 10% | 0.100 |
+| Decent runner | 3x | 6% | 0.180 |
+| Big winner | 10x | 3% | 0.300 |
+| Outlier | 40x | 1% | 0.400 |
+| **Total** | | 100% | **1.105 gross → ~1.075 after ~3% round-trip costs** |
+
+**What it's used for**
+- Deciding the **unit size** (the stake per gem) and the **maximum number of open bets** so that the portfolio, not any single coin, carries the risk.
+- Setting expectations: how many zeros in a row are normal, and how long you may go without a big winner.
+- Telling apart a strategy that is *profitable but volatile* from one that is *quietly negative*, and doing it before your bankroll does it for you.
+- Linking scorecard bands to size (→ 18.25): A = 1 unit, B = ½ unit, nothing else.
+- Planning drawdown rules in advance (→ 14.9), so a normal losing streak doesn't trigger tilt (→ 14.5).
+
+**How to use it**
+1. Define the bankroll as money you can lose completely (→ 14.9). Example: **$10,000**.
+2. Estimate your outcome distribution. Use the illustrative table as a *prior*, then replace it with your journal's realised multiples after 50–100+ trades (→ 18.30). Use **realised** exits, not peak multiples.
+3. Compute gross EV = Σ p × multiple, then subtract round-trip costs (fees, priority fees, slippage, failed transactions). If net EV ≤ 1.0, stop: no sizing scheme fixes negative EV.
+4. Find the growth-optimal fraction (Kelly) for the distribution, numerically: maximise Σ p × ln(1 + f × (multiple − 1 − cost)). Then use **¼ to ½ of it**, because your probabilities are rough guesses.
+5. Fix the unit in money terms (e.g. 0.25–0.5% of bankroll) and recalculate it weekly from the *current* bankroll, not the peak.
+6. Cap concurrent exposure, e.g. ≤ 20 open gems and ≤ 10% of bankroll at risk in unrealised early positions, so one correlated market dump (→ 7.5) can't hit everything at once.
+7. Pre-commit drawdown rules: e.g. −25% from peak → halve the unit; −40% → stop for two weeks and audit the journal.
+8. Evaluate the strategy only over **batches** (50, 100, 200 bets), never per trade.
+
+**Why it's good**
+- It turns the brutal base rate (most coins die) from a threat into an expected, budgeted cost.
+- Small units remove the emotional weight of each trade, so you can follow the scorecard and the exit plan without flinching.
+- Many draws let the right tail show up. With one or two big bets, you almost certainly miss it, or you get one and ruin yourself on the next.
+- It makes your edge measurable. A batch of 100 equal bets is a dataset, while 5 varied-size YOLOs are anecdotes.
+- Done right, the worst case is a slow, capped bleed of entertainment money, not a life-changing loss.
+
+**Why it's bad / risks / limitations**
+- **The median outcome is usually a loss, even when the mean is positive.** In the illustrative model, more than half of 50-bet batches lose money (simulation below).
+- The edge is **thin and fragile**. Small changes in tail frequency flip it negative. Halve the 40x frequency (1% → 0.5%) and gross EV drops to ~0.905, about −12.5% per bet after costs.
+- Fixed costs eat small bets: a $0.50 priority fee plus 1% bot fee is ~2% of a $50 round trip, plus slippage (→ 5.9, 8.2).
+- **Outcomes are correlated, not independent.** In a market-wide flush (→ 7.4, 7.5) many gems die together, so real drawdowns are worse than independent-bet simulations suggest.
+- More bets also means more attention, more transactions and more record-keeping. In the UK each disposal is a CGT event (→ 12.2).
+- A model built on someone else's distribution (including the one on this page) tells you nothing about *your* results.
+
+**Expert notes**
+- **Kelly in fat-tailed land is tiny.** For the illustrative distribution, the growth-optimal fraction is only **~0.47%** of bankroll per bet, despite a positive +7.5% edge, because the payoff variance is huge (σ ≈ 4.3× stake). Half-Kelly is ~0.25%.
+- **Over-betting kills a positive edge.** Simulating 500 sequential bets of the illustrative distribution, compounding on the current bankroll, gave roughly these results:
+
+  | Bet size | Median ending bankroll | P(end below start) | P(peak-to-trough drawdown > 50%) |
+  |---|---|---|---|
+  | 0.5% | ~1.06× | ~45% | ~10% |
+  | 1% | ~0.95× | ~52% | ~69% |
+  | 2% | ~0.53× | ~66% | ~99.6% |
+  | 5% | ~0.01× (ruin) | ~91% | ~100% |
+
+- Even at the "right" size (0.5%), the median peak-to-trough drawdown over 500 bets was **~34%**, and ~64% of runs suffered a drawdown above 30%. Big drawdowns are normal for this strategy, not a sign it is broken.
+- **Test outlier dependence.** Recompute your journal's EV with the single best trade removed. If it turns negative, you don't yet have an edge, just a lucky draw.
+- Size by **liquidity as well as bankroll**: unit = min(bankroll fraction, ~1–2% of quote reserve). The smaller of the two wins (→ 18.29).
+- Don't "average up" winners from the gem bucket into big positions without re-gating. A coin at $20M is a different trade with a different distribution (→ 18.22, 18.23).
+- Separate buckets: a **gem bucket** (tiny units, many bets) and a **momentum/blue-chip bucket** (fewer, larger, more liquid positions) with different rules. Mixing them hides which one makes money.
+- The number of bets you need is set by the tail probability. With a 1-in-25 chance of a ≥10x, P(zero ≥10x in 25 bets) ≈ 36%, in 50 bets ≈ 13% and in 100 bets ≈ 1.7%. Too few bets and the tail never arrives.
+- **Withdraw from tail wins.** One 40x can be most of a year's PnL. Bank a fixed share of it out of the bankroll (→ 14.11, 5.15), because the next 200 bets will try to give it back.
+
+**Worked example: 50 bets of 0.5% (hypothetical, using the table above)**
+- Bankroll $10,000; unit 0.5% = **$50**; 50 bets = $2,500 deployed over, say, a month. Costs ~3% of stake per round trip.
+- **Expected counts:** 27.5 zeros, 12.5 halves, 5 scratches, 3 × 3x, 1.5 × 10x, 0.5 × 40x. In stake units: losses −27.5 − 6.25 = −33.75; gains +6 + 13.5 + 19.5 = +39.0; costs −1.5 → **+3.75 units = +$187 expected (~+1.9% of bankroll).**
+- **How few winners must pay for the zeros:** 40 zeros cost about 41 units including costs, and each realised 10x nets ~9 units, so you need **~4.6 ten-baggers** to cover 40 zeros. One 40x nets ~39 units and covers ~38 zeros on its own. The whole batch lives or dies on one or two coins.
+- **Concrete batches** (counts sum to 50):
+
+  | Batch | Zeros | 0.5x | 1x | 3x | 10x | 40x | Net (units) | Net ($) | % bankroll |
+  |---|---|---|---|---|---|---|---|---|---|
+  | A: no big winner | 29 | 13 | 5 | 3 | 0 | 0 | −31.0 | −$1,550 | −15.5% |
+  | B: two 10x, no outlier | 27 | 13 | 5 | 3 | 2 | 0 | −11.0 | −$550 | −5.5% |
+  | C: one 10x + one 40x | 28 | 12 | 5 | 3 | 1 | 1 | +18.5 | +$925 | +9.3% |
+  | D: two 10x + one 40x | 27 | 12 | 5 | 3 | 2 | 1 | +28.5 | +$1,425 | +14.3% |
+
+- **Simulated distribution** (200,000 random 50-bet batches with the same table): mean **+1.8%** of bankroll, **median −2%**, **P(batch loses money) ≈ 54%**, 5th percentile −16%, 95th percentile +31%, 99th percentile +48%.
+- **Tail odds:** P(no ≥10x at all in 50 bets) ≈ 13%. **P(no 40x) ≈ 60%**, so in most batches the outcome that carries the most EV never shows up.
+- **Ruin check:** at $50 units you could lose every one of the 50 bets and still have $7,500. That is the point of small units. At 5% units ($500), the simulation's median bankroll after 500 bets fell to about 1% of the start. That is ruin, from the *same* positive-EV distribution.
+- **Takeaway:** even if you somehow had this edge, expect to lose money in about half of all months, expect 30%+ drawdowns, and size small enough that the strategy survives long enough to show its edge, if it has one.
+
+**Related**
+→ 8.2 Position sizing (Kelly) · → 8.15 EV & win-rate maths · → 14.9 Bankroll management · → 14.11 Dealing with big wins · → 17.30 Sizing for rug risk · → 18.1 Reality check · → 18.25 Scorecard bands · → 18.30 Backtesting
+
+---
+
+## 18.28 — Exit planning for winners: scaling out & holding through volatility
+
+**Level:** 🔴 Expert
+
+**What it is**
+- A pre-written plan for what to do when a gem actually works: **how much to sell, where, and under what conditions to hold the rest** through the violent swings that every big runner has.
+- It balances two opposite failures: **round-tripping** (holding a 20x all the way back to 1x, → 14.4) and **cutting the tail** (selling a future 100x at 3x). The power-law maths in 18.27 says the tail pays for everything, so cutting it too early is expensive too.
+- Its main tools are **initials out**, a **take-profit ladder** by market cap, a **moonbag** with a trailing or thesis-based exit, and **liquidity-aware sizing** of each sell (→ 18.29).
+- It builds on → 8.5 and 8.6 but adds expert concerns: ladder design for tail capture, volatility tolerance, liquidity at each rung, tax and execution.
+
+**What it's used for**
+- Turning paper multiples into realised money, which is the only kind that counts.
+- Letting a small residual position ride a potential outlier *without* risking the realised gains.
+- Removing in-the-moment decisions at the worst time: during a +300% candle or a −50% wick, when your judgement is weakest.
+- Making sure each sell fits the liquidity available at that stage.
+
+**How to use it**
+1. **Write the plan before entry**, in the journal: rungs (mcap targets), % sold at each, moonbag size, the moonbag exit rule, and **thesis invalidation** (what would make you sell everything regardless of price).
+2. **Rung 1 – initials out:** at roughly 2–3x, sell enough to recover your stake plus costs. From then on the position is "house money" emotionally, and you can sit through volatility.
+3. **Middle rungs at market-cap milestones** where profit-taking and attention change (→ 18.22): e.g. $1M, $5M, $10M, $25M. Sell a fixed share of the *original* position at each.
+4. **Moonbag** of 10–25% of the original tokens, with **one** exit rule chosen in advance: a trailing stop (e.g. −40% to −60% from the high, since a tight trail gets shaken out), a time stop, or a thesis break.
+5. **Size each sell to liquidity:** keep each clip to ~1–2% of the quote reserve (→ 18.29). If a rung would be bigger, split it over time into buyer flow.
+6. **Use limit/TP orders** (terminal TP orders, Jupiter limit orders ⏳) so rungs fill while you sleep, and check they are still live after migrations or pool changes.
+7. **Separate price volatility from thesis failure.** A −50% day on a coin whose holders keep growing is volatility. Dev wallets distributing, LP being pulled or a gate item flipping is thesis failure, and the response is to exit now (→ 17.28).
+8. **Take profits off-chain or to stables on a schedule** (→ 5.15), and set aside UK CGT on each disposal as you go (→ 12.2).
+
+**Why it's good**
+- A ladder guarantees something is banked on every real run, while the moonbag keeps some exposure to the outlier that 18.27 says you need.
+- Getting initials out early lets you hold the rest calmly. That psychological effect is the main reason ladders work in practice.
+- Mcap-milestone rungs line up with where many other holders take profit, so you sell into demand rather than after it.
+- A pre-defined moonbag rule removes the "it'll come back" bag-holding trap (→ 14.6).
+- Liquidity-sized clips can save several percent of slippage on each rung, and that compounds across a portfolio.
+
+**Why it's bad / risks / limitations**
+- You will never sell the top. A ladder under-earns the perfect trade every time, and you must accept that in advance.
+- Selling too early is a real cost under power-law returns. A ladder that sells 90% by 5x structurally gives up most of the EV from outliers.
+- **Trailing stops gap through** on meme coins. A −60% candle in one block fills far below your trigger, and on-chain "stops" depend on bots executing them (→ 8.7).
+- Big runners routinely draw down 50–70%+ mid-trend before making new highs. Many famous runners (13.x) had deep pullbacks on the way up, so tight trails get shaken out of exactly the coins you want to hold.
+- Limit orders can fail, expire or route badly in congested blocks, and pool migrations can strand orders on the old pool.
+- Each rung is a taxable disposal in the UK (→ 12.2). An exit plan that ignores tax can leave you owing money you've already round-tripped.
+
+**Expert notes**
+- **Ladder geometry:** to keep tail exposure, sell *smaller* fractions at *higher* rungs relative to their value, roughly equal *dollar* amounts per rung rather than equal token percentages. Each rung is then a "win" while the remaining tokens keep convexity.
+- Choose the moonbag size from your distribution. If your journal shows most realised EV comes from >20x outliers, a larger moonbag (20–30%) is justified. If you rarely see them, take profits harder.
+- **Volatility-scaled trails:** set the trailing distance as a multiple of the coin's recent typical drawdown, not a fixed number. A coin that routinely wicks −35% needs a trail wider than 35%.
+- Re-entries are allowed but treated as **new trades** with a fresh gate and score (→ 18.23). Don't call a re-buy "the same position" to escape your own rules.
+- **Watch holders and liquidity, not just price**: rising holders and deepening liquidity during a pullback is healthy. Price holding while liquidity drains is a warning (→ 17.24).
+- **CEX listings and big catalysts** are classic liquidity events where profit-taking concentrates (→ 7.10). Pre-plan a rung around them rather than hoping for "the listing pump".
+- If your position becomes large relative to the pool (> ~2% of quote reserve), switch from mcap-triggered rungs to **flow-based selling**: sell a small fraction of incoming buy volume each hour.
+- **Write down what you'll do at 100x** while you're at 1x. Decisions made at 100x, under euphoria, are among the worst traders make (→ 14.11).
+- Consider *who* holds the other side. Selling into a surge of retail buys after a big KOL post has lower impact than selling into a quiet book, so time rungs into demand without becoming the manipulation yourself.
+
+**Worked example (hypothetical)**
+- Entry: **$50** at **$200k** mcap, i.e. 0.025% of supply. Plan written before entry: Rung 1 at $600k (3x) sells 33%; Rung 2 at $2M sells 20%; Rung 3 at $5M sells 15%; Rung 4 at $10M sells 12%; moonbag 20% with a −40% trail from the high, widened to −55% after the first −45% pullback is bought.
+- The coin runs. At $600k: 0.33 × $150 = **$49.50** banked (initials out). At $2M: 0.20 × $500 = **$100**. At $5M: 0.15 × $1,250 = **$187.50**. At $10M: 0.12 × $2,500 = **$300**.
+- Mid-run, the coin falls from $6M to $3.4M (−43%). The plan says hold: holders are still rising, liquidity is stable and no gate item has changed. The coin recovers.
+- Moonbag peak at $20M (100x): the 20% is worth $2,000. The trail triggers at about $12M: 0.20 × $50 × 60 = **$600**.
+- Total realised ≈ **$1,237 on $50, ~24.7x.** The "perfect" seller at the top would have had $5,000 (100x). A diamond-hand holder who rode it back to $1M would have $250 (5x). A paper-hands seller at 3x got $150.
+- Liquidity check: the largest clip ($600) against a pool of, say, $500k (quote reserve ~$250k) is ~0.24%, with negligible impact. With a $5,000 entry, every number is 100x larger. Rung 4 becomes a $30,000 sell and the moonbag exit a $60,000 sell, and those need flow-based selling (→ 18.29).
+- UK tax note: each of the five sells is a separate disposal for CGT, matched under same-day/30-day/s104 rules (→ 12.2). Total gains far exceed the £3,000 annual exempt amount ⏳, so set aside tax as you go.
+
+**Related**
+→ 5.13 How to sell properly · → 8.5 TP ladders · → 8.6 Initials out & moonbags · → 8.7 Stop losses · → 14.4 Greed & round-tripping · → 14.11 Big wins · → 16.4 Exit plan template · → 17.28 Exit protocols on rug signals · → 18.29 Liquidity reality
+
+---

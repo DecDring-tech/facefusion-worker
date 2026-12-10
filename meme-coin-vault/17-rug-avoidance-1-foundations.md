@@ -275,3 +275,300 @@
 
 ---
 
+## 17.5 — Reading safety-checker reports line by line (RugCheck, Token Sniffer, GoPlus, Honeypot.is)
+
+**Level:** 🔵 Beginner
+
+**What it is**
+- Safety checkers are free websites and APIs that read a token's contract and on-chain state and turn it into a list of flags and a score. 6.5 introduces them. This topic is about **reading every line** and knowing what each line does and doesn't prove.
+- **RugCheck** (rugcheck.xyz, Solana ⏳): a risk score or level plus a list of named risks. Typical flags include mint authority enabled, freeze authority enabled, mutable metadata, low or unlocked LP, a single holder or the top 10 holding a large share, low liquidity, few LP providers, Token-2022 extensions, insider or creator-network warnings and creator history (exact wording and scoring change ⏳).
+- **Token Sniffer** (EVM ⏳): a 0–100 score built from sections such as *swap analysis* (honeypot test, buy/sell fee), *contract analysis* (source verified, ownership renounced, no mint, no proxy, no hidden or modifiable fees), *holder analysis* (creator and other holders below a threshold), *liquidity analysis* (adequate liquidity, share locked or burned) and *similar contracts* (code matching known scams).
+- **GoPlus** (multi-chain API and website ⏳): returns named fields rather than prose. Common EVM fields include `is_open_source`, `is_proxy`, `is_mintable`, `owner_address`, `can_take_back_ownership`, `hidden_owner`, `owner_change_balance`, `selfdestruct`, `external_call`, `buy_tax`, `sell_tax`, `cannot_sell_all`, `is_honeypot`, `transfer_pausable`, `is_blacklisted`, `is_whitelisted`, `slippage_modifiable`, `personal_slippage_modifiable`, `trading_cooldown`, `is_anti_whale`, `anti_whale_modifiable`, `lp_holders`, `creator_percent` and `holder_count`. Its Solana checks cover authorities and Token-2022 features ⏳.
+- **Honeypot.is** (EVM: Ethereum, BNB Chain, Base and some others ⏳): actually *simulates* a buy and a sell and reports buy tax, sell tax, transfer tax, gas used and any max-transaction or max-wallet limits. Its *holder analysis* also simulates sells from a sample of real holders to see how many can actually sell.
+- Many trading terminals (GMGN, Axiom, Photon, BullX ⏳) show a compressed version of these same checks. Learning to read the full reports helps you trust or doubt those mini-badges.
+
+**What it's used for**
+- A **first-pass rejection filter** that catches most code and liquidity rugs in under a minute.
+- **Cross-checking.** Two tools disagreeing is itself a signal to dig deeper.
+- **Knowing what to verify by hand** (17.6–17.8). Every red flag on a checker is a pointer to a specific on-chain fact you can confirm.
+- **Re-checking an open position.** Taxes, ownership and LP status can change after you buy.
+
+**How to use it**
+1. **Paste the verified CA** (→ 17.4), not the ticker, into at least two tools suited to the chain: RugCheck + a terminal's checks on Solana; Honeypot.is + GoPlus or Token Sniffer on EVM.
+2. **Ignore the headline score at first.** Read the flags top to bottom and write down every warning, unknown and danger.
+3. **Authorities and ownership lines.** On Solana, mint and freeze must be disabled. On EVM, `owner_address` should be the zero address or a known timelock, and `can_take_back_ownership`, `hidden_owner` and `owner_change_balance` must all be false/0. Any "yes" is a no-buy (→ 17.6).
+4. **Tax and honeypot lines.** `is_honeypot` false, `cannot_sell_all` false, sell tax low (most careful traders want 0–5% on a meme), and `slippage_modifiable` (owner can change taxes) false. A low tax that the owner *can change* is worth little (→ 17.8).
+5. **Contract-shape lines.** `is_open_source` must be true (unverified code can hide anything). `is_proxy` true means the code can be swapped. `external_call` true means fee or transfer logic depends on another contract you haven't checked. Treat all three as serious flags on a meme coin.
+6. **Control-list lines.** `is_blacklisted`, `is_whitelisted`, `transfer_pausable`, `trading_cooldown` and `anti_whale_modifiable` are tools for blocking sellers. A meme coin rarely has a legitimate reason for any of them after launch.
+7. **Liquidity lines.** Read the LP-holder breakdown: the percentage burned, locked (where and until when) and held by wallets. "LP locked 100%" with no unlock date shown, or an unlock within days, is a fail (→ 17.7).
+8. **Holder lines.** Exclude the pool, bonding curve, burn addresses and known lockers or exchanges from "top holder" readings, then look at the real largest wallets (→ 17.9).
+9. **"Unknown" or "not available" lines** are not passes. Missing data often means an unusual contract or a new standard the tool can't parse, which is extra risk.
+10. **Compare the tools.** If one tool shows a 25% sell tax and another shows 0%, assume the worse one until you've tested it (→ 17.8).
+11. **Re-run later.** A pass at launch says nothing about tomorrow if any setting is still owner-changeable.
+
+**Why it's good**
+- It turns contract reading, which most people can't do, into a checklist anyone can follow.
+- The field-level outputs (especially GoPlus) are precise and consistent, so you can build personal hard rules around them.
+- Honeypot.is's holder simulation tests *real wallets*, which catches some whitelist/blacklist tricks that a single simulated buyer would miss.
+- It is fast enough to run on every token, every time, which matters more than depth on the occasional one.
+
+**Why it's bad / risks / limitations**
+- **Scores mix unrelated things.** A high score can hide one fatal flag (an active freeze authority) behind many minor passes. Always read the flags.
+- **Checkers mainly see code and LP**, so they say little about bundles, hidden insider wallets or coordinated promotion. Some now flag "insiders" or clusters, but coverage is partial ⏳.
+- **Simulation can be evaded or outdated.** A contract can behave differently for simulated or whitelisted addresses, or change behaviour after a block number or a time (→ 17.8).
+- **Mislabelled holders.** Tools sometimes count the pool, curve or a locker as a "holder", or miss that a "burn" address is actually controllable. Interpreting holder lines needs care.
+- **New standards lag.** Token-2022 extensions, new launchpads, new chains and new pool types (DLMM, v4 hooks) may not be fully understood by every tool ⏳.
+- **Copycat scanners exist.** Fake "checker" sites or Telegram bots can be phishing tools. Bookmark the real ones.
+
+**Expert notes**
+- Use checkers to **reject, never to approve**. One red flag is a no. All greens only mean "proceed to the next layer of checks".
+- **Know each tool's blind spot.** RugCheck is strong on Solana authorities and LP but cannot judge intent. Token Sniffer's "similar contracts" check is valuable for spotting recycled scam code. GoPlus is the most granular for EVM permissions. Honeypot.is is the strongest *behavioural* test because it actually runs sells.
+- **Watch the gas line on Honeypot.is.** A sell that uses far more gas than a normal ERC-20 transfer suggests heavy hidden logic in `_transfer`, such as loops over lists, external calls or obfuscated checks.
+- **Holder-simulation ratio:** if Honeypot.is reports that some sampled holders *can't* sell or pay a much higher tax than others, you are looking at per-address treatment (blacklist or whitelist), even if the headline says "not a honeypot".
+- **`owner_change_balance` and `selfdestruct` are rare but catastrophic.** The first means the owner can edit balances directly. The second can brick the token. Either is an absolute no.
+- **`is_anti_whale` on its own** can be a legitimate launch protection. `anti_whale_modifiable` (the owner can set the limit to almost zero) turns it into a potential sell-block.
+- **A clean RugCheck on a pre-graduation launchpad token** mainly confirms the launchpad's standard settings. It tells you almost nothing about who bought the curve, so go straight to holder and bundle checks.
+- **Time-stamp your checks.** Screenshot or note the report and the time you ran it. If something changes later, the comparison is evidence for your exit decision and your post-mortem (→ 17.29).
+- **API vs website.** Bots and terminals often call the GoPlus or RugCheck APIs and show a simplified badge. When the badge and the full report disagree, the full report is usually more current, but both can lag the chain by seconds or minutes ⏳.
+
+**Worked example (hypothetical)**
+- $TURBOFROG on Base. Honeypot.is shows: "Not a honeypot", buy tax 0%, sell tax 4%, sell gas about three times a plain transfer, and holder analysis 37 of 50 sampled holders can sell, 13 fail.
+- GoPlus shows `is_open_source` 1, `is_proxy` 0, `owner_address` is a normal wallet (not renounced), `slippage_modifiable` 1, `is_blacklisted` 1 and `trading_cooldown` 0.
+- Token Sniffer gives 70/100 because the code is verified, there is no mint and liquidity is adequate, but it flags "owner can modify fees" and "contract can blacklist addresses".
+- Reading line by line: an owner who still holds the keys + modifiable fees + a blacklist + 26% of sampled holders unable to sell = a **selective honeypot already in progress**. The "Not a honeypot" headline and the 70 score are both misleading in isolation.
+- Decision: reject. Three days later the sell tax is raised to 35%. Holders who bought on the strength of the score are stuck paying it or holding.
+
+**Related**
+→ 6.5 Safety checkers · → 9.4 Honeypots · → 9.13 Malicious contracts · → 10.8 Smart contract red flags · → 16.2 60-second rug check · → 17.18 EVM contract red flags · → 17.19 Token-2022 risks
+
+---
+
+## 17.6 — Mint authority, freeze authority & ownership — verifying it yourself
+
+**Level:** 🔵 Beginner
+
+**What it is**
+- These are the **"god powers"** a token creator can keep. 4.11 explains the concepts. This topic shows how to **confirm them yourself on-chain** without trusting a badge.
+- **Mint authority (Solana SPL):** an address allowed to create new tokens. If it is `null`/disabled, supply is fixed forever, because the token program itself enforces this.
+- **Freeze authority (Solana SPL):** an address allowed to freeze any holder's token account so it can't transfer or sell. If it is `null`, no one can freeze you.
+- **Token-2022 extension authorities (Solana):** extra powers such as a transfer-fee config authority, permanent delegate, transfer-hook program and default account state. Each can recreate rug mechanics (→ 17.19).
+- **Metadata update authority (Solana, Metaplex):** the power to change name, symbol and image. It is usually low-risk for funds, but it can be used for impersonation or bait-and-switch.
+- **Ownership (EVM):** in contracts using the common `Ownable` pattern, `owner()` controls `onlyOwner` functions such as minting, taxes and blacklists. "Renounced" means ownership was transferred to the zero address, but other roles can survive (→ 9.4, 10.8).
+- **Upgradeability (EVM):** a proxy contract forwards calls to an implementation contract that an admin can replace, so whoever controls the upgrade effectively controls everything.
+
+**What it's used for**
+- **Closing the code door (17.1)** with first-hand evidence rather than a third-party summary.
+- **Catching checker errors and edge cases**, such as Token-2022 authorities a tool didn't list, or a second admin role on EVM.
+- **Seeing *when* powers were given up.** A renounce done *after* insiders loaded up means something different from one done at deployment.
+
+**How to use it**
+1. **Solana, explorer route:** open the mint address on Solscan or Solana Explorer ⏳. On the token page, find the *Mint Authority* and *Freeze Authority* fields, which should read as none or disabled. Also check which **program** owns the mint: the classic Token Program, or Token-2022 (Token Extensions).
+2. **Solana, if it's Token-2022:** the explorer lists active extensions. Look for permanent delegate, transfer hook, transfer fee, default account state (frozen) and confidential transfer. Each extension's authority should be `null` or explicitly harmless.
+3. **Solana, metadata:** check the Metaplex metadata's *update authority* and *is mutable* flag. Mutable metadata on an established token is common and lower risk. On a brand-new token it adds bait-and-switch risk.
+4. **Solana, raw check (optional):** call the RPC method `getAccountInfo` on the mint with `jsonParsed` encoding (or run `spl-token display <MINT>` with the Solana CLI). The parsed mint shows `mintAuthority` and `freezeAuthority`, which should both be `null`, plus `supply` and `decimals`.
+5. **Solana, history:** in the mint's transaction history, look for `SetAuthority` instructions (when authorities were revoked) and any `MintTo` after launch (new supply created). For a meme coin, any later `MintTo` is a major red flag.
+6. **EVM, verified source:** on Etherscan/Basescan/BscScan, open the token's *Contract* tab. A verified source (green tick) is required. If it isn't verified, stop.
+7. **EVM, owner:** under *Read Contract*, call `owner()`. The zero address (`0x000…000`) means renounced. Then check the *Events* tab or the explorer's transaction list for the `OwnershipTransferred` event that did it, and note when it happened.
+8. **EVM, other roles:** search the source for `onlyRole`, `AccessControl`, `operator`, `admin`, `_isExcluded`, `authorized` or custom modifiers. A renounced owner means little if `onlyOperator` functions can still change fees or blacklists.
+9. **EVM, proxy check:** if the explorer shows *Read as Proxy* / *Write as Proxy*, the token is upgradeable. Find the implementation and admin (EIP-1967 storage slots, which explorers display) and see who can upgrade. Upgradeable by a single wallet = no-buy for a meme.
+10. **EVM, the Write Contract list:** without connecting a wallet, scan the *Write Contract* function names. It is a quick map of the powers that exist: `mint`, `setFee`, `setTax`, `blacklist`, `setMaxTx`, `pause`, `setRouter`, `excludeFromFee` and so on. Then check who can call each one.
+11. **Never connect your wallet** to read contract data. Reading needs no signature. A site asking you to connect or sign "to verify" is a red flag (→ 2.10).
+
+**Why it's good**
+- On Solana, a `null` mint or freeze authority is a **protocol-level guarantee**. The token program will refuse any attempt to mint or freeze, whatever the dev says or does.
+- Doing it yourself removes reliance on any single checker's parsing, and it teaches you what the checkers are actually reading.
+- The history view adds a time dimension (when powers were given up, and whether supply ever changed) that summary badges don't show.
+- It takes 1–3 minutes once you know where to click.
+
+**Why it's bad / risks / limitations**
+- **EVM "renounced" is only as strong as the code.** Ownership can be cosmetic if other roles, hidden owner variables, external fee contracts or proxies keep control. Reading Solidity well enough to be sure takes practice (→ 10.8, 17.18).
+- **Verified source can still mislead.** Code can be verified yet obfuscated with confusing names, or rely on an external contract that is *not* verified.
+- **Token-2022 adds complexity.** Some explorers and wallets display extensions inconsistently ⏳, and a harmless-looking extension can matter in combination with others.
+- **Revoked authorities don't stop market rugs.** A token with perfect authorities can still be dumped by insiders (→ 17.1).
+- Explorer UIs and field names change over time ⏳, so learn the concept rather than the button position.
+
+**Expert notes**
+- **Solana is asymmetric in your favour here.** Once mint or freeze authority is set to `null`, it cannot be restored. On EVM, "renounce" semantics depend entirely on the contract's code. Some contracts include functions to reclaim ownership (GoPlus `can_take_back_ownership`).
+- **Launchpad defaults:** pump.fun-style launchpads create standard SPL tokens with mint and freeze already disabled ⏳. Verifying is still worth doing because copycat "launchpad-looking" tokens can be deployed elsewhere with authorities intact.
+- **Freeze authority is not always malicious elsewhere.** Regulated stablecoins such as USDC keep it for compliance. For a meme coin there is no legitimate reason, so treat it as a hard no.
+- **Watch for authority *transfers* rather than revocations.** A `SetAuthority` that moves mint authority to a new wallet (rather than to `null`) can be dressed up as "revoked" in social posts. Check that the new value is actually `null`.
+- **Multisig or program-owned authorities** (e.g. a Squads multisig) are better than a single key for real projects. They're still not "revoked", though, and on a meme coin they mean someone can still act.
+- **EVM `Ownable2Step` contracts** have a `pendingOwner`. Check that ownership isn't pending transfer to a new address right after a "renounce" announcement.
+- **Supply forensics:** compare `supply` now with the supply at creation. Any increase means minting happened. Any decrease without a public burn event deserves a look (some Token-2022 setups allow burning from holders through a permanent delegate).
+- **Metadata bait-and-switch:** a token can launch with a neutral name and later update its name and image to impersonate a trending coin, or the reverse after a rug. Checking `is mutable` + update authority helps explain how this works.
+- **"Timelocked ownership"** on EVM (owner = a timelock contract) gives holders warning before changes. Check the delay length. A 0–1 hour timelock offers little real protection for a meme coin.
+
+**Worked example (hypothetical)**
+- A Solana token, $GLIMMER, is promoted as "fully renounced". RugCheck's summary looks mostly green.
+- On Solscan you see that the mint is owned by the **Token-2022** program, not the classic Token Program. Mint authority: none. Freeze authority: none.
+- The extensions list shows a **permanent delegate** set to a normal wallet, which belongs to the deployer's funding source.
+- An RPC `getAccountInfo` call confirms it. The parsed data shows `mintAuthority: null` and `freezeAuthority: null`, but the extension data includes a permanent delegate address that is not null.
+- Meaning: the delegate can transfer or burn tokens out of *any* holder's account at any time. "Renounced" was technically true for mint and freeze, and irrelevant to the real danger.
+- Decision: hard no. If you'd verified only the two classic authorities, you would have missed it. This is why step 2 exists.
+
+**Related**
+→ 4.1 Token standards · → 4.11 Mint/freeze & renouncing · → 9.13 Malicious contracts · → 10.1 Reading raw transactions · → 10.8 Smart contract red flags · → 17.18 EVM red flags · → 17.19 Token-2022 risks · → 17.25 Fake renounces
+
+---
+
+## 17.7 — Liquidity: burned vs locked vs unlocked — verifying on-chain
+
+**Level:** 🔵 Beginner
+
+**What it is**
+- A DEX pool's liquidity belongs to whoever holds the **LP tokens** (or, in concentrated-liquidity pools, the **LP position**). The holder can withdraw their share of the pool at any time unless the LP is burned or locked. 4.10 and 6.9 cover the basics. This topic is about checking it yourself.
+- **Unlocked:** LP tokens or positions sit in a normal wallet (often the deployer). They can be withdrawn in one transaction = **hard-rug risk** (→ 9.2).
+- **Locked:** LP tokens are deposited in a time-lock contract (EVM: UNCX, Team Finance, PinkLock; Solana: Streamflow and Raydium's "Burn & Earn" ⏳) until an unlock date. They are safe only until that date, and only if the locker is genuine and has no early-release route.
+- **Burned:** LP tokens are destroyed or sent to an address nobody controls, such as the EVM dead address (`0x000…dEaD`) or zero address, or Solana's incinerator address (begins `1nc1nerator…`), or burned through the token program so the LP supply drops. The liquidity is stuck in the pool forever.
+- **Platform-controlled:** launchpad graduations (pump.fun → PumpSwap, LetsBonk → Raydium, Four.meme → PancakeSwap, etc. ⏳) create pools whose LP is handled by the platform (historically burned or locked) rather than the dev. Verify per platform ⏳.
+- **Bonding curve (pre-graduation):** there is no LP yet. The SOL/BNB sits in the curve program's account and can't be "pulled" by the dev. Risk shows up as selling into the curve instead.
+- **Concentrated liquidity / DLMM** (Uniswap v3/v4, Raydium CLMM, Meteora DLMM ⏳): liquidity is held as positions (often NFTs on EVM) with price ranges. Whoever owns the position can remove it, and one-sided ranges can be set up to absorb buyers' money as the price rises.
+
+**What it's used for**
+- **Closing the liquidity door (17.1).** If you confirm the LP is burned or properly locked for a long time, a classic LP pull is off the table.
+- **Measuring exit capacity.** Liquidity depth vs. your position size tells you whether you can actually sell (→ 5.11, 10.4).
+- **Spotting fake depth**, where the "liquidity" is paired against a worthless token or sits in a one-sided position.
+
+**How to use it**
+1. **List every pool.** On DexScreener or GeckoTerminal, open the token and view all pairs ⏳. Note each pool's address, DEX, pool type (standard AMM vs. concentrated/DLMM) and quote asset (SOL/WETH/BNB/USDC vs. something obscure).
+2. **EVM standard AMM (Uniswap v2-style):** open the **pair contract** on the explorer. It is itself an ERC-20 (the LP token), so check its *Holders* tab: dead/zero address = burned, a locker contract = locked, an ordinary wallet (EOA) = unlocked.
+3. **EVM, lock verification:** click the locker address and confirm it is the *real* locker contract (explorer label, address linked from the locker's official site). Then open the lock record to see amount, unlock date and the wallet that can withdraw. Note any "extend", "transfer lock" or "early withdraw" options.
+4. **EVM concentrated liquidity (v3/v4):** positions are NFTs. Find the position NFT(s) for the pool and check who owns them: a burn address, a locker that accepts NFTs, or a wallet. A wallet = removable.
+5. **Solana AMM pools (e.g. Raydium standard/CPMM):** find the pool's **LP mint** on Solscan. Check its holders and supply history. A burn shows as LP supply dropping (burn instruction) or LP sitting in an incinerator-type address. Large LP in a normal wallet = unlocked.
+6. **Solana DLMM/CLMM positions (Meteora, Raydium CLMM):** check who owns the positions. These usually don't have a fungible LP token to "burn", so the question is whether positions are owned by the dev, locked or platform-controlled ⏳.
+7. **Launchpad tokens:** confirm the token actually graduated (the pool exists on the expected DEX) and that the pool came from the platform's migration transaction, not from a separate dev-created pool.
+8. **Compute the percentage.** Burned% + locked% + unlocked% should add up to 100% of LP supply. "LP locked" claims often refer to only part of it.
+9. **Liquidity-to-market-cap and sellable depth:** use a DEX quote to see what your full position would return when sold. Compare pool depth with market cap (→ 6.9).
+10. **Re-check after events.** Liquidity added *later* (new LP tokens) is not covered by an old burn or lock, so check again when liquidity jumps.
+
+**Why it's good**
+- LP status is objective, public and fast to verify. It is one of the few rug vectors you can completely close.
+- Burned LP is permanent: no expiry, no locker bug risk.
+- Verifying it yourself protects you from fake "LP burned" screenshots and lookalike locker contracts.
+
+**Why it's bad / risks / limitations**
+- **Burned or locked LP ≠ safe coin.** Insiders can still dump tokens into the pool and drain its SOL/ETH (a soft rug; → 9.3). The pool cannot be *withdrawn*, but it can still be *emptied by selling*.
+- **Locks expire.** A 7-day or 30-day lock is a countdown, not protection. Lock expiry is a known rug trigger (→ 17.25).
+- **Lockers are contracts too.** Fake lockers, buggy lockers or lockers with admin or early-unlock functions exist. A "lock" in an unverified contract is not a lock.
+- **Concentrated and DLMM liquidity is harder to read.** Depth near the current price can disappear when one position is removed, and one-sided positions can look like liquidity while being designed to take buyers' quote asset.
+- **Fake depth:** a pool paired with a token the dev controls (rather than SOL/ETH/USDC) can show large "liquidity" that is worthless.
+
+**Expert notes**
+- **Uniswap v2's built-in mini-burn:** when a v2 pair is first created, a tiny fixed amount of LP (`MINIMUM_LIQUIDITY`, 1000 wei) is minted to the zero address. Naive tools or screenshots can show this as "LP burned" while 99.99% sits in the dev's wallet, so always look at percentages.
+- **Burned LP gives up fee income**, which is why "burn & earn"-style designs lock the principal while letting fees be claimed. Check that fee-claim rights don't include any route to the principal ⏳.
+- **Constant-product floor:** with burned liquidity in an `x·y=k` pool, the price can't reach exactly zero, but heavy selling can push it arbitrarily close. A "permanent" pool doesn't mean a permanent price (→ 10.2).
+- **Lock *ownership* matters.** If the lock's withdraw rights belong to a contract (e.g. a multisig or a vesting contract), check *that* contract's controls too.
+- **Multiple-pool trap:** a token can have a burned main pool and a second pool, unlocked, on another DEX or quote asset. Arbitrage links prices across pools, so pulling the secondary pool can still hurt the main price. Check every pool with meaningful liquidity.
+- **One-sided liquidity pattern (as reported in LIBRA; → 13.11):** liquidity deposited as only the token, across a range above the current price, means buyers' SOL/USDC accumulates in a position the depositor can withdraw. On concentrated/DLMM pools, always ask "who owns the positions and can they remove them?"
+- **Watch for "liquidity add + lock" theatre.** A dev adds a little liquidity, locks it publicly, then adds a much larger unlocked tranche later. The "locked" announcement stays pinned while most of the pool is now unlocked.
+- **Sellable depth beats headline liquidity.** "$200k liquidity" means about $100k on each side in a balanced AMM. Selling 10% of that pool's token reserve moves price roughly 17% (→ 6.9, 10.2). Size positions to what you can exit.
+
+**Worked example (hypothetical)**
+- $BASEDOG on Base, Uniswap v2-style pool, about $90k liquidity, $1.1M market cap (liquidity ≈ 8% of market cap). The Telegram says "LP locked ✅".
+- The pair contract's *Holders* tab shows LP supply split as: zero address 0.0001% (the automatic `MINIMUM_LIQUIDITY`), a UNCX locker contract 70%, and the deployer wallet 29.9999%.
+- The UNCX lock record shows the unlock date is **9 days from now**, and the withdrawer is the deployer.
+- Summary: 30% of LP can be pulled **today** and the remaining 70% in 9 days. Pulling 30% removes about $27k of liquidity immediately and leaves a thinner pool that insider selling can push down harder.
+- The "LP locked ✅" message was technically true and practically misleading. Decision: reject, or treat it as a short, small, tightly managed trade with an exit set well before day 9 (→ 17.28).
+
+**Related**
+→ 4.9 Liquidity pools · → 4.10 LP burning & locking · → 6.9 Liquidity analysis · → 10.2 AMM math · → 10.5 Concentrated liquidity & DLMM · → 13.11 LIBRA · → 17.25 Fake locks & lock-expiry tricks
+
+---
+
+## 17.8 — Honeypot detection: test sells & tax simulation
+
+**Level:** 🔵 Beginner
+
+**What it is**
+- A **honeypot** lets you buy but blocks or heavily taxes your sell (→ 9.4). This topic is the practical side: **how to prove you can sell, and measure what selling actually costs**, before real money is at risk.
+- **Simulation:** tools like Honeypot.is, GoPlus (`is_honeypot`, `cannot_sell_all`), Token Sniffer's swap analysis and terminal checks simulate a buy and a sell against the current chain state, without broadcasting a real transaction ⏳.
+- **On-chain sell evidence:** real successful sells from many unrelated wallets are strong evidence that selling works *for ordinary wallets right now*.
+- **Test sell:** you buy a tiny amount and immediately sell it to measure behaviour for **your** wallet.
+- **Effective tax:** the share of value you lose to the token's own fees on a trade, separate from price impact, slippage and network fees. It can be measured from a quote and the actual result.
+- **Honeypot mechanisms to keep in mind:** sell tax set to 90–100%; blacklist; whitelist-only selling; `maxSell`/`maxTx` set near zero; sells to the pool reverting; cooldowns; "can't sell all" rules; on Solana, freeze authority or Token-2022 transfer hooks, transfer fees and permanent delegates.
+
+**What it's used for**
+- **Closing the honeypot door (17.1)** with behavioural evidence, not just code flags.
+- **Knowing the true cost of a round trip** (buy tax + sell tax + price impact + fees) so you can judge whether a trade can be profitable at all.
+- **Catching "soft honeypots"**, where selling is technically possible but so expensive or limited that you are effectively trapped.
+
+**How to use it**
+1. **Simulate first.** Run Honeypot.is (EVM) and GoPlus/Token Sniffer. On Solana, check RugCheck plus the authorities and extensions (→ 17.6). Note buy tax, sell tax, transfer tax, gas and any max-tx/max-wallet limits.
+2. **Read the holder simulation** where available. If some sampled holders can't sell, or pay much higher tax, per-address rules are active, so reject.
+3. **Check real sells on-chain.** On DexScreener's trades list or the explorer, look for successful sells from **many different wallets that aren't linked** to the deployer, of varied sizes, over the last few minutes. Only a few "sells", all from linked wallets, prove nothing.
+4. **Look at the chart shape.** A long run of green candles with almost no red, on a token with active buying, is a classic honeypot appearance.
+5. **If you still want to proceed, test-sell:** buy a very small amount (an amount you can lose entirely), then sell the **full** amount. Selling everything tests "can't sell all" rules.
+6. **Measure the effective tax.** Before selling, note the DEX/aggregator quote for the sell. Then compare with what you actually received. Effective tax ≈ 1 − (received ÷ quoted), where the quote already includes price impact but not the token's tax (some interfaces include known taxes in the quote, so check which kind yours shows ⏳).
+7. **Test a transfer** on EVM (optional): send a small amount to a second wallet you own and check whether a transfer tax applies or the transfer is blocked. Some honeypots block only wallet-to-wallet or wallet-to-pool moves.
+8. **Set slippage sensibly for taxed tokens.** If a token has a 5% sell tax, a 1% slippage setting will make sells *fail*. That's a false "honeypot" alarm caused by your settings (→ 5.8).
+9. **Re-test after changes.** If the contract still has an owner with fee or blacklist powers, a pass today means nothing tomorrow. Combine with monitoring (→ 17.27).
+
+**Why it's good**
+- A real test sell is the most **direct evidence** available. It tests your actual wallet, route and token state rather than a model of them.
+- Tax measurement exposes hidden or misreported fees that checkers and Telegram posts get wrong.
+- On-chain sell evidence is free, needs no tools beyond an explorer or DEX page, and is hard to fake broadly (faking many unrelated sellers costs money).
+
+**Why it's bad / risks / limitations**
+- **Test sells cost money**: network fees, the token's own taxes and price impact on both sides. On Ethereum mainnet the gas alone can exceed a tiny test amount ⏳.
+- **Delayed honeypots pass every test at first.** The owner flips taxes, blacklists or limits *after* enough buyers have entered. A passed test is a snapshot, not a guarantee.
+- **Simulation evasion:** contracts can treat addresses, gas prices, block numbers or call patterns differently, so simulations or small tests pass while larger or later sells fail.
+- **Size-dependent traps:** a `maxSell` limit can allow your tiny test but block your real position. Some contracts tax large sells more ("anti-whale" tiers).
+- **Your test wallet may be treated differently** from your main wallet if the contract keys on addresses or behaviour, such as first-buy timing or bot detection.
+- **Not every failed sell is a honeypot.** Failures can come from too-low slippage, an empty or tiny pool, a stale route or an RPC problem (→ 5.14). Diagnose before panicking.
+
+**Expert notes**
+- **Separate the four costs:** price impact (pool maths), slippage (price moving while your tx waits), the token's tax (contract logic) and network/priority fees. Only the third is "tax". Mixing them up leads to false alarms or missed honeypots.
+- **Effective tax maths example:** an aggregator quotes 0.500 BNB for your sell (impact included, no tax). You receive 0.430 BNB. Effective tax ≈ 1 − 0.430/0.500 = 14%. If the checker said "5% sell tax", something is different for you or has changed.
+- **Gas is a tell.** Honeypot.is's sell-gas figure, or your own sell transaction's gas, far above a normal swap suggests heavy hidden logic in transfers. That is a reason to read the contract or walk away (→ 10.8).
+- **Solana nuance:** a classic SPL token cannot have a tax or a blacklist in its own code, so Solana honeypots usually need freeze authority or Token-2022 extensions. If both are clean on a classic SPL mint, the token-level honeypot risk is very low, and your risk moves to liquidity and supply.
+- **Token-2022 transfer fees** are visible as an extension with a maximum fee setting. Fee *changes* take effect only after a delay measured in epochs (days, not seconds) ⏳, which gives some warning. Transfer hooks run a custom program on every transfer, and that program can be changed if its upgrade authority isn't revoked.
+- **"Can't sell all" pattern:** some contracts revert if you try to sell 100% of your balance (sometimes described as anti-bot logic). Selling 99.9% works, but it shows the contract has unusual transfer conditions you should take seriously.
+- **Whitelisted exits leave traces.** In a honeypot, the only successful sells come from a small set of addresses, often linked to the deployer. Check *who* is selling, not just *whether* anyone sells.
+- **Real-trade evidence beats simulation in quality, but it lags.** If the last organic sell was 20 minutes ago and taxes are owner-changeable, assume things may have changed since.
+- **Round-trip budget:** buy tax + sell tax + roughly 2× price impact + fees is the immediate loss from a round trip. A token with 5%/5% taxes on a thin pool can cost 12–15%+ before price moves at all, which most short-term trades can't overcome.
+
+**Worked example (hypothetical)**
+- $MOONCAT on BNB Chain. Honeypot.is: not a honeypot, buy tax 3%, sell tax 5%, normal gas. GoPlus: owner not renounced, `slippage_modifiable` 1, `is_blacklisted` 0.
+- DexScreener trades: in the last 30 minutes there were 140 buys and only 6 sells, and all 6 sells came from 2 wallets funded by the deployer. Few independent sells is a warning.
+- You test with $5: the buy succeeds, with 3% tax as expected. You set 12% slippage and try to sell everything. The quote is 0.0080 BNB, and you receive 0.0044 BNB.
+- Effective tax ≈ 1 − 0.0044/0.0080 = **45%**. The owner raised the sell tax between the simulation and your test (both shown on the explorer: a `setFees` transaction 4 minutes earlier).
+- Lesson: the simulation was correct *when run*. The owner powers flagged in GoPlus, plus the absence of independent sellers, were the real warning. You lost $3, not your position.
+
+**Related**
+→ 5.8 Slippage · → 5.14 Failed transactions · → 6.5 Safety checkers · → 9.4 Honeypots · → 10.8 Smart contract red flags · → 13.12 Squid Game token · → 17.18 EVM contract red flags · → 17.19 Token-2022 risks · → 17.27 Monitoring & alerts
+
+---
+
+## Part summary — key takeaways
+
+- A rug is any setup where insiders extract buyers' money through a lever buyers didn't know about or couldn't counter. The lever can be code, liquidity, supply, social deception or abandonment (17.1).
+- Ask the **five-door question** on every token. Code and liquidity doors must be fully closed. The supply door is never fully closed, only measured.
+- Rugs are a **business model** with low costs, portfolio-style launches and buyers who actively hunt tiny caps. Promotion spend is a clue that someone needs exit liquidity (17.2).
+- Most rugs follow the same phases: prepare → deploy → seed/secure supply → stage credibility → promote → distribute → exit → clean up and recycle. Phase 2 evidence (first-block buyers) is permanent and checkable at any time (17.3).
+- "Safety" signals like renounces, LP burns and paid profiles are often **staged after insiders already hold supply**, so they cost the scammer nothing (17.3).
+- **Verify the CA every time**, from a primary source, comparing the full string. Tickers aren't unique, vanity addresses can be ground, metadata can lie and official accounts can be hacked (17.4).
+- Read checker reports **flag by flag**. Scores hide fatal single flags, "unknown" is not a pass, and two tools disagreeing is a signal (17.5).
+- Use checkers to **reject, never to approve**. A clean report on a launchpad token mostly confirms launchpad defaults (17.5).
+- On Solana, `null` mint and freeze authorities are protocol-enforced and irreversible. Also check **Token-2022 extensions** (permanent delegate, transfer hooks, fees), because "renounced" can be true and irrelevant (17.6).
+- On EVM, "renounced" only means `owner()` is zero. Other roles, hidden owners, external fee contracts and proxies can keep control (17.6).
+- LP is **unlocked, locked, burned, platform-controlled or not yet existing** (bonding curve). Verify percentages, lock expiry, locker authenticity and *every* pool (17.7).
+- Burned or locked LP stops withdrawal, **not dumping**. Insiders can still drain the pool by selling (17.7).
+- Honeypot defence combines simulation, evidence of **independent** sellers, and, if needed, a tiny full-balance test sell with measured effective tax (17.8).
+- Any remaining owner power over fees, blacklists or limits means today's pass can flip tomorrow, so monitor or avoid (17.8).
+- Passing everything in Part 1 closes the *easy* rugs only. Supply, bundle, sniper and social forensics come next (Part 2).
+- None of this makes a coin "safe" or a good investment. It removes avoidable, total losses so that your remaining risk is the risk you chose. Not financial advice.
+
+## Quick-reference card
+
+| # | Check | Where (⏳ tools change) | Pass | Instant no |
+|---|---|---|---|---|
+| 1 | CA identity | Official X pin/bio, launchpad page, DexScreener linked socials | Full string matches 2+ primary sources; oldest/deepest token | CA from DM/reply; only first/last chars match; new copy of a trending ticker |
+| 2 | Code doors (Solana) | Solscan / Solana Explorer / RugCheck; `getAccountInfo` | Mint `null`, freeze `null`, classic Token Program or harmless extensions | Mint or freeze active; permanent delegate; unknown transfer hook; later `MintTo` |
+| 3 | Code doors (EVM) | Explorer Contract / Read Contract; GoPlus | Verified source; `owner()` = zero or long timelock; no proxy; no hidden roles | Unverified; proxy upgradable by one wallet; `can_take_back_ownership`, `hidden_owner`, `owner_change_balance` |
+| 4 | Fees & lists | GoPlus, Token Sniffer, Honeypot.is | Low fixed tax; no blacklist/whitelist/pause/cooldown powers | `slippage_modifiable`; blacklist/whitelist; sell tax > ~10% |
+| 5 | Honeypot behaviour | Honeypot.is holder sim; DexScreener trades; tiny test sell | Many unrelated wallets selling; test sell OK; effective tax ≈ stated | Few/linked sellers only; sampled holders failing; effective tax ≫ stated |
+| 6 | LP status | Pair holders (EVM); LP mint/positions (Solana); locker record | 100% burned or platform-controlled; or long lock in a genuine locker | LP in a wallet; lock expiring in days; fake/unknown locker; unlocked second pool |
+| 7 | Depth | DEX quote for full position; liquidity vs market cap | You can exit your size at an acceptable impact | Can't exit size; pool paired with an illiquid/dev token |
+| 8 | Phase check | Creation tx, first blocks, social account age | Organic early buyers; safety actions at launch | Same-block multi-wallet buys; staged safety actions after the insider grab |
+
+**Five-door summary:** Code ☐ closed · Liquidity ☐ closed · Honeypot ☐ cleared · Supply ☐ measured (→ Part 2) · Social ☐ verified. Any of the first three open → **don't buy**.
