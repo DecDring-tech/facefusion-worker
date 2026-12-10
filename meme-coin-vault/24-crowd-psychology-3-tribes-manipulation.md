@@ -442,3 +442,177 @@
 **Related:** → 9.5 Pump & dumps · 9.11 Telegram & Discord scams · 12.8 Market manipulation law · 21.31 Promotion law · 24.9 Organic vs engineered pumps · 24.11 Who's on the other side · 24.31 Ethics & law · 14.8 Gambling warning signs
 
 ---
+
+## 24.23 — Celebrity & authority effects on crowds
+
+**Level:** 🟠 Advanced
+
+**What it is**
+- The **authority effect** is our tendency to defer to people who seem to hold status or expertise. Stanley Milgram's obedience studies (published 1963) are the famous demonstration: in the best-known version, about 65% of participants continued to the maximum shock level when an experimenter told them to.
+- The **halo effect** (Edward Thorndike, 1920) is when one positive trait colours judgements of unrelated traits. Fame, wealth or success in tech, sport or politics spills over into "they must know what they're doing with this token".
+- **Parasocial relationships** (Horton & Wohl, 1956) are one-sided bonds audiences form with media figures. Followers feel they *know* a streamer, rapper or politician, and extend them the trust they'd give a friend.
+- For meme coins, celebrity attention is a **liquidity event**: millions of people see a ticker at the same moment, and price reacts in seconds (→ 21.5, the tweet effect).
+- It comes in three forms: a celebrity **launches** a token (TRUMP, MELANIA, HAWK); a celebrity **mentions** an existing one (Elon Musk and DOGE; Vitalik Buterin and the Ethereum MOODENG); or someone **fakes** a celebrity link through impersonation or a hacked account (→ 9.10).
+- Crypto has its own authorities too: big KOLs, VCs, "smart money" wallets, famous sleuths and exchange listings all lend credibility to whatever they touch (→ 7.8, 22.1).
+
+**What it's used for**
+- Estimating how big and how long a celebrity-driven move is likely to be, and who is positioned to benefit from it.
+- Understanding why the crowd suspends normal checks when a famous name is attached.
+- Protecting yourself: the bigger the name, the bigger the crowd of unsophisticated buyers, and the bigger the prize for anyone positioned before them.
+
+**How to spot & resist it**
+1. **Verify the source first.** Is the post from the person's long-standing official account, and is the contract address in *their* post? Hacked and look-alike accounts are routine (→ 17.4, 21.25).
+2. **Check who holds the supply.** Celebrity tokens often allocate most of the supply to affiliates; TRUMP launched with about 80% held by Trump-affiliated entities on unlock schedules (→ 13.10).
+3. **Check the launch block.** Snipers and bundles that bought in the first seconds will sell into the celebrity-driven buying (HAWK → 13.14; 6.7).
+4. **Check the liquidity structure.** Who added it, how, and can it be pulled? LIBRA's one-sided liquidity let insider-linked wallets extract about $100 million (→ 6.9, 13.11).
+5. **Ask what the celebrity owes you.** Usually nothing. They have no duty to buy back, hold, keep posting or even keep the token alive.
+6. **Ask whether they are an authority on *this*.** Expertise in music, football or politics transfers nothing about token design or market structure. That transfer is the halo effect.
+7. **Look for disclosure.** A paid promotion without a clear "#ad" or paid-partnership label is a red flag, and in the UK may be unlawful (→ 21.31).
+8. **Assume a short half-life.** Plan any trade as an attention trade measured in hours or days, with an exit before the attention fades (→ 24.15, 24.27).
+9. **Size tiny or skip.** The base rate for celebrity tokens is poor (→ 7.11).
+
+**Why it's good**
+- Celebrity attention is real attention. Some mentions have created lasting Schelling points; Musk's long association with DOGE is part of why it stayed a top meme coin (→ 13.1).
+- Knowing the pattern lets you avoid being the last buyer of the first hour, which is where most celebrity-token losses happen.
+- High-profile failures have driven enforcement and lawsuits, which slowly raise the cost of misleading celebrity promotion (→ 12.11, 21.31).
+- Authority signals aren't always wrong. A credible person *disclosing* a position and explaining their reasoning is useful information, as long as you check it.
+
+**Why it's bad / risks / limitations**
+- **Insiders are positioned before the crowd.** By the time a famous name posts, launch teams, snipers and sometimes the promoters themselves already hold cheap supply (→ 9.6, 9.7).
+- **The person on the poster is often not the person who profits.** Celebrities frequently partner with launch "advisers" who design the tokenomics (→ 13.14).
+- **Attention decays fast and unpredictably.** A second mention usually moves price less than the first, and a deleted post or changed display name can reverse the move.
+- **Parasocial trust is easy to abuse.** Fans who'd never send money to a stranger send it to a token their favourite streamer posted.
+- **Impersonation scales with fame.** Blockaid reported that malicious tokens with "Trump" in the name roughly doubled on TRUMP's launch day, from about 3,300 to about 6,800 per day (as reported → 21.17).
+- **Political tokens add conflict-of-interest and policy risk,** and their fortunes can turn on events unrelated to the token (→ 7.11).
+
+**Expert notes**
+- **"Sell the news" is the default.** DOGE peaked around $0.73 on the day Musk hosted *Saturday Night Live* (8 May 2021) and dropped sharply during and after the show (→ 13.1).
+- **Name changes and deletions are catalysts in both directions.** When Musk changed his X display name to "Kekius Maximus" (31 December 2024) a KEKIUS token surged; when he changed it back, it reportedly fell about 75% (→ 21.5).
+- **Two "official" tokens hurt both.** MELANIA's launch two days after TRUMP undermined confidence in TRUMP; MELANIA itself fell about 90% within weeks (→ 13.10).
+- **Head-of-state authority is the strongest version.** LIBRA reached roughly $4 billion+ in hours on one presidential post, then fell 90%+ (→ 13.11).
+- **Gifts to famous people become endorsements without consent.** Sending half of SHIB's supply to Vitalik Buterin's wallet (2020) became central lore, and the Ethereum MOODENG spiked about 480% in October 2024 after he mentioned it, even though he was selling tokens sent to him for charity (→ 13.2, 21.17).
+- **Crypto-native authority is cheaper to fake** than celebrity. "Smart money bought" can be a wallet the team controls, and "top KOL is in" can be a paid post (→ 22.1, 18.19).
+- **Celebrity crowds behave differently.** They include many first-time buyers who don't know how to check a contract or set slippage, which makes moves more violent in both directions (→ 21.14).
+- **Authority can shield a project from criticism,** because critics end up arguing with a famous person's fans rather than with the evidence. The fan base becomes the echo chamber (→ 24.20).
+
+**Real examples**
+- **Elon Musk and DOGE (2019–2021):** repeated posts moved DOGE; the SNL appearance became a classic "sell the news" top. A US federal judge dismissed a long-running investor lawsuit accusing Musk of manipulating DOGE in 2024 (as reported) ⏳.
+- **Kim Kardashian and EthereumMax (2022):** settled SEC charges for $1.26 million over an undisclosed paid Instagram promotion; boxer Floyd Mayweather Jr. and DJ Khaled settled SEC charges in 2018 over undisclosed paid ICO promotion (→ 21.31).
+- **HAWK (December 2024):** a viral internet celebrity's token hit roughly $490 million within minutes, then fell 90%+ within hours as snipers and insiders sold (→ 13.14).
+- **TRUMP and LIBRA (January–February 2025):** the two strongest authority signals possible, a US president and an Argentine president, both preceded steep losses for late buyers (→ 13.10, 13.11).
+- **GOAT (October 2024):** a reported $50,000 grant from Marc Andreessen to the Truth Terminal AI gave borrowed authority to a token Andreessen had nothing to do with launching (→ 13.8).
+
+**Related:** → 7.11 Celebrity & political tokens · 9.10 Celebrity & impersonation scams · 13.10 TRUMP & MELANIA · 13.11 LIBRA · 13.14 HAWK · 21.5 The tweet effect · 18.19 KOL dynamics
+
+---
+
+## 24.24 — Copium, hopium & bagholder psychology at crowd scale
+
+**Level:** 🟠 Advanced
+
+**What it is**
+- **Copium** is slang for comforting self-deception after losses ("it'll come back"); **hopium** is unrealistic hope that a losing position will recover (→ 15 glossary). Section 14.6 covers the individual bagholder; this topic covers what happens when *thousands* of bagholders share the same coping story.
+- At crowd scale, copium becomes a **shared belief system**: each member's denial is supported by everyone else's, so the community can avoid admitting a loss collectively long after the evidence is clear.
+- Leon Festinger's **cognitive dissonance** theory (*A Theory of Cognitive Dissonance*, 1957) says that holding conflicting beliefs ("I'm a smart trader" and "I bought the top of a rug") is uncomfortable, and people reduce the discomfort by changing beliefs, adding justifications or avoiding information, not necessarily by changing what they do.
+- *When Prophecy Fails* (Festinger, Riecken & Schachter, 1956) is the classic case study. The researchers joined a small group led by Dorothy Martin (called "Marian Keech" in the book) that predicted a catastrophic flood on 21 December 1954, with believers to be rescued by a flying saucer. The book reports that after no saucer came, the core group decided their faith had saved the world and began recruiting *more* actively.
+- Festinger set out **five conditions** under which disconfirmation should *increase* zeal: (1) the belief is held with deep conviction and shapes action; (2) believers have made commitments that are hard to undo; (3) the belief is specific enough to be clearly refuted; (4) the refuting evidence arrives and is recognised; (5) believers have **social support** from fellow believers. The book reports that members who faced the failure alone tended to drift away.
+- **Bagholder communities match all five closely:** conviction ("we're early"), irreversible commitments (money, public pledges, PFPs), specific predictions (price targets, listing dates), unmistakable disconfirmation (the chart), and a 24/7 support group (the Telegram).
+- **An important caveat:** Thomas Kelly's "Debunking *When Prophecy Fails*" (*Journal of the History of the Behavioral Sciences*, 2025), drawing on Festinger's papers unsealed in 2025, argues the group proselytised *before* the failure, mostly abandoned the belief afterwards, and that a researcher influenced events. Some reviewers call the critique narrow. Treat the book as a useful model, not proof.
+- **Historical support from elsewhere:** after the Millerites' "Great Disappointment" of 22 October 1844, when the expected Second Coming did not happen, many followers left, but a group reinterpreted the prophecy, and that reinterpretation contributed to the emergence of the Seventh-day Adventist Church. Failure split the movement into leavers and reinterpreters, which is what bagholder communities do.
+
+**What it's used for**
+- Recognising which stage a post-crash community is in, and what it is likely to do next.
+- Not mistaking a surge of post-crash shilling for strength: it is often trapped holders seeking validation and new buyers.
+- Spotting dissonance reduction in yourself: the urge to convince others after a loss is a warning sign, not a trading thesis.
+- Understanding why dead coins keep "communities" for months, and why revival attempts attract new victims (→ 24.16).
+
+**How to spot & resist it — the bagholder-community stage map**
+1. **Denial:** "healthy pullback", "shakeout", "whales accumulating", "devs are building". Price talk is still everywhere.
+2. **Reframing:** the story shifts from price to "community", "culture", "long term" and "it was never about the money". When price talk disappears from a coin's chat, the price has usually already lost.
+3. **Scapegoating:** blame moves to jeets, FUDders, market makers, exchanges, sleuths, "the cabal" or the dev. A villain protects everyone's self-image (→ 24.17).
+4. **Goalpost moving:** targets and dates are pushed back: "next cycle", "after the listing", "when the burn completes" (→ 24.18).
+5. **Revival rituals:** burns, buybacks, community takeovers, v2 migrations, rebrands, new roadmaps, "ATH anniversary" posts. Some are genuine; many are dissonance reduction, and some are insiders' last exit (→ 24.16).
+6. **Recruitment push:** renewed shilling to newcomers. In Festinger's terms, if more people believe, the belief must be right; in market terms, the bags need buyers.
+7. **Quiet exodus:** holder count falls and volume dies while the remaining chat stays loud, leaving a small remnant of true believers.
+8. **Your own resistance:** apply the fresh-buy question every time you catch yourself defending a position (→ 14.6).
+9. **Write dated, specific predictions** before buying ("listing by 31 March", "$10M market cap within a month"). When one fails, the default is sell, decided in advance.
+10. **Explain your thesis to someone outside the community.** If you can't make it sound reasonable to them without mentioning "the community", it's copium.
+11. **Watch your urge to shill after a loss.** Trying to convince others is the classic dissonance-reduction move.
+12. **Use the loss.** For UK taxpayers, realised losses can offset gains, and a token that has become practically worthless may support a negligible value claim (→ 12.2) ⏳. Get advice for large amounts.
+
+**Why it's good**
+- Understanding copium gets you out earlier, and stops you buying into revival hype run by trapped holders.
+- Not every long-term holder is in denial. Some coins genuinely recover after long drawdowns: PEPE fell heavily after its May 2023 peak, then went on to new all-time highs in 2024, peaking in December 2024 (→ 13.3). The test is whether the *thesis* still holds, not whether people are loud.
+- Shared support does help people cope with real losses emotionally; the problem is when it replaces decisions.
+- Committed remnants occasionally run successful community takeovers that give a coin a second life (→ 11.8).
+
+**Why it's bad / risks / limitations**
+- **Losses loom larger than gains.** Prospect theory (Kahneman & Tversky, 1979) shows people become *risk-seeking* when facing losses, which is why bagholders double down instead of cutting.
+- **The break-even effect** (Thaler & Johnson, 1990): people who are behind take bigger risks to get back to even. "Just get me back to my entry" is a crowd-wide chant in dead coins.
+- **The disposition effect** (Shefrin & Statman, 1985; evidence from Terrance Odean, 1998): investors sell winners too early and hold losers too long. Communities make it worse by shaming sellers.
+- **The ostrich effect** (Karlsson, Loewenstein & Seppi, 2009): people check their portfolios less when markets fall. Bagholder chats help members avoid the numbers.
+- **Copium communities recruit newcomers into losses.** The new buyers in a revival are often the exit liquidity for the old holders and the team.
+- **Occasional bounces work like variable rewards.** Unpredictable rallies (→ 24.16) keep hope alive in the same way intermittent wins keep gamblers playing; if checking a dead coin has become compulsive, see 14.8 (UK: National Gambling Helpline 0808 8020 133; Samaritans 116 123).
+
+**Expert notes**
+- **A post-crash shilling surge is a sell signal for outsiders,** not a buy signal. It tells you there are many trapped holders who will sell into any rally.
+- **Watch the divergence:** chat activity steady or rising while holder count, unique buyers and volume fall is the on-chain signature of copium (→ 24.25).
+- **"It was never about the money" is the reframing stage.** It can be sincere, but if it appears only after the price fell, treat it as dissonance reduction.
+- **Revival rituals often mark an exit.** Migrations, rebrands and "v2" tokens let insiders reset supply or move liquidity; check where tokens and liquidity go before joining (→ 9.3).
+- **Public commitment strengthens dissonance.** Festinger's second condition is why private positions are easier to exit. Keep bags off your profile (→ 24.17).
+- **Conspiracy is a comfort.** Blaming "the cabal" or market makers protects the community's self-image. Sometimes manipulation really happened, but it doesn't change the fact that the coin is down.
+- **Unrealistic targets survive because nobody does the maths.** "SHIB to $1" would require a market cap roughly equal to its circulating supply in dollars, about $589 trillion with around 589 trillion SHIB circulating ⏳: several times the value of all the world's listed shares combined.
+- **The remnant often becomes a cult-like core.** Small, high-commitment groups are hard to persuade with data, so don't try. Protect yourself and move on.
+
+**Real examples**
+- **Terra "LUNA 2.0" and LUNC (2022):** after the May 2022 collapse, a new Terra chain launched later that month with an airdrop to affected holders, while the original became "Luna Classic" (LUNC). LUNC's community pushed burn schemes and "LUNC to $1" hopes, a textbook revival ritual and goalpost move.
+- **SafeMoon (2021–2023):** a v2 token migration, a steady stream of ecosystem promises and a strong HODL identity kept many holders committed through long declines, until US prosecutors charged executives in November 2023 (→ 13.13).
+- **TRUMP (2025):** after falling roughly 80% from its January high, the top-holder dinner promotion gave remaining holders a new reason to buy and hold, a revival event built on scarcity and access (→ 13.10).
+- **The Millerites (1844):** many left after the Great Disappointment; a committed group reinterpreted the prophecy and went on to found a lasting movement. Expect the same split after any meme coin crash.
+- **Hypothetical illustration:** a coin falls 92%. Within a week its chat has switched from "$100M target" to "we're a culture, not a chart", the dev announces a burn and a v2, and members start raiding X harder than ever. Holder count has fallen 40% in the same week. Every stage on the map is visible at once.
+
+**Related:** → 14.6 Sunk cost & bag-holding · 14.8 Gambling warning signs · 24.8 Fear & capitulation · 24.16 Second pumps & revival psychology · 24.17 Tribalism · 24.18 Narrative · 12.2 UK tax
+
+---
+
+## Part summary — key takeaways
+
+- **A ticker becomes a tribe.** Once holding a coin becomes part of someone's identity, criticism feels like an attack and selling feels like betrayal (24.17).
+- **Moralised selling is a structural red flag:** a community whose price depends on nobody leaving has to make leaving shameful.
+- **Narrative is the meme coin's "fundamental",** and whoever controls the story can steer when the crowd buys, holds and sells. Write the story in one sentence and verify the one claim it depends on (24.18).
+- **Watch for narrative pivots:** when the reasons to hold change while the price falls, the goalposts are moving.
+- **Groups have their own biases**: groupthink, polarisation, pluralistic ignorance, false consensus, shared-information bias. Form your view alone *before* reading the chat (24.19).
+- **Posts show what people want you to do; wallets show what they are doing.** Bullish chat with net selling by mid-sized holders is pluralistic ignorance in action.
+- **Coin Telegrams are echo chambers, not just bubbles:** outside views are discredited in advance, so new facts alone rarely break them (24.20).
+- **Mods and keyword bots are literal "mindguards".** Bans for asking about the LP or the dev wallet are a red flag in their own right.
+- **Shills stack Cialdini's principles** (reciprocity, commitment, social proof, authority, liking, scarcity, unity) with anchoring, loss framing and repetition. Three or more in one message means a hard sell (24.21).
+- **Resist with process:** name the tactic, ask who benefits, use a cooling-off period, apply SIFT, pre-commit, and never decide inside the chat.
+- **Pump groups are built so most members lose.** Documented groups used speed tiers (seconds of advantage), paid or recruitment-based VIP ranks, pre-signal insider buying and "spread the news" tasks that made members the organisers' exit liquidity (24.22).
+- **Joining or organising a coordinated pump can be fraud or market abuse;** UK crypto market abuse rules are planned from October 2027 ⏳, and fraud and promotion law already apply.
+- **Celebrity attention is a liquidity event for insiders.** Verify the source, check supply, launch block and liquidity, and treat any trade as a short attention trade (24.23).
+- **Authority doesn't transfer.** Fame in one field is the halo effect, not expertise in token design.
+- **Failed prophecies can increase zeal.** Bagholder communities meet Festinger's conditions; post-crash shilling surges are usually trapped holders seeking buyers and validation (24.24).
+- ***When Prophecy Fails* is now contested** (Kelly, 2025), so use it as a model, not a law; the Millerite split into leavers and reinterpreters is a well-documented parallel.
+- **Your best defences are private:** no public bags, written dated predictions, pre-set exit triggers, time limits in chats and friends outside crypto.
+- **If losses or compulsive checking are hurting you,** see 14.8. UK: National Gambling Helpline 0808 8020 133; Samaritans 116 123.
+
+## Quick-reference card
+
+| Situation | What's happening | Your move |
+|---|---|---|
+| "Real ones never sell", "jeets", "traitors" | Selling is being moralised to protect price (24.17) | Keep your exit rules private; apply the fresh-buy question |
+| Reasons to hold keep changing as price falls | Narrative pivot / goalpost moving (24.18, 24.24) | Check the dated prediction you wrote; follow it |
+| Chat unanimous, critical words never appear | Echo chamber with filters (24.20) | Read sleuths and sceptics first; check on-chain |
+| Bullish chat, mid-size wallets selling | Pluralistic ignorance (24.19) | Trust wallets over posts |
+| Countdown, scarcity, "everyone's buying", "KOL is in" | Stacked persuasion (24.21) | Name the tactics, leave the room, cooling-off period |
+| "FUDders will say it's bundled, ignore them" | Inoculation against critics (24.21) | Check exactly that claim first |
+| Group with "pump at [time]", hidden coin, VIP tiers, referral ranks | Pump group (24.22) | Leave. Don't take part, don't recruit (→ 12.8) |
+| Celebrity posts a contract address | Liquidity event for insiders (24.23) | Verify account, supply, launch block, liquidity; tiny size or skip |
+| Post-crash: "it was never about money", burns, v2, raids | Copium stages (24.24) | Don't buy the revival; consider realising the loss (→ 12.2) |
+| You feel the urge to convince others after a loss | Your own dissonance reduction (24.24) | Step away; talk to someone outside the community; see 14.8 if it's compulsive |
+
+**Group-bias counter-moves at a glance:** view alone first → read the room second → hunt the unshared information → wallets over posts → pre-mortem → pre-set triggers.
+
+**Persuasion resistance at a glance:** Name it · Who benefits? · Cool off · SIFT · Consider the opposite · Pre-commit · Leave the room.
+
+*Not financial advice. Facts marked ⏳ are time-sensitive; check current sources. UK reader: see Section 12 for tax and law.*

@@ -456,3 +456,358 @@
 → 1.13 Meme coin lifecycle · → 7.3 History of metas · → 7.4 Market cycles · → 13 Case studies · → 24.4 Reflexivity · → 24.5 Greater-fool theory · → 24.10 Stages of a pump
 
 ---
+
+## 24.30 — Protecting yourself from the crowd
+
+**Level:** 🔴 Expert
+
+**What it is**
+- **Pre-commitment** means binding your future self to decisions made while calm, because you know your judgement will be worse later. The classic image is Odysseus having himself tied to the mast so he could hear the Sirens without steering onto the rocks; philosopher Jon Elster's *Ulysses and the Sirens* (1979) made it a standard idea in decision theory.
+- In meme coins, the Sirens are the crowd: euphoric timelines, Telegram pressure, KOL calls, gain screenshots and "last chance" urgency (→ 24.7, 24.21). Knowledge of crowd psychology does **not** make you immune; only structures that act before the emotion does reliably protect you.
+- Pre-commitment rules come in four kinds: **exposure limits** (how much can ever be at risk), **process gates** (what must happen before a buy or sell), **environment design** (what you see and when) and **circuit breakers** (what stops you when things go wrong).
+- Section 14 covers individual emotions (FOMO, tilt, sunk cost); this topic covers **crowd-specific defences** — rules aimed at the social channels through which crowds recruit you and keep you holding.
+- The aim is not to stop you participating; it is to make sure that if you are in the crowd, you are there **on your terms**, with a defined exit, and never as the unknowing exit liquidity of someone else's plan.
+
+**What it's used for**
+- Preventing the **biggest single losses**, which nearly always happen when a crowd overrides a person's own rules: oversized entries at the top, refusing to sell, averaging down into a dying token, or trusting a group's "safe" call.
+- Reducing exposure to **manipulation**: pump groups, paid raids, fake endorsements and phishing links all depend on reaching you in a hot, hurried state (→ 24.22, 9.11).
+- Keeping your **bankroll alive** through the long cold periods between meme seasons (→ 7.4).
+- Protecting **mental health and relationships**, because crowd-driven trading is one of the main routes into problem-gambling patterns (→ 14.8).
+- Making your behaviour **consistent** enough to journal and improve.
+
+**How to use it — a personal crowd contract (adapt and sign)**
+1. **Write it down and date it.** Rules in your head get renegotiated in the moment; written rules, read before every session, don't.
+2. **Cap the total.** Set a hard maximum for the meme bankroll (money you can lose entirely without changing your life) and never top it up from savings, credit or borrowed money (→ 8.2, 14.9).
+3. **Cap each position** at a fixed percentage of the meme bankroll (e.g. 1–5%), with a smaller cap for anything you heard about from a group, a KOL or a stranger.
+4. **No plan, no buy.** Before any entry: written invalidation, exit tiers (→ 24.27), and maximum size. If you can't write it in two minutes, you're buying on emotion.
+5. **The cooling-off rule.** For any token you first heard about in the last hour from social media, wait a fixed period (e.g. 15–30 minutes) and run your rug gates (→ 17.32) before buying. Real opportunities survive a short wait more often than the crowd claims; scams usually don't survive scrutiny.
+6. **The vertical-chart rule.** Don't buy a token that has risen more than a set amount (e.g. 3x–5x) in the last 24 hours unless it passes a stricter checklist; the crowd is most dangerous when the chart is most exciting.
+7. **The euphoria-gauge gate.** If most dashboard gauges read euphoric (→ 24.25), you may only sell or hold, not buy.
+8. **No averaging down on meme coins**, ever, unless it was a pre-planned staged entry. Averaging down is how tribal loyalty turns a small loss into a large one (→ 24.17).
+9. **The two-source rule.** Every claim that matters (LP locked, listing coming, celebrity involved) must be verified from a primary source or on-chain, not from the crowd repeating it.
+10. **Mute while holding.** Mute the token's Telegram and turn off notifications from accounts that shill it while you have a position; read them only during scheduled checks with your dashboard.
+11. **No identity bets.** Don't put tickers in your username or profile, don't join "holder-only" chats as a member of the tribe, and don't post public bullish takes on positions you hold. Public commitment makes selling feel like betrayal (→ 24.17, 24.21).
+12. **No DMs, no links.** Never act on direct messages, "support" contacts, airdrop claims or links posted in hot chats; crowds are where phishing and drainers concentrate (→ 2.10 Wallet drainers, 2.11 Phishing, 9.11, 9.12).
+13. **No paid groups that call coins** without verifiable, timestamped, audited track records and disclosed positions — and assume even then that the organisers are positioned before you (→ 24.22).
+14. **Timing rules.** No trading after alcohol, after midnight, when angry or right after a big loss or a big win (→ 14.5, 14.11). A daily trading window beats 24/7 access.
+15. **Circuit breakers.** After a set number of consecutive losses or a set drawdown (e.g. −20% of the meme bankroll), stop for a fixed period (e.g. 72 hours) and review the journal before trading again.
+16. **Bank the wins.** Move a fixed share of realised profits off-chain to your bank on a schedule; profits left in a hot wallet get recycled into the next crowd.
+17. **Accountability partner.** Share your contract and monthly results with someone you trust who is not in your trading circle, and agree what they should say if you break it.
+18. **Annual and seasonal review.** At the start of each new meme season, reread your contract and the mania lessons in → 24.29 before increasing size.
+
+**Example: a one-page crowd contract** (hypothetical template)
+
+```
+MY CROWD CONTRACT — signed __/__/____
+Meme bankroll cap: £____ (never topped up from savings/credit)
+Max per position: __% (half that for group/KOL calls)
+Before every buy: invalidation · exit tiers · size · rug gates passed
+No buy if: 24h move > __x · dashboard mostly euphoric · heard < 30 min ago
+Never: average down · act on DMs/links · post about tokens I hold
+Mute token chats while holding; check on schedule only
+Circuit breaker: __ losses in a row or −__% → 72h stop + review
+Bank __% of realised profit every __ weeks
+If I break a rule twice in a month → pause and talk to: ________
+Help if it stops being fun: GamCare 0808 8020 133 (→ 14.8)
+```
+
+**Why it's good**
+- It acts **before** the crowd reaches you, at the moment of greatest danger, instead of relying on willpower at the moment of least.
+- It blocks the main recruitment paths that pump groups, paid raids and scammers use: urgency, social proof and direct contact (→ 24.21, 24.22).
+- It caps the damage of being wrong, which in a market where most tokens die is the only thing that keeps you playing long enough to benefit from the rare winners (→ 17.30).
+- It frees attention: with rules handling routine decisions, you can spend your thinking on the few that genuinely need judgement.
+
+**Why it's bad / risks / limitations**
+- **Rules get broken in exactly the moments they exist for.** Without environment design (muting, scheduled checks, off-chain bankroll), written rules alone often fail.
+- **You will miss some winners.** Cooling-off and vertical-chart rules will keep you out of some genuine runs; that's the cost of staying out of most traps.
+- **Over-rigid rules can be gamed by your own mind**: people rewrite or "temporarily suspend" rules during hot streaks. Changes should only be made in calm periods, with a waiting period.
+- **Rules don't fix problem gambling.** If you find you can't keep your own rules, that is itself a warning sign; seek support rather than writing stricter rules (→ 14.8).
+
+**Expert notes**
+- **Design the environment first, rules second.** The most effective pre-commitments are structural: a separate, capped hot wallet; profits auto-banked; trading apps off your phone's home screen; muted chats. Willpower is the last line of defence.
+- **Rules should target the crowd's levers**: urgency (cooling-off), social proof (mute and dashboard gates), authority (two-source rule), commitment (no public bag talk), scarcity ("last chance" means nothing to a capped position).
+- **Make breaking a rule costly and visible**: log every breach in the journal with the reason; review breaches monthly. Patterns in breaches are patterns in your vulnerabilities.
+- **Separate "research mode" from "execution mode".** Read crowds in research mode with no wallet connected; switch to execution only with a written plan.
+- **Use the 10-10-10 test** before an unplanned trade: how will I feel about this in 10 minutes, 10 days and 10 months? Crowd-driven trades fail the 10-month test far more often.
+- **Beware "rules for this season only".** Exceptions written during euphoria are exactly what the contract was designed to prevent.
+- **Talk about losses, not just wins.** Crowds display gains and hide losses (→ 24.19 survivorship); keeping your own record honest is a protective act.
+- **Know your exit from the hobby itself.** Decide in advance what result, or what pattern of behaviour, means you stop trading memes for a while. That decision is far easier to make now than later.
+
+**Real examples**
+- **Late buyers in HAWK, TRUMP and LIBRA (2024–25):** in each case the people hurt most were those who bought in the first hours of maximum crowd excitement with no plan, often after seeing a celebrity or head-of-state post (→ 13.10, 13.11, 13.14). A cooling-off rule plus a rug gate would have kept most of them out.
+- **Pump-group members:** academic studies of Telegram/Discord pump groups (e.g. Xu & Livshits, 2019; La Morgia et al., 2020/2023) describe organisers and insiders positioned before members receive the signal, so ordinary members tend to buy higher and sell lower (→ 24.22). "No paid call groups" is a rule with academic support.
+- **pump.fun and the UK (December 2024):** the platform blocked UK users after a warning from the FCA (→ 13.16) — a reminder that the environments crowds gather in can change suddenly, and that UK users trying to work around such blocks take on additional risk.
+- **Hypothetical illustration:** a trader with a 3% position cap, a 30-minute cooling-off rule and a vertical-chart rule sees a celebrity token posted at 9 pm already up 8x. The rules say "no buy". Two hours later it's down 85%. The rules did nothing clever; they just stopped the crowd from deciding.
+
+**Related**
+→ 8.2 Position sizing · → 8.3 Risk rules · → 9.11 Telegram & Discord scams · → 14.8 Gambling warning signs · → 14.9 Bankroll management · → 14.10 Rules & routines · → 17.30 Sizing for rug risk · → 24.21 Persuasion techniques · → 24.22 Pump groups
+
+---
+
+## 24.31 — Ethics & law: reading crowds vs manipulating them ⏳
+
+**Level:** 🔴 Expert
+
+**What it is**
+- The line between **reading** a crowd (observing public information, forming your own view and trading on it) and **manipulating** a crowd (creating a false or misleading impression of demand, price, endorsement or facts to get others to trade).
+- **Reading** is ordinary market participation: using public on-chain data, public posts and your own analysis to decide when to buy or sell, including selling into euphoria (→ 24.27). Every trade has someone on the other side; that alone is not unethical.
+- **Manipulating** includes: coordinated pump-and-dumps, paid or undisclosed promotion, fake engagement (bots, bought followers, raid farms), false claims (LP locked, listing confirmed, celebrity involved), wash trading, and "scalping" — recommending a token you hold so you can sell into the buying you created.
+- In between is a **grey zone** where intention and disclosure decide the ethics and sometimes the law: posting your thesis while holding, running a calls channel, joining a "community raid", or sharing early wallet data with a group.
+- This topic is **UK-focused** and builds on → 12.8 (market manipulation law), 12.11 (promoter risk) and 21.31 (promotion and finfluencer rules). **General information, not legal advice**; the UK regime is changing quickly ⏳.
+
+**What it's used for**
+- Knowing which of your own behaviours could expose you to **criminal or regulatory risk** in the UK, especially as the crypto regime tightens.
+- Recognising **manipulation by others**, since unlawful behaviour by a team or promoter is a strong signal of what they'll do to buyers (→ 20.8).
+- Setting a **personal ethical code** for how you use crowd psychology: as defence and as timing, never as deception.
+- Understanding where victims can **report** manipulation and scams in the UK.
+
+**How to use it — the UK legal map (as of December 2026 ⏳)**
+1. **Financial promotions (FSMA 2000, s21).** Since **8 October 2023**, promotions of qualifying cryptoassets (broadly including meme coins) to UK consumers must come through an authorised or approved route or fall under an exemption. Paid or rewarded promotion by an individual is very likely "in the course of business" (FCA finfluencer guidance **FG24/1**); communicating an unlawful promotion can be a criminal offence (→ 21.31).
+2. **Fraud Act 2006.** Dishonestly making a false representation to make a gain or cause a loss (section 2) can be fraud regardless of crypto-specific rules: "LP is locked" when it isn't, "listing confirmed" when it isn't, fake celebrity involvement. Coordinated schemes can also be charged as **conspiracy to defraud**.
+3. **Misleading statements and impressions (Financial Services Act 2012, ss89–90)** apply to "relevant investments"; whether a given meme coin is caught is a technical question, so don't rely on being outside it.
+4. **Proceeds of Crime Act 2002.** Profits from fraud or manipulation are criminal property; handling or laundering them is a separate offence, which can reach people who knowingly benefited from a scheme they didn't design.
+5. **UK MAR today** largely does not cover unregulated cryptoassets traded on DEXs; that gap is being closed.
+6. **The new crypto market-abuse regime (MARC).** The FCA published final rules for a crypto market-abuse regime (covering insider dealing, unlawful disclosure of inside information and market manipulation) in **PS26/9 (June 2026)**, as part of the new cryptoasset regime whose full scope starts on **25 October 2027** ⏳. Scope is tied to cryptoassets admitted (or requested for admission) to trading on UK-authorised platforms, so check how it applies to DEX-only tokens; expect manipulation, disclosure and insider-dealing expectations to tighten either way.
+7. **Consumer and advertising law.** The ASA/CAP Code requires ads to be obviously identifiable; under the **Digital Markets, Competition and Consumers Act 2024**, from **6 April 2025** fake reviews and concealed incentivised reviews are banned practices the CMA can fine directly ⏳.
+8. **Platform duties.** The **Online Safety Act 2023** places duties on the largest platforms around fraudulent advertising, with Ofcom codes being phased in ⏳; platform rules on paid partnerships and financial ads apply on top.
+9. **Tax.** Payments for promotion (cash or tokens) are generally taxable income; trading gains fall under CGT (→ 12.2). HMRC does not care whether a gain was ethical.
+10. **Reporting in the UK:** check the FCA Warning List and ScamSmart before dealing; report suspected illegal promotions or scams to the FCA; report fraud to the national fraud-reporting service (Action Fraud for England, Wales and Northern Ireland — check its current name and website, as the service has been under replacement ⏳; in Scotland, Police Scotland on 101). If you lost money, beware "recovery" scams that target victims (→ 9.12).
+
+**Reading vs manipulating — the line in practice**
+
+| Behaviour | Reading (generally fine) | Manipulating (unethical; often unlawful) |
+|---|---|---|
+| Using on-chain data | Tracking public wallets and flows for your own trades (→ 22.31) | Using inside information about a listing or launch you got through a role or relationship |
+| Selling into euphoria | Selling your own position into public demand | Creating the euphoria (fake engagement, false claims) to sell into it |
+| Posting about tokens | Analysis with clear disclosure of holdings and risks | Undisclosed paid posts; posting calls on bags you plan to dump; price targets as promises |
+| Groups and channels | Discussing research in a group with disclosed positions | Running or joining a coordinated pump; organisers positioned before members |
+| Social activity | Genuine opinion from your one account | Bot networks, bought followers, alt accounts, paid "organic" raids |
+| Launches | Buying a fair launch on public info | Bundling supply while claiming a fair launch; sniping your own launch via hidden wallets |
+| Communities | Moderating spam and scams | Banning factual criticism to hide insider selling |
+
+**Why it's good**
+- Clear lines protect **you** from criminal and regulatory exposure as UK enforcement against finfluencers and crypto promotion increases.
+- Knowing the law turns other people's violations into **red flags you can act on** (avoid the token, avoid the KOL).
+- An ethical code makes crowd psychology a **defensive and timing tool**, which is how it should be used; it also protects your reputation if you ever share research publicly.
+- Disclosure and honesty build durable trust in a space where most trust is extracted and then destroyed.
+
+**Why it's bad / risks / limitations**
+- **Grey zones are genuinely grey.** Where commentary ends and inducement begins, or when a hobby becomes "business", can be unclear; take professional legal advice if you monetise content or run a community.
+- **Enforcement is uneven.** Offshore and anonymous manipulators often face no consequences, which can make the rules feel optional to UK users. They aren't — UK residents are the easiest people for UK authorities to reach.
+- **Law lags practice.** Most current UK rules were not written with DEX meme coins in mind; the 2027 regime will change the picture, and details may still move ⏳.
+- **Participation is risk too.** Members of coordinated pump groups can face legal exposure as participants, as well as being the group's most likely victims.
+
+**Expert notes**
+- **The ethical test is deception, not profit.** Selling to a willing buyer at a high price is fine; creating the false impression that made them willing is not.
+- **"Everyone does it" is not a defence** — legally or ethically. Many practices normalised in meme culture (undisclosed paid calls, bundled "fair" launches, raid farms) are the exact patterns regulators describe as manipulation.
+- **Disclaimers don't cure deception.** "NFA", "DYOR" and "not a promotion" don't change the substance of a paid or misleading post (→ 21.31).
+- **Inside information exists in memes too**: knowing a launchpad, exchange or celebrity's plans before the public through a role or relationship and trading on it is insider dealing in regimes that cover it, and unethical everywhere. MARC is designed to bring this into scope for in-scope UK-traded tokens ⏳.
+- **Scalping is the classic finfluencer offence pattern**: buy, recommend, sell into followers. The McAfee case in the US is the template (→ 21.31).
+- **Running a calls channel raises the stakes**: even with good intentions, your followers become liquidity for anyone positioned before your call, including you. Disclose holdings, set no-trade windows around posts and never take payment to call.
+- **Copy-trading public wallets is generally reading, not manipulating** — but publishing someone's identity alongside their wallet can raise privacy, harassment and doxxing issues (→ 22.31).
+- **Victims are real people.** Many late buyers in crowd pumps are first-timers, sometimes vulnerable or in financial difficulty (→ 14.8). Treat the "exit liquidity" framing as a description of risk, not permission to create it.
+
+**Real examples**
+- **FCA crypto promotions regime (October 2023):** the FCA said it issued 146 alerts about potentially illegal crypto promotions in the first 24 hours (→ 21.31).
+- **pump.fun blocked UK users (December 2024)** after a warning from the FCA (→ 13.16).
+- **FCA finfluencer actions:** the first UK finfluencer prosecution (charged May 2024; it concerned trading-scheme promotion, not crypto) and an FCA-led international week of action in June 2025 with hundreds of takedown requests and several arrests (→ 21.31) ⏳.
+- **Operation Token Mirrors (US, announced October 2024):** the FBI created its own token to catch market makers offering wash-trading services, leading to charges against firms and individuals, some of whom pleaded guilty (→ 12.8).
+- **John McAfee (US):** charged by the SEC in 2020 over undisclosed paid ICO promotion and by US prosecutors in 2021 over an alleged scheme to tout tokens he had bought and sell into the rise; he died in 2021 before trial (→ 21.31).
+- **Kim Kardashian (October 2022):** settled SEC charges for $1.26 million over an undisclosed paid promotion of EthereumMax (→ 21.31).
+- **HAWK and LIBRA (2024–25):** both led to lawsuits and investigations naming launch teams and promoters (→ 13.11, 13.14); the US LIBRA class action was dismissed in September 2026 on pleading grounds, not on a finding that the launch was clean ⏳.
+
+**Related**
+→ 11.13 Ethics & disclosure · → 12.2 UK tax & FCA rules · → 12.8 Market manipulation law · → 12.11 Promoter/KOL legal risk · → 21.30 Manipulation detection · → 21.31 UK finfluencer rules · → 22.31 Ethics of wallet tracking · → 24.22 Pump groups
+
+---
+
+## 24.32 — The master crowd-psychology protocol (full SOP)
+
+**Level:** 🔴 Expert
+
+**What it is**
+- The **master crowd-psychology protocol** is a single, repeatable standard operating procedure that uses everything in Section 24 — how crowds think (Part 1), how pumps unfold (Part 2), how tribes and manipulators steer belief (Part 3) and the instruments in this part — to decide **whether, when and how** to participate in a crowd-driven token without becoming its exit liquidity.
+- It is a **wrapper**, not a replacement: it sits around the rug-avoidance SOP (→ 17.32), the early-discovery SOP (→ 18.32), the hype-trading SOP (→ 21.32) and the wallet-tracking SOP (→ 22.32). Those decide *what* to look at; this decides how the **crowd state** changes your actions.
+- It runs in eight phases: **0 standing setup, 1 market temperature, 2 crowd-stage diagnosis, 3 manipulation check, 4 entry decision, 5 position plan, 6 in-trade monitoring, 7 exit execution, 8 review** — with hard stops that override every phase.
+- Its core principle: **you may join a crowd early, ride it while it's growing and leave while it's still cheering — but you never buy its euphoria, never trust its claims unverified and never stay for its denial.**
+
+**What it's used for**
+- Turning crowd psychology from interesting theory into a **daily routine with checkable steps**.
+- Making decisions **consistent across tokens and seasons**, so you can learn from your journal.
+- Ensuring every position has a crowd-keyed exit before it has an entry.
+- Keeping the ethical and legal line (→ 24.31) inside the process rather than as an afterthought.
+
+**How to use it — the protocol**
+
+*Phase 0 — Standing setup (once, then monthly)*
+1. **Sign your crowd contract** (→ 24.30): bankroll cap, position caps, cooling-off, vertical-chart rule, circuit breakers, profit banking.
+2. **Build your dashboard** (→ 24.25): 6–10 written gauge definitions with heuristic bands, plus a sector and a market gauge.
+3. **Set up the three live panes** (→ 24.28): X columns for tickers/CAs, a read-only Telegram folder, terminal with trade feed and holder data (⏳ tools change).
+4. **Maintain a vetted wallet list** for intent signals (→ 22.25) and a list of KOLs with their track records, including those known to dump on followers (→ 21.13).
+5. **Create your journal template**: entry/exit times and prices, gauge readings at each decision, crowd-stage label, rule breaches, outcome after 24/72 hours (→ 8.16).
+
+*Phase 1 — Market temperature (daily, 5 minutes)*
+6. **Read market and sector gauges**: BTC/SOL trend, broad fear-and-greed reading ⏳, launchpad creation and graduation counts, meme-sector volume trend (→ 7.4).
+7. **Label the season** using Kindleberger's sequence (→ 24.29): displacement, boom, euphoria, distress or revulsion. Set today's **risk mode**: normal size, half size or cash only.
+8. **Check for late-cycle markers**: head-of-state or mega-celebrity tokens, non-stop mainstream coverage, wallet/exchange apps high in app-store ranks, "this time is different" talk. Two or more → reduce maximum position size for the season.
+
+*Phase 2 — Crowd-stage diagnosis (per candidate token)*
+9. **Take a full dashboard reading** and score each gauge −2…+2; record direction arrows (→ 24.25).
+10. **Assign a pump stage** (→ 24.10, 24.13): accumulation, ignition, mania, distribution, capitulation or denial. Write the evidence for the label.
+11. **Check for divergences**: price ↑ with new-holder rate ↓, median buy ↓ with median sell ↑, reply quality ↓. Any two → treat the token as late regardless of the label.
+12. **Identify who is on the other side** (→ 24.11): if you buy now, who is selling to you (snipers, insiders, early holders, KOLs)? If you can't answer, assume the worst-informed person in the trade is you.
+
+*Phase 3 — Manipulation check*
+13. **Run rug gates first** (→ 17.32): contract, liquidity, holder concentration, bundles, dev history. A crowd cannot save a token that fails them.
+14. **Test the crowd's authenticity**: bot share and synchrony on X (→ 21.11, 21.30), Telegram join-to-message ratio, fresh-wallet funding clusters (→ 6.7, 10.7), wash-trading tests (→ 6.10).
+15. **Check the promoters**: are KOLs disclosing? Are they known to dump? Is there paid or undisclosed promotion aimed at UK users (→ 24.31)? Unlawful promotion is a strong avoid signal.
+16. **Verify every load-bearing claim** with the two-source rule: listings, partnerships, celebrity involvement, locks and burns.
+
+*Phase 4 — Entry decision*
+17. **Apply the stage gate**: buy only in accumulation or early ignition, or (rarely, small) in a capitulation of a survivor-grade asset (→ 24.26). **Mania, distribution and denial = no entry.**
+18. **Apply the contract gates**: cooling-off elapsed, vertical-chart rule passed, euphoria-gauge gate passed, position within caps and today's risk mode.
+19. **Apply the contrarian check**: if you are buying against the crowd, have you named the mechanism that will change the crowd's mind, and can you survive a further −80%? If not, don't.
+20. **Write a one-line thesis** and its invalidation ("crowd is in early ignition with organic memes and rising breadth; invalid if breadth falls for 2 hours or any insider cluster sells").
+
+*Phase 5 — Position plan (before clicking buy)*
+21. **Set the exit plan** using the five tiers (→ 24.27): initials-out multiple, Tier 1–3 crowd triggers, moonbag size and moonbag rule.
+22. **Set hard overrides**: LP/insider/contract events that mean sell everything immediately (→ 17.28).
+23. **Set a time stop**: if the expected crowd development hasn't happened within a set window, exit.
+24. **Check sell-side liquidity** at your planned exit sizes and plan slices (→ 18.29, 10.4).
+25. **Execute the entry in slices** with sensible slippage settings and a capped hot wallet (→ 5 Buying & selling, 23 Bots & terminals).
+
+*Phase 6 — In-trade monitoring*
+26. **Mute the token's social channels**; check them only on your scheduled loop (→ 24.28).
+27. **Run the 15-minute loop** during fast moves and an hourly dashboard reading otherwise; log one line per check.
+28. **Watch tracked wallets and holder concentration** for distribution (→ 22.28, 6.6).
+29. **Do the "would I buy here?" check** at every tier trigger; if no, the endowment effect is the only reason to hold.
+30. **Ignore the tribe's arguments** ("diamond hands", "shakeout", "FUD") — they are features of the crowd you're measuring, not inputs to your decision (→ 24.24).
+
+*Phase 7 — Exit execution*
+31. **Fire tiers when their triggers fire**, not when you feel ready; slice sells into green candles where possible.
+32. **Obey overrides instantly**; don't wait for confirmation from the crowd, which will be the last to admit a problem.
+33. **No buy-backs on the first dip.** Any re-entry is a new trade starting at Phase 2.
+34. **Bank profits** per your contract and record each disposal for UK CGT (→ 12.2, 12.5).
+
+*Phase 8 — Review*
+35. **Post-trade review within 48 hours**: which gauges led, which lagged, which rules you followed or broke, and what the crowd did after you left.
+36. **Monthly review**: recalibrate gauge bands, prune KOL and wallet lists, tally rule breaches, compare "left on the table" with "losses avoided".
+37. **Season review**: re-read → 24.29, update your late-cycle markers, and reset risk mode for the next season.
+38. **Wellbeing check**: if you're trading outside your windows, hiding results, chasing losses or breaking circuit breakers, pause and use the support routes in → 14.8.
+
+**Hard stops (override every phase)**
+- Rug signal (LP removal/unlock, insider or dev cluster selling, contract change) → **exit everything** (→ 17.28).
+- Crowd contract breached twice in a month → **pause trading** and review.
+- Being asked to promote, raid, join a coordinated buy or "keep quiet" about selling → **decline** (→ 24.31).
+- Any DM, link or "support" contact asking you to connect a wallet or share a phrase → **ignore and block** (→ 9.11, 9.12).
+- Trading money you can't afford to lose, or borrowed money → **stop** (→ 14.8, 14.9).
+
+**Protocol flow** (summary)
+
+```
+P0 Setup ─► P1 Market temp ─► risk mode (normal / half / cash)
+                     │
+                     ▼
+P2 Crowd stage ─► accumulation / early ignition? ──no──► WATCH ONLY (or exit if holding)
+                     │yes
+                     ▼
+P3 Manipulation & rug gates ──fail──► AVOID
+                     │pass
+                     ▼
+P4 Contract gates (cooling-off, vertical rule, euphoria gate, size) ──fail──► WAIT / AVOID
+                     │pass
+                     ▼
+P5 Written plan: tiers · overrides · time stop · liquidity ─► BUY in slices
+                     │
+                     ▼
+P6 Muted monitoring: 15-min loop / hourly dashboard / wallets
+                     │
+     ┌───────────────┼──────────────────┐
+     ▼               ▼                  ▼
+ Tier trigger    Hard override      Time stop
+ → sell tier     → sell ALL         → exit
+                     │
+                     ▼
+P7 Bank profits · record CGT ─► P8 Review & recalibrate
+```
+
+**Why it's good**
+- It encodes the single most important crowd lesson — **don't buy euphoria, don't stay for denial** — into gates you can't skip without noticing.
+- It integrates individual discipline (Section 14), safety (Section 17), discovery (Section 18), hype (Section 21) and intent (Section 22) under one crowd-aware routine.
+- It produces structured journal data, so your gauges and thresholds improve over time rather than staying guesses.
+- It keeps you on the right side of the ethical and legal line by default.
+
+**Why it's bad / risks / limitations**
+- **It's slow** compared with the fastest snipers and bots; you will miss some first-minute runs. That's deliberate: first-minute markets are dominated by insiders and machines (→ 23).
+- **It can't detect everything**: well-engineered pumps can pass manipulation checks, and rugs can arrive without warning. Position caps are the backstop.
+- **Process fatigue**: a 38-step protocol invites shortcuts. Use the quick-reference card for routine checks and the full SOP for any larger position or new kind of token.
+- **It assumes honesty with yourself.** A protocol filled in after the fact, or "adjusted" mid-trade, gives a false sense of discipline.
+
+**Expert notes**
+- **Phases 2 and 4 do most of the work.** The majority of avoidable losses come from buying in mania or distribution; refusing those entries alone removes most catastrophic outcomes.
+- **Run the protocol on tokens you don't trade too.** Paper-diagnosing crowd stages on ten tokens a week, then checking outcomes, trains the skill without risking money.
+- **Shorten, don't skip.** For fast situations, collapse Phases 2–4 into a three-question check: what stage is the crowd in, does it pass the rug gates, and does it pass my contract? If any answer is unclear, the answer is no.
+- **Expect the protocol to feel worst when it's most useful.** Saying "no" to a vertical chart, or selling while the timeline celebrates, will feel like missing out every time; that discomfort is the crowd's pull, measured.
+- **Track your own crowd stage.** If you notice yourself writing price targets, checking the chart every minute or defending a token in replies, you have joined the crowd you meant to measure; step back and rerun Phase 2 from scratch.
+- **Revisit after every regime change** — new launchpads, new chains, new UK rules (MARC from 2027 ⏳) — because the crowd's tools and the law both shift.
+
+**Real examples**
+- **TRUMP (January 2025):** Phase 1 would have flagged a head-of-state token as a late-cycle marker; Phase 2 would have labelled the crowd "mania" within hours; Phase 3 would have shown ~80% of supply held by affiliated entities on unlock schedules (→ 13.10). Every gate said "no new entry"; holders from earlier positions had a textbook Tier 2–3 exit window over the first 48 hours.
+- **LIBRA (February 2025):** Phase 3's liquidity check (one-sided, insider-controlled liquidity) and Phase 2's vertical-chart reading would both have blocked entry (→ 13.11).
+- **HAWK (December 2024):** Phase 3's sniper and bundle check would have shown concentrated supply in snipers' and insider-linked wallets (→ 13.14).
+- **WIF (late 2023 – March 2024):** a token that did run for months: early stages showed organic memes, rising breadth and growing listings (→ 13.5). The protocol would have allowed early entry and then sold progressively through euphoria signals around the March 2024 peak (~$4.8), missing the very top but avoiding the subsequent deep drawdowns.
+- **Hypothetical illustration:** across 40 candidates in a month, the protocol permits 6 entries; 4 lose their small stakes, 1 roughly doubles, 1 runs 12x and is sold across tiers at a blended ~6x. The month is profitable not because the protocol picked winners, but because it kept losers small and sold the winner into its crowd's euphoria.
+
+**Related**
+→ 17.32 Rug-avoidance SOP · → 18.32 Early-discovery SOP · → 21.32 Hype-trading SOP · → 22.32 Wallet-tracking SOP · → 23.32 Bot & terminal SOP · → 24.25–24.31 · → 14.10 Rules & routines
+
+---
+
+## Part summary — key takeaways
+
+- **Measure the crowd with fixed, written gauges** — on-chain (new-holder rate, buy/sell ratio, median buy size, fresh-wallet share) and social (reply tone, mention velocity, "wen" and price-target posts, mainstream crossover) — and trust readings most when both families agree (24.25).
+- **Divergence beats level**: price making highs on falling breadth, shrinking buy sizes and rising sell sizes is the most reliable late-pump fingerprint (24.25, 24.27).
+- **All thresholds are heuristics.** Calibrate them against your own journal; every gauge can be faked, and the cheapest to fake are the most popular.
+- **The crowd is usually right during the trend and wrong at the ends.** Contrarianism is for measured extremes, not a personality (24.26).
+- **Fading euphoria by selling what you hold is the safe contrarian move;** shorting thin memes or buying crashed ones is the dangerous one, because most meme-coin fear is rational (24.26).
+- **Exit into euphoria with pre-set tiers**: initials out on price, then crowd-keyed trims for heating, euphoria and divergence, with hard overrides for rug signals (24.27).
+- **You will sell some winners early** — that is the price of not round-tripping the many losers (24.27).
+- **Read three windows at once in real time**: X (recruitment), Telegram (conviction and control), chart and trade feed (commitment). Organic crowds are messy; engineered ones are tidy (24.28).
+- **History rhymes, but check the facts**: tulip mania was smaller than Mackay's legend (Goldgar 2007); South Sea, Mississippi, railway, dot-com, ICO, 2021 and 2024–25 manias share the displacement → newcomers → leverage → insiders → official validation → bust pattern (24.29).
+- **Even experts get swept up** — Mackay himself cheered the Railway Mania — so rely on structures, not self-belief (24.29, 24.30).
+- **Pre-commit**: bankroll and position caps, cooling-off and vertical-chart rules, mute-while-holding, no averaging down, no DMs or links, circuit breakers, profit banking (24.30).
+- **Reading a crowd is legitimate; manipulating one is not.** The test is deception: fake engagement, false claims, undisclosed paid promotion, scalping and coordinated pumps (24.31).
+- **UK law already bites** via FSMA s21 promotions rules, the Fraud Act and POCA; the FCA's crypto market-abuse regime (PS26/9) is due with the wider regime from 25 October 2027 ⏳ (24.31).
+- **Use the master protocol** (24.32): don't buy euphoria, don't trust claims unverified, don't stay for denial — and review every trade.
+- **If it stops being fun or starts hurting**, pause and get support (→ 14.8; UK National Gambling Helpline 0808 8020 133).
+
+## Quick-reference card
+
+| Situation | Check | Action |
+|---|---|---|
+| New token everyone's talking about | Dashboard stage; cooling-off; rug gates | Only accumulation/early ignition + gates passed → small entry with written plan |
+| Chart vertical, timeline ecstatic | Most gauges +2? divergences? | No new entry; holders sell Tier 2–3 |
+| Price new high, breadth falling | New-holder rate ↓, median buy ↓, median sell ↑ | Tier 3: sell most of the rest |
+| "Wen Binance", "$1B is FUD" everywhere | Share of "wen"/target posts | Treat as late; sell into anticipation |
+| Mainstream news, relatives asking | Crossover gauge at max | Late-cycle marker; reduce size season-wide |
+| Crash in a fresh launch | Insider/dev selling? LP? | Don't buy the fear; the fear is information |
+| Crash in a survivor-grade meme in market panic | Liquidity, history, mechanism, solvency | Optional small staged lottery-ticket buy with invalidation |
+| Identical posts, clockwork buys, silent TG | Synchrony; bot buys; join/message ratio | Engineered — avoid |
+| Admins banning doubters, "DON'T SELL" pinned | Telegram behaviour | Distribution/denial — exit or stay out |
+| Asked to shill, raid or join a coordinated buy | 24.31 | Decline — likely unlawful in the UK and harms others |
+| Rule broken twice this month | Crowd contract | Pause, review journal, talk to your accountability partner |
+
+```
+CROWD CARD — 24.25–24.32
+Gauges: holders/hr · buy:sell (count AND volume) · median buy vs sell · fresh-wallet % (check funding)
+        reply tone · mention velocity (and its slowdown) · "wen" · price targets · crossover
+Late fingerprint: price ↑ + breadth ↓ + buy size ↓ + sell size ↑ + reply quality ↓
+Contrarian: fade euphoria by SELLING, not shorting · fear in fresh launches = information
+Exits: T0 initials out · T1 heating · T2 euphoric · T3 divergence · T4 moonbag rule · OVERRIDES = sell all
+Live loop (15 min): X recruitment · TG conviction/control · trade feed commitment · do they agree?
+History: displacement → newcomers → leverage → insiders → official validation → bust
+Contract: caps · cooling-off · vertical rule · mute while holding · no DMs · circuit breaker · bank profits
+Law (UK ⏳): FSMA s21 · FG24/1 · Fraud Act 2006 · POCA · MARC (PS26/9) from 25 Oct 2027
+Help: GamCare 0808 8020 133 · Samaritans 116 123 (→ 14.8)
+Not financial or legal advice.
+```
