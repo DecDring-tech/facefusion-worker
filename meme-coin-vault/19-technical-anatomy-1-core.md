@@ -456,3 +456,222 @@ console.log(ethers.formatUnits(raw, dec));
 **Related:** → [2.9 Token approvals](02-wallets-security.md) · → [6.6 Holder distribution](06-research-analysis.md) · → [10.1 Reading raw transactions](10-advanced-onchain.md) · → 17.9 Holder red flags · → 19.2 Addresses & PDAs · → 19.14 SPL & Token-2022
 
 ---
+
+## 19.7 — Transfers, approvals, allowances & delegates
+
+**Level:** 🔵 Beginner → 🟡 Intermediate
+
+**What it is**
+- A **transfer** is the token owner moving their own units to someone else: one balance down, another up. A **delegation/approval** is the owner giving *someone else* (a person or a contract) permission to move their units later.
+- Analogy: a transfer is **handing over cash**; an approval is **signing a standing order** that lets a company take up to £X from your account whenever it likes, until you cancel it.
+- **EVM transfer:** `transfer(to, amount)` called by the holder; the contract updates the balances mapping and emits `Transfer(from, to, value)`.
+- **EVM approval:** `approve(spender, amount)` sets `allowance[owner][spender] = amount` and emits `Approval(owner, spender, value)`; the spender later calls `transferFrom(owner, to, amount)`, which spends the allowance.
+- **Why EVM needs approvals:** basic ERC-20 has no way for a contract to "notice" incoming tokens and act on them, so DEX routers **pull** your tokens with `transferFrom`. That's why selling a token on Uniswap/PancakeSwap first needs an *approve* transaction.
+- **Unlimited approval:** apps commonly request `2^256 − 1` ("max uint"); OpenZeppelin treats that as infinite and doesn't decrease it. Convenient, but it stays live until you revoke it.
+- **Signature approvals:** **EIP-2612 `permit`** sets an allowance via an off-chain signed message (no gas); Uniswap's **Permit2** contract holds one approval and then grants per-app, time-limited allowances via signatures (⏳ details per app).
+- **Solana transfer:** the Token Program's `Transfer` / `TransferChecked` instruction moves units between two **token accounts**; the source account's owner (or its delegate) must sign. `TransferChecked` also passes the mint and decimals for safety.
+- **Solana swaps need no prior approval:** you sign the swap transaction itself, and the DEX program moves your tokens via a cross-program invocation that carries your signature — so there's no "approve" step and no lingering allowance from normal trading.
+- **Solana delegate:** the `Approve` instruction sets one `delegate` and a `delegated_amount` on a token account (one delegate at a time); `Revoke` clears it.
+- **Token-2022 permanent delegate:** a mint-level authority that can transfer or burn tokens from **any** holder's account of that mint, with no per-holder approval (→ 17.19).
+- On EVM, the token's own `_transfer`/`_update` code runs on **every** transfer — that's where taxes, max-wallet limits, blacklists, cooldowns and honeypot reverts live. A buy is a transfer *from* the pool; a sell is a transfer *to* the pool, which is how tax tokens tell them apart (→ 19.20).
+
+**What it's used for**
+- Every swap, send, airdrop, LP deposit, staking deposit or bridge uses transfers, and on EVM usually approvals.
+- Understanding approvals is the core of **wallet-drainer defence**: most EVM drains exploit an approval or a permit signature, not your seed (→ 2.9, 2.10).
+- Understanding transfer logic is the core of **honeypot detection**: a token whose transfer-to-pool path reverts for normal holders cannot be sold (→ 9.4, 17.8).
+- Reading delegates and authorities on Solana token accounts shows whether anyone else can already move your tokens.
+
+**How to use it**
+1. **EVM:** review approvals with an approval checker (revoke.cash, Etherscan/Basescan token approval checker, Rabby's approvals view ⏳); revoke any you don't actively need, especially unlimited ones to unknown spenders.
+2. When a DEX asks for approval, prefer **exact-amount** approvals for one-off sells if your wallet allows editing the amount.
+3. Treat any request to sign a `permit`, `Permit2`, `setApprovalForAll` or "typed data" message from an unfamiliar site as a potential drain — read what it grants (spender, amount, deadline).
+4. **Solana:** read the wallet's transaction simulation; be alarmed by unexpected `Approve`, `SetAuthority` (owner change) or `CloseAccount` instructions you didn't intend.
+5. **Solana:** check a token account's `delegate` field on Solscan; use your wallet or a reputable tool to `Revoke` stray delegates.
+6. Before buying, check the **transfer path** for sells: on EVM use a honeypot simulator; on Solana check the token program and extensions (transfer hook, transfer fee, permanent delegate, default-frozen state).
+7. After any suspicious signature, move remaining assets to a fresh wallet first and revoke second (→ 16.8).
+
+**Why it's good**
+- Approvals enable non-custodial DeFi: you keep tokens in your wallet until the exact moment a contract pulls them.
+- Solana's sign-the-whole-transaction model means routine trading leaves **no standing permissions** behind.
+- Permit/Permit2 can reduce gas and approval clutter, and Permit2 allowances can carry **expiries**.
+- Transfer events and Approval events are standard, so explorers and tools can audit every movement and every permission.
+
+**Why it's bad / risks / limitations**
+- Unlimited approvals are **standing risk**: if the spender contract is malicious, upgradeable or exploited, it can take your tokens long after you used it.
+- Signature approvals are **invisible on-chain until used** — a phishing site can collect a permit signature and drain you later.
+- EVM custom transfer logic means a token can **change sell behaviour after you buy** (owner raises tax, toggles a blacklist, disables trading).
+- On Solana, a single malicious signed transaction can transfer everything, set a delegate, or reassign token-account ownership — the absence of approvals doesn't make signing safe.
+- Token-2022 permanent delegate and transfer hooks put the equivalent of EVM-style powers back into Solana tokens.
+- Some legacy EVM tokens (e.g. USDT on Ethereum) are non-standard — `approve` may need resetting to 0 first and may not return a bool — breaking naive tools.
+
+**Expert notes**
+- Function selectors to recognise in raw input data: `transfer` `0xa9059cbb`, `approve` `0x095ea7b3`, `transferFrom` `0x23b872dd`, `allowance` `0xdd62ed3e`, `balanceOf` `0x70a08231`.
+- The `Approval` event topic0 is `0x8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b925` — scanning a wallet's history for it reconstructs its approval set.
+- The classic "approve race" (front-running a changed allowance) is why some tokens add `increaseAllowance`/`decreaseAllowance` (removed from newer OpenZeppelin versions ⏳).
+- Fee-on-transfer tokens break routers expecting `amountIn == amountReceived`; Uniswap V2 routers provide `…SupportingFeeOnTransferTokens` swap functions for them (→ 19.20).
+- On Solana, delegates set by legitimate protocols (some limit-order or lending programs ⏳) are normal; delegates set to unknown wallets are not.
+- Solana's `CloseAccount` can send the rent deposit to any destination the authority chooses; drainers sometimes bundle "close" instructions to sweep rent from many accounts too.
+- EIP-7702 (2025) lets EOAs delegate execution to contract code via a signed authorization — a new class of signature that can be abused like an approval (⏳ evolving wallet support and warnings).
+
+**Worked example**
+- **EVM sell (Uniswap V2-style):** Tx 1 — you call `approve(router, amount)` on the token; event `Approval(you, router, amount)`. Tx 2 — you call the router's swap; the router calls `transferFrom(you, pair, amount)`, the pair sends WETH out, and you receive ETH. Two transactions, two fees, and a live allowance if you approved more than you sold.
+- **Solana sell (aggregator):** one transaction you sign; inside it the DEX program invokes `TransferChecked` from your token account to the pool vault (your signature carried through), and the pool's PDA signs to send wSOL back. No allowance remains afterwards.
+- **Hypothetical drain:** a "claim airdrop" site asks you to sign a Solana transaction whose simulation shows `SetAuthority` on your token account to a stranger — signing gives them the account and everything in it.
+
+**Related:** → [2.9 Token approvals & revoking](02-wallets-security.md) · → [2.10 Wallet drainers](02-wallets-security.md) · → [9.4 Honeypots](09-scams-risks.md) · → 17.8 Honeypot detection · → 19.13 ERC-20 in full · → 19.20 Fee-on-transfer
+
+---
+
+## 19.8 — Transactions, signatures, fees, blocks/slots & finality
+
+**Level:** 🔵 Beginner → 🟡 Intermediate
+
+**What it is**
+- A **transaction** is a signed request to change on-chain state: "move these tokens", "call this swap", "create this account". A **signature** proves the key-holder authorised it; a **block** is a batch of transactions added to the chain; **finality** is the point after which it practically cannot be undone.
+- Analogy: a transaction is a **signed instruction slip** you hand to a bank clerk; a block is a **page of the ledger**; finality is when the ink is dry and the page is locked in the vault.
+- **EVM transaction fields (EIP-1559 type):** `chainId`, `nonce`, `to`, `value`, `data` (encoded function call), `gasLimit`, `maxFeePerGas`, `maxPriorityFeePerGas`, plus the signature. The tx hash is the Keccak-256 hash of the signed transaction.
+- **EVM nonce:** each account's transactions must execute in strict order 0, 1, 2…; a low-fee tx with nonce 5 blocks nonce 6 until it lands or is replaced (same nonce, higher fee).
+- **EVM fees:** `gasUsed × (baseFee + priorityTip)`. The base fee is **burned**; the tip goes to the block producer. A reverted transaction still pays for the gas it used.
+- **Solana transaction structure:** one or more Ed25519 **signatures**, then a **message** = header, the list of **every account** it will read or write, a **recent blockhash**, and the **instructions** (each naming a program, its accounts and data). The first signature is the transaction ID; the first signer pays the fee.
+- **Solana size limit:** 1,232 bytes per transaction (⏳ proposals to raise it exist); "v0" transactions use **address lookup tables** to fit more accounts.
+- **Solana expiry instead of nonces:** a transaction is valid only while its recent blockhash is within the last **150 blocks** (roughly 60–90 seconds); after that it simply expires and is dropped rather than staying "stuck". (Durable-nonce accounts are the exception — they keep a signed transaction valid indefinitely.)
+- **Solana fees:** base fee **5,000 lamports per signature**, plus an optional **priority fee** = compute-unit limit × compute-unit price (in micro-lamports per CU). Many traders also pay **Jito tips** as a separate SOL transfer (→ 10.6). Failed transactions still pay fees.
+- **Solana compute budget:** default 200,000 compute units per instruction, up to 1.4M per transaction (⏳); setting an accurate CU limit lowers the priority fee you pay for the same CU price.
+- **Blocks vs slots:** Solana divides time into **slots** of ~400 ms, each with a scheduled leader; a slot may produce a block or be **skipped**. Ethereum uses **12-second slots**; Base produces L2 blocks about every **2 seconds**; BNB Chain moved to sub-second blocks in 2025 upgrades (⏳ current target).
+
+**What it's used for**
+- Understanding why trades fail, land late, or cost more than expected (→ 5.9, 5.14).
+- Verifying events with the **transaction ID** — the only proof that something happened.
+- Reading timing in forensics: same-slot or same-block buys are the core evidence of bundles and snipers (→ 10.7, 17.10).
+- Knowing when a deposit/withdrawal or a dev's action is truly final versus still reversible.
+
+**How to use it**
+1. Always keep the **tx hash / signature** of anything important; paste it into an explorer to see status, fee, block/slot and effects.
+2. On Solana, check the **commitment** shown: `processed` (seen by one node — can still be dropped), `confirmed` (voted on by a supermajority), `finalized` (rooted; roughly 32 slots, ~13 seconds ⏳).
+3. On Ethereum, treat a transaction as practically settled after a few blocks and fully **finalized** after ~2 epochs (~12.8 minutes); exchanges set their own confirmation counts.
+4. On Base, the sequencer gives near-instant soft confirmation; full finality follows when the batch is posted to and finalized on Ethereum (⏳ Flashblocks provide ~200 ms preconfirmations).
+5. If an EVM transaction is stuck, speed it up or cancel it by sending a replacement with the **same nonce** and a higher fee.
+6. If a Solana transaction "disappears", it most likely **expired** — re-sign with a fresh blockhash and/or higher priority fee rather than waiting.
+7. Use your wallet's **simulation** before signing: it previews balance changes and failures without paying fees.
+
+```python
+# Fee arithmetic (illustrative numbers, not current market rates ⏳)
+# Solana: 1 signature + priority fee
+base = 5_000                                   # lamports per signature
+cu_limit, cu_price_micro = 200_000, 25_000      # compute units, micro-lamports per CU
+priority = cu_limit * cu_price_micro // 1_000_000   # = 5,000 lamports
+print((base + priority) / 1e9, "SOL")           # 0.00001 SOL (before any Jito tip)
+# EVM: gasUsed × (baseFee + tip), gwei → ETH
+gas_used, base_gwei, tip_gwei = 120_000, 1.5, 0.5
+print(gas_used * (base_gwei + tip_gwei) / 1e9, "ETH")   # 0.00024 ETH
+```
+
+**Why it's good**
+- Signatures make authorisation **unforgeable** without the key, and every transaction is permanently auditable.
+- Solana's up-front account lists let non-overlapping transactions run **in parallel**, keeping fees low under heavy meme trading.
+- Solana's blockhash expiry means old, forgotten transactions can't land surprisingly later (unless durable nonces are used).
+- EVM's fee market and Solana's priority fees give users a **price lever** for urgency.
+
+**Why it's bad / risks / limitations**
+- Fees are paid even on **failure** — rushed, mis-configured snipes during hype can burn a lot in failed transactions.
+- Public mempools (Ethereum) and leader-based ordering (Solana) expose trades to **MEV**: sandwiches and front-running (→ 5.10, 10.6).
+- "Confirmed" in a wallet UI may mean only `processed`/soft-confirmed; acting on it for large sums is risky.
+- **Durable nonce** signatures stay valid indefinitely — a drainer that obtains one can submit it whenever it likes.
+- On L2s like Base, the sequencer is a **centralised orderer**; outages or censorship are possible, and the L1 data component of fees can spike with Ethereum activity.
+
+**Expert notes**
+- Solana base fees are split (50% burned, 50% to the validator) while priority fees go 100% to the validator since SIMD-0096 (⏳ verify current economics).
+- Solana's **Alpenglow** consensus upgrade, approved by validator vote in 2025, targets finality in the ~100–150 ms range; rollout timing and real-world figures are ⏳ — check before relying on old "~13 s finality" numbers.
+- Write-locked "hot" accounts (a trending pool, a bonding curve) are a contention point on Solana: everyone touching the same account competes, which is why priority fees spike per-pool during launches.
+- On Ethereum, block **builders** and relays (PBS/MEV-Boost) assemble most blocks; private order flow (Flashbots Protect, MEV Blocker) bypasses the public mempool (⏳).
+- The **slot number** (Solana) or **block number** (EVM) plus the transaction's index within it gives exact ordering — the key evidence for "bought in the same block as the deploy".
+- A transaction's `fee payer` (Solana) or `from` (EVM) is not always the beneficiary — bots, relayers and smart wallets pay fees on behalf of others; follow the balance changes, not the signer.
+- Ethereum reorgs deeper than a block are rare since the move to proof of stake, but `processed`-level drops on Solana are common under load.
+
+**Worked example (hypothetical)**
+- You buy a Solana meme with 1 signature, a 150,000 CU limit at 40,000 micro-lamports/CU, plus a 0.0005 SOL Jito tip: priority = 150,000 × 40,000 / 10^6 = 6,000 lamports; total network fee = 11,000 lamports (0.000011 SOL) + 0.0005 SOL tip.
+- The transaction is `processed` in slot N, `confirmed` shortly after, and `finalized` a few seconds later (⏳ timing).
+- Meanwhile, on Ethereum, a sell using 140,000 gas at 3 gwei total costs 0.00042 ETH and is finalized ~13 minutes later — even though the UI showed "success" after 12 seconds.
+
+**Related:** → [3.9 Gas & transaction fees](03-blockchains-ecosystems.md) · → [5.9 Priority fees & tips](05-buying-selling.md) · → [5.14 Failed transactions](05-buying-selling.md) · → [10.1 Reading raw transactions](10-advanced-onchain.md) · → [10.6 MEV in depth](10-advanced-onchain.md) · → 19.25 Ordering & MEV
+
+---
+
+## 19.9 — Where price comes from (there is no "price" field)
+
+**Level:** 🔵 Beginner → 🟡 Intermediate
+
+**What it is**
+- No token contract or mint account stores a "price". **Price is derived** — computed from the state of a market (a pool's reserves or a bonding curve) or from the last trade.
+- Analogy: a house has no "price" written on its bricks. Its price is whatever the last comparable sale was, or what buyers and sellers in the market will pay right now. A pool is a **vending machine** that re-prices itself after every purchase.
+- **AMM spot price** (constant-product pools): `price of token in quote = quote_reserve / token_reserve`, each scaled by its decimals (→ 10.2).
+- **Bonding-curve price** (pump.fun-style launchpads): computed from the curve's (often *virtual*) reserves using its formula; it moves deterministically with every buy and sell (→ 10.3, 19.17).
+- **Concentrated-liquidity price** (Uniswap V3/V4, Raydium CLMM, Orca Whirlpools): stored as a square root, e.g. Uniswap's `sqrtPriceX96`, where `price(token1 per token0) = (sqrtPriceX96 / 2^96)^2 × 10^(dec0 − dec1)` (→ 10.5).
+- **DLMM bins** (Meteora): price is the active bin's price; liquidity is split into discrete bins (→ 10.5).
+- **Last-trade price:** the execution price of the most recent swap — what most charts actually plot as candles.
+- **Execution price** is what *you* get: always worse than spot for a buy (or sell) because your own trade moves the reserves (price impact) and pays fees.
+- **USD price** = token price in SOL/ETH/BNB × the screener's SOL/ETH/BNB-in-USD price (from an oracle like Pyth/Chainlink, major pools or CEX feeds ⏳ each site chooses).
+- **Every pool has its own price.** Arbitrage bots keep different pools of the same token close, but they can diverge briefly — especially in thin pools.
+
+**What it's used for**
+- Knowing what a chart's price actually measures, and why two sites can show different prices for the same coin at the same moment.
+- Estimating fills and impact before trading (→ 10.4, 5.11).
+- Spotting manipulation: a single trade in a thin pool can set a "price" that implies a huge market cap with almost no money behind it.
+- Building your own price checks from raw on-chain state instead of trusting a screener.
+
+**How to use it**
+1. Find the main pool on DexScreener/GeckoTerminal and open the pool (pair) address in an explorer.
+2. Read the reserves: EVM V2-style pair → `getReserves()`; Solana pools → the balances of the two **vault token accounts** (→ 19.10).
+3. Identify which reserve is the meme token and which is the quote (SOL/WETH/WBNB/USDC). On Uniswap V2, `token0` is simply the lower address, so the meme can be either side.
+4. Compute `price = (quote_raw / 10^quote_dec) / (token_raw / 10^token_dec)`, then × quote-asset USD price.
+5. Compare your number with the screener; a big gap means a different pool, stale data, a decimals error or a tax token.
+6. For the price *you* will get, simulate or use the AMM output formula with fees, not the spot price.
+7. Treat price on pools with tiny liquidity as **unreliable** — check liquidity before believing any price or mcap.
+
+```python
+# EVM: price from a Uniswap V2-style pair using raw JSON-RPC (read-only) ⏳ any Ethereum/Base/BNB RPC
+import requests
+RPC, PAIR = "https://YOUR_EVM_RPC", "0xPAIR_ADDRESS"
+def call(to, data):
+    body = {"jsonrpc": "2.0", "id": 1, "method": "eth_call", "params": [{"to": to, "data": data}, "latest"]}
+    return requests.post(RPC, json=body, timeout=15).json()["result"]
+res = call(PAIR, "0x0902f1ac")                       # getReserves() -> (uint112, uint112, uint32)
+r0, r1 = int(res[2:66], 16), int(res[66:130], 16)
+token0 = "0x" + call(PAIR, "0x0dfe1681")[-40:]       # token0()
+token1 = "0x" + call(PAIR, "0xd21220a7")[-40:]       # token1()
+dec = lambda t: int(call(t, "0x313ce567"), 16)       # decimals()
+p1_in_0 = (r0 / 10**dec(token0)) / (r1 / 10**dec(token1))   # price of token1, quoted in token0
+print(token0, token1, "price of token1 in token0:", p1_in_0)
+# (Floats are fine for a rough display price; use integers/Decimal for anything you trade on.)
+```
+
+**Why it's good**
+- AMM prices are **transparent and verifiable**: anyone can recompute them from public reserves.
+- There is always a price and always liquidity (at *some* price), even with no market maker.
+- Deterministic formulas let you calculate impact precisely before you trade.
+- Arbitrage across pools generally keeps prices consistent without any central coordinator.
+
+**Why it's bad / risks / limitations**
+- In thin pools, price is **trivially movable**: a few hundred dollars can double it, and screeners will faithfully report the new "price" and "market cap".
+- A token can show a price but be **unsellable** (honeypot, frozen account, transfer hook) — price says nothing about your ability to exit.
+- Fake or tiny secondary pools can show wildly different prices; sites that aggregate badly may display them.
+- Last-trade prices on illiquid tokens can be **stale** for hours and not reflect what you'd get now.
+- USD prices compound errors: a wrong SOL/USD feed or quote-token misidentification moves every derived number.
+
+**Expert notes**
+- Uniswap V2 also stores cumulative-price accumulators for TWAPs; on-chain TWAPs resist single-block manipulation but meme pools are rarely used as oracles anyway.
+- For Solana pools, **vault balances** can include amounts not available to trade (e.g. accrued protocol/creator fees in some designs ⏳); many pool programs track "reserves" separately from raw vault balances — read the pool's state, not just the vaults, for exactness.
+- For pump.fun-style curves, price at zero sales is set by *virtual* reserves, so the "starting market cap" is a design constant, not a market outcome (→ 10.3).
+- Screeners usually choose a **main pair** for headline price and may compute volume-weighted or liquidity-weighted prices across pools (⏳ methodologies vary and aren't always published).
+- Execution price differs further for **fee-on-transfer** tokens (tax taken in transfer) and Token-2022 transfer-fee tokens (fee withheld in the recipient account).
+- When a coin is on both a DEX and a CEX, the CEX order book is a separate price source; arbitrageurs bridge the gap, with delays during congestion.
+
+**Worked example (hypothetical)**
+- A PumpSwap/Raydium-style pool holds **85 SOL** (wSOL, 9 decimals) and **200,000,000 FROG** (6 decimals).
+- Spot price = 85 ÷ 200,000,000 = **0.000000425 SOL** per FROG. With SOL at a hypothetical $150 → **$0.00006375** per FROG.
+- With 1B total supply, the implied market cap = 0.00006375 × 1,000,000,000 = **$63,750** — though only 85 SOL ($12,750) of real SOL is in the pool.
+- Someone buys 8.5 SOL worth (10% of the SOL reserve): ignoring fees the spot price rises by (1.1)² ≈ **+21%** (→ 10.2), and every screener instantly reports a ~21% higher market cap.
+
+**Related:** → [1.9 Liquidity explained](01-foundations.md) · → [5.11 Price impact](05-buying-selling.md) · → [10.2 AMM math](10-advanced-onchain.md) · → [10.3 Bonding curve math](10-advanced-onchain.md) · → 19.10 Pools · → 19.11 Market cap maths
+
+---

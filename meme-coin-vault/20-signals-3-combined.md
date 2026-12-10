@@ -464,7 +464,7 @@ Re-score at: ______
 **Worked example (hypothetical)**
 - $PLNK, Solana, 3 hours after graduation, $2.4M market cap. Gate: mint and freeze null, no extensions, LP burned, sells succeed — **PASS**.
 - Rug side resolved: top-10 non-pool at 24% with one two-wallet link (🟡 = 2); dev sold half of a small initial buy (D-05 resolved rug-side, ⚪ = 1); a single paid KOL post whose wallet bought 20 minutes early (D-07 ↘️, 🟡 = 2). **R = 5 (medium).**
-- Moon side resolved: makers and holders rising with volume (D-01 ↗️, 🟢 = 4); holders retained through a 45% shakeout (🟢 = 4, holder category); meme fits a rising meta (🟡 = 2); off-platform clips spreading (🟡 = 2). Volume and holder signals overlap in the *holders/volume* evidence but come from different tests, so both count. **M = 12 (high).**
+- Moon side resolved: makers and holders rising with volume (D-01 ↗️, 🟢 = 4); holders retained through a 45% shakeout (🟢 = 4, holder category); meme fits a rising meta (🟡 = 2); off-platform clips spreading (🟡 = 2). The volume signal (volume category) and the retention signal (holder category) come from different tests and different wallets' behaviour, so both count; neither category exceeds its 6-point cap. **M = 12 (high).**
 - Uncertainty: "smart wallets" flagged by one tool but unchecked (high-swing ❓ = 2); social account quality not checked (+1 for the category). **U = 3.**
 - Matrix: R medium × M high = 🔥 *Hot but dirty*, ×0.25; U = 3, no modifier. Final size = 0.25 × standard size.
 - Thesis-broken triggers written: the linked top-10 pair starts selling; holder count falls while price holds; the KOL wallet exits and price fails to reclaim the post-dump low.
@@ -473,3 +473,212 @@ Re-score at: ______
 **Related:** → 8.2 Position sizing · → 8.15 Expected value · → 16.1 Scoring sheet · → 17.26 Personal rug-risk model · → 17.30 Probabilistic thinking · → 18.25 Scoring early candidates · → 18.27 Sizing a gem portfolio
 
 ---
+
+## 20.24 — Case drills: reading tokens signal by signal
+
+**Level:** 🟡 Intermediate → 🔴 Expert
+
+**What it is**
+- Seven practice drills that walk a token from first sighting to a verdict, one signal at a time, using the tools of this section: resolving double-edged signals (20.19), matching combinations (20.20–20.21), filling the category table (20.22) and scoring (20.23).
+- **Every token, number and outcome in these drills is hypothetical.** Tickers are invented, and any resemblance to real tokens is unintended; they are composites of patterns described elsewhere in the vault, not records of real events.
+- The drills deliberately include cases where the process gave the "right" verdict and the outcome was still bad, and cases where messy signals led to a "skip" and the coin ran anyway.
+- That's the point: a good process is judged over many decisions, not by one outcome (→ 8.15, 14.1).
+
+**What it's used for**
+- Practising the order of operations under realistic, messy information.
+- Seeing how one resolution test can flip a verdict.
+- Building tolerance for missed winners, which is the price of avoiding most rugs.
+- Seeing how a held position's signals change over time and when to exit.
+- A template for writing up your own trades in the same format (→ 16.5, 17.29).
+
+**How to use it**
+1. Read only the setup of a drill, then pause and write your own verdict and size before reading the steps.
+2. Read each step and note whether you would have checked that signal, and in that order.
+3. Compare your verdict with the drill's verdict and note where you differed.
+4. Read the hypothetical outcome last, and ask whether the outcome should change the *process* or was just variance.
+5. Re-do the drills monthly with the current tools and market conditions in mind ⏳.
+
+**Why it's good**
+- Drills build pattern recognition without risking money.
+- Including "good process, bad outcome" cases protects you against learning the wrong lesson from a single result.
+- Walking signal by signal makes the abstract scoring in 20.23 concrete.
+
+**Why it's bad / risks / limitations**
+- Hypothetical drills are cleaner than reality — real data is noisier, slower and contradictory across tools.
+- Knowing a drill is "a rug example" biases you; in real life nobody labels the case in advance.
+- Outcomes in drills are illustrative; they don't tell you how often each pattern succeeds or fails.
+
+**Expert notes**
+- The best drill is your own journal: rewrite your last ten trades in this format, including the signals you *didn't* check.
+- Notice how often the decisive step is a provenance check (who funded these wallets?) rather than a chart or a number.
+- Notice how often the right action for a mixed profile is "small size and pre-written exits", not "yes" or "no".
+
+---
+
+### Drill 1 — $GLOOP: "It had everything" (Solana launchpad, bundled pump)
+
+*Setup (hypothetical): $GLOOP graduates from its bonding curve about 90 seconds after launch. Ten minutes later: $650k market cap, $1.8M volume, 2,300 holders, trending on two terminals, three KOL posts, paid DexScreener profile, LP burned on migration, mint and freeze null.*
+
+1. **Gate:** mint/freeze null, no Token-2022 extensions, LP burned by the migration — passes. Note the trap: a clean gate is standard on launchpads and says nothing about the market layer.
+2. **D-10 fast graduation:** 90 seconds is extremely fast; GMGN-style flags show a large share bought in the launch block by wallets with near-identical SOL funding — resolves ↘️.
+3. **D-03 concentration:** top-20 holders are mostly those same launch-block wallets, still holding — ↘️, and linked to D-10 (same wallets), so they count together.
+4. **D-01 volume:** ~11,000 transactions from ~700 makers with repeated identical trade sizes — ↘️.
+5. **D-07 KOL posts:** all three posts within four minutes; one KOL-linked wallet bought in the first block — ↘️.
+6. **Combination match:** "The bundled pump" (RC-1) plus "The KOL exit ramp" (RC-3) — both confirmed by shared wallets.
+7. **Verdict:** gate passed, but a confirmed rug combination = **no trade** (20.23 step 1).
+8. **Hypothetical outcome:** within an hour the launch-block wallets sell into the KOL spike; price falls about 85% and holder count decays over the day.
+9. **Lesson:** every bullish-looking number was produced by the same cluster. One provenance check (launch-block funding) was worth more than all the loud metrics combined.
+
+### Drill 2 — $TIDE: the fake renounce (Base, EVM tax token)
+
+*Setup (hypothetical): $TIDE is a Base token at $300k market cap, marketed as "renounced, LP locked, 3/3 tax". Chart is steadily rising and the TG is busy.*
+
+1. **D-06 renounce claim:** Etherscan-style "Read contract" shows `owner()` returns a wallet, not the zero address — ownership was transferred to a second wallet funded by the deployer. ↘️, 🔴.
+2. **D-22 tax:** verified source includes a `setFees` function restricted to the owner with no upper bound — tax can be raised to make selling impossible. 🔴.
+3. **Honeypot simulation:** sells currently succeed at 3% — consistent with a trap that hasn't closed yet, not evidence of safety.
+4. **D-17 LP lock:** LP locked for 30 days on a known locker — irrelevant once a modifiable tax exists.
+5. **Combination match:** "The fake-renounce shuffle" (RC-4), with the "honeypot lure" (RC-9) mechanism available but not yet triggered.
+6. **Verdict:** gate **FAIL** — no trade, no scoring needed.
+7. **Hypothetical outcome:** some days later the sell tax is raised close to 100%; holders can't exit.
+8. **Lesson:** "renounced" is a claim to verify, not a property to trust. Two minutes in the contract tab beat every social signal.
+
+### Drill 3 — $MOSSY: clean everything, still faded (good signals failed)
+
+*Setup (hypothetical): $MOSSY is two days old on Solana at $4M market cap. Original meme, clean contract, LP burned, top-10 non-pool at 15%, holders rising daily, independent long-history wallets buying, organic memes on X.*
+
+1. **Gate:** passes cleanly.
+2. **D-02 holder growth:** sampled holders funded from many CEXs and old wallets; arrived via swaps — ↗️ 🟢.
+3. **D-03 concentration:** top-10 low and falling as mcap rises, no dispersal transfers — "The holder-floor build" (MC-10).
+4. **D-19 smart wallets:** three wallets with long, independent histories, no links to launch — ↗️ 🟢.
+5. **D-14 community:** aged accounts, user-made memes, criticism answered — ↗️ 🟡.
+6. **Score:** R = 1 (one weak note: the meta it belongs to is already a few weeks old), M = 14, U = 1 → ✅ *Candidate*, standard size, exit ladder written.
+7. **Hypothetical outcome:** it rises about 60% over three days, then a newer meta takes over; volume dries up and the price fades roughly 90% over two weeks. No rug — attention simply left (→ 7.13).
+8. **What saved the trade:** the pre-written exit ladder took partial profits on the way up; the "thesis-broken" trigger (holders falling for two consecutive days) closed the rest at a modest overall result.
+9. **Lesson:** correct process, bad-ish outcome. Good signals raise odds; they don't create demand. The exit plan, not the entry analysis, decided the result.
+
+### Drill 4 — $BRRK: messy signals that ran anyway (CTO + catalyst)
+
+*Setup (hypothetical): $BRRK launched a week ago, the dev sold everything in the first hour, the chart crashed about 90%, and it's been flat. Now a community account has formed, holders are rising slowly, and a real-world viral video features the animal the coin is named after.*
+
+1. **D-05 dev sold:** dev sold the full bag early and holds nothing; no authorities remain — resolves *moon-side* for the CTO case: the worst seller is gone.
+2. **D-20 CTO:** Bubblemaps shows the new community leaders hold modest bags bought on market, not linked to launch wallets — ↗️ 🟡, but only a few days of evidence.
+3. **D-03 concentration:** top-10 non-pool still at 32%, two wallets unlabelled — ⚖️ unresolved, high swing.
+4. **D-28 catalyst:** the viral video is real, but four other tickers for the same animal launched in the last hour — ⚖️, which CA becomes canonical is unknown.
+5. **D-12 flat range:** holders rising during the range — ↗️ ⚪.
+6. **Score:** R = 4 (concentration noted as 🟡 = 2 after a partial check, plus thin LP for size 🟡 = 2), M = 7, U = 4 → 🎲 *Coin flip with fees*, halved by U → effectively **skip** or a token-sized position.
+7. **Hypothetical outcome:** the community converges on $BRRK as the canonical ticker; it runs roughly 40x over three weeks.
+8. **Lesson:** the "skip" was still a defensible decision given what was knowable — two high-swing signals were unresolved. The improvement isn't "ape messy coins"; it's "re-check unresolved high-swing signals on a timer", which would have caught the community converging (MC-3 + MC-2) at a later, still-early stage.
+9. **Second lesson:** messy early histories (dev dump, crash) are common in coins that later run; a dev sell is double-edged, not a deal-breaker, once the dev holds nothing and controls nothing.
+
+### Drill 5 — $HALO: the KOL exit ramp (Ethereum mainnet)
+
+*Setup (hypothetical): $HALO is a six-hour-old ERC-20 at $8M market cap. A well-known KOL posts a long thread; within minutes five more accounts post. Contract is clean and renounced, LP burned.*
+
+1. **Gate:** passes (verified source, owner zero address, no proxy, 0% tax).
+2. **D-07 KOL posts:** wallets publicly associated with two of the posters bought in the first hour at a fraction of the current price — ↘️ 🟠.
+3. **D-01 volume:** volume spikes on the post, makers up modestly, but sell USD volume from early wallets rises in step — ↘️ (D-23 also resolves rug-side).
+4. **D-18 whale buy:** a large buy right after the thread comes from a wallet funded the same day by an exchange withdrawal — ⚖️ unresolved.
+5. **Combination match:** "The KOL exit ramp" (RC-3) confirmed by wallet timing; "The paid-attention mirage" (RC-16) partially present.
+6. **Verdict:** confirmed combination → **no trade**. If already holding from earlier, this is the exit signal, not an add signal.
+7. **Hypothetical outcome:** price peaks within the hour of the thread and bleeds over the next days as early wallets distribute.
+8. **Lesson:** a clean contract doesn't protect you from market-level extraction. "Who bought before the post?" is the test that resolves every KOL signal.
+
+### Drill 6 — $STAX: moon, then rug (mid-cap held position)
+
+*Setup (hypothetical): you bought $STAX at $3M under a "Hot but dirty" verdict at 0.25× size. It's now $18M. Thesis-broken triggers written at entry: dev outflows to new wallets; holders falling while price holds; lock expiry within two weeks.*
+
+1. **Re-score at $18M:** M still high (holders rising, listing on a mid-tier CEX announced — D-25 ⚖️).
+2. **D-17 lock:** LP locked, not burned, with expiry in 11 days — trigger 3 hit. "The lock-expiry cliff" (RC-5) partially matched.
+3. **D-04 dev holdings:** deployer sends tokens to six new wallets; two begin selling small amounts on a schedule — "The dev drip" (RC-7), trigger 1 hit.
+4. **D-25 listing:** two top holders deposit to the listing exchange before the announcement — ↘️.
+5. **R moves from 5 to 11 in two days** — a rising R on a held position is more important than the price, which is still going up.
+6. **Action:** sell the remaining position per the exit protocol (→ 17.28), regardless of the green chart.
+7. **Hypothetical outcome:** it runs another 30% after you exit, then sells off hard around the listing; liquidity is partly withdrawn at lock expiry and the price ends far below your entry.
+8. **Lesson:** "runner" and "rug" aren't opposites — the same token was both. Selling into strength on rising R cost some upside and avoided the drawdown.
+
+### Drill 7 — $NIBL: picking the canonical coin in a catalyst race
+
+*Setup (hypothetical): a viral news story breaks. Within 20 minutes there are a dozen tokens with the same name across Solana and Base. You find one, $NIBL (Solana), via a reply on X.*
+
+1. **D-27 copycats:** sorting by launch time, $NIBL is the fifth launch; a different CA is the earliest and has three times the liquidity — ↘️ for $NIBL.
+2. **CA provenance:** the CA came from a reply, not from any account connected to the story — 🟠 ("The copycat ticker", RC-14).
+3. **D-28 catalyst:** the catalyst is real, but $NIBL isn't the coin the story's community is adopting — ↘️ for this CA, ⚖️ for the earliest one.
+4. **Re-run on the earliest CA:** clean gate, moderate bundle share that is already selling out, holders rising from diverse sources — R 3, M 8, U 4 → *Watchlist/starter* halved → very small starter.
+5. **Verdict:** no trade on $NIBL; tiny starter on the earliest CA, with a fast exit plan because catalyst-only runs fade quickly (→ 7.12).
+6. **Hypothetical outcome:** $NIBL dies within hours; the earliest CA doubles, then fades as the story leaves the news cycle; the fast exit plan captures part of the move.
+7. **Lesson:** in catalyst races the first question is "which CA?", not "is this good?". A reply-sourced CA is a reason to stop, not a lead.
+
+---
+
+**Drill scorecard (hypothetical outcomes)**
+
+| Drill | Profile | Verdict | Outcome | Process right? |
+|---|---|---|---|---|
+| 1 $GLOOP | Bundled pump + KOL exit ramp | No trade | Dumped ~85% | ✅ |
+| 2 $TIDE | Fake renounce, modifiable tax | Gate fail | Became a honeypot | ✅ |
+| 3 $MOSSY | Clean on everything | Candidate, standard size | Faded ~90% after a small run | ✅ (exit plan saved it) |
+| 4 $BRRK | Messy CTO + catalyst | Skip / token size | Ran ~40x | ✅ given information; improve re-check timing |
+| 5 $HALO | KOL exit ramp, clean code | No trade | Bled after peak | ✅ |
+| 6 $STAX | Moon, then rug | Exited on rising R | Ran more, then collapsed | ✅ (gave up some upside) |
+| 7 $NIBL | Catalyst copycat race | No trade on copy; tiny starter on original | Copy died; original doubled then faded | ✅ |
+
+**Related:** → 13.17 Lessons across case studies · → 16.4 Exit plan template · → 16.5 Trade journal · → 17.28 Exit protocols · → 17.29 Forensic post-mortems · → 18.30 Journaling & backtesting · → 20.23 Decision matrix
+
+---
+
+## Part summary — key takeaways
+
+- Most of the loudest things on a chart — volume, holder surges, KOL posts, trending, concentration — are **double-edged**: they appear in both rugs and runners.
+- Always separate the **observation** from the **interpretation**, and resolve double-edged signals with a test before counting them.
+- **Provenance beats magnitude:** who produced a signal (which wallets, which accounts) matters more than how big it is.
+- Use the **who / when / what next** triad on every loud signal.
+- Unresolved signals are **uncertainty**, not evidence; they reduce size, they don't justify buying.
+- Ties resolve towards the rug side because losses from rugs are total while missed runners are only missed.
+- Rug signals that come from one mechanism appear as **named combinations**; a confirmed combination overrides any number of moon signals.
+- Code and liquidity are **gates**, not scores — a single deal-breaker ends the analysis.
+- On launchpads, the main risk sits in the **market layer** (bundles, KOL timing, dispersal), not the standardised contract.
+- Runner combinations describe **mechanisms of sustained demand** — widening ownership, independent conviction, cultural spread — and every one of them still fails often.
+- Watch for **dispersal**: it flips holder count and concentration bullish while risk is unchanged.
+- Keep rug and moon scores **separate**; the high-R/high-M "trap profile" is the most common way people get caught.
+- "Safe but dead" (low R, low M) is a no-edge trade, not a safe one.
+- Size by the matrix and by uncertainty; never scale above your standard size because a coin looks hot.
+- A token can be a runner and then a rug; **re-score held positions** and treat a rising R as an exit trigger even on a green chart.
+- Judge your process over many decisions; good process will still produce losses and missed winners.
+
+## Quick-reference card
+
+```
+⚖️ DOUBLE-EDGED → RESOLVE FIRST
+  Observation ≠ interpretation. Test: WHO produced it · WHEN · WHAT NEXT
+  ❓ unresolved = uncertainty (size down)   ↘️ rug-side → Part 1 scale   ↗️ moon-side → Part 2 scale   ⇄ = both/unknown
+  Highest-swing to resolve: volume spike · holder surge · top-10 concentration · dev holdings/"renounce"
+                            · KOL posts · fast graduation · "smart wallets" · CTO · catalyst coins
+
+🚩 RUG COMBOS (any confirmed = NO)       🚀 RUNNER COMBOS (raise odds only)
+  RC-1 Bundled pump                       MC-1 Organic breakout
+  RC-3 KOL exit ramp                      MC-2 Culture-catalyst spark
+  RC-4 Fake-renounce shuffle              MC-3 CTO phoenix
+  RC-5 Lock-expiry cliff                  MC-4 Staircase grind
+  RC-7 Dev drip                           MC-5 Stealth accumulation
+  RC-13 Dispersal before the dump         MC-10 Holder-floor build
+
+SCORING (heuristic)
+  GATE: any 🔴 or confirmed RC → NO TRADE
+  R = ⚪1 🟡2 🟠4        M = ⚪1 🟡2 🟢4 💎6 (≤6 per category)   de-duplicate same-cause signals
+  U = 2×high-swing ❓ + 1×medium-swing ❓ + 1×unassessed category
+              M low      M med        M high
+  R low     skip ×0   starter ×0.5  candidate ×1.0
+  R med     avoid ×0  skip ×0–0.25  hot-but-dirty ×0.25
+  R high    avoid     avoid         TRAP – avoid
+  U 4–7 → halve · U 8+ → no trade until resolved
+  Size = standard size (≤1–2% bankroll) × multiplier — never above standard
+
+HELD POSITION: re-score on a timer & at milestones · rising R = exit, even on a green chart
+Not financial advice. ⏳ tools/thresholds change.
+```
+
+---
+
+**Related sections:** [00 — Roadmap](00-ROADMAP.md) · [06 — Research](06-research-analysis.md) · [09 — Scams](09-scams-risks.md) ·
+[16 — Checklists](16-checklists.md) · [17 — Rug avoidance](17-rug-avoidance-1-foundations.md) · [18 — Early winners](18-early-winners-1-foundations.md) ·
+[20 — Part 1: Rug signals](20-signals-1-rug.md) · [20 — Part 2: Moon signals](20-signals-2-moon.md)
