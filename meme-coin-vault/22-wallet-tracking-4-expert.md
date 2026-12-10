@@ -376,3 +376,105 @@ if __name__ == "__main__":
 
 ---
 
+## 22.27 — Cohort analysis: wallet groups that move together
+
+**Level:** 🔴 Expert
+
+**What it is**
+- **Cohort analysis** finds groups of wallets whose trades are linked: they buy the same tokens, in the same order, within short time windows, far more often than chance would explain.
+- It goes beyond funding-source clustering (→ 22.15, 6.7). Clustering asks "who funded whom?", while cohort analysis asks "who *trades* together?". Many linked wallets share no visible funding but still move as one.
+- A cohort can be **one entity** running many wallets, a **call group or alpha chat** whose members act on the same message, a **leader and its copy-bot followers**, a **KOL network** buying before coordinated posts, or **genuinely independent traders** who reached the same conclusion.
+- The core measurements are **co-buy frequency** (how often two wallets buy the same token within a window), **lift** (how much more often than chance), **lead–lag** (who buys first, and by how long) and **co-sell** behaviour (do they also exit together?).
+- The output is a cohort ID for every watchlist wallet. Your tracker and confluence rules then count *cohorts*, not wallets (→ 22.21, 22.26).
+
+**What it's used for**
+- **Fixing fake confluence.** Five "smart wallets" buying the same coin is meaningless if they are one person or one chat, and dangerous if they're one farmer.
+- **Finding the leader.** If wallets B, C and D consistently buy 5–60 seconds after wallet A, A is the signal and the others are latency. Watch A, and drop the followers.
+- **Spotting coordinated distribution early:** cohorts that entered together often exit together, and the first cohort member to sell is a warning for the rest (→ 22.28).
+- **Detecting copy-bot crowding:** a growing cloud of wallets that buy seconds after your Tier 1 wallet means its trades are getting crowded, an early decay sign (→ 22.29).
+- **Uncovering hidden insider networks** around launches, for defensive use: a cohort that repeatedly appears in the first minutes of tokens that later rug (→ 17.10, 17.13).
+
+**How to use it**
+1. **Collect events.** From your tracker log (→ 22.26), or by pulling the history of every watchlist wallet, build a table of (wallet, token, first-buy time, size) for the last 60–90 days. Include low-tier wallets; they often reveal the structure.
+2. **Pick a co-buy window.** Start with 10 minutes for "acted on the same information" and 60 seconds for "same operator or a bot". Run both.
+3. **Count pairwise co-buys:** for every pair of wallets, count the tokens both bought within the window, and record the signed lag (who was first, and by how many seconds).
+4. **Correct for chance.** Popular tokens are bought by everyone. Compute **lift** = observed co-buys ÷ expected co-buys if the wallets were independent (for example, tokens bought by A × tokens bought by B ÷ all tokens in the dataset). Keep pairs with lift ≥ ~3 and at least ~5 co-buys.
+5. **Test with a shuffle.** Randomly shift one wallet's buy times (or swap tokens between days) a few hundred times and recount. If the real co-buy count sits well above almost all shuffled counts, the link is unlikely to be chance.
+6. **Build a graph.** Wallets are nodes; pairs that pass become edges, weighted by lift. Cohorts are the connected groups. Community detection such as Louvain (available in common graph libraries) splits large blobs into tighter groups.
+7. **Label each cohort's type** using the fingerprints in the Expert notes: same-slot buys, identical sizes, consistent lags, shared funding, KOL posting times.
+8. **Check co-selling.** Repeat steps 3–6 using first-sell times. Cohorts that co-buy *and* co-sell are almost certainly coordinated; co-buy-only cohorts may be independent traders who exit on their own.
+9. **Assign cohort IDs in `watchlist.json`** and update the scorecard's independence factor (F7 in → 22.25).
+10. **Re-run monthly.** Cohorts form, split and dissolve as chats break up, operators rotate wallets and copy bots switch targets.
+
+**Illustrative lift sketch (Python, reads the `buys` table from the 22.26 tracker).** Crude by design, it shows the method rather than a finished tool.
+
+```python
+"""cohort_lift.py: ILLUSTRATIVE pairwise co-buy lift from your own tracker log."""
+import sqlite3, itertools, collections, statistics
+
+WINDOW_S = 600                     # co-buy window: 10 minutes
+rows = sqlite3.connect("tracker.db").execute(
+    "SELECT wallet, mint, MIN(ts) FROM buys GROUP BY wallet, mint").fetchall()
+
+first = collections.defaultdict(dict)                  # mint -> {wallet: first buy time}
+for wallet, mint, ts in rows:
+    first[mint][wallet] = ts
+n_tokens = len(first)
+per_wallet = collections.Counter(w for buyers in first.values() for w in buyers)
+
+co, lags = collections.Counter(), collections.defaultdict(list)
+for buyers in first.values():
+    for a, b in itertools.combinations(sorted(buyers), 2):
+        lag = buyers[b] - buyers[a]                    # >0 means a bought first
+        if abs(lag) <= WINDOW_S:
+            co[(a, b)] += 1
+            lags[(a, b)].append(lag)
+
+for (a, b), k in co.most_common():
+    expected = per_wallet[a] * per_wallet[b] / n_tokens   # overlap if independent (any time; conservative)
+    lift = k / expected if expected else float("inf")
+    if k >= 5 and lift >= 3:
+        med = statistics.median(lags[(a, b)])
+        print(f"{a[:4]}..{a[-4:]} ~ {b[:4]}..{b[-4:]}  co-buys={k}  lift={lift:.1f}  median lag={med:+.0f}s")
+```
+
+**Why it's good**
+- It is the most direct fix for the most common copy-trading illusion: counting one crowd as many independent opinions.
+- It often finds links that funding analysis misses, such as wallets funded through different CEX withdrawals but acting on the same chat message.
+- Lead–lag tells you *whom* to watch, which cuts your watchlist and your latency at once.
+- Co-sell patterns turn cohorts into an early-warning system for distribution.
+- It uses data your tracker already collects, so the marginal cost is a script and an hour a month.
+
+**Why it's bad / risks / limitations**
+- **Correlation is not coordination.** In a hot meta, hundreds of unrelated traders buy the same trending coin within minutes. Without lift correction and shuffle tests you will "discover" cohorts that are just the market.
+- **Small samples mislead.** Five co-buys among wallets that each trade 300 tokens a month is weak evidence; five among wallets that trade 15 is strong. Always look at lift, not raw counts.
+- **The window choice changes the answer.** Too wide and everything links; too narrow and you miss chat-driven groups whose members react at human speed.
+- **Coverage bias:** you only see cohorts among wallets you already watch. The leader may be a wallet outside your list.
+- **Adversaries adapt.** Sophisticated operators add random delays, vary sizes and route through fresh wallets precisely to defeat this analysis (→ 22.12).
+- **Labels are hypotheses.** "Same entity" versus "same chat" is often impossible to prove from chain data alone, so record your confidence.
+- Graph tools make attractive pictures that feel more certain than the data behind them. Keep the numbers next to every edge.
+
+**Expert notes**
+- **Fingerprint: same entity.** Buys in the same slot or block, near-identical sizes or round-number ratios, shared funding a few hops back, identical priority-fee or tip settings, and the same trading hours. Treat it as one wallet.
+- **Fingerprint: leader + copy bots.** Followers lag the leader by a tight, consistent few seconds; follower sizes are fixed or proportional; followers also mirror sells seconds later. Watch only the leader, and assume you are competing with those bots (→ 22.19).
+- **Fingerprint: call group or alpha chat.** Lags spread over tens of seconds to a few minutes (human reaction time), sizes vary, there's often a public post or Telegram call shortly *after* the cohort entered, and funding is independent.
+- **Fingerprint: KOL network.** Cohort buys cluster minutes to hours *before* public posts by linked accounts, and sells cluster during the post-driven volume spike (→ 22.13, 7.8).
+- **Fingerprint: independent convergence.** Varied lags (minutes to hours), different sizes and styles, unrelated funding, no co-selling. This is the only kind that deserves full confluence credit.
+- **Directional lift matters.** P(B buys within 10 min | A bought) can be high while P(A | B) is low. Asymmetry identifies leaders and followers more reliably than symmetric scores.
+- **Normalise for token popularity.** Weight each co-buy by the inverse of how many watched wallets bought that token, so obscure shared picks count for more than a coin everyone bought.
+- **Track cohort membership over time.** A Tier 1 wallet that suddenly joins a known KOL cohort has changed behaviour, even if its PnL looks the same (→ 22.29).
+- **Co-buys with *your* wallet are worth checking too.** If a cluster of wallets reliably buys seconds after you, someone may be copying you (→ 22.30).
+
+**Worked example (hypothetical, 90 days, 40 watched wallets, 3,100 buy events)**
+- *Cohort C1 (5 wallets):* 38 shared tokens, 61% of them bought within 60 seconds, often the same slot; sizes cluster around 3.0 and 1.5 SOL; three are funded through one intermediary two hops back. Labelled **same entity, high confidence** and collapsed into one watchlist entry.
+- *Cohort C2 (leader `4hTr…Qp9x` + 4 followers):* followers bought 6–25 seconds after the leader on about 70% of its buys and sold 10–40 seconds after its sells. Labelled **copy bots**. The followers are dropped; the leader stays, but its F4 copyability score falls because you're competing with bots.
+- *Cohort C3 (3 wallets):* lift ~4, lags of 1–8 minutes, varied sizes, different funding, and a public alpha-channel post typically 3–15 minutes after the first buy. Labelled **call group, medium confidence**, counted as one vote in confluence.
+- *Remaining 24 wallets:* no pair passes lift ≥ 3 with 5+ co-buys, so they're provisionally **independent**.
+- *Effect:* a token earlier reported as "7 smart wallets buying" turns out to be C1 (4 wallets) + C3 (2 wallets) + one independent, which is **three votes, not seven**. Your confluence rule (→ 22.21) needed four independent votes, so it is a pass.
+- *Bonus finding:* C1's members sold within the same two minutes on 9 of their 12 losing trades, so a C1 sell is now routed as a high-priority defensive alert for anything you hold.
+
+**Related**
+→ 6.7 Bubblemaps & clusters · → 10.7 Bundle forensics · → 17.13 Cluster analysis · → 22.15 Wallet clustering · → 22.21 Confluence · → 22.22 Follower farming · → 22.26 Tracker
+
+---
+

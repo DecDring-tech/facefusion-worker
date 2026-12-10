@@ -547,3 +547,169 @@ export async function buyWithEth(token: Address, weth: Address, amountWei: bigin
 → 2.2 Seed phrases & private keys · → 2.8 Wallet architecture · → 2.14 2FA & account security · → 2.15 Device hygiene · → 2.16 If you're hacked · → 9.11 Telegram & Discord scams · → 23.4 Custody & security risk · → 23.24 Bot scams
 
 ---
+
+## 23.29 — Backtesting & paper trading
+
+**Level:** 🔴 Expert
+
+**What it is**
+- **Backtesting** runs your strategy's rules against historical data to estimate how it *would have* performed. **Paper trading** (forward testing) runs the live bot against live data with a fake executor that records hypothetical fills without sending transactions.
+- In meme coins, backtests are **unusually easy to get wrong** and almost always too optimistic. The data is biased towards survivors, liquidity is thin enough that your own trade moves price, the fastest participants are professional bots, and many tokens are designed to trap buyers.
+- A useful backtest is not "how much would I have made" but "**does this edge survive pessimistic assumptions?**" If a strategy only works with perfect fills, zero latency and complete data, it doesn't work.
+- Paper trading is the bridge: it uses *real-time* data, with real latency and real data gaps, and shows whether the live pipeline behaves like the backtest. It still can't show your market impact or MEV losses, which only tiny live trades reveal.
+
+**What it's used for**
+- Killing bad ideas cheaply before they cost real SOL or ETH.
+- Calibrating parameters (filters, TP/SL levels, position sizes) within reason, without overfitting.
+- Estimating the *distribution* of outcomes (drawdowns, losing streaks, rug frequency), not just the average, which feeds sizing (→ 14.9, 17.30).
+- Validating the pipeline itself: does the bot see the events, make the decisions and log what you expect?
+
+**How to use it**
+1. **Write the hypothesis first** in one sentence ("tokens that graduate with >X holders and top-10 < Y% outperform over 1 h"), with the entry, exit, size and fee model fixed *before* looking at results.
+2. **Build a survivorship-free dataset:** record *every* event your bot would have seen (all new pools, all graduations), including tokens that rugged, went to zero, were delisted from screeners or became unsellable. Collect it yourself going forward if you can't buy it.
+3. **Model fills pessimistically:** compute fill price from pool reserves at the time *after* your realistic latency (→ 10.2, 10.4), add slippage, protocol and LP fees, priority fees, tips, failed-transaction costs and an MEV haircut.
+4. **Model latency explicitly:** if your bot reacts 1–3 seconds after an event, your entry price is the price 1–3 seconds later, not the event price. Test sensitivity: 0.5 s, 2 s, 5 s, 10 s.
+5. **Model exits as harshly as entries:** stop-losses in thin pools fill far below the stop level; some tokens can't be sold at all (honeypots, freeze authority, LP pulled), so model them as −100%.
+6. **Split data by time:** develop on an early period, then test *once* on a later, untouched period (out-of-sample). Better still, use walk-forward testing (re-fit on a rolling window, test on the next window).
+7. **Count your trials.** If you tried 200 parameter combinations, the best one is partly luck. Prefer simple rules with few parameters, and be suspicious of sharp performance peaks.
+8. **Paper trade for weeks** using the live pipeline with the executor in simulate mode. Compare paper fills against the backtest's fill model on the same events.
+9. **Go live at minimum size** and compare *real* fills with paper fills for the same signals. The gap is your true execution cost; feed it back into the backtest.
+10. **Set "kill criteria" in advance:** e.g. stop if live results after N trades fall outside the backtest's worst plausible range (→ 23.30).
+
+**Meme-coin-specific pitfalls**
+- **Survivorship bias:** screeners, "top gainers" lists and many API endpoints show tokens that still exist and still have liquidity. A strategy tested on those never meets the 90%+ of launches that die, so it looks brilliant (→ 18 on why winners are rare).
+- **Look-ahead bias:** using information that wasn't available at decision time, such as "final" holder counts, a token's eventual peak, tags like "migrated", or a dataset filtered by later market cap.
+- **Unrealistic fills:** assuming you buy at the candle's open or close. In meme pools a 1–5 SOL buy can move price several percent, and the candle price itself is often your own or someone else's trade (→ 5.11, 10.4).
+- **Ignoring the competition:** the first seconds after a launch or graduation are dominated by snipers and bundles (→ 9.6, 9.7). If your backtest enters at the "first price", it is assuming you beat professional infrastructure.
+- **Ignoring failure costs:** on Solana, failed transactions still pay fees; on EVM, reverts still pay gas. A strategy with a 40% landing rate during hype pays for the 60% too (→ 23.23).
+- **Ignoring MEV:** visible, predictable entries with loose slippage get sandwiched. Even a 1–2% average haircut can erase a thin edge (→ 5.10).
+- **OHLCV granularity:** one-minute candles hide everything that matters for a 10-second strategy. Strategies sensitive to seconds need trade-level or slot-level data.
+- **Wash-traded data:** volume and "makers" counts in the training data may be fake (→ 9.8, 10.13), so filters that rely on them can be learning the behaviour of volume bots, not real demand.
+- **Regime change:** launchpad rules, fee structures, migration thresholds and dominant platforms change every few months ⏳. A strategy trained on one launchpad era may not survive the next.
+- **Sell-ability blind spots:** backtests usually assume you can always sell. Taxed tokens, Token-2022 transfer hooks, freeze authority and blacklists break that assumption (→ 19, 17.26).
+- **Small samples of extreme winners:** meme returns are dominated by a few huge winners. Missing or catching one 100× token swings the whole backtest, so report results with and without the top few trades.
+
+**Why it's good**
+- It's the cheapest way to discover that an idea doesn't work, and most ideas don't.
+- Explicit fill, latency and fee models force you to understand where returns actually come from.
+- Paper trading catches pipeline bugs (missed events, duplicate signals, wrong decimals) at zero cost.
+- A documented backtest gives you a baseline to compare live results against, which is how you notice a strategy decaying.
+
+**Why it's bad / risks / limitations**
+- **False confidence** is the main risk: a beautiful equity curve encourages sizing up on something that only worked because of bias.
+- Good meme-coin data is expensive or must be collected yourself over months. Free datasets usually carry exactly the biases above.
+- Paper trading can't capture your own price impact, MEV against your orders or landing failures, so even good paper results overstate live performance.
+- Markets adapt: if an edge is obvious enough to find in public data, other bots are probably already competing it away.
+
+**Expert notes**
+- **Use a conservative fill formula** for AMM pools: compute output from the constant-product formula with reserves at `t_event + latency`, subtract fees, then apply an extra haircut for MEV and adverse selection (→ 10.2). If the strategy survives a 2× haircut, it's more believable.
+- **Report distributions, not just totals:** median trade, hit rate, worst 10 trades, max drawdown, longest losing streak, and returns excluding the top 1% of trades.
+- **Separate "selection edge" from "execution edge":** test the same signals with exit-at-fixed-time versus your exit rules. If all the profit comes from one exit tweak, you may have overfit the exit.
+- **Simulate rugs explicitly:** if your dataset can't tell whether a token became unsellable, assume a fraction of positions go to −100% and test whether the strategy survives.
+- **Keep the backtest and live code identical** for signal and risk logic (shared module). Re-implementing logic in a notebook guarantees subtle differences.
+- **Paper-trade with the real clock and real feeds**, including outages. A strategy that looks good only when the data feed is perfect won't survive a real Friday-night hype spike.
+- **Track paper-versus-live slippage per token liquidity band** (for example <$50k, $50k–$250k, >$250k liquidity). The gap is usually worst exactly where meme strategies like to trade.
+- **Beware "AI found a strategy" results.** Machine-learning models on noisy meme data overfit spectacularly. Out-of-sample, walk-forward testing and a trial count are non-negotiable.
+
+**Worked example (hypothetical)**
+- A backtest of "buy graduations with >300 holders, sell at +50% or −25%" on tokens from a screener's "top" list shows +180% over three months.
+- Rebuilt on a self-collected dataset including dead tokens, with a 2-second latency, constant-product fills, fees and 30% of stop-losses filling at −60% instead of −25%, the result is −35%.
+- The trader paper-trades a tighter variant for four weeks: roughly break-even before costs, negative after. Decision: don't automate it; keep the filters as manual alerts instead. The backtest did its job by saving the bankroll.
+
+**Related**
+→ 8.16 Trading journal · → 10.2 AMM math · → 10.4 Price impact · → 14.9 Bankroll management · → 17.29 Forensic post-mortems · → 18.25 Opportunity scoring · → 23.22 Measuring fill quality · → 23.25 Architecture
+
+---
+
+## 23.30 — Monitoring, logging & kill switches
+
+**Level:** 🔴 Expert
+
+**What it is**
+- **Logging** is the bot's written record: every event, decision, rejection, transaction and fill, in a structured, searchable format (JSON lines or a database).
+- **Monitoring** watches that record and the outside world (wallet balances, RPC health, data freshness, P&L) and decides whether something is wrong.
+- **Alerting** tells you when something is wrong, through channels you'll actually notice (Telegram, Discord, SMS, push), with severity levels so you aren't trained to ignore them.
+- A **kill switch** is a pre-built, tested mechanism that stops the bot from opening new positions (and optionally flattens existing ones) instantly, both **manually** (you press it) and **automatically** (a circuit breaker trips on a rule).
+
+**What it's used for**
+- Catching runaway behaviour (loops, duplicate orders, mis-sized trades) within seconds or minutes, not hours.
+- Detecting a stolen key or malicious outflow quickly (→ 23.28).
+- Knowing when the bot's assumptions are broken: stale data, RPC outages, abnormal fills, changed API responses.
+- Producing the audit trail needed for post-mortems (→ 17.29), performance analysis (→ 23.29) and tax records (→ 12.5).
+
+**How to use it**
+1. **Log structured events** with a correlation ID, timestamp, module, git commit and config version: `event_received`, `proposal`, `risk_decision`, `quote`, `simulate_result`, `tx_sent`, `tx_confirmed`, `fill`, `reconcile`, `error`.
+2. **Store logs off the box** (or replicate them), so a crashed or compromised server doesn't take the evidence with it.
+3. **Define health metrics:** data lag (now − last event time), RPC error rate, quote and simulate failure rate, landing rate, realised slippage, open exposure, daily P&L, wallet balance and rejection counts by reason.
+4. **Define alert levels:** *info* (daily summary), *warn* (landing rate dropping, data lag > 30 s), *critical* (daily loss limit hit, unexplained outflow, kill switch tripped). Critical alerts should be loud and rare.
+5. **Build automatic circuit breakers** that move the bot into "no new entries" mode: daily realised loss ≥ limit; N consecutive losing trades; N failed transactions in M minutes; data stale for > X seconds; RPC errors > threshold; balance mismatch versus state store; unexplained outflow; and config or binary changed while running.
+6. **Build manual kill switches** in at least two independent places: a kill file or flag on the server, a command from an authenticated Telegram user ID or admin endpoint, and, as a last resort, moving funds out of the bot wallet from a separate device.
+7. **Decide what "kill" means** in advance with three levels: *pause entries* (exits still allowed), *flatten* (sell everything at a capped slippage, accepting losses), and *hard stop* (process exits; optionally sweep funds to a safe wallet).
+8. **Make resets manual.** Once a breaker trips, the bot stays stopped until a human reviews and resets it. Auto-resume after a loss limit is just tilt with extra steps.
+9. **Test the kill switch regularly** (monthly, and after every deploy) in paper and live-small modes. An untested kill switch is a hope, not a control.
+10. **Send a daily summary:** trades, P&L, fees paid, landing rate, slippage, breakers tripped and balance versus expected. Read it every day.
+
+**Illustrative circuit-breaker sketch (Python, simplified)**
+
+```python
+# ILLUSTRATIVE ONLY. State must be persisted (DB), not held only in memory.
+import os, time
+
+class Breaker:
+    def __init__(self, daily_loss_limit, max_consec_losses, max_fails_10m, max_data_lag_s, kill_file):
+        self.daily_loss_limit, self.max_consec_losses = daily_loss_limit, max_consec_losses
+        self.max_fails_10m, self.max_data_lag_s, self.kill_file = max_fails_10m, max_data_lag_s, kill_file
+        self.tripped_reason = None              # stays set until a HUMAN resets it
+
+    def check(self, s):                         # s = snapshot read from the state store
+        rules = [
+            (os.path.exists(self.kill_file),                    "manual kill file present"),
+            (s["realised_pnl_today"] <= -self.daily_loss_limit, "daily loss limit"),
+            (s["consecutive_losses"] >= self.max_consec_losses, "losing streak"),
+            (s["failed_tx_last_10m"] >= self.max_fails_10m,     "failed tx burst"),
+            (time.time() - s["last_event_ts"] > self.max_data_lag_s, "stale data"),
+            (s["unexplained_outflow"],                          "UNEXPLAINED OUTFLOW"),
+            (s["balance_mismatch"],                             "balance mismatch"),
+        ]
+        for hit, reason in rules:
+            if hit and not self.tripped_reason:
+                self.tripped_reason = reason    # caller: alert(critical), block entries, allow exits
+        return self.tripped_reason is None      # True = entries allowed
+
+    def human_reset(self, operator_note: str):
+        self.tripped_reason = None              # log operator_note with timestamp
+```
+
+**Why it's good**
+- Bounded failure: the worst-case loss becomes "one breaker threshold", not "the whole wallet".
+- Fast detection turns many disasters (stolen key, runaway loop, rug in progress) into manageable incidents.
+- Logs make every trade explainable and every bug reproducible.
+- Daily summaries surface slow decay, such as rising slippage or falling landing rates, that you'd never notice trade by trade.
+
+**Why it's bad / risks / limitations**
+- **Alert fatigue:** too many alerts and you'll mute the channel, including the one alert that mattered. Tune thresholds and use severity levels.
+- **Monitoring that runs on the same box as the bot dies with the bot.** An external heartbeat or watchdog ("alert me if I haven't heard from the bot in 5 minutes") catches crashes and freezes.
+- **A flatten-on-kill can itself lose money** by market-selling illiquid positions into thin pools. Sometimes "pause entries, keep stops" is the better kill level.
+- **Logs can leak secrets or strategy details** if they include env vars, headers or raw config, and log storage becomes a target.
+- **Telegram-based control is convenient but risky:** a compromised Telegram account becomes a trading remote. Allow-list user IDs, require confirmation for dangerous commands, and never allow "withdraw to address X" via chat.
+
+**Expert notes**
+- **Monitor the wallet from an independent watcher** with read-only RPC access and no keys, comparing on-chain outflows against the bot's order log. This is your stolen-key alarm (→ 23.28).
+- **Heartbeat outward, alert on silence.** The bot pings a monitoring service every minute; the service alerts when pings stop. Crashes, frozen event loops and lost connectivity all look like silence.
+- **Track landing rate and slippage as first-class metrics** (→ 23.22). Degradation there often precedes losses: congestion, a broken fee estimator or a sender-path change.
+- **Detect API schema drift:** validate every API response against an expected schema and trip a breaker on mismatch. Aggregator APIs change, and a renamed field silently read as zero can do strange things (→ 23.26).
+- **Separate entry and exit breakers.** A "stale data" breaker should block entries, while exits (stop-losses) may still need to run on the best data available.
+- **Record breaker trips in your journal** with cause and fix. A breaker that trips weekly for the same reason is a bug report, not bad luck.
+- **Make the kill switch faster than your fastest loss.** If a runaway loop can lose 1 SOL per minute and your manual kill takes 10 minutes to reach (laptop, SSH, VPN), you need an automatic breaker or a phone-reachable kill.
+- **Keep an "everything off" runbook** on paper or in your phone notes: how to stop the process, sweep funds, revoke approvals and rotate keys, in order. Panicking at 3am is the wrong time to look up commands.
+- **Retain logs** long enough for tax and audit purposes (→ 12.5) and to compare strategy versions months later.
+
+**Worked example (hypothetical)**
+- An aggregator changes a response field name. The bot's parser reads the expected-out as missing, the min-out check passes trivially, and buys start filling with 20%+ realised slippage.
+- The "realised slippage median > 5% over 10 fills" warning fires after 4 trades; the schema-validation breaker (added after a previous incident) would have caught it on the first.
+- The trader pauses entries via the authenticated Telegram command, patches the parser, adds a test with the new response shape, paper-trades for a day and resets the breaker manually. Total damage: four bad fills, not an evening of them.
+
+**Related**
+→ 2.16 If you're hacked · → 10.11 Alerts & bots · → 12.5 Record-keeping · → 17.27 Real-time monitoring on open positions · → 17.29 Post-mortems · → 23.22 Fill quality · → 23.23 Failure modes · → 23.25 Architecture
+
+---

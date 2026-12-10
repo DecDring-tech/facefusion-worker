@@ -434,3 +434,150 @@ These numbers are starting points for a manual trader on Solana memes. Adjust th
 **Related:** → 18.18 Fake "smart" wallets · → 22.13 KOL wallets · → 22.15 Clustering · → 22.22 Copy-trade traps · → 10.7 Bundle forensics · → 17.12 Dev wallet forensics · → 17.14 Fake volume · → 9.6 Bundled launches · → 12.8 Market abuse law
 
 ---
+
+## 22.13 — KOL wallets: matching public calls to on-chain behaviour
+
+**Level:** 🟡 Intermediate
+
+**What it is**
+- **KOL wallets** are wallets belonging to key opinion leaders: X accounts, Telegram callers, streamers and "alpha group" owners who publicly recommend tokens (→ 7.8).
+- Matching calls to behaviour means lining up *what a KOL says publicly* (the time, price and wording of each call) against *what their wallets do* (when they bought, at what cost, and when they sold relative to the call).
+- KOL wallets come in three kinds: **disclosed** (the KOL publishes the address), **attributed** (a tracking site or community links the address to the KOL ⏳, which can be wrong) and **inferred** (you suspect a link from timing patterns). Your confidence should drop sharply from the first kind to the last.
+- A KOL's *public* wallet is not necessarily where their real trading happens. Many KOLs run several wallets, and the public one can be a showcase.
+- This is the practical, wallet-level companion to 18.19 (where followers sit in the call chain) and 12.11 (the legal side of promotion).
+
+**What it's used for**
+- Deciding whether a KOL's calls are worth *any* attention, by measuring whether followers who act on calls could profit at all.
+- Spotting **pre-positioning** (buying before the call) and **dumping into calls** (selling within minutes or hours of posting).
+- Identifying paid promotions, which often show up on-chain as allocations received or as a team wallet funding the KOL shortly before the call.
+- Using KOL wallets *defensively*: a KOL's sell after a call is one of the clearest exit signals there is if you are holding the same token.
+- Separating the rare KOLs who trade their own conviction and hold through their calls from the many who are effectively selling to their audience.
+
+**How to use it**
+1. **Build a call log.** For each KOL, record every call: token address, post or message time (to the minute), platform, wording (a firm call, "watching", or a "not financial advice" hedge) and any disclosure of payment or holding.
+2. **Link wallets carefully.** Use disclosed addresses first. Use attributed addresses from KOL-tracking boards ⏳ only after checking that their history actually lines up with the KOL's calls. Label inferred wallets as "unconfirmed" in your notes.
+3. **For each call, pull the KOL wallet's activity** in that token from 48 hours before the call to 7 days after.
+4. **Measure the pre-call lead**: when did the wallet buy relative to the call? Minutes before is normal pre-positioning. Hours or days before at a much lower market cap means followers are buying the KOL's bags.
+5. **Measure the cost gap**: the KOL's average cost compared with the price in the first 5–15 minutes after the call, which is roughly where an alert follower gets filled.
+6. **Measure call-to-sell time**: the time from the post to the KOL wallet's first sell, and what share of the position was sold within 1 hour, 24 hours and 7 days.
+7. **Check the acquisition type.** Tokens received by transfer, or a team wallet sending SOL/ETH to the KOL shortly before the "buy", point to a paid promotion (→ 22.12 paid placements).
+8. **Check for linked wallets** (→ 22.15). Fresh wallets funded by the KOL's known wallet that buy early in called tokens are a common way to hide pre-positioning.
+9. **Calculate the follower outcome**: if someone bought at the post-call price and followed a simple rule (for example, sell at 2× or −50%, or after 24 hours), what was the average result across all calls? This matters more than the KOL's own PnL.
+10. **Score each KOL** (for example: holds through calls / trades its calls / dumps into calls / paid-promo pattern) and set a review date. Remove KOLs whose follower outcome is negative across a decent sample.
+
+**Metrics worth tracking (heuristics, per KOL over 20+ calls)**
+- **Median pre-call lead** in minutes, plus the share of calls with a buy more than 1 hour before the post.
+- **Median entry gap**: post-call price ÷ KOL average cost. A gap of 3× or more means followers start well behind.
+- **Share of position sold within 1 hour of the call.** A high share across many calls is the signature of a dump-into-call pattern.
+- **Follower expectancy**: the average result of the simple follower rule in step 9.
+- **Transfer-in share**: the share of called tokens where the KOL received tokens by transfer.
+- **Disclosure rate**: the share of calls with a clear holding or payment disclosure.
+
+**Why it's good**
+- It replaces reputation with measurement. A KOL with 300k followers and a negative follower expectancy is simply a cost.
+- KOL sells are among the most useful *exit* signals for tokens you already hold, because KOLs often know when their promotion is ending.
+- It reveals paid promotions that aren't disclosed, which is useful defensively and relevant to UK disclosure rules (→ 12.11).
+- It identifies the occasional KOL whose on-chain behaviour matches their words: buying before calls at sensible sizes, holding through them and taking profit gradually. Those are worth watching.
+
+**Why it's bad / risks / limitations**
+- **Attribution can be wrong.** Wallets on KOL boards are sometimes mislabelled, out of date or deliberately planted ⏳. Building conclusions on a wrongly attributed wallet is unfair and can be defamatory if published.
+- KOLs know they are watched. Many keep a "clean" public wallet for show and trade from unlabelled wallets, so the public wallet can look honest while the real activity happens elsewhere.
+- Call timestamps are messy. Posts get edited or deleted, Telegram groups post in tiers (paid members first, public channel later), and screenshots can be faked.
+- A KOL who sells soon after a call isn't automatically dishonest. Taking profit is legitimate if it's disclosed. The problem is *undisclosed* selling into one's own promotion.
+- Even a perfectly honest KOL puts followers at a structural disadvantage: by the time a call is public, the KOL and faster bots are ahead (→ 18.19, 22.19).
+- Calls aimed at paid tiers first make the public call the last stage of the chain. Free-channel followers are often the exit liquidity for paid-group members.
+
+**Expert notes**
+- **Follower expectancy is the only metric that matters to you.** A KOL's own spectacular PnL is irrelevant if people acting on the public call lose money on average.
+- **Watch the 0–15 minutes after a call** on the token's trade feed. Many small, fresh buyers followed by a few larger wallets selling is the dump-into-call fingerprint. Compare those sellers' funding with the KOL's known wallets.
+- **Track tiered groups separately.** If a group posts to paid members before the public channel, log both times. The gap between them is the window in which paid members front-run the public.
+- **Look for SOL/ETH arriving from the token's team or deployer** in the 24 hours before a call. Combined with a transfer-in of tokens, it is strong evidence of an undisclosed paid promotion.
+- **Cross-check "I'm holding" claims.** If a KOL says they're still in but the attributed wallet has sold or transferred to an exchange deposit address, believe the chain.
+- **Separate a KOL's discovery value from their trade value.** Some KOLs are good at *finding* narratives early, even if their trades are self-serving. Their calls may be useful as research leads (→ 18.20), never as entries.
+- **UK context ⏳:** promoting cryptoassets to UK consumers falls under the FCA's financial promotions regime, and the FCA has published finfluencer guidance (FG24/1). Ads must also be clearly identifiable under ASA/CAP rules. Undisclosed paid calls aimed at UK audiences may breach these rules (→ 12.11). This is general information, not legal advice.
+- **Trading on non-public knowledge of a coming call** (for example, being told by a KOL before they post) may raise insider-dealing or market-abuse issues in some jurisdictions. The UK is planning a crypto-specific market-abuse regime ⏳ (→ 12.8). Even where no law currently applies, it is a privileged entry, not a skill (→ 22.12).
+- **Keep it about behaviour.** Matching public calls to *publicly disclosed or attributed* wallets is research. Trying to unmask the private wallets or real-world identity of a KOL, or posting accusations about them, crosses into doxxing and harassment territory (→ 22.31).
+
+**Worked example (hypothetical)**
+- You log 25 calls from KOL "X" over two months, using the wallet the KOL disclosed (`8rLm…Qa4F`) and one attributed wallet that a tracking board links to them.
+- **Disclosed wallet:** buys 5–20 minutes before most calls, at a median entry gap of 1.4×, and holds a median of 3 days with ladder sells. Follower expectancy using a "2× or −50%" rule is slightly positive. It looks like a genuine trader who calls his own positions.
+- **Attributed wallet:** bought 18 of the 25 tokens 6–30 hours before the call, at a median entry gap of 4.2×, and sold 70% within an hour of the post on 15 of those calls. Six tokens were received by transfer from the token's deployer.
+- Follower expectancy across all 25 calls, entering at the 10-minute post-call price, is about −35% per call.
+- **Verdict:** the attribution looks credible because the timing matches too often to be chance, but you still label it "unconfirmed". You stop treating the KOL's calls as entries, keep the attributed wallet as a *sell* alert on anything you hold, and don't post accusations publicly.
+
+**Related:** → 7.8 KOLs & influencers · → 18.19 KOL dynamics · → 11.7 KOL marketing · → 12.11 Legal risk for promoters · → 9.9 Paid shills · → 22.12 Fake smart money · → 22.31 Ethics & law
+
+---
+
+## 22.14 — Bots vs humans: MEV, snipers & arbitrage wallets you shouldn't copy
+
+**Level:** 🟡 Intermediate
+
+**What it is**
+- Many of the most profitable wallets on any meme leaderboard are **automated systems** whose edge is speed, block position or transaction ordering, not token selection.
+- **MEV bots** (maximal extractable value → 10.6) profit from the *ordering* of transactions. The meme-relevant kind is the **sandwich bot**, which buys just before a victim's buy and sells just after it in the same block or slot.
+- **Arbitrage bots** buy a token where it's cheap and sell it where it's dearer (pool to pool, curve to DEX, chain to chain), often within one transaction. They are not making a bet on the token at all.
+- **Sniper bots** buy in the creation block or the first few slots of a launch or graduation, and usually sell automatically within seconds to minutes.
+- Other automated wallets: **volume bots** (fake activity → 10.13), **market-maker bots** (two-sided liquidity), **copy-trading bots** (wallets that are themselves copying someone else) and AI-agent trading wallets ⏳.
+- In between are **semi-automated humans**: people using terminal or Telegram-bot features like auto take-profit, auto stop-loss, limit orders and priority-fee presets. Their transactions *look* bot-like even though a human chose the token.
+
+**What it's used for**
+- Keeping your watchlist free of wallets whose profits you can't capture, however good their numbers look (→ 22.11 rows 14–15).
+- Reading early trade feeds correctly: knowing that the first 20 buyers of a token are mostly bots stops you mistaking them for organic demand (→ 18.9).
+- Using bot activity as *information*: sniper exits mark the end of the first wave, and heavy sandwich activity tells you to tighten your slippage (→ 5.8 Slippage, 5.10 MEV protection).
+- Avoiding copying a copier, which just adds an extra layer of delay.
+
+**How to use it — classifying a wallet**
+1. **Trade frequency.** Count trades per day. Hundreds or thousands is automated. Fewer than 30 is probably human-driven (heuristic).
+2. **Hold time.** Calculate the median time between buying and selling the same token. Seconds suggests a bot. Minutes to hours suggests a fast human. Hours to days suggests a swing trader or holder.
+3. **Same-block round trips.** Look for a buy and a sell of the same token in the same slot or block, wrapped around someone else's trade. That is a sandwich (→ 10.6).
+4. **Multi-pool transactions.** One transaction that swaps through two or more pools and ends with more of the starting asset is arbitrage.
+5. **Entry position.** Check how many slots after creation (or after graduation) it usually buys. A consistent slot 0–2 across many tokens means a sniper.
+6. **Programs called.** On an explorer, see which program the wallet's transactions go through. Known terminal/bot routers suggest a human using a tool. A custom, unlabelled program called directly often means a purpose-built bot ⏳ (not a hard rule).
+7. **Fees and tips.** Look at priority fees and Jito tips. Constant, high tips on every trade suggest a bot competing for block position. But many human terminal users also pay tips, so this is only supporting evidence.
+8. **Failed transactions.** Bots often send many transactions that fail (they lost a race or a condition wasn't met). A high failure rate is a strong automation fingerprint.
+9. **Daily rhythm.** Plot activity by hour over a few weeks. Humans sleep and have gaps. Bots trade evenly around the clock.
+10. **Size patterns.** Identical sizes, or sizes that are a fixed fraction of something, suggest automation. Copy bots often buy a fixed amount or a fixed ratio of the wallet they follow.
+11. **Leader–follower timing.** If a wallet's buys repeatedly land one or two slots *after* a specific other wallet's buys, in the same tokens, it is probably a copy bot. Track the leader instead, or neither.
+12. **Classify and file.** Label the wallet (sandwich, arbitrage, sniper, volume, copy bot, semi-automated human, human) and send bots to a reference list rather than the watchlist (→ 22.16).
+
+| Wallet type | Typical fingerprint | Why you can't copy it | What it *can* tell you |
+|---|---|---|---|
+| Sandwich bot | Buy–victim–sell in one slot; constant tips | Its profit comes from transaction ordering inside a block | High activity means use tighter slippage and protected routing |
+| Arbitrage bot | Multi-pool swaps in one transaction; tiny margins | The edge is milliseconds and capital efficiency | Little; mostly noise in trader lists |
+| Sniper bot | Slot 0–2 entries across many tokens; auto-sells | You can't get block-zero prices manually | Its exits mark the end of the first wave |
+| Volume bot | Balanced small buys and sells in one token | It isn't trying to profit from price | Fake activity, a red flag for the token (→ 17.14) |
+| Copy bot | Buys a slot or two after a leader | It's already one step behind the leader | Points you to the leader (who may be crowded) |
+| Semi-automated human | Human token picks, tool-style execution | Often copyable, so vet normally | Normal research signal |
+
+**Why it's good**
+- Removing bots early saves a lot of vetting time, because they dominate raw "top trader" lists on busy tokens.
+- Understanding bot behaviour explains a lot of confusing early price action: instant spikes, immediate dumps and the slippage you lose on every trade.
+- Bot exits and bot crowding give you defensive information even though you'd never copy the bots themselves.
+- Spotting copy bots shows you which wallets are already heavily followed, which feeds into crowding checks (→ 22.11 row 20).
+
+**Why it's bad / risks / limitations**
+- The line between "bot" and "human using tools" is blurry. Strict rules will throw out good semi-automated traders, and loose rules will let fast bots through.
+- Bot operators adapt. Some add random delays, varied sizes and quiet hours to look human, specifically to get onto smart-money lists or avoid being blocked.
+- Explorer labels for bots and MEV are incomplete, and the programs bots use change often ⏳.
+- **Copying a sniper is actively harmful.** Your copy arrives seconds or more later, often just as the sniper sells, so you buy its exit.
+- Even a "slow" bot that holds for minutes is usually reacting to on-chain signals faster than a human copying it can.
+
+**Expert notes**
+- **Copyability scales with hold time.** A useful rule of thumb: you need the wallet's median hold to be at least 10–20× your own end-to-end reaction time (alert, check, buy). If you need 60 seconds to act, wallets holding under 10–20 minutes aren't followable.
+- **Snipers are a market signal, not a lead.** Heavy sniper share in a launch means lots of supply that will be sold quickly. Read it alongside 17.11 rather than as "smart money buying".
+- **Find the leader behind copy bots.** When several wallets buy one or two slots after the same address, the leader is the one with the information. But by definition it is also crowded.
+- **Watch for bots dressed as humans.** A "swing trader" with perfectly regular trade spacing, identical tips and activity at 4 a.m. every night is probably automated, whatever its hold time.
+- **Semi-automated humans are often the best copy candidates.** A human picks the token, and tool-based exits make their behaviour consistent and easier to model.
+- **Protect yourself from sandwiches** whenever you copy anything: sensible slippage limits and protected or private routing where your tool offers it ⏳ (→ 10.6, 22.18).
+- **Use a bot reference list.** Keeping known snipers, sandwichers and copy bots on a list lets you filter them out of early-buyer and top-trader views instantly next time (→ 22.10 step 8).
+
+**Worked example (hypothetical)**
+- A leaderboard shows wallet `2bYc…Nh5S` with +900 SOL in 30 days. It trades about 1,800 times a day, its median hold is 14 seconds, 60% of its buys are in slots 0–2 of new tokens, and its activity is flat around the clock. **Sniper bot: reference list.**
+- Wallet `6mWu…Ke3J` shows +300 SOL. Many of its transactions contain a buy and a sell wrapped around another trader's buy in the same slot. **Sandwich bot: reference list,** and a reminder to keep your slippage tight on that token.
+- Wallet `Dq7f…Pv2A` shows +120 SOL. It makes 25 trades a day, holds for a median of 2 hours, sleeps from roughly 01:00 to 08:00 UTC, uses a popular terminal router with moderate tips, and has auto take-profit sells. **Semi-automated human: send to full vetting** (→ 22.11).
+- Wallet `Hs4k…Bw6M` buys exactly 1 SOL of every token, one slot after `Dq7f…Pv2A`. **Copy bot:** it confirms `Dq7f…Pv2A` is already followed, so you note a crowding risk for it.
+
+**Related:** → 10.6 MEV in depth · → 8.8 Sniping new launches · → 10.13 Volume bots · → 17.11 Sniper & insider supply · → 22.3 The wallet zoo · → 22.19 Latency · → 22.11 Vetting
+
+---
