@@ -325,3 +325,225 @@ if __name__ == "__main__":
 → 5.4 DEX aggregators · → 5.9 Priority fees & tips · → 5.10 MEV & protection · → 5.14 Failed transactions · → 10.6 MEV in depth · → 10.12 RPC · → 23.20 Priority fees, Jito tips & landing rates · → 23.22 Speed & fill quality · → 23.28 Key management
 
 ---
+
+## 23.27 — EVM execution technically: routers, private RPCs & nonces ⏳
+
+**Level:** 🔴 Expert
+
+**What it is**
+- **EVM execution** (Ethereum, Base, BNB Chain, Arbitrum and others) means sending a transaction that calls a **router contract**, such as an aggregator's router or Uniswap's Universal Router ⏳, which swaps your input token for the output token across one or more pools, with a minimum-out check that reverts the trade if the price moves too far.
+- **Aggregator APIs** (0x, 1inch, ParaSwap/Velora, KyberSwap, Odos and others ⏳) return a quote plus ready-made calldata (`to`, `data`, `value`, sometimes a gas estimate) for you to sign. Many now require an API key and change versions regularly ⏳.
+- **Direct router integration** means building the calldata yourself with the DEX's SDK (for example Uniswap's SDKs) ⏳. You get more control, but more ways to get it wrong.
+- **Approvals:** unlike native ETH or BNB, selling an ERC-20 first requires an `approve` (or a Permit2-style signature ⏳) that lets the router or a spender contract move your tokens (→ 2.9).
+- **Private RPCs / order flow protection:** instead of broadcasting to the public mempool, where sandwich bots watch pending swaps, you send to a private endpoint such as Flashbots Protect or MEV Blocker on Ethereum mainnet ⏳, which forwards to block builders without public exposure (→ 5.10, 10.6).
+- **Nonces:** every EVM account has a strictly increasing transaction counter. Transaction *n+1* can't be mined until *n* is, so nonce management is the main source of "stuck bot" bugs on EVM.
+
+**What it's used for**
+- Getting best-execution swaps on EVM chains from your own signer.
+- Avoiding the public mempool for swaps on Ethereum mainnet, where sandwiching of visible pending swaps is common.
+- Running more than one transaction in sequence (approve then swap, or several sells) without nonce collisions or stuck queues.
+- Handling the EVM-specific failure modes: reverts, underpriced gas, stuck nonces, replaced transactions and taxed tokens.
+
+**How to use it (the execution loop)**
+1. **Pre-trade risk checks:** kill switch, size caps, daily caps, token allow/deny, and *chain ID* (a bot that signs for the wrong chain is a classic expensive bug).
+2. **Token safety checks** before the first buy: honeypot and sell-tax simulation, owner privileges, blacklist functions, proxy upgradeability (→ 10.8, 17.26, 19).
+3. **Get a quote and calldata** from an aggregator API (or build it with a router SDK), with explicit slippage and your bot address as `taker` and `recipient` ⏳.
+4. **Validate the response:** `to` must be a router address on *your* allow-list for that chain, `value` must match what you intend to spend, and the minimum-out must match your slippage.
+5. **Handle allowance:** for ERC-20 inputs, approve the **exact amount** needed (or use the documented permit flow ⏳), never "unlimited", for a bot wallet.
+6. **Simulate** with `eth_call` (and `eth_estimateGas`) against the latest or pending block. Reject on revert and log the revert reason.
+7. **Set fees** from `eth_feeHistory` or your client's fee estimate (EIP-1559 `maxFeePerGas`, `maxPriorityFeePerGas`), clamped to hard caps.
+8. **Assign the nonce** from your own nonce manager (seeded from `getTransactionCount(address, "pending")`), not from a fresh RPC call per transaction.
+9. **Send via a private RPC** where one exists for that chain (Ethereum mainnet: Flashbots Protect, MEV Blocker ⏳). On L2s like Base, understand that ordering is sequencer-based and "private mempool" products differ ⏳.
+10. **Wait for the receipt with a timeout.** On timeout, decide by policy: replace with the same nonce and higher fees (speed-up), cancel with a 0-value self-transfer at the same nonce, or wait.
+11. **Reconcile** actual token balances after the receipt (taxed tokens deliver less than the swap output) and log everything.
+
+**Illustrative TypeScript sketch (⏳ viem-based; aggregator endpoint left generic, check current docs)**
+
+```typescript
+// ILLUSTRATIVE ONLY: untested, simplified; APIs and router addresses change. ⏳
+// Assumes: npm i viem   (verify package and version yourself; pin and audit dependencies)
+import { createPublicClient, createWalletClient, http, erc20Abi, parseEther,
+         type Address, type Hex } from "viem";
+import { privateKeyToAccount } from "viem/accounts";
+import { mainnet } from "viem/chains";
+import { existsSync } from "node:fs";
+
+// ---- Secrets/config from the ENVIRONMENT, never hard-coded -------------------
+const account = privateKeyToAccount(process.env.BOT_EVM_PRIVATE_KEY as Hex); // dedicated low-balance wallet
+const READ_RPC = process.env.EVM_READ_RPC_URL!;     // provider RPC for reads/simulation
+const SEND_RPC = process.env.EVM_PRIVATE_RPC_URL!;  // e.g. a private/protect RPC on mainnet ⏳
+const DRY_RUN  = (process.env.DRY_RUN ?? "true") !== "false";
+const KILL_FILE = process.env.KILL_FILE ?? "/var/run/bot/KILL";
+
+// ---- Hard limits -------------------------------------------------------------
+const MAX_VALUE_WEI      = parseEther("0.05");
+const MAX_SLIPPAGE_BPS   = 300n;
+const MAX_FEE_PER_GAS    = 60_000_000_000n;  // 60 gwei ceiling (tune per chain)
+const MAX_PRIORITY_FEE   = 3_000_000_000n;   // 3 gwei ceiling
+const ROUTER_ALLOWLIST   = new Set<string>(  // fill from the aggregator's OFFICIAL docs for this chain ⏳
+  (process.env.ROUTER_ALLOWLIST ?? "").toLowerCase().split(",").filter(Boolean));
+
+const pub    = createPublicClient({ chain: mainnet, transport: http(READ_RPC) });
+const wallet = createWalletClient({ account, chain: mainnet, transport: http(SEND_RPC) });
+
+// ---- Minimal local nonce manager (single process; persist it in real use) ---
+let nextNonce: number | undefined;
+async function takeNonce(): Promise<number> {
+  if (nextNonce === undefined)
+    nextNonce = await pub.getTransactionCount({ address: account.address, blockTag: "pending" });
+  return nextNonce++;
+}
+
+type Quote = { to: Address; data: Hex; value: bigint; minOut: bigint; expectedOut: bigint };
+
+// Placeholder: call your aggregator's CURRENT documented quote/swap endpoint here. ⏳
+// Must return calldata built for taker = account.address with your slippage.
+async function getAggregatorQuote(sellToken: Address, buyToken: Address,
+                                  amount: bigint, slippageBps: bigint): Promise<Quote> {
+  throw new Error("implement against the aggregator's current docs");
+}
+
+function assertRisk(q: Quote, slippageBps: bigint) {
+  if (existsSync(KILL_FILE)) throw new Error("kill switch engaged");
+  if (!ROUTER_ALLOWLIST.has(q.to.toLowerCase())) throw new Error(`router ${q.to} not allow-listed`);
+  if (q.value > MAX_VALUE_WEI) throw new Error("value above per-trade cap");
+  if (slippageBps > MAX_SLIPPAGE_BPS) throw new Error("slippage above cap");
+  if (q.minOut < (q.expectedOut * (10_000n - slippageBps)) / 10_000n)
+    throw new Error("min-out looser than our slippage");
+}
+
+export async function buyWithEth(token: Address, weth: Address, amountWei: bigint) {
+  const slippageBps = 150n;
+  const q = await getAggregatorQuote(weth, token, amountWei, slippageBps);
+  assertRisk(q, slippageBps);
+
+  // Simulate: eth_call + gas estimate. A revert here costs nothing.
+  await pub.call({ account: account.address, to: q.to, data: q.data, value: q.value });
+  const gas = await pub.estimateGas({ account: account.address, to: q.to, data: q.data, value: q.value });
+
+  const fees = await pub.estimateFeesPerGas();
+  const maxFeePerGas = fees.maxFeePerGas! > MAX_FEE_PER_GAS ? MAX_FEE_PER_GAS : fees.maxFeePerGas!;
+  const maxPriorityFeePerGas =
+    fees.maxPriorityFeePerGas! > MAX_PRIORITY_FEE ? MAX_PRIORITY_FEE : fees.maxPriorityFeePerGas!;
+
+  const before = await pub.readContract({ address: token, abi: erc20Abi,
+                                          functionName: "balanceOf", args: [account.address] });
+  if (DRY_RUN) { console.log(JSON.stringify({ status: "SIMULATED_ONLY", gas: gas.toString() })); return; }
+
+  if (existsSync(KILL_FILE)) throw new Error("kill switch engaged");   // re-check just before send
+  const nonce = await takeNonce();
+  const hash = await wallet.sendTransaction({
+    to: q.to, data: q.data, value: q.value, nonce,
+    gas: (gas * 120n) / 100n, maxFeePerGas, maxPriorityFeePerGas,
+  });
+  console.log(JSON.stringify({ status: "SENT", hash, nonce }));        // log BEFORE waiting
+
+  const receipt = await pub.waitForTransactionReceipt({ hash, timeout: 120_000 });
+  const after = await pub.readContract({ address: token, abi: erc20Abi,
+                                         functionName: "balanceOf", args: [account.address] });
+  console.log(JSON.stringify({ status: receipt.status, received: (after - before).toString(),
+                               expected: q.expectedOut.toString() }));  // gap = tax/slippage
+}
+```
+
+- **What the sketch deliberately leaves out:** the aggregator call itself (endpoints, auth headers and response fields change too often to hard-code ⏳), approval flow for sells, speed-up and cancel logic, nonce persistence across restarts, token-safety simulation, and multi-chain config.
+- **Why reads and sends use different RPCs:** private "protect" endpoints are built for *sending*. Use a normal provider RPC for reads, simulation and receipts, and keep the private endpoint for `eth_sendRawTransaction` ⏳.
+
+**Why it's good**
+- Aggregators give you multi-pool routing on every major EVM chain with one integration ⏳.
+- `eth_call` simulation is cheap and catches most reverts, honeypot sells and bad calldata before they cost gas.
+- Private sending on Ethereum mainnet removes your swap from the public mempool where sandwich bots operate ⏳, and some private RPCs return a share of back-run value or gas refunds to users ⏳.
+- EVM transactions are deterministic about failure: a failed swap reverts fully (you lose gas, not tokens), which makes reasoning about state simpler than partial fills.
+
+**Why it's bad / risks / limitations**
+- **Approvals are standing permissions.** An unlimited approval to a router that is later exploited can drain that token from your wallet. Router and bot exploits that abused approvals or router logic have been reported in 2023–2024 (→ 23.4).
+- **Private RPCs trade speed and certainty for protection.** A protected transaction may take several blocks to land or not land at all, which is bad when you're racing a falling price ⏳.
+- **Nonce bugs stall everything.** One underpriced or dropped transaction at nonce *n* blocks every later transaction, including your emergency sells.
+- **Taxed and rebasing tokens** break naive accounting: the router says 1,000 tokens out, your wallet gets 900. Some taxes change after launch, which is a classic rug mechanic (→ 9.13).
+- **Gas spikes** during hype can make a small trade uneconomic. The fee cap protects you but means the trade won't land, which is the correct outcome.
+
+**Expert notes**
+- **Allow-list `to` addresses per chain** from the aggregator's official docs, and re-verify them when the API version changes. A compromised API, DNS hijack or malicious proxy that swaps the router address is a realistic attack, and the allow-list is your last line.
+- **Decode calldata for high-value trades** using the router's ABI and check the recipient is your bot wallet. "Recipient = attacker" is how a poisoned quote would steal output.
+- **Persist nonces** in your state store with the transaction hash and status. On startup, compare your highest pending nonce with `getTransactionCount(pending)` and `latest` to detect gaps and stuck transactions.
+- **Replacement rules:** a replacement at the same nonce generally needs a meaningful fee bump over the original (clients commonly enforce roughly 10%+ ⏳). Tiny bumps are rejected as underpriced.
+- **One nonce lane per wallet per process.** Two bot instances sharing a wallet without a shared nonce manager will collide. Use separate wallets or a single signer service.
+- **Exact approvals and revoke-after-sell** keep blast radius small. The gas cost of re-approving is cheap insurance on a bot wallet (→ 2.9).
+- **Simulate sells, including tax:** an `eth_call` of a small sell right after buying tells you the effective sell tax *now*; re-check periodically, since owners can change taxes.
+- **On L2s, fees have two parts** (L2 execution plus an L1 data component on rollups ⏳). Estimate total cost, not just `gasPrice × gas`, before deciding a small trade is worth it.
+- **BNB Chain and others have their own private-RPC and builder ecosystems** ⏳. Check what's current and reputable for each chain instead of assuming Ethereum tools apply.
+- **Permit2-style signatures** reduce on-chain approvals but are themselves powerful signed permissions; phishing sites abuse them heavily (→ 2.10). A bot should only ever sign permits whose spender is on its allow-list.
+
+**Worked example (hypothetical)**
+- A Base bot buys token Z. The quote promises 50,000 Z; the receipt shows 45,000 received. The logged gap reveals a 10% transfer tax the pre-trade check missed, because tax only applies on transfers from the pool.
+- The post-trade sell simulation shows a 25% sell tax. The bot flags the token, blocks further buys and sells immediately at the planned size rather than holding into a possible tax increase.
+- Separately, an Ethereum transaction sits pending for 15 blocks during a gas spike. The nonce manager sees nonce 41 pending and three queued transactions behind it. Policy: replace nonce 41 with a 0-value self-transfer at a 15% higher fee, let the queue clear, then re-quote the cancelled trade from scratch.
+
+**Related**
+→ 2.9 Token approvals · → 5.4 DEX aggregators · → 5.10 MEV & protection · → 9.13 Malicious contracts · → 10.6 MEV in depth (Flashbots) · → 10.8 Smart contract red flags · → 23.15 EVM bots and terminals · → 23.23 Failure modes
+
+---
+
+## 23.28 — Key management & security for self-built bots
+
+**Level:** 🔴 Expert
+
+**What it is**
+- **Key management** is everything about how your bot's private keys are created, stored, loaded, used, rotated and destroyed. A trading bot needs a **hot key** that can sign without you present, which makes that key the most valuable thing on the server.
+- The security model to adopt: **assume the bot wallet will eventually be compromised**, and design so that when it is, the loss is small, detected fast and contained to one wallet.
+- This applies the vault / trading / burner wallet structure (→ 2.8) to software: the bot gets its own wallet(s), its own seed, and a balance it can afford to lose entirely.
+- Threats come from four directions: **your machine** (malware, stolen laptop, shell history), **your code and dependencies** (malicious or compromised packages), **your infrastructure** (cloud account takeover, exposed ports, leaked environment), and **your own mistakes** (committing a key to GitHub, pasting it into a chat or AI tool, logging it).
+
+**What it's used for**
+- Preventing total loss when (not if) one layer fails.
+- Keeping secrets out of code, git history, logs, screenshots and error trackers.
+- Limiting what a stolen key can do: balance caps, spend policy, and sweeping profits out.
+- Making incident response quick: know exactly which keys exist, where they're used and how to rotate them.
+
+**How to use it (best practices)**
+1. **Generate a fresh keypair for the bot** with official tools (`solana-keygen`, a reputable EVM library) on a trusted machine. Never reuse a seed that also controls your vault or main trading wallet (→ 2.2, 2.8).
+2. **Fund it from your vault or exchange with a fixed working balance** only, such as one or two days of maximum trading spend, and **sweep profits out** on a schedule to a wallet the bot has no key for.
+3. **Never hard-code keys.** Load them at runtime from environment variables at minimum, and preferably from a secret manager (cloud KMS/secret manager, HashiCorp Vault, 1Password CLI, OS keychain).
+4. **Keep `.env` files out of git:** add them to `.gitignore` before the first commit, run a secret scanner (gitleaks, trufflehog or GitHub secret scanning) in pre-commit hooks and CI, and never commit "just a test key".
+5. **Restrict file permissions** (`chmod 600` on key and env files), run the bot as a dedicated non-root user, and keep keys out of world-readable paths and container images.
+6. **Never log secrets.** Redact env dumps and HTTP headers in logs and exception trackers. Error-reporting tools that capture local variables are a common silent leak.
+7. **Separate the signer from the strategy.** Ideally a small signer process holds the key and signs only transactions that pass a policy (allowed program IDs or routers, max value, bot wallet as fee payer, recipient = bot wallet).
+8. **Pin and audit dependencies:** lockfiles with hashes, minimal dependency count, no packages from random GitHub "bot" repos, and review of changes before upgrading.
+9. **Harden the host:** a dedicated VPS or machine, SSH keys only (no passwords), firewall with no inbound ports except what you need, automatic security updates, and 2FA on the cloud account, registrar and GitHub (→ 2.14).
+10. **Rotate keys** on a schedule and immediately after any suspected exposure: create a new wallet, move funds, update the secret store, and retire the old key.
+11. **Keep an offline record** of which wallets exist, their purpose, their caps and where their keys live (without the keys themselves), so you can rotate them quickly in an incident.
+12. **Write the incident runbook before you need it** (→ 23.30, 2.16): kill switch → move remaining funds to a fresh wallet → revoke approvals (EVM) → rotate API keys → investigate.
+
+**Why it's good**
+- Keys on infrastructure you control remove the counterparty risk of a bot vendor's servers (→ 23.4), but only if your infrastructure is at least as well defended.
+- A small working balance plus regular sweeps turns a catastrophic compromise into a bounded, survivable loss.
+- Signer policies stop whole classes of attack: even a fully compromised strategy process can't sign a transfer to an attacker if the signer only allows swaps through allow-listed routers back to the bot wallet.
+- Good hygiene also protects your API keys (RPC, aggregator, Telegram alert bot), which can be abused for cost or impersonation.
+
+**Why it's bad / risks / limitations**
+- **Environment variables aren't a vault.** They can leak via `/proc`, crash dumps, debug endpoints, child processes, `docker inspect` and CI logs. They are the minimum acceptable standard, not the goal.
+- **Hardware wallets don't fit always-on bots.** A device that needs a button press can't sign at 3am, so bots inevitably use hot keys and rely on balance limits for protection.
+- **Cloud KMS often doesn't natively support the curve your chain uses** (Solana uses ed25519; EVM uses secp256k1, which some KMS products support ⏳). You may end up with "secret manager stores an encrypted key, process decrypts it into memory", which is better but still hot.
+- **Supply-chain attacks are real and recent.** In December 2024 two published versions of the widely used `@solana/web3.js` npm package (reported as 1.95.6 and 1.95.7) were compromised with code that exfiltrated private keys, affecting projects that handled keys directly and updated during the short window. Pinned, reviewed dependencies are not paranoia.
+- **Fake "free sniper bot" repos and Telegram-shared scripts** are a long-running key-theft channel: the code sends your key to the author on first run (→ 9.11, 23.24).
+
+**Expert notes**
+- **Treat AI coding assistants, pastebins and screenshots as exfiltration channels.** Never paste a real key into any chat, issue tracker or prompt; use placeholders and load real values only at runtime.
+- **Use separate keys per role:** one wallet for buying, optionally a separate "sell-only" or sweep destination, and separate RPC/API keys per environment (dev, paper, live), so a leaked dev key can't touch live funds.
+- **Spend limits must live outside the strategy process.** On-chain enforcement is the strongest (smart-contract wallets or programs with spend policies ⏳), then a signer service, then in-process checks.
+- **Watch the wallet from outside the bot.** A separate, read-only watcher that alerts on any outflow not matching a logged order catches a stolen key in minutes instead of days (→ 23.30).
+- **Prefer short-lived cloud credentials** (instance roles, OIDC from CI) over long-lived access keys. Leaked cloud keys lead to the secret store, which leads to the wallet.
+- **Pin dependency versions and enable 2FA on your package-registry accounts** if you publish anything. Review diffs of security-critical libraries (signing, key loading, HTTP) before upgrading, and avoid updating them on the day a release drops.
+- **Back up keys offline and test restores.** A bot wallet key that exists only on one VPS disappears with that VPS. Back up encrypted, offline, in at least two places, and practise restoring to a fresh machine.
+- **Beware "convenience" features** like web dashboards that can trigger trades. Every control surface you add (HTTP API, Telegram command bot) needs authentication, rate limits and an allow-list of user IDs, or it becomes a remote-control panel for attackers.
+- **Know the documented bot incidents** (→ 23.4): reported 2023 router exploits at Telegram bots such as Maestro and Unibot, a reported 2024 Banana Gun incident involving its Telegram message handling, and the reported late-2024 DEXX loss attributed to private-key management. Each maps to a lesson: contract approvals, input handling and key storage.
+
+**Worked example (hypothetical)**
+- A trader runs a Solana bot on a VPS with a 3 SOL working balance; profits above 3 SOL are swept nightly to a vault address the bot has no key for.
+- An outside watcher alerts that 2.9 SOL left the bot wallet with no matching order ID. The trader touches the kill file (the bot stops), finds an unknown SSH key in `authorized_keys`, and concludes the VPS is compromised.
+- Damage: 2.9 SOL, not the 40 SOL of accumulated profits, thanks to the sweep. Response: new VPS from a clean image, new wallet, rotated RPC and Telegram tokens, post-mortem (password SSH had been briefly enabled for "testing").
+
+**Related**
+→ 2.2 Seed phrases & private keys · → 2.8 Wallet architecture · → 2.14 2FA & account security · → 2.15 Device hygiene · → 2.16 If you're hacked · → 9.11 Telegram & Discord scams · → 23.4 Custody & security risk · → 23.24 Bot scams
+
+---
