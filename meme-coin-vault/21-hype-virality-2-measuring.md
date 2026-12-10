@@ -495,3 +495,205 @@
 **Related:** → 21.8 Hype lifecycle · → 21.12 Reading replies · → 7.4 Market cycles · → 7.10 CEX listings · → 7.11 Celebrity & political tokens · → 8.5 Exit strategies · → 14.4 Greed & round-tripping
 
 ---
+
+## 21.15 — Meme-quality scoring: art, name, lore & remixability
+
+**Level:** 🟡 Intermediate
+
+**What it is:**
+- **Meme-quality scoring** is a structured way to grade the *idea* behind a token (its image, name, story and cultural fit) on a fixed rubric, instead of on gut feeling at 2 a.m. with a chart pumping.
+- It builds on 6.13 (narrative & meme strength) and 21.3 (anatomy of a viral meme) by turning their ideas into a **number** you can compare across coins and record in a journal.
+- The main dimensions are **recognisability**, **simplicity**, **emotional hit**, **visual/art quality**, **name fit**, **lore depth**, **remixability**, **identity/tribe**, **timeliness**, **canonical claim**, and **subject/IP risk**.
+- A high meme score means the idea *could* spread well. It says nothing about the contract, the holders or the dev, which is why it comes after rug checks.
+- It is deliberately subjective but **consistent**. The aim is to judge every coin the same way, so your scores become comparable over time.
+
+**What it's used for:**
+- Ranking several coins that have already passed rug screening (→ 6.15, 20.1–20.9).
+- Choosing between copycats of the same meme (alongside the on-chain signals in 21.19). The version with the best art and closest name fit sometimes beats the first one launched.
+- Forcing yourself to explain *why* a meme might spread, which exposes weak ideas you'd otherwise buy on momentum.
+- Building your own base rates. After scoring 50+ coins and recording outcomes, you'll learn which dimensions actually mattered in your trades.
+- Communicating with others. "Score 58, weak lore, great art" is more useful than "looks bullish".
+
+**How to use it:**
+1. **Do rug checks first.** Never score a token that failed safety checks. A great meme on a bad contract is bait.
+2. **Look at the meme cold.** Show the image and name to yourself (or a non-crypto friend) for three seconds. Note your honest first reaction before seeing the chart.
+3. **Score each dimension** in the rubric below from 0 to 3 using the descriptions. Don't skip any.
+4. **Apply the weights** and add up the total (maximum 100).
+5. **Check for deal-breakers.** A 0 on subject/IP risk or a score of 0 on canonical claim when the real version exists elsewhere should override a high total.
+6. **Write one sentence** on the meme's single biggest strength and single biggest weakness.
+7. **Record the score with time and market cap** in your journal (→ 8.16), then revisit after 7 and 30 days to see how it played out.
+8. **Re-score when the story changes.** New lore (a celebrity post, the subject's endorsement, a mainstream news story) can raise lore and timeliness. An IP dispute or a copycat winning can drop canonical claim and subject risk.
+9. **Use bands, not decimals.** The rubric is crude. Treat 72 vs 75 as the same. Treat 45 vs 75 as a real difference.
+
+**Meme-quality scoring rubric** (score each 0–3, multiply by weight. Max 100):
+
+| # | Dimension | Weight | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|---|---|
+| 1 | Recognisability | ×4 | Nobody knows it | Known in one niche | Known across crypto | Known outside crypto |
+| 2 | Simplicity (3-second test) | ×3 | Needs explaining | Gets it after a sentence | Mostly instant | Instant, wordless |
+| 3 | Emotional hit | ×3 | Flat | Mild smile | Strong (funny/cute/outrage) | Strong *and* shareable ("you have to see this") |
+| 4 | Visual / art quality | ×3 | Low-effort or stolen | Generic | Clean, distinctive | Iconic, works as a tiny avatar |
+| 5 | Name fit | ×2 | Unrelated to meme | Loosely related | Clearly the meme | *Is* the meme's own name/phrase |
+| 6 | Lore depth | ×2 | None | One joke | A story people retell | Ongoing story, new chapters keep coming |
+| 7 | Remixability | ×4 | Can't be edited/reused | Few variants | Easy edits, some fan content | Endless templates, fans already remixing |
+| 8 | Identity / tribe | ×3 | No one would wear it | Mild affinity | People adopt it as PFP | Strong "we are X" identity |
+| 9 | Timeliness | ×3 | Faded or off-meta | Stable | Rising | Peak cultural moment, still rising |
+| 10 | Canonical claim | ×3 | Clear copycat | Contested, behind | Contested, leading | Accepted as "the one" (21.18) |
+| 11 | Subject / IP risk (inverted) | ×3 | Active legal/creator objection | Creator unknown, likely objection | Unknown, low risk | Public domain, creator supportive or endorsing |
+| | **Total** | | | | | **out of 99 → round to 100** |
+
+*Bands (rule of thumb, not tested thresholds):* **0–39** weak meme, pass unless you have another strong reason · **40–59** average, the market decides on liquidity and timing · **60–79** strong, worth deeper research · **80+** rare, top-tier meme. Still often fails on distribution, timing or a rival version.
+
+**Why it's good:**
+- It slows you down at exactly the moment FOMO wants you to rush (→ 14.2).
+- It makes your judgement comparable over time and across coins, which is the only way to learn from it.
+- It highlights *which* part of a meme is weak. "Great art, no lore" suggests a short-lived pump. "Great lore, ugly art" suggests a community that may improve its own branding.
+- It captures factors on-chain tools can't see: humour, cuteness, cultural fit and remix potential.
+- The IP/subject row protects you from a specific, repeated failure: tokens collapsing when the meme's creator or subject objects.
+
+**Why it's bad / risks / limitations:**
+- It is subjective. Two people can score the same meme 45 and 75. Your sense of humour isn't the market's.
+- Great memes still fail all the time. Distribution, timing, liquidity, insiders and a rival version can all beat meme quality (→ 21.18–21.21).
+- Weak memes sometimes win. Some of the most successful tokens looked low-effort or silly at launch, and the market made the meme strong rather than the other way round.
+- Survivorship bias: when you study past winners, every one of them looks like it "obviously" had a great meme. Hundreds of equally good memes that failed are forgotten.
+- It can become a rationalisation tool. If you score after buying, you'll score generously.
+- The rubric ages. What counts as remixable, iconic or timely shifts with platforms and metas (→ 7.3).
+
+**Expert notes:**
+- **Remixability and recognisability** are weighted highest because they are what spreads a meme without anyone being paid. Art and lore help it stick once spread.
+- **"Works as a tiny avatar"** is a surprisingly strong test. Many enduring memes (the Shiba Inu, Pepe, the hat-wearing dog, the popping cat) remain recognisable as a small profile picture.
+- **Lore that keeps producing new chapters** is rare and valuable: a living animal that keeps doing cute things, an AI agent that keeps posting, a public figure who keeps referencing it. Static memes have to be kept alive by the community alone.
+- **Absurdity can be an asset.** Memes that are "so dumb it's funny" (Fartcoin is the obvious example) can score low on art and high on emotional hit and identity. The rubric handles this because no single row dominates.
+- **Score the meme and the token separately.** A 90/100 meme can carry a 30/100 token version (bad name, ugly art, contested canonical claim), and the market often finds the better version (→ 21.19).
+- Compare your score with **unprompted fan production** (→ 21.11 item 22). If you scored remixability 3 but nobody is making edits, lower it. The market is telling you something.
+- Re-scoring at **+7 days** is the most informative habit. Memes that hold or gain score after the first week behave very differently from memes whose timeliness drops to 1.
+
+**Real examples:**
+- **dogwifhat (WIF):** a simple, instantly readable image (a dog wearing a knitted hat) that worked as an avatar and invited endless "wif hat" edits (adding hats to everything). It scores high on simplicity, remixability and identity (→ 13.5).
+- **PEPE:** among the most recognisable internet memes for over a decade, with near-infinite remix templates. Very high recognisability and remixability. Note that Pepe's creator, Matt Furie, has a long history of objecting to some uses of the character (reported), which is a subject/IP consideration for any Pepe token (→ 13.3).
+- **MOODENG:** extremely high emotional hit (a tiny, bitey hippo), mainstream recognisability and living lore (new zoo videos kept appearing). It scored highly on almost every dimension at its peak, though timeliness declined as the moment passed (→ 13.15).
+- **CHILLGUY (Nov 2024):** a widely shared character with strong identity appeal, but the creator's public objection (reported) would have scored 0 on subject/IP risk, a deal-breaker in this rubric (→ 21.12).
+- **GOAT / Truth Terminal (Oct 2024):** the lore was the asset: an AI agent posting about a bizarre "Goatse gospel", with ongoing new chapters as the AI kept posting, plus a fresh "AI agent" meta (reported) (→ 13.8).
+- **Fartcoin (late 2024):** low "art" in any conventional sense, but strong absurd humour, strong identity among holders and a joke that remixed well (→ 13.9).
+- **Hypothetical illustration:** a copycat "hippo" token with a blurry stolen image (art 0), a name unrelated to any viral animal (name 0), no lore (0) and a real version already leading elsewhere (canonical 0) scores below 30 even though it piggybacks on a famous meme.
+
+**Related:** → 6.13 Narrative & meme strength · → 7.14 Long-lasting memes · → 11.2 Meme culture & lore · → 11.9 Branding & art · → 21.3 Anatomy of a viral meme · → 21.16 Tickers & names · → 21.29 Virality scoring model
+
+---
+
+## 21.16 — Tickers & names: what makes a ticker stick
+
+**Level:** 🟡 Intermediate
+
+**What it is:**
+- A **ticker** is the short symbol a token trades under (e.g. WIF, BONK, PEPE). On X it is written as a **cashtag** (`$WIF`), which is how people search, tag and shill it.
+- The **name** is the full token name (e.g. "dogwifhat"). Tickers and names are chosen by whoever deploys the contract and are **not unique**: any number of tokens can share the same ticker and name on any chain (→ 21.22).
+- A ticker that "sticks" is one people can remember, say, type and search easily, and that instantly evokes the meme. It acts as a brand, a search key and a chant at the same time.
+- Ticker quality is a smaller factor than meme quality, liquidity or distribution, but it's the part of a meme coin people repeat most. It matters most in copycat fights where the meme is the same and the tickers differ.
+- This topic is about reading tickers as a buyer. It's not advice on launching a token (→ 4 Creation & launch).
+
+**What it's used for:**
+- Scoring the token version of a meme separately from the meme itself (→ 21.15 row 5).
+- Choosing between copycats. When several versions exist, the one with the obvious, natural ticker often gathers more searches and mentions.
+- Avoiding confusion and scams. Popular tickers are cloned constantly. Understanding ticker collisions stops you buying the wrong contract.
+- Estimating search friction. A ticker that's hard to spell loses buyers who can't find it.
+
+**How to use it:**
+1. **Write the ticker down from memory** a minute after seeing it. If you can't, other people won't either.
+2. **Say it out loud.** Pronounceable tickers get repeated in Spaces, livestreams, TikToks and conversation. Unpronounceable strings don't.
+3. **Search the cashtag on X** (`"$TICKER" -filter:replies min_faves:20`). Count how many *different* tokens people are using it for. Heavy collision means confusion and scam risk.
+4. **Search DexScreener for the ticker** and note how many tokens share it, on which chains, and which has the most liquidity and age (→ 6.2, 21.19).
+5. **Check that the ticker matches the meme.** The most natural ticker is usually the meme's own name or phrase, shortened.
+6. **Check typo-safety.** Would common misspellings or similar tickers lead people to a different token?
+7. **Score it** using the rubric below and record it alongside the meme score.
+8. **Always buy by contract address, never by ticker.** Get the CA from a source you've verified (→ 21.25, 2.11).
+
+**Ticker & name scoring rubric** (score each 0–2. Max 16):
+
+| # | Criterion | 0 | 1 | 2 |
+|---|---|---|---|---|
+| 1 | Length | 8+ characters, or unwieldy | 6–7 characters | 3–5 characters (or a long one that *is* the joke) |
+| 2 | Pronounceable / chantable | Can't be said | Awkward | Easy and fun to say |
+| 3 | Meme match | Unrelated | Loosely related | Obviously the meme ("the one name everyone would guess") |
+| 4 | Memorability | Forgotten in a minute | Remembered with effort | Sticks after one look |
+| 5 | Search clarity | Common word, buried in noise | Some collision | Distinct, easy to search |
+| 6 | Collision risk (inverted) | Dozens of same-ticker tokens with real liquidity | A few rivals | Clear leader, rivals tiny |
+| 7 | Typo safety | Easily confused with another major token | Some risk | Hard to mistype into something else |
+| 8 | Cashtag / platform friendliness | Breaks cashtags or apps (odd symbols, emoji) ⏳ | Works but awkward | Works cleanly on X, DEX search and CEX listings |
+
+*Bands (rule of thumb):* **0–6** weak · **7–11** average · **12–16** strong. Ticker score is a tiebreaker, not a thesis.
+
+**Why it's good:**
+- Tickers are visible in every post, chart and leaderboard, so a good one reinforces the meme constantly at no cost.
+- Short, natural tickers reduce search friction, which matters most to newcomers who are the fuel of crossover (→ 21.14).
+- A clear ticker helps a community coordinate. Everyone uses the same cashtag, which concentrates mentions and makes velocity visible (→ 21.9).
+- Scoring tickers sharpens your copycat analysis, where small differences can decide where liquidity gathers (→ 21.21).
+
+**Why it's bad / risks / limitations:**
+- **Tickers aren't unique.** The best ticker for a meme is usually claimed by dozens of tokens within minutes, and a great ticker on the wrong contract is worthless.
+- **Ticker collisions feed scams.** Fake versions of popular tickers are a staple of phishing and impersonation (→ 21.25, 9.10).
+- **Good tickers don't save bad tokens.** HAWK TUAH had a memorable, very recognisable name and still collapsed within hours (reported).
+- **Odd tickers sometimes win.** Long or strange tickers (FARTCOIN, SPX6900) have succeeded because the oddness was the joke. The rubric allows for this but can underrate it.
+- **Platform handling changes** ⏳. How X cashtags, Smart Cashtags, DEX search and exchange listings handle long tickers, numbers or unusual characters can change without notice.
+- **Exchanges may rename or suffix tickers** when listing to avoid clashes, which can create confusion between on-chain and CEX trading (→ 7.10).
+
+**Expert notes:**
+- The strongest tickers are usually the **meme's own word**: PEPE, BONK, TRUMP, GOAT, MOODENG. Nobody has to learn them.
+- **Phrase compression** is a common pattern: "dog wif hat" → WIF, "Peanut" → PNUT, "Book of Meme" → BOME, "Cat in a dogs world" → MEW. The compressed form becomes a mini-meme of its own.
+- **Long tickers can work when the length is the joke.** FARTCOIN and SPX6900 (a parody of the S&P 500 index symbol) are memorable precisely because they're absurd.
+- **Ticker wars are won by liquidity and consensus, not spelling.** When two versions share a ticker, holders, liquidity and "CA consensus" decide which one people mean (→ 21.19, 21.22).
+- **Same ticker, different chain** is a common trap. A Solana token and a Base token can both be `$TICKER`. Always confirm the chain as well as the CA (→ 21.23).
+- **Watch for "unicode lookalikes" and near-tickers** (an extra letter, a swapped vowel). They're designed to catch hurried buyers.
+- **Name changes are a red flag.** An existing token that renames itself to a trending ticker is often a recycled contract (→ 9.3).
+- ⏳ With X's Smart Cashtags (reported live on iPhone in the US and Canada from around April 2026), a cashtag can be linked to a specific contract. Check which contract a cashtag card points to before trusting it.
+
+**Real examples:**
+- **WIF:** a three-letter ticker taken from the meme's misspelling "wif". It's short, distinctive and part of the joke, and it became one of the best-known meme tickers of 2024 (→ 13.5).
+- **BONK:** a short, punchy, onomatopoeic word already used in meme culture ("go to horny jail, bonk"). Easy to say and chant (→ 13.4).
+- **PNUT:** a vowel-dropped version of "Peanut" that kept the name recognisable while being short (→ 13.15).
+- **TRUMP (Jan 2025):** the obvious ticker for the meme. Before and after the official launch, many unofficial "TRUMP" tokens existed on several chains, and buyers who searched by ticker rather than CA risked buying the wrong one (reported) (→ 13.10, 21.25).
+- **KEKIUS (Dec 2024–Jan 2025):** many tokens with near-identical "Kekius" tickers and names launched within hours of Musk's name change, a textbook ticker war (reported).
+- **SPX6900 & FARTCOIN:** both break the "short ticker" rule and both became well-known memes of the 2024–2025 cycle (reported), showing why the rubric treats "the long one that *is* the joke" as an exception.
+- **Hypothetical illustration:** two hippo tokens share a viral moment. One trades as `$MOODENGOFFICIAL2`, the other as the plain name. The plain-name version scores 14/16 on the rubric and the other scores 5/16. If liquidity and holders are similar, the better ticker can tip consensus, but liquidity and holders matter more (→ 21.19).
+
+**Related:** → 21.15 Meme-quality scoring · → 21.18 Canonical token · → 21.22 Ticker wars · → 21.25 Copycat traps · → 6.2 DexScreener · → 11.9 Branding · → 9.10 Impersonation scams
+
+---
+
+## Part summary — key takeaways
+
+- **Velocity beats volume.** The rate of change in mentions and, above all, in **unique real authors** matters more than raw counts (21.9).
+- **Always baseline and log.** A written velocity log (time, price, market cap, mentions/hr, unique authors, % real, TG members/chatters) beats memory every time (21.9).
+- **Divergences are the signal:** attention rising faster than price is interesting; price rising without attention is suspicious (21.9).
+- **X advanced search is the best free tool.** Learn `-filter:replies`, `min_faves:`, `since:`/`until:`, `from:`, `filter:media` and `filter:follows`, and expect them to change ⏳ (21.10).
+- **Tools read the same data and change constantly.** X's January 2026 InfoFi API ban reshaped "mindshare" tooling overnight ⏳ (21.10).
+- **Google Trends and app rankings are hard to fake** and are the best signals of mainstream reach (21.10, 21.14).
+- **Assume some hype is bought.** Run the bot-vs-organic checklist on 30–50 accounts before trusting any social number (21.11).
+- **Unprompted fan creation** (art, edits, jokes from people with real histories) is one of the strongest organic signals (21.11, 21.15).
+- **Replies tell the truth that posts hide.** The shift from "how do I buy?" to "can I sell?" is one of the clearest decay signs (21.12).
+- **KOL posts are reasons to research, never reasons to buy.** Front-running and undisclosed payment are common (21.13).
+- **Outsider (mega-tier) effects are the biggest and fade fastest** unless a real community forms (21.13).
+- **Crossover is fuel and a warning.** Normies bring the biggest buyer pool, usually at the highest prices (21.14).
+- **Score the meme with a fixed rubric**, weighting recognisability and remixability highest, and treat creator/IP objections as deal-breakers (21.15).
+- **Tickers are tiebreakers, not theses.** Short, natural, meme-matching tickers help, but liquidity and consensus decide ticker wars (21.16).
+- **Buy by contract address, never by ticker** (21.16, 21.25).
+- **None of this predicts winners.** These frameworks shift odds at the margin. Most coins that score well still fail. Run rug checks first and size small (→ 8.2, 14.9).
+- **UK readers:** paid promotion of cryptoassets to UK consumers falls under the FCA financial-promotion rules ⏳. Treat undisclosed shilling as a red flag and a legal risk for the promoter (21.11, 21.13, 21.31).
+
+## Quick-reference card
+
+**Five-minute hype check (after rug checks pass):**
+1. `"$TICKER" -filter:replies min_faves:50 since:YYYY-MM-DD` → who started it, and was it organic?
+2. Sample 50 recent posts → unique authors / 50 and % that look real (21.11 checklist).
+3. Read 50 replies → tally excitement / memes / questions / doubt / complaints / bots (21.12).
+4. Note KOLs involved → tier, timing vs. on-chain buys, disclosure (21.13).
+5. Google Trends + app charts → pre-, early, full or post-crossover? (21.14)
+6. Meme score /100 and ticker score /16 → record in journal (21.15, 21.16).
+
+**Red flags:** follower or member *steps* not curves · replies > likes on launch posts · template wording · accounts < 90 days old dominating · many KOLs posting in the same hour · no fan art after days of "hype" · positive-only TG with banned critics · creator/subject objecting · heavy ticker collisions.
+
+**Green(er) flags:** rising unique authors from aged accounts · unprompted edits and art · specific questions answered with evidence · quote-posts with original jokes · velocity surviving a dip · Google Trends rising for the meme name · subject or creator supportive.
+
+**Velocity log columns:** time · price · market cap · mentions/hr · unique authors/50 · % real · TG members · TG active chatters · token X followers · notable posts/KOLs · reply-mix tally.
+
+**Bands:** meme score 0–39 weak · 40–59 average · 60–79 strong · 80+ rare. Ticker score 0–6 weak · 7–11 average · 12–16 strong. *Rules of thumb only. Not financial advice.*

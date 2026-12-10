@@ -673,8 +673,8 @@ Annotated Solana swap (SOL → MEME via a constant-product AMM). Typical, not un
 
 **Worked example**
 - *Hypothetical EVM buy:* you send 0.5 ETH to Router02 with `amountOutMin = 9.5M FROG` and a 5-minute deadline.
-- Logs show: WETH `Deposit(router, 0.5)`, WETH `Transfer(router→pair, 0.5)`, FROG `Transfer(pair→you, 9,876,543)`, `Sync(390,123,457 FROG, 20.5 WETH)`, `Swap(router, 0, 0.5 WETH in, 9,876,543 FROG out, 0, you)`.
-- You received more than `amountOutMin`, so the check passed; effective price = 0.5 / 9,876,543 ≈ 5.06 × 10⁻⁸ ETH/FROG.
+- Logs show: WETH `Deposit(router, 0.5)`, WETH `Transfer(router→pair, 0.5)`, FROG `Transfer(pair→you, 9,727,541)`, `Sync(390,272,459 FROG, 20.5 WETH)`, `Swap(router, 0, 0.5 WETH in, 9,727,541 FROG out, 0, you)` (pool started at 400M FROG / 20 WETH).
+- You received more than `amountOutMin`, so the check passed; effective price = 0.5 / 9,727,541 ≈ 5.14 × 10⁻⁸ ETH/FROG, versus a 5.0 × 10⁻⁸ spot price before the trade (fee + impact).
 - *Hypothetical Solana failure:* error `InstructionError: [6, Custom(6001)]` (index 6 = the swap after two compute-budget and three wrapping/ATA instructions). You check the program's IDL: 6001 is its slippage error. Price moved past your `min_out` while you waited — not a honeypot.
 - *Contrast:* if instead the error were a Token program error saying the account is frozen, the freeze authority was used on your account (→ 19.15) — a completely different, and alarming, diagnosis.
 
@@ -776,7 +776,7 @@ contract TaxedExample is ERC20, Ownable {
 
 **Worked example**
 - *Hypothetical:* a BNB token advertises "3/3 tax". You buy with 1 BNB; the pair's `Swap` event shows 1,000,000 tokens out; you receive 970,000 (two `Transfer` events: 30,000 to the contract, 970,000 to you).
-- Later the contract holds 2,000,000 tokens (over its 1,500,000 swap threshold). Your next sell of 500,000 triggers a swapback: the contract first sells its 2,000,000 tokens, crashing price ~X%, then your sell executes at the lower price.
+- Later the contract holds 2,000,000 tokens (over its 1,500,000 swap threshold). Your next sell of 500,000 triggers a swapback: the contract first sells its 2,000,000 tokens into the same pool, pushing price down before your own sell executes at the lower price.
 - Two weeks in, the deployer calls `setTaxes(300, 9900)`; Honeypot.is now shows 99% sell tax. Buys still work; sells return ~1% of value.
 - Your defence would have been reading `setTaxes` and noticing there was no `require(sellBps <= …)` cap and that the owner was not renounced (→ 19.15).
 - *Solana contrast:* a Token-2022 coin with a 1% transfer fee and `maximum_fee` set; even if the authority raises it, the new rate only applies after the scheduled epoch, and the cap is visible in the mint.

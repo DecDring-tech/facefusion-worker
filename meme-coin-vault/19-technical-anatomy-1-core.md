@@ -675,3 +675,261 @@ print(token0, token1, "price of token1 in token0:", p1_in_0)
 **Related:** → [1.9 Liquidity explained](01-foundations.md) · → [5.11 Price impact](05-buying-selling.md) · → [10.2 AMM math](10-advanced-onchain.md) · → [10.3 Bonding curve math](10-advanced-onchain.md) · → 19.10 Pools · → 19.11 Market cap maths
 
 ---
+
+## 19.10 — Liquidity pools technically: reserves, LP tokens & pool accounts
+
+**Level:** 🔵 Beginner → 🟡 Intermediate
+
+**What it is**
+- A **liquidity pool** is an on-chain contract/account that holds **two token reserves** (e.g. FROG and SOL, or PEPE and WETH) and lets anyone swap one for the other at a formula-determined price.
+- Analogy: a **self-service exchange booth** stocked by depositors. Depositors (liquidity providers, LPs) put in both currencies; travellers swap against the booth; depositors get a **receipt** for their share of whatever is in the booth.
+- The receipt is the **LP token** (or **position NFT/account**). Redeeming it withdraws your proportional share of *both* reserves at their current amounts — not what you put in.
+- **Uniswap V2-style (EVM):** each pair is its own contract created by a factory; the pair contract **is itself an ERC-20** LP token; reserves are stored as `reserve0`/`reserve1` (`uint112`), readable via `getReserves()`.
+- On the very first deposit into a Uniswap V2 pair, LP minted = `sqrt(amount0 × amount1) − 1000`; those **1,000 minimum-liquidity units** are permanently minted to the zero address to prevent certain manipulations.
+- Swap fees in V2-style pools (0.3% on Uniswap V2; 0.25% on PancakeSwap V2 ⏳) stay **inside the reserves**, so each LP token slowly becomes redeemable for more.
+- **Uniswap V3:** liquidity is concentrated in price **ranges**; each position is an **NFT** (ERC-721) from the position manager, not a fungible LP token; fees are collected separately (→ 10.5).
+- **Uniswap V4 (launched early 2025):** all pools live inside one **singleton PoolManager** contract and can attach **hooks** (custom code at swap/liquidity events); pools are identified by a pool ID, not a separate contract (→ 19.18, ⏳ adoption by meme launchers such as Base launch tools varies).
+- **Solana constant-product pools** (Raydium AMM v4/CPMM, PumpSwap ⏳): a **pool state account**, two **vault token accounts** holding the reserves (owned by a pool-authority **PDA**), and an **LP mint** — an ordinary SPL token whose supply represents all LP shares.
+- **Meteora DLMM / Orca Whirlpools / Raydium CLMM:** liquidity in bins or ticks; positions are per-user accounts or NFTs rather than one fungible LP mint (⏳ per protocol).
+- When a launchpad token **graduates**, the launchpad program creates a pool and seeds it with SOL and the remaining tokens; on pump.fun → PumpSwap the resulting LP is burned (⏳ verify current mechanics per launchpad, → 4.6, 19.17).
+
+**What it's used for**
+- Pools are where meme coins **trade** after any launchpad phase; their reserves set price (→ 19.9) and their depth sets how much you can buy or sell without huge impact.
+- LP tokens/positions determine **who can pull the liquidity** — the central question for rug risk (→ 9.2, 17.7).
+- Pool events (Swap, Mint, Burn / add-remove liquidity) are the raw material for every chart, volume figure and trade feed.
+- Reading pools lets you compute true exit liquidity rather than trusting a headline "liquidity $" number.
+
+**How to use it**
+1. From DexScreener/GeckoTerminal, copy the **pair/pool address** (not the token address) and open it in an explorer.
+2. **EVM V2:** read `token0`, `token1`, `getReserves()` and `totalSupply()` (LP supply); then check the LP token's **holders** — zero/dead address (burned), a known locker contract (locked, check unlock date), or a wallet (unlocked = 🚩).
+3. **EVM V3/V4:** find the position NFT(s) providing most liquidity and who owns them; a position held by an EOA can be withdrawn at any time.
+4. **Solana:** open the pool account; find the two vaults and the LP mint; check LP mint **supply** and **holders** (burned = supply reduced or tokens sent to an incinerator; held by a wallet = removable).
+5. Note the **quote reserve** (SOL/WETH/USDC side) — that's the real money available to buyers who sell into it.
+6. Check for **multiple pools**: liquidity spread across several pools, or a dev-controlled side pool, changes the picture.
+7. For concentrated/bin pools, check whether liquidity is **one-sided** (mostly tokens, little SOL) — it can look deep on screeners while offering little exit liquidity.
+
+```python
+# Value of an LP share in a constant-product pool (illustrative, ignores fees not yet compounded)
+reserve_sol, reserve_tok = 120.0, 300_000_000.0     # pool reserves (UI units)
+lp_supply, my_lp = 1_000_000.0, 25_000.0            # LP mint supply and my LP tokens
+share = my_lp / lp_supply                            # 2.5 %
+print("I can withdraw:", share * reserve_sol, "SOL +", share * reserve_tok, "tokens")
+# -> 3.0 SOL + 7,500,000 tokens. If 95% of LP is held by one wallet, that wallet can remove 95% of both reserves.
+```
+
+**Why it's good**
+- Pools give **instant, permissionless liquidity** from the first minute, with no listing process or market maker.
+- LP ownership is fully visible on-chain, so whether liquidity can be pulled is **checkable** rather than a matter of trust.
+- Burned LP on a constant-product pool means that liquidity can **never** be withdrawn by anyone (fees included).
+- Standard pool designs let any aggregator route through them automatically (→ 5.4).
+
+**Why it's bad / risks / limitations**
+- Whoever holds removable LP can **pull the pool** — the classic hard rug: price collapses because the quote side is gone (→ 9.2).
+- "Locked" liquidity depends on the locker contract's code and the unlock date; locks expire and some fake lockers are just the dev's own contract (→ 17.25).
+- Burned LP doesn't stop **holders** dumping; the pool stays, but sellers can still drain the quote side by selling into it.
+- Screener "liquidity" counts **both sides in USD**, so a "$40k liquidity" pool may have only ~$20k of SOL/ETH (→ 10.2).
+- LPs in meme pools face extreme **impermanent loss** — if the token dies, LPs end up holding mostly the worthless token.
+- Concentrated, bin-based or hook-based pools are harder to read: liquidity can be placed, moved or removed in ways a V2-only mental model misses.
+
+**Expert notes**
+- Uniswap V2 pair addresses are deterministic (`CREATE2` from factory + sorted token pair), so bots can watch for a pool **before** it is created and snipe the first liquidity add (→ 8.8).
+- The *initial* price of a pool is simply the ratio the creator deposits — a dev can open a pool at any price they like, which is why pre-graduation and post-graduation prices are bridged by the launchpad's fixed seeding rules.
+- On Solana, the pool's vaults are token accounts owned by a PDA; no private key exists, so only the AMM program's withdraw logic (requiring LP tokens or position ownership) can move them.
+- Some Solana pool designs keep accumulated fees in the vaults but track tradable reserves separately; read the pool state's reserve fields when exact numbers matter (⏳).
+- On V3/V4 and DLMM, a dev can place **single-sided token liquidity** above the current price that behaves like a sell wall, then remove it — liquidity provision itself can be a distribution tool.
+- Uniswap V4 hooks can implement fees, limits or even restrictions at pool level — the pool, not just the token, can contain logic (→ 19.18).
+- When reading a rug, look for a remove-liquidity event (V2 `Burn`, Solana withdraw instruction) followed by swaps of the withdrawn tokens elsewhere — the forensic signature of LP-pull rugs (→ 17.29).
+
+**Worked example (hypothetical)**
+- A Base token's V2 pair holds 10 WETH and 400,000,000 TOKEN; LP `totalSupply` = 63,245 (approx., after the first deposit). Holder list: 99.998% of LP held by the deployer EOA, 1,000 units at the zero address.
+- Meaning: the deployer can call `removeLiquidity` and take ~10 WETH and ~400M TOKEN at any moment. 🚩 unlocked liquidity.
+- Compare a Solana token whose LP mint supply was burned to zero at graduation (⏳ per launchpad) — nobody can withdraw; the 85 SOL in the vault can only leave through people **selling** tokens into it.
+
+**Related:** → [1.9 Liquidity explained](01-foundations.md) · → [4.9 Pools & seeding](04-creation-launch.md) · → [4.10 LP burning & locking](04-creation-launch.md) · → [6.9 Liquidity analysis](06-research-analysis.md) · → 17.7 Verifying liquidity · → 19.18 AMM pools technically
+
+---
+
+## 19.11 — How market cap, FDV & circulating supply are calculated
+
+**Level:** 🔵 Beginner → 🟡 Intermediate
+
+**What it is**
+- **Market cap (MC)** = price × circulating supply. **FDV** (fully diluted valuation) = price × total (or max) supply. Both are **multiplications**, not measurements of money in the coin (→ 1.8).
+- Analogy: if one house on a street sells for £500k, the "market cap" of the street is £500k × number of houses. Nobody actually paid that — and if every owner tried to sell at once, they wouldn't get it.
+- **Total supply** is read straight from chain: Solana mint `supply`; EVM `totalSupply()`.
+- **Max supply** is only meaningful if minting is impossible: Solana `mint_authority = None`, or EVM code with no reachable mint path. If minting is still possible, max supply is effectively **unknown**.
+- **Circulating supply** is **not on-chain** — it's a judgement: total supply minus tokens considered unavailable (burned-by-transfer, locked, vesting, treasury). Different sites make different judgements.
+- **Burns differ by chain:** a Solana `Burn` instruction **reduces `supply`**; on EVM a proper `_burn` reduces `totalSupply`, but "burning" by sending to `0x…dEaD` leaves `totalSupply` **unchanged** (→ 19.16).
+- **Launchpad tokens:** pump.fun-style tokens have 1B supply from the start, all "circulating", so MC = FDV ⏳; during the bonding-curve phase the unsold tokens sitting in the curve are still counted, so displayed MC is just price × 1B.
+- Tokens inside the **liquidity pool** are conventionally counted as circulating, even though they're not owned by any holder.
+
+**What it's used for**
+- Comparing coins of different supplies on a like-for-like basis — the right unit for "how big is this?" (→ 7.7).
+- Estimating upside in realistic terms ("to 10x, this needs a $50M market cap", → 18.2).
+- Spotting dilution risk: a big FDV/MC gap means unlock or mint overhang.
+- Spotting **paper valuations**: a huge MC with tiny liquidity means the number can't be realised.
+
+**How to use it**
+1. Read total supply yourself (explorer or RPC) and confirm decimals (→ 19.4).
+2. Check mint status: if supply can grow, treat FDV as a floor, not a ceiling.
+3. List the big non-circulating holders: dead/zero addresses (EVM), lockers/vesting contracts, team multisigs — decide what you count as circulating.
+4. Recompute MC = your price (→ 19.9) × your circulating supply, and compare with the screener's figure.
+5. Compute **MC ÷ quote-side liquidity**: a rough heuristic — the higher it is, the less of that MC could ever be sold for real money.
+6. When a site shows "MC" and "FDV" as identical, it usually means it is using total supply for both — fine for launchpad memes, misleading for tokens with locks or dead-address burns.
+7. Record MC at your entry, not price — it makes targets, journal reviews and comparisons sane (→ 8.16).
+
+```python
+# Recompute market cap the honest way (hypothetical EVM token)
+total_supply  = 1_000_000_000          # from totalSupply() ÷ 10**decimals
+dead_balance  =   350_000_000          # balanceOf(0x…dEaD) + balanceOf(0x0…0)
+locked_vesting=   100_000_000          # tokens in a vesting/locker contract
+price_usd     = 0.00012
+circulating   = total_supply - dead_balance - locked_vesting      # 550,000,000
+print("Screener-style FDV:", total_supply * price_usd)           # $120,000
+print("Honest MC         :", circulating * price_usd)            # $66,000
+print("FDV excluding dead :", (total_supply - dead_balance) * price_usd)  # $78,000
+```
+
+**Why it's good**
+- Market cap neutralises **unit bias** — a $0.0000001 coin and a $1 coin can be compared directly.
+- On-chain supply data is exact; you can always reproduce the calculation yourself.
+- FDV vs MC highlights future selling pressure from unlocks and mintable supply.
+- For launchpad memes with fixed 1B supply and no vesting, MC is a clean proxy for price.
+
+**Why it's bad / risks / limitations**
+- MC is **mark-to-market**: one buy in a thin pool can add hundreds of thousands to the displayed MC with a few thousand dollars.
+- Circulating supply on aggregators is often **self-reported** by projects and may be stale or optimistic (→ 11.11).
+- Dead-address burns inflate EVM FDV if the site uses `totalSupply`, and some sites exclude them while others don't — the same coin can show two different MCs.
+- Bonding-curve MC counts tokens nobody has bought yet, so early MCs overstate what has actually been paid in.
+- MC says nothing about **who holds** the supply; a $5M MC with 40% in one cluster is a very different asset from an evenly held one.
+
+**Expert notes**
+- "Realised" thinking: sum what was actually paid for tokens (net SOL/ETH in) versus the paper MC — the gap is how much "value" exists only on screens.
+- For quick realism, compare MC with the **quote reserve** in the main pool: e.g. a $10M MC coin with $300k of SOL in the pool can't absorb even a small fraction of holders selling.
+- Exchange-held tokens (CEX hot wallets) are circulating but behave differently — they often represent many small holders and pending sell pressure.
+- Some screeners compute MC from the **main pair's** price only; if that pair is thin while a deeper pool exists, the MC can be wrong in either direction ⏳.
+- FDV can exceed MC for meme coins with large team allocations or **unlock schedules** — check the vesting contract's release function and dates (→ 4.13).
+- On Token-2022 tokens with transfer fees, withheld fees sit in holders' accounts until harvested — part of supply in an odd, temporarily unspendable state.
+- A live mint authority makes **any** FDV figure meaningless, because supply has no upper bound.
+
+**Worked example (hypothetical)**
+- Solana launchpad meme: supply 1,000,000,000, mint revoked, no vesting. Price $0.00025 → MC = FDV = **$250,000**. The pool holds 85 SOL (~$12,750 at a hypothetical $150 SOL) → MC ÷ quote-liquidity ≈ 20×.
+- Twenty minutes later, a 30 SOL buy pushes price to ~$0.00034: MC jumps to ~$340,000 (+$90k) on a $4,500 purchase (ignoring fees, ⏳ actual pool math varies).
+- EVM variant: the screener shows FDV $120k for the token in the code example, but honest circulating MC is $66k — targets based on the screener number would be off by ~45%.
+
+**Related:** → [1.8 Core numbers](01-foundations.md) · → [4.3 Supply & tokenomics](04-creation-launch.md) · → [7.7 Market-cap tiers](07-market-dynamics.md) · → 18.2 The maths of a 100x · → 18.29 Liquidity reality · → 19.16 Burning technically
+
+---
+
+## 19.12 — Where the numbers you see come from: RPCs, indexers & data sites
+
+**Level:** 🔵 Beginner → 🟡 Intermediate
+
+**What it is**
+- Every number on a screener, wallet or terminal passed through a **pipeline**: validators/nodes hold the chain state → **RPC providers** serve raw reads → **indexers** parse and store events → **data sites/APIs** compute prices, charts, holders and labels → your screen.
+- Analogy: the chain is the **original court record**; RPCs are **clerks** who fetch specific pages on request; indexers are **researchers** who read every page and build spreadsheets; screeners are **newspapers** that summarise the spreadsheets. Each layer can add delay, simplification or error.
+- **RPC nodes** answer point queries: Solana `getAccountInfo`, `getTokenSupply`, `getTokenLargestAccounts`, `getSignaturesForAddress`, `getTransaction`, `getProgramAccounts`; EVM `eth_call`, `eth_getBalance`, `eth_getLogs`, `eth_getTransactionReceipt`, `eth_blockNumber`.
+- **Streaming feeds** push changes as they happen: WebSocket subscriptions on both chains, and on Solana validator **Geyser** plugins (e.g. Yellowstone gRPC) offered by providers ⏳.
+- **Indexers** decode program instructions and contract events (swaps, transfers, liquidity changes) into tables; examples include provider APIs (Helius, Alchemy, QuickNode ⏳), The Graph subgraphs, Bitquery, Codex, Birdeye's and DexScreener's own pipelines, and analytics warehouses such as Dune and Flipside (→ 10.9, 10.10).
+- **Data sites** (DexScreener, GeckoTerminal, DEXTools, Birdeye, GMGN, Solscan/Etherscan analytics) add the human layer: USD prices, candles, MC, holder counts, "top traders", wallet labels, warnings.
+- **Full vs archive nodes (EVM):** a full node serves current state; **historical** state ("what was this balance 3 months ago?") needs an archive node or an indexer.
+- Labels such as "Dev", "Sniper", "Insider", "Smart money" or "Binance hot wallet" are **heuristics or curated tags** added by the data site — not on-chain facts.
+
+**What it's used for**
+- Knowing **how much to trust** each figure and how stale it might be.
+- Diagnosing disagreements between sites (holder counts, MC, liquidity, volume).
+- Going "one layer down" for critical decisions: verifying authority, supply, LP ownership or a dev sell directly via RPC/explorer.
+- Building alerts and bots on the right layer: RPC/streams for speed, indexers for history (→ 10.11, 10.12).
+
+**How to use it**
+1. For **safety-critical facts** (mint/freeze authority, owner, LP holders, supply), read the chain directly via an explorer or RPC — not a screenshot or a Telegram bot summary.
+2. For **market facts** (price, volume, candles), cross-check two independent sites; if they disagree, open the pool and compute it yourself (→ 19.9).
+3. For **holder counts**, check what is being counted: token accounts vs owners, zero balances included or not, pools and curves excluded or not.
+4. Note each tool's **lag**: block explorers can trail the tip by seconds; some analytics warehouses by minutes or more ⏳.
+5. Use a reputable RPC provider for anything time-sensitive; public RPCs are rate-limited and may restrict heavy methods like `getProgramAccounts` ⏳.
+6. Treat labels as hints: confirm a "dev wallet" by tracing it to the deployer/creator transaction yourself (→ 6.8, 17.12).
+7. Keep raw evidence (tx signatures, account addresses) in your notes so you can re-verify later instead of relying on a site that may change its methodology.
+
+```python
+# Solana: supply and top-20 token accounts straight from RPC (read-only) ⏳
+import requests
+RPC, MINT = "https://api.mainnet-beta.solana.com", "PASTE_MINT"
+rpc = lambda m, p: requests.post(RPC, json={"jsonrpc": "2.0", "id": 1, "method": m, "params": p}, timeout=15).json()["result"]
+supply = rpc("getTokenSupply", [MINT])["value"]                # {'amount': raw, 'decimals': d, 'uiAmountString': …}
+top = rpc("getTokenLargestAccounts", [MINT])["value"]          # up to 20 TOKEN ACCOUNTS (not owners!)
+for t in top[:10]:
+    owner = rpc("getAccountInfo", [t["address"], {"encoding": "jsonParsed"}])["value"]["data"]["parsed"]["info"]["owner"]
+    print(f'{int(t["amount"]) / int(supply["amount"]) * 100:6.2f}%  token acct {t["address"][:6]}…  owner {owner}')
+```
+
+**Why it's good**
+- The layered system makes data **accessible**: in seconds you get charts and holder maps that would take hours to compute from raw blocks.
+- Because the base layer is public, **anyone can audit** a data site's claims by going one layer down.
+- Competition between providers and sites means you can cross-check cheaply.
+- Streams and good RPCs give near-real-time visibility — vital in markets that move in seconds.
+
+**Why it's bad / risks / limitations**
+- Each layer can be **wrong**: decimals mistakes, wrong main pair, missed events for non-standard tokens, mis-parsed new programs, double-counted volume.
+- Data sites include **wash-traded and bot volume** unless they filter it, and filtering methods are rarely fully public (→ 6.10, 17.14).
+- Paid "boosts", trending placements and enhanced profiles sit alongside organic data and can be mistaken for signal (→ 11.10).
+- Free/public RPCs can be **slow, rate-limited or inconsistent** between nodes (one node may be a few slots behind another).
+- A malicious or compromised RPC, fake explorer or fake screener can show **false data** designed to make you sign or buy (→ 3.13).
+- New launchpads and pool types may not be indexed at all for hours or days, making a token look less active — or broken — than it is.
+
+**Expert notes**
+- Solana commitment matters for data: reading at `processed` gives freshest but revocable state; `confirmed` is the usual trading compromise; `finalized` for accounting.
+- `getTokenLargestAccounts` returns **token accounts**; resolving owners, then merging accounts by owner and excluding PDAs (pools, curves, lockers), is the minimum for an honest concentration figure.
+- EVM `eth_getLogs` over wide block ranges is often capped by providers ⏳; indexers exist largely because replaying logs for a whole token history is slow.
+- Rebasing/reflection tokens and Token-2022 transfer-fee tokens break naive indexers that sum `Transfer` events, producing wrong balances and holder counts.
+- Volume definitions differ: some sites count both legs of a routed swap, some count only the pool's side, some filter self-trades — never compare volume across sites without knowing which (⏳).
+- Different USD reference prices (oracle vs pool vs CEX) create small but persistent MC differences across sites.
+- For research you'll repeat, write small RPC scripts (like the one above) for the facts you check every time — your own pipeline has known assumptions.
+
+**Worked example (hypothetical)**
+- Site A shows FROG with **4,812 holders**, site B **3,960**, site C **5,104**. Site C counts every token account with a balance (including dust and pool vaults); site A counts owners with non-zero balance; site B excludes balances under a dust threshold.
+- Site A shows **$1.2M** 24h volume, site B **$0.7M**: A includes aggregator-routed legs and a known volume-bot wallet; B filters some self-trades.
+- You go one layer down: `getTokenSupply` confirms 1B supply; `getTokenLargestAccounts` + owner lookups show the top account is the pool vault, and the next five accounts belong to wallets funded from the same source — something none of the three headline numbers revealed (→ 17.13).
+
+**Related:** → [3.13 RPCs & explorers](03-blockchains-ecosystems.md) · → [6.2 DexScreener](06-research-analysis.md) · → [6.10 Volume authenticity](06-research-analysis.md) · → [10.9 On-chain analytics](10-advanced-onchain.md) · → [10.10 APIs for data](10-advanced-onchain.md) · → [10.12 RPC infrastructure](10-advanced-onchain.md) · → 19.23 Events & logs
+
+---
+
+## Part summary — key takeaways
+
+- A meme coin is just a token: an ERC-20 **contract** on EVM, or a **mint account** owned by the shared Token Program on Solana. The "meme" is purely cultural.
+- The **contract/mint address** is the only true identity; names, tickers and logos can be copied by anyone.
+- Your wallet holds **keys**, not tokens. Balances live in the token contract's mapping (EVM) or in separate **token accounts/ATAs** (Solana).
+- Solana's mint has five standard fields — `mint_authority`, `supply`, `decimals`, `is_initialized`, `freeze_authority` — plus Token-2022 extensions with their own authorities.
+- On EVM there is no standard authority layout: you must read the verified code; "renounced" owner ≠ no powers.
+- All amounts are **integers in raw units**; decimals only move the display point. Use BigInt/Decimal in code.
+- Metadata (name, symbol, image) is a **label**: check mutability, update authority and where the image is hosted.
+- EVM selling usually needs an **approval**; Solana swaps don't, but a single malicious Solana signature can still transfer, delegate or reassign your tokens.
+- Transactions cost fees even when they fail; Solana transactions **expire** (~150 blocks) while EVM ones queue by **nonce**.
+- Finality differs: Solana seconds (⏳ faster with Alpenglow), Ethereum ~13 minutes, Base soft-confirms fast but finalises via Ethereum.
+- There is **no price field**: price is derived from pool reserves, bonding curves or last trades — and each pool has its own.
+- Pools hold two reserves; **whoever controls the LP tokens/positions can pull the liquidity**. Burned LP removes that risk but not dumping risk.
+- Market cap and FDV are multiplications, not money in the coin; circulating supply is a judgement, and EVM dead-address burns stay in `totalSupply`.
+- Every number on a screener passed through RPCs and indexers; for safety-critical facts, **go one layer down** and read the chain yourself.
+- Most technical "safety" checks prove **what can't happen** (no mint, no freeze, LP burned) — they never prove a coin will be worth anything.
+
+## Quick-reference card
+
+| Concept | EVM (Ethereum / Base / BNB) | Solana |
+|---|---|---|
+| What the token is | Its own smart contract (code + storage) | Mint account owned by SPL Token or Token-2022 program |
+| Identity | Contract address `0x…` (40 hex) | Mint address (base58, 32–44 chars) |
+| Supply | `totalSupply()` | Mint `supply` (u64, raw) |
+| Decimals (typical meme) | `decimals()` — usually 18 | Mint `decimals` — usually 6 |
+| Can more be printed? | Read code for mint paths/roles/proxy | `mint_authority` = None? |
+| Can holders be blocked? | Read code: blacklist, pause, tradingEnabled, taxes | `freeze_authority` = None? + Token-2022 extensions |
+| Metadata | `name()`, `symbol()` in contract; logos off-chain | Metaplex metadata PDA or Token-2022 metadata extension; `uri` → JSON |
+| Where balances live | `mapping(address ⇒ uint256)` in the token contract | 165-byte token accounts (usually ATAs), ~0.00204 SOL rent deposit ⏳ |
+| Permission to move tokens | `approve` / `allowance` / `transferFrom`, permit, Permit2 | Owner signature; optional single `delegate`; Token-2022 permanent delegate |
+| Fee | gasUsed × (baseFee + tip); base fee burned | 5,000 lamports/signature + priority fee (CU × price) + optional Jito tip |
+| Ordering / expiry | Per-account nonce; stuck until replaced | Recent blockhash; expires after ~150 blocks |
+| Block time / finality | ETH 12 s / ~12.8 min; Base ~2 s (L1-final later); BNB sub-second ⏳ | ~400 ms slots; finalized ~13 s today, faster with Alpenglow ⏳ |
+| Pool & LP | V2 pair = ERC-20 LP; V3 = NFT positions; V4 = singleton + hooks | Pool state + 2 vault token accounts (PDA-owned) + LP mint; CLMM/DLMM positions |
+| Price | Derived: reserves / `sqrtPriceX96` / last trade | Derived: vault reserves / curve state / bins / last trade |
+| Burn | `_burn` lowers totalSupply; `0x…dEaD` does **not** | `Burn` instruction lowers supply |
+
+**Five-command mental checklist:** *What is it?* (contract or mint + program) → *Who can change it?* (authorities/owner/extensions) → *Where are balances?* (holders, minus pools/curves/burns) → *Where is the money?* (pool quote reserve, LP ownership) → *Where did this number come from?* (chain vs indexer vs screener).
