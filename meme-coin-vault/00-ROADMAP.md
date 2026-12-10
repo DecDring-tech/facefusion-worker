@@ -12,7 +12,7 @@
 ## How the vault is organised
 
 ```
-Vault → Sections (20) → Topics (numbered X.Y) → Notes inside each topic
+Vault → Sections (21) → Topics (numbered X.Y) → Notes inside each topic
 ```
 
 Every topic uses the same note template:
@@ -37,6 +37,7 @@ Every topic uses the same note template:
 5. 🔴 **Expert:** Sections 10 → 13 → 16
 6. 🛡️💎 **Mastery tracks:** Section 17 (Rug Avoidance) and Section 18 (Finding Early Winners) — each runs Zero → Expert in four parts
 6b. ⚙️ **Technical track:** Section 19 (Technical Anatomy) — read Part 1 early, Part 2 once you're advanced
+6d. 📣 **Hype track:** Section 21 (Hype, Social Media & Virality) — how coins go viral and how the market picks one winner out of 1,000 copies
 6c. 🚩🚀 **Signal library:** Section 20 (Rug Signals vs Moon Signals) — the quick lookup for "is this rugging or about to run?"
 7. 📖 **Always:** Section 15 (Glossary) as reference
 
@@ -263,3 +264,33 @@ Every term, slang word and acronym (ape, ATH, bags, bonding curve, CTO, dev, FDV
 20.19 Double-edged signals (look like both) · 20.20 Signal combinations most predictive of rugs ·
 20.21 Signal combinations seen behind past runners · 20.22 Side-by-side table: rug vs moon, category by category ·
 20.23 Decision matrix & combined score · 20.24 Case drills: reading tokens signal by signal
+
+## 📣 Hype Track — Section 21: Hype, Social Media, Memes, News & Virality (Zero → Expert)
+
+> What makes a meme coin go viral, how X/Twitter, TikTok, Telegram and the news move prices, how to tell
+> organic hype from manufactured hype — and the big one: **when 1,000 versions of the same coin launch,
+> how the market picks the one that wins.** Every topic holds **30+ individual notes**. Goes deeper than 07, 11 and 18.
+
+### [21 — Part 1: 🟢🔵 How Hype Works](21-hype-virality-1-foundations.md)
+21.1 What hype is and why it moves meme coins · 21.2 The viral loop: meme → post → coin → chart → more posts ·
+21.3 Anatomy of a viral meme: emotion, simplicity, remixability, identity · 21.4 Crypto Twitter (X) explained: who's who & how information flows ·
+21.5 How single posts move coins: big accounts, Elon-style tweets & "the tweet effect" · 21.6 The news-to-coin pipeline: how events spawn coins in minutes ·
+21.7 The social platform map: X, Telegram, Discord, TikTok, Reddit, 4chan, Farcaster, YouTube & livestreams · 21.8 The hype lifecycle: spark, ignition, mania, peak, decay
+
+### [21 — Part 2: 🟡 Reading & Measuring Hype](21-hype-virality-2-measuring.md)
+21.9 Measuring social velocity: mentions, engagement, follower growth · 21.10 Social tools: X search operators, X Pro, Kaito, LunarCrush, Google Trends & TG trackers ⏳ ·
+21.11 Organic vs manufactured hype: bots, engagement farms & paid raids · 21.12 Reading the replies: hand sentiment analysis ·
+21.13 Influencer & KOL tiers and their real effect · 21.14 Mainstream crossover: when normies arrive ·
+21.15 Meme-quality scoring: art, name, lore & remixability · 21.16 Tickers & names: what makes a ticker stick
+
+### [21 — Part 3: 🟠 The "1,000 Versions" Problem — Picking the Winner](21-hype-virality-3-which-version.md)
+21.17 Why every viral moment spawns hundreds of copycat tokens · 21.18 The canonical-token problem: how the market crowns "the one" ·
+21.19 Signals of the version that wins (first mover vs first to traction, liquidity, holders, CA consensus) · 21.20 Source acknowledgement: when the meme's creator/subject endorses a token ·
+21.21 Liquidity gravity & Schelling points: why the leader keeps winning · 21.22 Ticker wars: same name, different contracts & chains ·
+21.23 Which chain the winner lives on: following mindshare · 21.24 Time to dominance: when to wait and when to act ·
+21.25 Copycat traps: fake "official" tokens, swapped CAs & fake endorsements · 21.26 Beta plays & derivatives ("the wife", "the son") — and why most die
+
+### [21 — Part 4: 🔴 Expert Hype Systems](21-hype-virality-4-expert.md)
+21.27 Building a viral-event radar: news feeds, trends & alerts · 21.28 The speed workflow: from news break to decision in five minutes ·
+21.29 A virality scoring model · 21.30 Manipulation, sybil networks, deepfakes & AI-generated hype ⏳ ·
+21.31 Ethics & law: promotion, disclosure & UK finfluencer rules ⏳ · 21.32 The master hype-trading protocol (full SOP)
