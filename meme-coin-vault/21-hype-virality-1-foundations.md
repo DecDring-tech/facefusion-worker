@@ -20,7 +20,7 @@
 
 **What it is**
 - **Hype** is a sudden, fast-growing wave of public attention and excitement around something. In crypto it means lots of people talking about, posting about and wanting to buy a coin, all at once.
-- A **meme coin** is a token whose whole identity is a joke, image, character or cultural moment (→ 1.1). It usually has no product, no revenue and no profits to share, so there is no "fair value" to anchor the price.
+- A **meme coin** is a token whose whole identity is a joke, image, character or cultural moment (→ 1.4 What a meme coin is). It usually has no product, no revenue and no profits to share, so there is no "fair value" to anchor the price.
 - With nothing else holding the price up, **the price of a meme coin is mostly a measurement of attention**: how many people know about it, care about it and want to own it right now (→ 7.1 Attention economy).
 - Hype is not the same as attention. Attention is "people have seen it". Hype is attention that is **accelerating** and carries an emotional charge such as excitement, greed, fear of missing out or tribal pride.
 - Hype is **social**. People buy partly because they see other people buying and posting about it. Psychologists call this **social proof**: when unsure, humans copy what the crowd seems to be doing.
@@ -28,7 +28,7 @@
 - Hype is also **self-exhausting**. Every wave eventually runs out of new people to tell, and when new buyers stop arriving the price falls, often very fast (→ 21.8).
 - Economists describe this kind of market with Keynes's **"beauty contest"** idea: you don't win by picking what *you* think is best, you win by picking what you think *everyone else* will pick. Meme coins are an almost pure version of that game.
 - It is also a **"greater fool"** market for most participants. Many buyers are not betting the coin is worth anything; they are betting someone will pay more later. When the supply of later buyers ends, the last holders lose.
-- **FOMO** (fear of missing out) is hype's fuel. Seeing screenshots of people who made 100x makes others feel they must act now, which shortens thinking time and raises risk-taking (→ 14 Mindset).
+- **FOMO** (fear of missing out) is hype's fuel. Seeing screenshots of people who made 100x makes others feel they must act now, which shortens thinking time and raises risk-taking (→ 14.2 FOMO).
 
 **What it's used for**
 - Understanding hype explains **why** meme coins move, so you stop looking for fundamentals that don't exist and start asking "is attention growing or shrinking?"
@@ -42,7 +42,7 @@
 2. Ask **"Is attention still growing?"** More new people discovering it each hour is very different from the same people repeating themselves (→ 21.9 Social velocity).
 3. Ask **"Who is already in, and who is left to buy?"** If the early holders are large and the crowd is already huge, the pool of future buyers may be small (→ 6.6 Holder distribution).
 4. Locate the coin in its **hype lifecycle** — spark, ignition, mania, peak or decay (→ 21.8) — before you think about price.
-5. Decide **how much you can afford to lose completely** before you look at the chart, because hype-driven coins can lose 80–99% (→ 7.13 Why most meme coins die, 14 Bankroll).
+5. Decide **how much you can afford to lose completely** before you look at the chart, because hype-driven coins can lose 80–99% (→ 7.13 Why most meme coins die, 14.9 Bankroll management).
 6. Notice your own emotions. If you feel urgent, jealous or excited, treat that as information about the crowd's state, not as a reason to buy.
 
 **Why it's good**
@@ -70,7 +70,7 @@
 - **HAWK TUAH (December 2024)** is hype at its most compressed: launched on 4 December 2024 off a viral internet personality, it reached a reported peak of roughly $490 million market cap and fell roughly 90% within hours as insiders and snipers sold (→ 13.14).
 - **TRUMP (January 2025)** went from launch on 17 January 2025 to a reported market cap of well over $10 billion within about two days, then fell steeply as attention moved on, including to the MELANIA token launched two days later (→ 13.10).
 
-**Related:** → 7.1 Attention economy · → 7.13 Why most meme coins die · → 21.2 The viral loop · → 21.8 The hype lifecycle · → 14 Mindset
+**Related:** → 7.1 Attention economy · → 7.13 Why most meme coins die · → 21.2 The viral loop · → 21.8 The hype lifecycle · → 14.2 FOMO
 
 ---
 
@@ -302,7 +302,7 @@
 3. **Check timing.** How many minutes since the post? Most of the move often happens in the first minutes; buying an hour later usually means buying from earlier buyers.
 4. **Check for a storyline.** Is the poster likely to keep referring to this (a new pet, a long-running joke), or was it a passing remark?
 5. **Look for reversal risk.** Could the poster delete the post, change their name back or disown the token? Has this person done that before?
-6. **If you still want exposure**, size it as a lottery ticket and set an exit before you buy (→ 14 Bankroll). Expect most such trades to lose.
+6. **If you still want exposure**, size it as a lottery ticket and set an exit before you buy (→ 14.9 Bankroll management). Expect most such trades to lose.
 
 **Why it's good**
 - It is one of the **clearest cause-and-effect patterns** in meme coins, which makes it a good teaching case for how attention becomes price.
@@ -396,3 +396,219 @@
 **Related:** → 7.12 News & catalyst trading · → 13.15 MOODENG, PNUT & animal tokens · → 4.5 pump.fun & bonding curves · → 21.17 Why copycats spawn · → 21.20 Source acknowledgement · → 21.27 Viral-event radar
 
 ---
+
+## 21.7 — The social platform map: X, Telegram, Discord, TikTok, Reddit, 4chan, Farcaster, YouTube & livestreams
+
+**Level:** 🟢 Zero → 🔵 Beginner
+
+**What it is**
+- Meme-coin hype doesn't live on one website. It moves across a **map of platforms**, each with a different audience, speed and role in the viral loop (→ 21.2).
+- Some platforms are where **memes are born** (TikTok, 4chan, Reddit, Instagram), some are where **coins are discovered and traded** (X, Telegram, launchpads), and some are where **mainstream audiences arrive** (YouTube, TikTok, news).
+- Knowing which platform a meme or coin has reached tells you roughly **how far along the hype cycle it is** and who is likely to buy next (→ 21.8).
+- Platform features and rules change frequently ⏳. The roles below describe patterns seen in roughly 2021–2026; check current features before relying on them.
+
+| Platform | Main role in meme-coin hype | Speed | Typical audience |
+|---|---|---|---|
+| X (Twitter) | Discovery, CAs, KOL calls, news, drama | Very fast | Crypto-native traders, KOLs, media |
+| Telegram | Private groups, call channels, trading bots | Fastest (private) | Insiders, alpha groups, active traders |
+| Discord | Structured communities, older projects | Slow | Committed holders, NFT-era communities |
+| TikTok | Meme birth, mainstream crossover | Fast for memes, late for coins | Young, mostly non-crypto |
+| Reddit | Long-form discussion, retail crowds | Medium | Retail investors, sceptics |
+| 4chan (/biz/) | Raw meme culture, anonymous shilling | Fast, chaotic | Anonymous traders, meme makers |
+| Farcaster | Crypto-native social, Base-chain experiments | Medium | Builders, Base/Ethereum users |
+| YouTube | Explainers, "next 100x" videos, streams | Slow, then large | Retail and beginners |
+| Livestreams (pump.fun, Kick, Twitch) | Live launches, stunts, streamer coins | Real-time | Gamblers, streamer fans |
+
+**X (Twitter)**
+- X is the **public hub** of crypto: CAs, KOL calls, sleuth threads, celebrity posts and breaking news mostly appear here first in public (→ 21.4, 11.3).
+- Its **algorithmic For You feed** can push a small account's post to millions, which is why single posts can ignite coins ⏳.
+- Weakness: **bots, impersonators and paid shilling** are widespread, and the algorithm rewards engagement, not accuracy (→ 9.9).
+
+**Telegram**
+- Telegram is a messaging app with large public **channels** (one-way broadcasts) and **groups** (chats). Its founder Pavel Durov said in 2025 it had passed one billion monthly users ⏳.
+- **Call channels** post coins to followers, often seconds after the channel owner has bought. Being in a call channel usually means you are a later buyer than its owner (→ 9.9, 9.11).
+- **Trading bots** inside Telegram (such as BONKbot, Trojan, Maestro and Banana Gun ⏳) let people buy a token by pasting its CA into a chat, which makes Telegram both a social and a trading venue.
+- Most **project communities** (the "TG") live here; an active, organic TG is a weak positive signal, while a muted chat with only admin posts is a warning (→ 11.4, 18.14).
+- Weakness: **scams thrive in private chats** — fake admins, fake support, drainer links and impersonated groups are common (→ 9.11).
+- Telegram has faced **legal pressure** ⏳: Durov was detained in France in August 2024 as part of an investigation into criminal activity on the platform, which raised questions about moderation and data sharing.
+
+**Discord**
+- Discord is a chat platform organised into servers and channels. It was central to the **NFT era** (2021–22) but is less important for fast-moving meme coins, which mostly use Telegram ⏳ (→ 11.5).
+- It suits **slower, longer-lived communities** with roles, events and structured discussion.
+- Weakness: compromised servers and fake "mint" or "claim" links have been a long-running source of wallet drains (→ 9.11).
+
+**TikTok**
+- TikTok is a short-video app with a huge, young, mostly **non-crypto** audience. It is a major **meme birthplace**: Moo Deng, Chill Guy and the "Hawk Tuah" clip all spread widely there before or alongside their tokens.
+- When a coin itself (not just the meme) starts trending on TikTok, it often signals **mainstream crossover** — late-cycle buyers arriving (→ 21.14).
+- TikTok has rules restricting the promotion of financial products, including crypto, and its regulatory status in some countries has been in flux ⏳.
+- Weakness: crypto content on TikTok skews toward **get-rich-quick** messages and undisclosed promotion, aimed at the least experienced audience.
+
+**Reddit**
+- Reddit is a forum site of topic communities ("subreddits"). Crypto-related ones include r/CryptoCurrency, r/dogecoin and r/SatoshiStreetBets; r/wallstreetbets drove the GameStop retail squeeze in January 2021, which spilled into the DOGE rally that year.
+- Reddit is good for **longer discussion and scepticism**: sceptical posts and scam warnings are often upvoted, though not always.
+- Reddit ran its own blockchain-based "Community Points" (including the MOON token on r/CryptoCurrency) before ending the programme in late 2023 ⏳.
+- Weakness: slower than X or Telegram for meme-coin discovery, and some crypto subreddits are heavily shilled.
+
+**4chan (/biz/)**
+- 4chan is an anonymous image board; its Business & Finance board (**/biz/**) is a long-running crypto hangout. Many core internet meme formats, including Pepe and Wojak variants, were popularised on 4chan.
+- Its anonymity means **raw, unfiltered meme culture** — and also offensive content, extreme shilling and coordinated pump attempts.
+- Weakness: impossible to verify who anyone is; treat anything there as entertainment, not information.
+
+**Farcaster**
+- Farcaster is a **decentralised social protocol** popular with Ethereum and Base builders. In 2024 it hosted experiments like the DEGEN tipping token and Clanker, an AI bot that deployed tokens on Base from social posts ⏳.
+- It is a useful window into **Base-chain meme culture** and new token-launch formats.
+- Weakness: a much smaller audience than X, and its ownership and direction have reportedly changed in 2025–26 ⏳ — check the current state before relying on it.
+
+**YouTube**
+- YouTube hosts **long-form explainers, interviews and "next 100x" videos**. It is slower than X but reaches a large retail audience that often buys late.
+- Video thumbnails promising huge returns are a classic **late-cycle signal** — and many crypto videos are paid promotions (→ 11.7).
+- It is also a major channel for **deepfake scams**, such as fake celebrity "giveaway" livestreams (→ 21.30).
+
+**Livestreams (pump.fun, Kick, Twitch and others)**
+- Livestreaming lets token creators and streamers **broadcast live** while their coin trades, turning a launch into a show.
+- In November 2024, **pump.fun livestreams** drew wide criticism after some users staged extreme and harmful stunts to pump their tokens; pump.fun disabled livestreaming on 25 November 2024 ⏳.
+- pump.fun **brought livestreaming back** from April 2025 with a moderation policy, first to a small share of users, and streaming became a much bigger part of the platform later in 2025 ⏳.
+- Streamer-linked coins can attract **genuine fan communities** but also concentrate risk in one person who can sell, stop streaming or be banned at any time.
+- Weakness: live formats reward **escalating stunts** and impulsive buying; there is little time to think.
+
+**Other venues worth knowing**
+- **Launchpad comment sections and trending pages** (pump.fun, LetsBonk, Four.meme ⏳) are where many coins get their very first attention (→ 4.5, 18.9).
+- **DexScreener trending and boosts** act like a billboard; paid boosts can buy visibility, so "trending" doesn't mean organic (→ 11.10).
+- **Chinese-language communities** (Chinese-language X accounts, WeChat groups, Binance Square ⏳) have driven waves of BNB Chain memes, including reported bursts of Chinese-named tokens in 2025 ⏳.
+- **Instagram, Threads and Truth Social** occasionally matter when a celebrity or politician posts there — the official TRUMP token was announced on Truth Social and X in January 2025.
+
+**What it's used for**
+- Working out **where a meme started** and whether it has spread beyond crypto.
+- Judging **how late you are**: TikTok explainers and YouTube "100x" videos about a coin usually mean the cycle is mature.
+- Knowing **which platform to check** for which job — X for public sentiment, Telegram for community health, DexScreener for trading data.
+- Recognising **platform-specific scams**, which differ between Telegram, Discord, YouTube and X.
+
+**How to use it**
+1. **Trace the meme backwards.** Search the meme name on TikTok, Reddit and X to see where and when it first appeared.
+2. **Trace the coin forwards.** Note which platforms are discussing the coin itself, not just the meme. Spreading from X/Telegram to TikTok/YouTube means mainstream arrival.
+3. **Use each platform for what it's good at**: X for speed and sleuths, Telegram for community feel, Reddit for sceptical discussion, TikTok for mainstream reach.
+4. **Never trust links or CAs** from comments, DMs or chat groups on any platform. Verify through official sources and DexScreener (→ 9.10).
+5. **Keep accounts separate** from your identity and wallet. Don't reveal holdings or wallet addresses publicly.
+
+**Why it's good**
+- A platform map turns "the internet" into **distinct venues with distinct signals**, which makes hype easier to locate.
+- **Cross-platform spread** is a meaningful signal: a meme living on several platforms independently is more robust than one confined to a single Telegram group.
+- It helps you spot **mismatches**, such as a coin heavily promoted on X but with no real meme activity anywhere else.
+
+**Why it's bad / risks / limitations**
+- **Platforms change fast** ⏳: features appear and disappear, APIs close, moderation rules shift, and audiences migrate.
+- **Every platform can be gamed** with bots, paid posts and fake accounts.
+- **Private channels are invisible**; much important coordination happens where you can't see it.
+- Spending time on many platforms increases **FOMO and screen time**, which tends to worsen decisions (→ 14.2 FOMO).
+
+**Expert notes**
+- **Origin platform predicts audience type.** Memes born on TikTok bring young, non-crypto buyers; memes born on 4chan or CT tend to stay crypto-native unless they cross over.
+- **Telegram activity often leads X activity** for small coins, because communities coordinate in TG before posting publicly.
+- **Watch migrations.** When a platform restricts something (pump.fun livestreams in 2024, X's InfoFi API ban in 2026 ⏳), activity often moves elsewhere rather than stopping.
+- **Paid visibility exists on almost every platform** — DexScreener boosts, promoted posts, paid TG calls, sponsored videos. Always ask whether attention was bought (→ 21.11).
+
+**Real examples**
+- **Hawk Tuah:** the catchphrase came from a viral 2024 street-interview video shared across TikTok and YouTube; the token launched months later in December 2024 into a mainstream-heavy audience and collapsed within hours of launch (→ 13.14).
+- **pump.fun livestreams:** disabled on 25 November 2024 after harmful stunts, reintroduced with moderation from April 2025 ⏳ — a clear case of one platform feature shaping a whole meta.
+- **Clanker on Farcaster (late 2024):** an AI bot that deployed tokens on Base when users asked it to in Farcaster posts, an example of a platform-native launch format ⏳.
+
+**Related:** → 11.3 X · → 11.4 Telegram · → 11.5 Discord · → 9.11 Telegram & Discord scams · → 21.4 Crypto Twitter explained · → 21.10 Social tools · → 21.14 Mainstream crossover
+
+---
+
+## 21.8 — The hype lifecycle: spark, ignition, mania, peak, decay
+
+**Level:** 🔵 Beginner
+
+**What it is**
+- The **hype lifecycle** is the typical sequence of stages that attention — and price — go through for a hyped meme coin. This vault uses five stages: **spark, ignition, mania, peak, decay**.
+- **Spark:** something new appears — a meme, a post, a news story, a launch. Few people know about it. Attention is small but often growing fast in percentage terms.
+- **Ignition:** the first wave of traders, callers and small KOLs notice. Price rises sharply, holder numbers climb, and the coin starts appearing on trending lists.
+- **Mania:** attention explodes beyond the first crowd. Big accounts, media and non-crypto people join in. Price goes nearly vertical and everyone seems to be talking about it.
+- **Peak:** new buyers stop outnumbering sellers. Early holders and insiders sell into the crowd. Attention is at its maximum, but its **growth** has stopped.
+- **Decay:** attention fades, price falls — often 70–95% — and only a small community remains. Occasionally there is a **revival** from a new spark (→ 21.2).
+- These stages echo older models of bubbles, such as economist Hyman Minsky's stages as described by Charles Kindleberger (displacement, boom, euphoria, profit-taking, panic), and the widely shared "stages of a bubble" chart by geographer Jean-Paul Rodrigue (stealth, awareness, mania, blow-off, return to the mean).
+- The lifecycle can last **minutes, days, weeks or years**. Some coins pass through all five stages in an afternoon; DOGE has gone through several full cycles over a decade.
+
+**What it's used for**
+- **Locating** a coin: the same price chart means very different things in ignition versus mania.
+- **Avoiding the worst entry**: most beginner losses come from buying in late mania or at the peak, when the hype is loudest.
+- **Planning exits**: knowing that decay follows every peak helps you take profits instead of hoping for one more leg (→ 8.2, 14.4).
+- **Interpreting signals**: holder growth, posts and volume mean different things at different stages (Part 2 covers measurement).
+- **Staying humble**: the lifecycle reminds you that even the best memes usually decay.
+
+**How to use it**
+1. **Find the spark.** When did the meme, post or story first appear? How old is the coin? (→ 21.6)
+2. **Check holder and mention growth.** Fast percentage growth from a small base suggests spark or ignition; slowing growth from a huge base suggests peak (→ 21.9).
+3. **Check who is talking.** Small callers and traders → ignition. Major KOLs, media, TikTok explainers → mania. Mostly existing holders defending the coin → peak or decay.
+4. **Check the tone.** Curiosity and jokes → early. Certainty, "can't lose", huge price targets → mania. Anger, "dev sold", "it'll come back" → decay.
+5. **Check the chart's shape.** Staircase climbs with absorbed dips suggest ignition. Near-vertical candles suggest mania. Long upper wicks and failed bounces suggest peak or early decay (→ 6.11).
+6. **Decide your plan per stage.** For most people: watch in spark, consider small positions only in early ignition after checks, take profits in mania, avoid buying at peak, and don't "average down" in decay.
+7. **Write down which stage you think it is** and check later. This builds real skill over time (→ 18.30 Journal).
+
+**Why it's good**
+- A **shared vocabulary** for timing makes your thinking and journalling clearer.
+- It forces you to ask **"what's next?"** rather than "what's happened?" — prices follow changes in attention.
+- It makes **decay expected**, which helps you avoid the classic mistake of holding a mania coin all the way back down.
+
+**Why it's bad / risks / limitations**
+- **Stages are only obvious afterwards.** In real time, a pause in ignition can look like a peak, and a peak can look like a pause.
+- **Timelines vary enormously.** There is no rule for how long each stage lasts.
+- **Manipulation distorts stages.** Paid promotion can fake ignition; coordinated buying can extend mania; insiders can cause an early "peak" by dumping.
+- **Revivals are rare.** Most coins in decay never return; waiting for a revival is a common way to lose money (→ 14.6 Sunk cost).
+- **Market conditions override.** A market-wide crash can cut any coin's lifecycle short (→ 7.4, 7.5).
+
+**Expert notes**
+- The **peak in attention and the peak in price don't always match**. Price often peaks slightly before mentions do, because the smartest sellers exit while attention is still rising.
+- **Peak signals** have historically included: mainstream news coverage, celebrities or brands joining in, exchange listing announcements, "how to buy" explainers trending, and record volume with stalling price (→ 7.10, 21.14).
+- **Compression has increased.** On fast launchpads, coins can pass through the full cycle in hours; slower "big story" coins may run for weeks.
+- **Second waves** happen when a genuinely new spark arrives (a big listing, a new post from the meme's subject). A second wave without a new spark is often just a dead-cat bounce.
+- **Insiders time their selling to the mania stage**, when buyers are most plentiful. If your entry is in mania, you are probably buying from them.
+
+**Real examples**
+- **HAWK TUAH (4 December 2024):** spark, ignition, mania, peak and decay inside a few hours — launched around 22:00 UTC, reported peak around $490 million, then roughly 90% down within hours amid evidence of insider and sniper selling (→ 13.14).
+- **TRUMP (January 2025):** launched 17 January 2025, reached mania within a day and peaked around 19 January at a reported market cap of well over $10 billion; the launch of MELANIA on 19 January coincided with a sharp drop, and TRUMP later traded far below its peak (→ 13.10).
+- **LIBRA (14 February 2025):** promoted by Argentina's President Javier Milei on X, it reportedly reached a market cap of several billion dollars within hours before collapsing by roughly 90%; Milei deleted the post and a political scandal followed (→ 13.11).
+- **DOGE (multi-year):** several distinct cycles — including late 2017, early-to-mid 2021, and a renewed rally around the November 2024 US election and Musk's "Department of Government Efficiency" (DOGE) role — each followed by long decays.
+
+**Related:** → 7.4 Market cycles & meme seasons · → 7.13 Why most meme coins die · → 6.11 Chart reading · → 14.4 Greed & round-tripping · → 21.1 What hype is · → 21.9 Social velocity · → 21.14 Mainstream crossover
+
+---
+
+## Part summary — key takeaways
+
+- **Meme-coin price is mostly measured attention.** With no revenue or product, what drives price is how many people want to own the joke right now (21.1).
+- **The change in attention matters more than the level.** A widely known coin can fall while being talked about if nobody new is arriving.
+- **Hype runs in a loop**: meme → post → coin → chart → more posts. The chart itself becomes content, which is why hype snowballs and then reverses (21.2).
+- **Strong memes share ingredients**: high-arousal emotion, simplicity, remixability and identity, ideally with a real-world anchor and lore (21.3).
+- **A great meme does not equal a good coin.** The meme can go viral while the token attached to it is a copy or a rug.
+- **CT on X is the public hub, but private groups are upstream.** By the time a coin reaches your feed, insiders and bots have usually bought (21.4).
+- **Single posts can move coins in seconds**, mostly because bots react instantly. Repeated jokes lose power; genuine surprises still cause big spikes (21.5).
+- **Every viral story spawns tokens within minutes.** "The" token rarely exists at first — the market chooses one, and most copies die (21.6).
+- **Ongoing storylines beat one-off headlines.** Animals with daily videos and evolving sagas have produced the biggest news-token winners.
+- **Each platform plays a role**: TikTok/4chan/Reddit birth memes; X/Telegram/launchpads discover and trade coins; YouTube/TikTok/news bring late mainstream buyers (21.7).
+- **Hype follows a lifecycle**: spark, ignition, mania, peak, decay. Most losses come from buying in late mania (21.8).
+- **Fakes are everywhere**: hacked accounts, impersonators, paid shills, bots and fake "official" tokens. Verify every CA from official sources.
+- **Survivorship bias is huge.** For every DOGE, PEPE or WIF, thousands of similarly hyped coins went to zero.
+- **Undisclosed paid promotion can be illegal** — in the UK under FCA cryptoasset financial-promotion rules, in the US under FTC and SEC rules ⏳ (→ 21.31).
+- **Not financial advice.** Treat any hype trade as a small, high-risk bet you can afford to lose completely.
+
+## Quick-reference card
+
+| Question | Quick check | Where to read more |
+|---|---|---|
+| Is this hype or just attention? | Is attention *accelerating* with emotion and buying? | 21.1 |
+| Is the loop still turning? | Are new memes being made, or only price screenshots? | 21.2 |
+| Is the meme strong? | Emotion · simplicity · remixability · identity · anchor · lore | 21.3 |
+| Who's posting? | Callers/small accounts → early; big KOLs/media → late | 21.4, 21.13 |
+| Did a big post cause this? | Find it, verify the account, check minutes since post | 21.5 |
+| Is this the real token for the story? | Count copies; check liquidity, holders, CA consensus, source acknowledgement | 21.6, 21.19, 21.20 |
+| Where has it spread? | X/TG only → early; TikTok/YouTube/news → mainstream, late | 21.7, 21.14 |
+| What stage is it in? | Spark · ignition · mania · peak · decay | 21.8 |
+
+**Five rules to remember**
+1. Price follows **new** attention, not total attention.
+2. If you heard about it from mainstream media, assume you are **late**.
+3. **Never** copy a CA from replies, DMs or screenshots.
+4. Decide your **maximum loss and exit** before you buy.
+5. Doing nothing is always an option — there will be another meme tomorrow.

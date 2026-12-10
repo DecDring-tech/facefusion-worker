@@ -236,7 +236,7 @@ function _authorizeUpgrade(address newImpl) internal override onlyOwner {}
 - Being on Token-2022 is **not** a red flag by itself. Some projects and launchpads use it mainly for its built-in metadata ⏳. The red flags are specific extensions plus live authorities.
 - The base mint fields still exist in Token-2022: **mint authority** and **freeze authority** work exactly as in classic SPL (→ 17.6).
 - **Transfer fee (TransferFeeConfig):** a built-in tax in basis points (max 10,000 = 100%) with a per-transfer **maximum fee** cap in token units. The fee is withheld in the *recipient's* token account and later collected by the **withdraw-withheld authority**.
-- **Transfer-fee changes are delayed:** the **transfer-fee-config authority** can set a new rate, but it only takes effect two epochs later. Epochs are roughly two to three days each, so that's roughly four to six days ⏳. That delay is your built-in exit window.
+- **Transfer-fee changes are delayed:** the **transfer-fee-config authority** can set a new rate, but it only takes effect two epochs later. An epoch is currently about two days (it varies with slot times), so that is roughly four to five days ⏳. That delay is your built-in exit window.
 - **Transfer hook:** the mint names a **hook program** that Token-2022 calls on every transfer. If the hook returns an error, the transfer fails. The **hook authority** can point the mint at a different program, and the hook program may itself be upgradeable.
 - **Permanent delegate:** one address with unlimited delegate rights over **every token account of this mint**. It can transfer or burn anyone's tokens at any time, with no approval from the holder. It's meant for regulated clawbacks. In a meme coin it is a kill switch on your balance.
 - **Default account state:** new token accounts can start **frozen**, so the issuer (via the freeze authority) must thaw each one before it can move. With a live freeze authority this makes trading whitelist-only, which is a honeypot by design.
@@ -486,7 +486,7 @@ function _authorizeUpgrade(address newImpl) internal override onlyOwner {}
 - The token's market cap went from $180k to $640k between 17:20 and 17:55. Eleven wallets bought in that window, and nine were funded from one address the day before.
 - Two of the six KOLs' labelled wallets received tokens by **transfer** from the deployer's cluster two days earlier. Neither post mentions payment.
 - By 18:30 the market cap peaks at $1.9M. Between 18:05 and 18:40, the eleven early wallets and both KOL wallets sell. At 19:30 the market cap is $350k.
-- Decision: a buyer at the public call price lost roughly 80% within 90 minutes. The pre-call cluster and the transfer-in allocations were both visible *before* the 18:00 posts.
+- Outcome: someone who bought at the first post (~$640k) was down about 45% by 19:30, and buyers near the peak lost over 80%. The pre-call cluster and the transfer-in allocations were both visible *before* the 18:00 posts.
 
 **Related:** → 7.8 KOLs & influencers · → 9.5 Pump & dumps · → 9.9 Paid shills · → 11.7 KOL marketing · → 12.8 Market manipulation law · → 12.11 Legal risk for promoters · → 6.14 Wallet tracking · → 17.11 Sniper & insider supply
 

@@ -1,0 +1,203 @@
+# 22 — Wallet Tracking & Copy-Trading Smart Money · Part 2: 🟡 Finding & Vetting Wallets
+
+> **Level:** 🟡 Intermediate (with 🟠 Advanced forensics in 22.12 and 22.15). Assumes Part 1 (→ 22.1–22.8) plus the shorter treatments in 6.14, 8.12, 18.17 and 18.18.
+>
+> **Overview:** Part 1 explained what smart money is and how to read a wallet profile. Part 2 is the hard, unglamorous middle: **where candidate wallets come from, how to pull the genuine early buyers out of past runners, how to vet a record properly, and how to catch every common way a "smart" record is faked.** It then covers KOL wallets, bots you should never copy, clustering alt wallets through funding, and keeping a watchlist organised. Most candidates fail vetting, which is normal. A small, well-vetted, private list is a research input that helps on small, asymmetric bets. It is not a money machine. Not financial advice.
+>
+> **Ethics note:** everything here uses public blockchain data to judge *behaviour*. Do not use it to identify, expose or harass the people behind wallets (→ 22.31). All numeric thresholds are **heuristics**, and tool features change fast ⏳.
+
+**Contents**
+- 22.9 — Where to find wallets: leaderboards, top-trader lists & early buyers
+- 22.10 — Reverse-engineering winners: pulling the early buyers of past runners
+- 22.11 — Vetting a wallet: realised vs unrealised PnL, sample size & consistency
+- 22.12 — Detecting fake smart money: insiders, dev alts, bundles, bait wallets & cooked PnL
+- 22.13 — KOL wallets: matching public calls to on-chain behaviour
+- 22.14 — Bots vs humans: MEV, snipers & arbitrage wallets you shouldn't copy
+- 22.15 — Wallet clustering: linking alt wallets through funding sources
+- 22.16 — Organising a watchlist: tiers, tags & review cycles
+- Part summary · Quick-reference card
+
+---
+
+## 22.9 — Where to find wallets: leaderboards, top-trader lists & early buyers
+
+**Level:** 🟡 Intermediate
+
+**What it is**
+- The **sourcing** stage of wallet tracking: building a long list of *candidate* addresses before any vetting. Nothing you find here is "smart" yet. Treat it as a list of suspects.
+- Sources fall into three families: **ranked lists** (leaderboards and smart-money tags in terminals and analytics tools), **token-level lists** (the top traders, top holders and earliest buyers of one specific coin), and **graph-based discovery** (following funding flows, counterparties and co-occurrence outwards from wallets you already trust).
+- Every source has a built-in bias. Leaderboards favour recent luck and high-variance styles. Top-trader tabs on a single token favour insiders and bundles. Early-buyer lists favour snipers. Social "wallet drops" favour whoever *wants* to be followed.
+- Sourcing quality matters more than vetting effort. If 90% of your candidates come from one crowded public leaderboard, even perfect vetting leaves you with a crowded, heavily baited list.
+- A typical funnel (heuristic): hundreds of raw addresses, then tens that survive quick filters, then a handful that pass full vetting (→ 22.11). Rejecting 90–95% of candidates is normal, not a sign you are doing it wrong.
+
+**What it's used for**
+- Producing the raw material for the reverse-engineering method (→ 22.10) and, after vetting, for your watchlist (→ 22.16).
+- Diversifying across archetypes (curve traders, swing traders, conviction holders → 22.3) so you don't end up with 30 copies of the same sniper style.
+- Finding wallets *before* they become popular. The earlier you find a genuinely good wallet, the less crowded and less baited it is.
+- Mapping bad actors. The same sources surface serial deployers, bundlers and KOL dump wallets for your blacklist.
+- Refreshing a decaying list (→ 22.29) with new candidates on a regular cycle.
+
+**How to use it — source by source**
+1. **Terminal smart-money and KOL tags** (GMGN, Axiom, Photon, BullX ⏳). Open the smart-money or KOL feeds and note addresses that keep reappearing. Treat the tag as a *nomination*, never a verdict, because tag criteria are proprietary and change without notice.
+2. **Token "Top traders" tabs** (DexScreener, Birdeye, GMGN ⏳). On a coin that ran, sort by realised profit. Expect the top rows to be the dev cluster, bundle wallets and snipers. The interesting candidates are usually further down, with moderate entries and real sells.
+3. **Early-buyer panels.** Some terminals list a token's first N buyers with their status (still holding, partly sold, sold) ⏳. This is a fast start, but you still have to strip out dev, bundle and bot wallets (→ 22.10).
+4. **Wallet-level leaderboards** (Birdeye, GMGN, Cielo, Kolscan-style KOL boards ⏳; check which of these each tool currently offers). Use the longest window available (30 days or more) rather than 1 or 7 days, and copy down the *addresses*, not the PnL figures.
+5. **Analytics labels** (Arkham entities, Nansen smart-money cohorts ⏳). These tend to be stronger for funds, market makers and large EVM wallets than for small Solana meme traders, and coverage depends on your plan ⏳.
+6. **Community dashboards** (Dune, Flipside ⏳). Public queries that rank meme traders by profit. Read the SQL before trusting the ranking, because many count tokens received by transfer as zero-cost buys (→ 22.12).
+7. **Your own trade history.** Look for wallets that were consistently ahead of you, or on the other side of your trades, in tokens you traded. Your own counterparties are a free source that almost nobody else is mining.
+8. **Co-occurrence.** Take a wallet you have already vetted and look at who else bought the same tokens at similar times across several trades. Repeated co-occurrence can reveal a peer, or a cluster run by one person (→ 22.15).
+9. **Funding trails.** Follow outgoing SOL/ETH from a vetted main wallet to see whether it funds fresh trading wallets (→ 22.15). This is about behaviour, not identity.
+10. **Social "wallet drops"** (X threads, Telegram "alpha" channels, paid wallet lists). Lowest quality. Assume any wallet posted publicly is crowded or bait until it proves otherwise (→ 22.12, 22.22).
+11. **Log every candidate before vetting** with source, date found and the reason you noted it. Later you can measure which sources produce wallets that actually survive vetting.
+
+**Why it's good**
+- Several independent sources stop one tool's opaque scoring, or one promoter's agenda, from shaping your whole list.
+- Token-level and early-buyer sources are behaviour-first. They show who actually got in, not who is being marketed.
+- Your own history and co-occurrence produce candidates that very few other people are tracking, so they are less crowded.
+- Logging the source creates a feedback loop: you can drop sources that never produce survivors, which most copy-traders never bother to do.
+
+**Why it's bad / risks / limitations**
+- Leaderboards are survivorship-biased by construction. They show the winners of a lottery that thousands of wallets entered, not proof of skill (→ 18.1, 22.8).
+- Short-window leaderboards (24 hours, 7 days) are dominated by a single lucky trade or a single insider win.
+- Leaderboard rank is itself a target. Some operators farm stats specifically to appear there (→ 22.12).
+- Public lists are crowded. If thousands of people track a wallet, its buys move the price on their own, and its owner knows it (→ 22.19, 22.22).
+- Paid "private" wallet lists are often scraped from public leaderboards, already stale, or seeded with bait wallets, and you cannot verify what you're buying.
+- Fake tracker sites and Telegram bots that ask you to "connect wallet" to view smart-money lists can be drainers (→ 2.10, 2.11). Use only tools you have verified, and never sign anything just to *view* data.
+- Coverage differs by chain. Solana meme coverage is generally deeper than coverage of smaller EVM chains, and labels on new chains are thin ⏳.
+
+**Expert notes**
+- Rank sources by **"how hard is it to appear here through marketing?"** Early buyers of runners and your own counterparties are hard to game. Social drops are the easiest.
+- **Read leaderboards from the middle.** Wallets ranked around 50–200 on a 30-day board, with moderate PnL and many tokens, are often better candidates than the top 10, which tend to be outliers or insiders.
+- Deliberately look for **boring profiles**: steady realised gains, ordinary sizes, visible losses. Spectacular profiles attract followers and fakers alike.
+- A wallet found by **two unrelated sources** (for example, an early buyer of two runners *and* on a 30-day board) deserves vetting priority.
+- Run a separate **blacklist intake** from the same sources. The top rows of top-trader tabs often belong to dev and bundle clusters you'll want to recognise in future launches.
+- Prefer sources that let you **export raw addresses**. Copying from screenshots introduces typos and tempts you to trust the numbers on the screenshot.
+- Beware **look-alike vanity addresses**. Scammers can generate addresses with the same first and last characters as a famous wallet (the address-poisoning trick, → 2.11). Always compare the full address.
+
+**Worked example (hypothetical)**
+- You set aside two hours for sourcing. From a terminal's 30-day smart-money feed you note 25 addresses. From the top-trader tabs of 6 recent runners you note 60. From a KOL board you note 10. From co-occurrence with your three existing Tier 1 wallets you note 12.
+- After removing duplicates and obvious bots (hundreds of trades a day), 71 remain. Six appear in two sources, so you flag them for priority vetting.
+- Of the 25 from the smart-money feed, quick checks show 9 have traded fewer than 20 tokens and 5 made most of their profit from one creation-slot buy. They drop out early.
+- Three months later, your source log shows that most surviving Tier 1 wallets came from co-occurrence and early-buyer lists, and the social-drop source produced none. You stop using it.
+
+**Related:** → 22.5 Tool overview · → 22.10 Early buyers of runners · → 22.11 Vetting · → 22.12 Fake smart money · → 6.14 Smart-money tools · → 18.17 Discovery tracking · → 18.18 Watchlists & fake wallets
+
+---
+
+## 22.10 — Reverse-engineering winners: pulling the early buyers of past runners
+
+**Level:** 🟡 Intermediate (the SQL/Python parts are 🟠 Advanced)
+
+**What it is**
+- A repeatable method: pick tokens that became big, list who bought them early, strip out every wallet whose early entry came from **privilege or machinery**, and keep the wallets that bought early *by choice, at a price you could also have had*.
+- The aim is **recurrence**. One early buy in one runner is luck. The same wallet buying early in several unrelated runners, at copyable prices, is a candidate for skill.
+- It expands step 1 of 18.17 into a full workflow, including the exclusion filters and a base-rate (control) check that most guides skip.
+- **"Early" is defined by market cap, not clock time.** For example: a buy below 10% of the token's eventual peak market cap. A definition like "the first 60 seconds" mostly selects bots and insiders.
+- The method needs a **control group**: early buyers of tokens that *died*. Without it you cannot tell a skilled picker from a wallet that simply buys everything.
+
+**What it's used for**
+- Sourcing high-quality candidates (→ 22.9) that rarely appear on public lists.
+- Learning what genuine early entries looked like (market cap, curve %, time after launch) so you can calibrate your own entry rules (→ 18.9).
+- Building a blacklist of deployers, bundlers and insider clusters that keep appearing in runners.
+- Back-testing your current list: did the wallets you already track buy early in last month's runners? If not, your list may be stale (→ 22.29).
+
+**How to use it — step by step**
+1. **Choose the runner set.** Take 10–30 tokens from the last 30–90 days that reached a meaningful peak (for example $5M+, or 50×+ from launch) on the chain you trade. Mix launchpads and narratives so that one group's launches don't dominate the sample.
+2. **Choose a control set** of similar size: tokens launched in the same period on the same launchpads that reached a modest early market cap (for example, graduated or touched $100k–$300k) and then died.
+3. **Define the early window for each token** by market cap: for example, "bought while market cap was below 10% of peak, and below a ceiling such as $500k". Record each token's creation slot or block.
+4. **Pull every buy in that window**: wallet, slot/block, timestamp, amount in SOL/ETH, market cap at the time, and transaction signature. Sources include terminal early-buyer panels ⏳, explorer DeFi-activity exports ⏳, indexed APIs such as Helius, Birdeye or Bitquery ⏳ (→ 10.10), or Dune's decoded DEX-trade tables (sketch below).
+5. **Remove infrastructure addresses**: pool and vault accounts, bonding-curve accounts, aggregator and router programs, launchpad and terminal fee wallets, and CEX hot wallets. These are not traders.
+6. **Remove the dev.** That means the deployer/creator, the fee payer of the creation transaction, and any wallet the deployer funded in the days before launch (→ 17.12). Also remove wallets that later send tokens or SOL back to the deployer.
+7. **Remove bundles.** Exclude wallets whose buy was in the same transaction or Jito bundle as token creation, or in the creation slot with identical or patterned sizes, or funded from one source minutes before launch (→ 10.7, 17.10). Remove the **whole funding cluster**, not just the wallets you happened to see.
+8. **Remove sniper bots.** Exclude creation-slot and first-1–2-slot buyers that do this across hundreds of tokens a day, pay high priority fees or tips, and auto-sell within seconds or minutes (→ 22.14). A human cannot copy a block-zero entry.
+9. **Remove insiders.** Exclude wallets that got tokens by **transfer** rather than swap, wallets funded by the dev's or team's cluster, wallets labelled as team/presale/KOL allocation, and wallets that repeatedly buy minutes before a public catalyst such as a KOL post or listing announcement (→ 22.13, 17.11).
+10. **Remove MEV and arbitrage wallets.** Sandwich bots buy just before and sell just after a victim in the same slot. Arbitrage wallets touch several pools in one transaction (→ 10.6, 22.14).
+11. **Remove volume-bot and wash wallets**: many small, balanced buys and sells in one token, near break-even, often funded together (→ 10.13, 17.14).
+12. **Apply the "could I have got this?" filter** to what is left. The entry should be outside the first few slots, at a market cap you could realistically have bought, at a size the liquidity could absorb, and acquired by swap.
+13. **Count recurrence.** For each surviving wallet, count how many runners it bought early. Keep wallets with at least 2–3 runner appearances (heuristic; it depends on the size of your set).
+14. **Run the control check.** Count how many control tokens the same wallet bought early. A wallet early in 4 of 20 runners but also in 60 of 70 control tokens is a spray-and-pray buyer, not a picker. Compare the rate in runners with the rate in controls (code below).
+15. **Check exits, not just entries.** Did it sell into strength and realise profit, or ride the runner back down? Early entry with no exits is not a strategy worth copying. In the control set, a wallet that bought early *and sold for a profit before the death* is a skilled curve trader, not a failure.
+16. **Cluster-check the survivors** (→ 22.15). If five surviving wallets share a funder, they are one candidate, not five, and possibly an insider group.
+17. **Pass the shortlist to full vetting** (→ 22.11) and record the runner and control counts in your watchlist notes (→ 22.16).
+
+A rough starting point for step 4 on Solana (⏳ Dune table and column names change; check the current schema, and note that bonding-curve trades may sit in launchpad-specific tables rather than the general DEX table):
+
+```sql
+-- Sketch: early buyers of one token in its first 6 hours, skipping the first 2 slots.
+-- Time is only a proxy; join market-cap data separately to apply the market-cap window.
+WITH t0 AS (
+  SELECT MIN(block_slot) AS s0, MIN(block_time) AS first_time
+  FROM dex_solana.trades
+  WHERE token_bought_mint_address = '{{mint}}'
+)
+SELECT tr.trader_id,
+       MIN(tr.block_time) AS first_buy,
+       MIN(tr.block_slot) - MIN(t0.s0) AS slots_after_first_trade,
+       SUM(tr.amount_usd) AS usd_in,
+       COUNT(*) AS buys
+FROM dex_solana.trades tr CROSS JOIN t0
+WHERE tr.token_bought_mint_address = '{{mint}}'
+  AND tr.block_time < t0.first_time + INTERVAL '6' HOUR
+  AND tr.block_slot > t0.s0 + 2
+GROUP BY tr.trader_id
+ORDER BY first_buy
+```
+
+A recurrence-and-lift counter for steps 13–14 (input: one CSV per token, already filtered by steps 5–12, with a `wallet` column):
+
+```python
+import csv, glob, collections
+def load(pattern):
+    files = glob.glob(pattern)
+    hits = collections.Counter()
+    for path in files:
+        with open(path) as f:
+            hits.update({row["wallet"] for row in csv.DictReader(f)})
+    return hits, len(files)
+
+runners, n_r = load("runners/*.csv")
+controls, n_c = load("controls/*.csv")
+for w, r in runners.most_common():
+    if r < 2:
+        break
+    c = controls.get(w, 0)
+    lift = (r / n_r) / ((c + 1) / (n_c + 1))   # +1 smoothing so zero controls doesn't divide by zero
+    print(f"{w[:4]}…{w[-4:]}  runners {r}/{n_r}  controls {c}/{n_c}  lift {lift:.1f}x")
+```
+
+**Why it's good**
+- It starts from **outcomes** (what actually ran) rather than from anyone's marketing, so it is much harder to game than a leaderboard.
+- The exclusion steps double as forensic training. After a few rounds you'll recognise dev, bundle and bot wallets on sight in new launches (→ Section 17).
+- The control set protects you from the most common error in wallet hunting: mistaking a wallet that buys everything for a wallet that picks well.
+- It surfaces wallets that public tools haven't tagged yet, which are less crowded and less likely to be bait.
+- The same data shows you realistic entry and exit points for your own rules, not just whom to follow.
+
+**Why it's bad / risks / limitations**
+- It is labour-intensive. Pulling and cleaning a few thousand early buys across 40–60 tokens can take hours, and paginating raw RPC data back to creation is slow (→ 10.7).
+- **Hindsight bias**: you chose the runners after the fact. A wallet that looks prescient across 20 runners may just be very active. The control set reduces this but doesn't remove it.
+- Exclusion filters are imperfect in both directions. Independent snipers also land in early slots (false positives), and careful insiders use aged wallets and CEX funding to look independent (false negatives).
+- Small numbers mislead. Two appearances among 20 runners can be chance for a wallet that buys 100 tokens a day.
+- Regimes change. Last quarter's runners may come from a different launchpad, chain or meta, and the wallets that won then may not win now (→ 18.21).
+- Recurrence can reveal a **cabal rather than skill**: a group that launches and pumps its own tokens will appear early in "its" runners every time. Check whether runners share deployer funding before calling a wallet skilled.
+- You are building behavioural profiles of real people's wallets. Keep it to behaviour and don't try to identify them (→ 22.31).
+
+**Expert notes**
+- **Weight entry quality**, not just presence: score each appearance by entry market cap relative to the peak and by the realised exit multiple.
+- **Build two lists, entry and exit.** Wallets that consistently *sell near the top* are rarer and often more useful (as exit signals) than wallets that happen to buy early.
+- **Mid-window recurrence is the most copyable.** A wallet that keeps buying runners at $200k–$1M is more useful to a manual trader than one that keeps buying at $10k, because you can actually get its price.
+- **Collapse runners by deployer.** If four runners share a deployer or funding cluster, treat them as one data point, or you'll mistake the group's own wallets for skilled pickers.
+- **Repeat monthly and track recurrence across months.** A wallet that recurs in three separate monthly batches is far more convincing than one that recurs three times in one hot week.
+- **Use the dropped wallets.** Your exclusion lists (deployers, bundle funders, insider clusters) are a ready-made blacklist (→ 22.16).
+- **Watch what the dev cluster does with the profits.** Deployer clusters often fund the next launch from the last one's proceeds, which lets you spot their next token early, defensively.
+- **Check acquisition first.** Before any other filter, drop anything acquired by transfer. It removes a surprising share of "top traders" in one pass.
+
+**Worked example (hypothetical)**
+- You pick 20 Solana runners from the last 60 days (peaks $6M–$80M) and 60 control tokens that graduated and then died in the same period.
+- Pulling buys below 10% of peak market cap (capped at $500k) gives 2,400 wallet–token pairs for runners and 5,100 for controls.
+- Exclusions remove 310 infrastructure and fee addresses, 180 dev and dev-funded wallets, 420 bundle wallets, 650 sniper-bot appearances, 90 transfer-in recipients and 140 MEV, arbitrage and volume-bot wallets.
+- Of what remains, 14 wallets appear in 3 or more runners. Eight of those also appear in over half the controls with no profitable exits, so they are spray buyers. Six show a lift of 5× or more.
+- Clustering shows two of the six share a funder that also funded the deployer of three runners. They move to the blacklist. Four wallets go to full vetting (→ 22.11), and two eventually join your Tier 2 list.
+
+**Related:** → 18.17 Smart-money discovery · → 10.7 Bundle forensics · → 17.10 Bundle detection · → 17.11 Sniper & insider supply · → 17.12 Dev wallet forensics · → 22.14 Bots vs humans · → 22.15 Clustering · → 10.9 On-chain analytics
+
+---
