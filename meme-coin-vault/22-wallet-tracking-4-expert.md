@@ -709,7 +709,7 @@ for (a, b), k in co.most_common():
 **What it is**
 - The ethical and legal limits of wallet tracking and copy trading. Blockchain data is public, but **what you do with it** (combining it, publishing it, acting on it) can still be unethical or unlawful.
 - Three areas matter most for a UK trader: **personal data and privacy**, **harassment and doxxing**, and **market abuse** (insider dealing and manipulation), plus the overlapping rules on **financial promotions** and **fraud**.
-- UK law on cryptoasset market abuse is changing: a dedicated FCA cryptoasset regime with its own market-abuse rules is planned, with the vault's current understanding being a start around **October 2027** ⏳ (→ 12.8). Check the FCA and HM Treasury before relying on any of this.
+- UK law on cryptoasset market abuse is changing: a dedicated FCA cryptoasset regime with its own market-abuse rules is planned and, at the time of writing, expected to start around **October 2027** ⏳ (→ 12.8). Check the FCA and HM Treasury before relying on any of this.
 - This topic is **general information, not legal advice.** If you run a public tracking service, a paid signals group or anything involving other people's money or identities, take professional advice.
 
 **What it's used for**
@@ -767,3 +767,183 @@ for (a, b), k in co.most_common():
 
 ---
 
+## 22.32 — The master wallet-tracking & copy-trading protocol (full SOP)
+
+**Level:** 🔴 Expert
+
+**What it is**
+- One written **standard operating procedure** covering the whole lifecycle: finding a wallet → vetting and scoring it → onboarding it → triaging its alerts → deciding, sizing and executing a copy → managing and closing the trade → journaling, attributing and reviewing it.
+- It pulls together all of Section 22 (and the rug and discovery protocols it depends on, → 17.32, 18.32) into a sequence you can follow tired, excited or bored.
+- It assumes a **research-first** stance: wallet activity is a *lead* that starts your own checks, and copying is a capped, measured tactic inside a wider bankroll plan (→ 14.9).
+- It has hard stops. At several points the correct output is "drop the wallet", "ignore the alert" or "exit now", and the SOP makes those outcomes normal rather than painful.
+- Print the checklist version (see the Quick-reference card) and keep it next to your screen.
+
+**What it's used for**
+- Making every copied trade traceable back to a scored wallet, a specific alert, a passed token gate and a written plan.
+- Preventing the classic failure chain: leaderboard → blind copy → buy the top → hold while the wallet exits → "it was smart money".
+- Keeping wallet, token and position risk separate: a great wallet doesn't make a bad token safe, and a safe token doesn't justify an oversized copy.
+- Producing the data you need to answer the only question that matters: **is copying actually making me money after latency, fees and tax?** (→ 22.24)
+- Giving you a clear process for winding down: if the numbers say copying doesn't work for you, the SOP ends with you using wallets for research only.
+
+**How to use it — the protocol**
+
+*Phase 0 — Foundations (once, then quarterly)*
+1. **Set the budget.** Copy trading gets a fixed slice of your risk capital (for example, no more than 10–20% of your meme bankroll), and a maximum loss per month at which copying pauses (→ 14.9, 22.23).
+2. **Set up the wallets:** vault (never copies), copy-trading wallet(s) holding only the copy budget, and a burner for unknown sites (→ 2.8). If a bot holds keys, assume total loss is possible (→ 23.4).
+3. **Set up the tooling:** your tracker or a hosted tracker (→ 22.26, 22.5), a market data view (→ 6.2), token-safety checkers (→ 6.5) and a journal template (→ 8.16).
+4. **Write your rules down:** tier thresholds (→ 22.25), confluence rule (→ 22.21), max fill gap, position caps, exit plan and decay triggers (→ 22.29).
+
+*Phase 1 — Find (weekly)*
+5. **Source candidates** from leaderboards, top-trader lists, early buyers of past runners and your own tracker's low-tier logs (→ 22.9, 22.10). Aim for a steady trickle, such as 5–15 new candidates a week, not hundreds.
+6. **Pre-screen in two minutes:** discard obvious bots, wallets under ~45 days old and wallets whose PnL is mostly unrealised (→ 22.11, 22.14).
+
+*Phase 2 — Vet & score (per wallet)*
+7. **Run the wallet gate W1–W7** (→ 22.25). Log the reason code for every fail, and add informative fails (insiders, snipers) to the defensive intel list.
+8. **Rebuild realised PnL in native-coin terms,** compute ex-top-3 PnL, profit factor and hold times, and run the latency replay at your realistic delay.
+9. **Check clusters and cohorts** (→ 22.15, 22.27). Assign a cohort ID, or collapse same-entity wallets into one entry.
+10. **Score F1–F9, apply penalties and assign a tier.** Write the evidence beside each rating.
+
+*Phase 3 — Onboard (per wallet)*
+11. **Add it to the watchlist** with label, tier, cohort, date and baseline metrics (→ 22.16).
+12. **Configure alerts by tier:** Tier 1 to your phone, Tier 2 to a quiet channel, Tier 3 logged only. Add sell alerts for any wallet relevant to coins you hold.
+13. **Probation:** 2–4 weeks of paper copies (record the price you *would* have got at your real latency) before any money follows it.
+
+*Phase 4 — Alert triage (per alert, target ≤ 60 seconds)*
+14. **Who?** Tier, cohort, recent decay flags. Tier 3, or a flagged wallet → log and stop.
+15. **What size?** Compare the buy with the wallet's median size. A tiny buy from a big wallet is a probe, or bait; don't treat it as conviction.
+16. **How late?** Check the fill gap (price now vs its fill). Above your maximum (for example +15% for normal pools, less for thin ones) → stop. Chasing is the main way copiers lose (→ 22.19).
+17. **How many independent votes?** Count distinct cohorts, not wallets (→ 22.21, 22.27).
+18. **Is it a trap pattern?** Fresh token, KOL cohort, follower-farming history, or a wallet that sells within minutes → stop (→ 22.22).
+
+*Phase 5 — Token gate (per surviving alert, a few minutes)*
+19. **Run the full token safety gate** (→ 17.32 / 18.25 gate): contract address, authorities, LP, honeypot test, holder concentration, bundles, dev history, exit feasibility. Any fail → stop, regardless of who bought.
+20. **Check liquidity against your size:** your position should be no more than ~1–2% of the pool's quote reserve (→ 18.29).
+
+*Phase 6 — Decide, size & execute*
+21. **Size by rules:** wallet tier sets the cap, token score adjusts within it, and the result never exceeds your per-trade maximum (→ 8.2, 22.18, 22.23).
+22. **Write the plan before clicking:** entry, invalidation (where you're wrong), take-profit ladder, time stop, and which wallet events trigger action (source wallet distributing, insiders selling).
+23. **Execute** with sensible slippage and priority-fee settings, MEV protection where available, and a manual or capped automated route (→ 5.8, 5.9, 5.10, 22.18).
+24. **Record immediately:** your fill, the wallet's fill, the gap, time from wallet buy to your buy, fees paid.
+
+*Phase 7 — Manage*
+25. **Manage your own exits; don't just mirror.** Follow your ladder; treat the source wallet's sells as inputs, not commands (→ 22.20).
+26. **Keep an intent ledger** for the coin: source wallet, other tiered holders, insiders, each marked accumulating / holding / trimming / exited (→ 22.28).
+27. **Act on pre-agreed triggers:** source wallet distributing → trim per plan; insider or dev distribution, or a gate item changing (LP unlock, authority change) → run the rug exit protocol (→ 17.28).
+28. **Respect the time stop:** if nothing happens within your planned window, exit and free the capital.
+
+*Phase 8 — Close & review*
+29. **Close the trade fully** (or leave only a deliberately sized moonbag, → 8.6) and record exit fills, fees and the wallet's own exit for comparison.
+30. **Attribute the result:** your return vs the wallet's on the same token, split into entry gap, exit gap and fees, then update that wallet's capture ratio (→ 22.24).
+31. **Journal the lessons:** was the alert triage right, was the token gate right, did you follow the plan? Mark any rule you broke.
+32. **Update records for tax:** each buy and sell is in your CGT records with sterling values at the time (→ 12.2, 12.5).
+
+*Phase 9 — Periodic reviews*
+33. **Weekly:** decay checks on all Tier 1 and Tier 2 wallets (→ 22.29), alert-volume check, tracker health check.
+34. **Monthly:** re-score wallets, re-run cohort analysis, compare results by tier, review the "alerts not taken" log, and check whether copying beat simply doing your own research.
+35. **Quarterly:** review the whole programme. If copying has a negative return after costs over a meaningful sample (for example 50+ trades), stop copying and keep wallets as research inputs only.
+
+| Phase | Frequency | Time budget (rough) | Hard stop examples |
+|---|---|---|---|
+| 0 Foundations | Once, quarterly review | A few hours | No written rules = no copying |
+| 1 Find | Weekly | 30–60 min | Bots, < 45 days, unrealised-only PnL |
+| 2 Vet & score | Per wallet | 30–90 min | Any gate fail W1–W7 |
+| 3 Onboard | Per wallet | 10 min + 2–4 weeks probation | Poor paper capture ratio |
+| 4 Alert triage | Per alert | ≤ 60 s | Fill gap too big, single cohort, trap pattern |
+| 5 Token gate | Per surviving alert | 2–5 min | Any token gate fail |
+| 6 Execute | Per trade | 1–2 min | Size exceeds caps or pool limits |
+| 7 Manage | During trade | Alerts-driven | Insider distribution, gate change |
+| 8 Close & review | Per trade | 10 min | — |
+| 9 Reviews | Weekly / monthly / quarterly | 1–3 h | Negative programme returns → stop copying |
+
+**Why it's good**
+- It turns copy trading from a reflex into a pipeline with explicit gates, which is the only way its structural disadvantages can be managed.
+- Most of the protection is in the stops: the SOP is designed so that the majority of wallets, alerts and tokens never reach your money.
+- Every trade produces attribution data, so you learn whether the problem is the wallet, the latency, the token selection or your own discipline.
+- It builds in its own off-switch: if the numbers say copying doesn't work for you, the protocol tells you to stop.
+- Separating wallet tier, token gate and position sizing prevents one strong signal from overriding the others.
+
+**Why it's bad / risks / limitations**
+- **It is slow by design.** Many profitable copies happen in the first seconds, and this SOP will often miss them. That's deliberate: those are also the trades where copiers most often become exit liquidity.
+- **It can't fix bad inputs.** If your wallet sourcing is survivorship-biased or your tracker misses trades, the process faithfully processes bad data.
+- **It is heavy for small accounts.** If your copy budget is very small, the time spent may be worth more than the expected gains, which is a legitimate reason to use wallets only for research.
+- **Discipline decays too.** The most common failure isn't a missing rule but skipping steps after a few wins.
+- **Even perfect execution leaves real risk.** Rugs that pass every gate, sudden insider exits and bot or platform failures can all still cause losses (→ 17.30).
+- **Tool and law details change** ⏳. Phases that reference specific tools, fees or rules need updating at every quarterly review.
+
+**Expert notes**
+- **The best metric for the whole programme is "after-cost return vs your own research".** If your non-copied trades do as well, copying adds risk without edge.
+- **Track the "alerts not taken" basket.** If the alerts you rejected for large fill gaps would have lost money on average, your triage is working; if they'd have done better than your copies, your triage is too strict or your copies too slow.
+- **Shorten Phase 4 with precomputation.** Have your tracker put tier, cohort, fill gap, median-size ratio and cohort count in the alert itself so triage really takes seconds (→ 22.26).
+- **Pre-commit exits in the copy tool if you automate,** but with your own ladder, not mirrored sells. Mirroring sells means exiting after the wallet's sell has already moved the price (→ 22.20).
+- **Separate defensive alerts from offensive ones.** Sell alerts on coins you hold and insider-distribution alerts should be impossible to mute together with buy alerts.
+- **Use drawdown circuit-breakers:** for example, three copied losses in a row from one wallet → that wallet goes to probation; monthly copy budget down 30% → copying pauses until the monthly review (→ 14.5).
+- **Fewer wallets, better data.** Ten well-understood wallets with cohort labels and baselines beat a hundred untested ones.
+- **Keep ethics in the loop.** The SOP never involves identifying people, joining de-anonymisation bounties, front-running your own followers or promoting coins without disclosure (→ 22.31).
+- **Re-read the protocol after big wins as well as big losses.** Overconfidence after a hot streak is when steps get skipped (→ 14.11).
+
+**Worked example (hypothetical, full lifecycle)**
+- *Find (week 1):* reverse-engineering the early buyers of a past runner (→ 22.10) surfaces `2kNs…Wf6p`, which bought 40 minutes after graduation rather than in the first block.
+- *Vet & score (week 1):* gate W1–W7 passes; rebuilt realised PnL is +180 SOL over 140 days and 190 trades, profit factor 2.1, ex-top-3 still positive; a 20-second replay keeps most of the edge; cohort analysis finds no strong links. Score 81 → **Tier 1**, cohort C9 (its own).
+- *Probation (weeks 2–4):* 14 paper copies at your real latency, with a capture ratio of 0.68. It passes, and the copy cap is set at 1% of the copy budget per trade.
+- *Alert (week 5, 14:02):* Tier 1 `2kNs…Wf6p` buys $FROND for 7 SOL, its median size. Fill gap +6%. A Tier 2 wallet from a different cohort bought 9 minutes earlier: **two independent votes**, which meets your rule for Tier 1 + one confirmation. No trap pattern.
+- *Token gate (14:04):* contract address verified, authorities revoked, migrated LP, $2 test sell fine, top 10 holders at 19%, no bundle cluster above 5%, deployer clean, your $40 is 0.2% of the quote reserve. **Pass.**
+- *Plan & execution (14:06):* entry $40 (1% of a $4,000 copy budget). Invalidation −40%. Take 30% off at 2x and 30% at 3x, trail the rest, with a 24-hour time stop. Trigger: if the source wallet sells more than half, trim half. Filled at a gap of +9% to the wallet's price.
+- *Manage (day 1):* at 2.1x you take 30% off per plan. The intent ledger shows the source wallet trimming 20% into strength and re-buying some, so you note "active management" and hold.
+- *Close (day 2):* the source wallet sends 40% of its bag to two fresh wallets, which sell; another Tier 1 holder trims too. This is distribution, your trigger, so you close the remainder at 2.4x. **Result:** about +$50 on $40 after fees, before tax.
+- *Attribution:* the wallet made about 2.9x on its position. Your blended exit of about 2.3x gives a capture ratio of roughly 0.65 (entry gap −9%, earlier partial exits, fees). The journal notes that following your own ladder cost upside here but would have saved you on its two previous losers.
+- *Records & review:* buys and sells are logged with sterling values for CGT. At the monthly review the wallet stays Tier 1; its fill gaps are stable, with no crowding signs.
+
+**Related**
+→ 8.16 Journaling · → 14.9 Bankroll · → 16.1 Pre-buy checklist · → 17.28 Exit protocols · → 17.32 Rug-avoidance SOP · → 18.32 Early-discovery SOP · → 22.16 Watchlist · → 22.21 Confluence · → 22.24 Measuring results · → 22.25 Scoring
+
+---
+
+## Part summary — key takeaways
+
+- Score wallets as **signal sources for you**, not as trophies: a brilliant wallet you can't copy is a Tier 3 at best.
+- Use a **hard gate** for insiders, cooked PnL, bots, small samples, follower farming, liquidity mismatch and bad clusters. No score outweighs a gate fail.
+- Measure profitability **in native-coin terms**, check **PnL excluding the top 3 trades**, and shrink small samples. These three habits kill most leaderboard illusions.
+- **Copyability** (a latency-adjusted replay of the wallet's entries) usually decides the tier more than raw skill does.
+- A self-built tracker is cheap, private and controllable. Detect buys from **net balance changes**, log everything, alert only on tiered wallets, and keep it **read-only** with keys in environment variables.
+- Put the **fill gap** (price now vs the wallet's fill) on every alert. It is the latency tax made visible, and the strongest reason to skip a copy.
+- **Count cohorts, not wallets.** Lift-corrected co-buy analysis exposes same-entity wallets, copy-bot followers and call groups posing as independent confluence.
+- Find the **leader** in a cohort and watch it; the followers are just latency.
+- **Intent** comes from position timelines, not single alerts. Follow transfers before judging, and treat transfer-then-sell patterns and cohort-wide trimming as distribution.
+- The most valuable alert is often **defensive**: tiered wallets or insiders distributing a coin you hold.
+- **Every good wallet decays.** Crowding is the most common cause for copiers; watch your capture ratio and the fill-gap trend, not just the wallet's own PnL.
+- Run a written **watch → probation → demote → retire** ladder, and keep retired wallets in your records to avoid survivorship bias.
+- Assume **you are being tracked** too: separate wallets, don't post addresses or uncropped PnL cards, rotate when copied, and keep full records for HMRC.
+- Public data doesn't make everything acceptable: **analyse wallets, not people**; no doxxing, harassment, bounties or follower farming; take care with inside information and promotion rules ⏳.
+- The SOP's job is mostly to **say no**: most wallets, alerts and tokens should never reach your money.
+- Judge the whole programme on **after-cost results against your own research**. If copying doesn't add value, stop copying and keep wallets as research inputs.
+
+## Quick-reference card
+
+```
+WALLET GATE (any fail = drop)            SCORE (0-5 x weight / 5)            TIERS
+W1 insider/dev links  W5 follower farm   F1 realised, risk-adj   15         80+  T1 capped copy
+W2 cooked PnL         W6 liquidity fit   F2 consistency/ex-top3  15         65-79 T2 alert only
+W3 bot/uncopyable     W7 bad cluster     F3 sample/tenure        10         50-64 T3 shadow only
+W4 <30 trades/<45d                       F4 copyability          15         <50/gate fail: drop
+                                         F5 risk control 10  F6 exits 10
+                                         F7 independence 10  F8 recency 10  F9 size fit 5
+PENALTIES: leaderboard-crowded -5 | KOL -5 | fresh-wallet transfers -3 | unmonitored chain -2
+
+ALERT TRIAGE (<=60s):  WHO (tier/cohort/decay?) -> SIZE (vs its median) -> LATE? (fill gap)
+                       -> VOTES (distinct cohorts) -> TRAP? (farmer/KOL/fresh)  => any fail: LOG & SKIP
+THEN: full token gate (17.32 / 18.25) -> size by tier caps, <=1-2% of pool quote reserve
+PLAN BEFORE CLICK: entry | invalidation | TP ladder | time stop | wallet-event triggers
+MANAGE: own ladder, not mirrored sells | intent ledger | insider dump or gate change = rug exit (17.28)
+CLOSE: attribute (entry gap, exit gap, fees) -> capture ratio -> journal -> CGT record (GBP)
+
+DECAY TRIGGERS: PF<1.2 rolling | capture<0.5 over 20+ | fill-gap trend up | size/hold x3 change
+                new venue/hours/settings | new follower cohort  => watch -> probation -> demote/retire
+COHORT FINGERPRINTS: same slot+sizes=ONE ENTITY | tight lag seconds=COPY BOTS
+                     1-5 min lags + later post=CALL GROUP | buys before posts=KOL NETWORK
+OPSEC: vault never trades | no name-service/PFP links | no addresses/uncropped PnL | rotate when copied
+LAW/ETHICS (UK, general, ⏳): wallets not people | no doxxing/harassment | inside info = don't trade
+                             promotions rules apply | every swap = CGT disposal
+TRACKER: read-only | keys in env vars | net balance changes | dedupe | log all, alert tiered
+```
+
+*Not financial advice. Copy trading is structurally disadvantaged; size it so being wrong is survivable. ⏳ Tool, API and legal details change fast — check current sources.*

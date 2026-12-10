@@ -30,3 +30,6 @@ A zero-to-expert knowledge base on meme coins. Start at **[00-ROADMAP.md](00-ROA
 
 > Not financial advice. Meme coins are extremely high-risk; most go to zero.
 > ⏳ marks time-sensitive facts: verify before relying on them.
+
+## Vault size (December 2026)
+23 sections · 420 topics · ~12,200 notes · 250 rug/moon/double-edged signals · ~425,000 words
