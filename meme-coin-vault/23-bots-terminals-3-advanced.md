@@ -440,3 +440,199 @@
 **Related:** → 3.13 RPCs & explorers · 5.10 MEV & sandwiches · 8.16 Trade journaling · 10.6 MEV in depth · 10.12 RPC infrastructure · 19.8 Slots & finality · 23.20 Priority fees & tips · 23.30 Monitoring & logging
 
 ---
+
+## 23.23 — Failure modes: failed transactions, stuck sells, outages & rate limits
+
+**Level:** 🟠 Advanced
+
+**What it is**
+- Bots and terminals fail in predictable ways: transactions that fail on-chain, transactions that never land, sells that cannot execute, tool outages, rate limits, and data errors.
+- **Failed (landed) transaction:** included in a block but reverted, e.g. slippage exceeded. On Solana you pay base and priority fees; the swap did not happen (→ 5.14).
+- **Dropped/expired transaction:** never included; on Solana its blockhash expires after a short window (roughly a minute or so ⏳) and it can no longer land. No fee is charged.
+- **Stuck transaction (EVM):** pending in the mempool because the fee is too low; it blocks later transactions from the same wallet because of nonce ordering (→ 23.27).
+- **Stuck sell:** you cannot sell a token at all, because of a honeypot, freeze, blacklist, paused trading, a removed pool, or a tool that does not support the token's pool or program.
+- **Outage:** the tool's backend, its RPC provider, its price feed, Telegram itself, or the chain is degraded or down.
+- **Rate limit:** the tool or its RPC is refusing or delaying requests because too many are being made (yours or everyone's).
+
+**What it's used for**
+- Diagnosing problems quickly when money is on the line, instead of panic-clicking or trusting "support" DMs.
+- Designing your set-up so that a failure of one tool does not trap your funds.
+
+**How to use it — the troubleshooting routine**
+1. **Stop clicking.** Repeated retries with rising fees cost money and often fail for the same reason.
+2. Find the transaction signature/hash in the tool and open it on an explorer. If there is no signature, the transaction was never sent or never landed.
+3. Read the error in the logs (Solana) or the revert reason (EVM). Match it to the table below.
+4. Check status: the tool's official status page or announcement channel (reached via a link you saved earlier, never via a DM), the chain's status, and whether others report problems.
+5. Apply the specific fix, change one setting at a time, and retry once.
+6. If the tool is down and you must exit, import your exported private key into a reputable self-custody wallet and sell through an aggregator directly (→ 23.6).
+7. If you cannot sell anywhere, check honeypot/freeze/blacklist status before spending more fees (→ 17.8).
+8. Record what happened and what fixed it in your journal; recurring failures point to a setting or tool problem.
+
+**Troubleshooting table**
+
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| "Slippage exceeded" / `TooLittleReceived` / `INSUFFICIENT_OUTPUT_AMOUNT` | Price moved beyond tolerance while landing; fee-on-transfer/tax token; high volatility | Raise slippage slightly (not to extremes); wait for calmer moment; on tax tokens set slippage above the tax; turn on MEV protection |
+| Transaction never appears / "blockhash expired" / "dropped" | Fee too low for congestion; overloaded RPC or send path; stale blockhash | Raise priority fee moderately; switch tool's send mode/RPC; retry with fresh blockhash; check chain status |
+| "Insufficient funds for fee" / "insufficient lamports" / rent error | Not enough SOL for fees + token-account rent + tip | Keep a SOL buffer (e.g. 0.02–0.05 SOL ⏳); close empty token accounts to free rent |
+| "Compute budget exceeded" | CU limit set too low for the route | Use the tool's auto CU setting or raise the CU limit; complex routes need more |
+| Buy works, every sell fails (any slippage) | Honeypot, sell tax set to ~100%, blacklist, paused trading (EVM); frozen account (Solana with freeze authority) | Stop retrying; run honeypot/authority checks; accept likely loss; report the token (→ 9.4, 17.8) |
+| Sell fails with "account frozen" or similar | Token's freeze authority froze your token account | Nothing to fix from your side; this is why freeze authority must be revoked before buying (→ 17.6) |
+| Token shows in wallet but tool says "no route" / "pool not found" | Token migrated to a new pool the tool has not indexed; unsupported program or pool type | Wait briefly; try an aggregator directly; check the new pool on DexScreener; confirm the CA |
+| EVM transaction pending for minutes | Max fee/priority fee too low; nonce gap | Use "speed up" (same nonce, higher fee) or "cancel" (0-value self-transfer with same nonce); fix nonce gaps in order |
+| EVM sell reverts with "transfer failed" or "approve" error | Missing or insufficient token approval; fee-on-transfer token | Approve the router (limited amount), enable "supporting fee-on-transfer" mode if the tool offers it ⏳ |
+| TP/SL never fired | Tool outage, price-feed lag, order cancelled on migration, insufficient SOL for fees, wallet changed | Check order list and wallet balance; re-create order; keep fee buffer; do not rely on one tool for critical exits |
+| TP/SL fired but filled far from trigger | Gap/crash, thin liquidity, congestion, loose slippage (→ 23.18) | Smaller size, wider but staged stops, higher sell priority fee, time stops |
+| Bot does not respond in Telegram | Telegram or bot backend outage; rate-limited account; you are talking to an impersonator | Check the exact bot @username; check official status channel; use web dashboard or exported key |
+| "Too many requests" / 429 / features greyed out | Rate limit on tool or RPC; too many open tasks or tracked wallets | Reduce active tasks, alerts and refresh rate; wait; upgrade plan only if needed ⏳ |
+| PnL or balance wrong in the tool | Indexing lag, transfers/airdrops misread, stale token prices | Check on-chain via explorer; reconcile net SOL in/out (→ 23.21) |
+| Fills consistently worse than quote, near your slippage limit | Sandwiching; stale quotes | Lower slippage; enable MEV protection; check adjacent transactions on explorer (→ 23.22) |
+| Wallet balance gone, unknown outgoing transfers | Key compromise: leaked key, malware, malicious extension, bot exploit or account takeover | Treat as an incident: move remaining funds from *all* related wallets to a fresh wallet on a clean device; revoke approvals; follow 2.16; beware recovery scams (→ 23.24) |
+
+**Why it's good**
+- Most failures have a small number of causes; a routine turns panic into a two-minute diagnosis.
+- Knowing the explorer error saves fees: you stop retrying unfixable problems such as honeypots.
+- Having your exported key and a fallback wallet means no outage can trap you completely.
+
+**Why it's bad / risks / limitations**
+- Failures cluster at the worst times: launches, crashes and market-wide mania, exactly when you most need execution.
+- Some failures are unfixable by design (honeypots, freezes, rugs). The only defence was before you bought.
+- Public complaints about failed transactions attract fake "support" accounts within minutes (→ 9.12, 23.24).
+- Raising slippage to "make it go through" fixes one error and creates exposure to sandwiching and terrible fills.
+- An outage at a custodial tool can lock you out of funds until it is fixed, if you never exported your key.
+- Rate limits can silently disable automations (alerts, copy trades, stops) without obvious errors.
+
+**Expert notes**
+- Distinguish **"did not land" vs "landed and failed"**: the first is about fees and send path; the second is about the trade's conditions (slippage, honeypot, approvals). They have opposite fixes.
+- During market-wide congestion, many terminals degrade together because they share RPC providers and send paths; having one fallback that uses a different infrastructure stack helps ⏳.
+- Keep a **pre-saved fallback**: a self-custody wallet ready to import your trading key, an aggregator bookmarked from a verified source, and a list of explorer links. Practise the fallback once while calm.
+- On EVM, never leave a stuck low-fee transaction sitting before a critical sell; the sell queues behind it.
+- If a tool announces "maintenance" with no timeline while you hold positions, export keys and move funds; tools have shut down abruptly before (e.g. Solareum announced closure in 2024 after an exploit) (→ 23.24).
+- When many users report losses at once from the same tool, assume a platform compromise until proven otherwise and move funds from every wallet linked to that tool.
+
+**Worked example (hypothetical)**
+- A trader's stop-loss sell fails three times. The explorer shows two attempts landed with "slippage exceeded" and one never landed.
+- Diagnosis: price was falling faster than the 5% sell slippage allowed; the third attempt also lacked enough priority fee during congestion.
+- Fix: raise sell slippage to a deliberate level (e.g. 15% for an emergency exit, accepting the worse fill) and raise the sell priority fee for this one trade. The fourth attempt lands.
+- Cost review: three extra priority fees and a worse fill. The lasting fix is a separate, pre-configured "emergency sell" preset, plus smaller size in thin tokens.
+
+**Related:** → 5.14 Failed transactions & troubleshooting · 2.16 If you're hacked · 9.4 Honeypots · 17.6 Mint & freeze authority · 17.8 Honeypot detection · 23.20 Priority fees · 23.27 EVM execution & nonces · 23.30 Monitoring & kill switches
+
+---
+
+## 23.24 — Bot scams: fake bots, cloned Telegram bots, phishing terminals & malicious extensions
+
+**Level:** 🟠 Advanced
+
+**What it is**
+- Trading bots are an ideal scam target: users expect to paste private keys, connect wallets, sign quickly and fund hot wallets. Scammers copy the *experience* of a real tool and collect the keys or signatures.
+- The scams fall into families: **impersonation** (fake bots, sites, apps, extensions, support), **malware** (fake bot code, fake verification bots, fake desktop apps), **bad-tool risk** (a real tool that is compromised, mismanages keys or abuses user data), and **promise scams** (bots that "guarantee profit").
+- Real incidents show the range. These figures are as reported at the time:
+  - **Maestro (Oct 2023):** router contract exploit, roughly $485k in ETH taken from users; the team reported reimbursing affected users.
+  - **Unibot (Oct 2023):** router contract approval exploit, roughly $640k taken from users who had approved the contract; the team said it would compensate users.
+  - **Solareum (Mar 2024):** Solana Telegram bot; about 2,800 SOL (roughly $0.5M) drained from around 300 users via alleged private-key leaks. It announced shutdown and said it could not compensate users.
+  - **Banana Gun (Sep 2024):** about $3M taken from a small number of users through a reported vulnerability in its Telegram message oracle; the team said it fully refunded users from its treasury.
+  - **DEXX (Nov 2024):** a terminal that presented itself as non-custodial was reported to have centrally stored user keys, which leaked; losses were estimated at roughly $17M to $30M depending on source.
+  - **Fake "Safeguard" verification bots (Dec 2024 to Jan 2025):** Telegram bots imitating group-verification bots tricked users into pasting a PowerShell command, installing malware that stole keys; Telegram removed the reported bots.
+  - **Malicious GitHub "Solana pump.fun bot" (Jul 2025):** SlowMist reported a GitHub repository with inflated stars/forks whose dependencies uploaded wallet private keys to an attacker's server.
+  - **Axiom (Feb 2026):** investigator ZachXBT alleged that employees used internal dashboards to look up private user wallet data for insider trading. These are allegations; the company said it opened an internal investigation and removed access to the tools ⏳.
+
+**What it's used for (defence)**
+- Knowing each scam family lets you build habits that block the whole family rather than each variant.
+- It frames tool choice: custody, key handling and employee access are part of a tool's risk, not just its features (→ 23.4, 23.16).
+
+**Scam-by-scam: what it looks like and how to detect it**
+1. **Cloned Telegram bots** — a bot with a near-identical @username (extra letter, underscore, "official", "v2") and copied welcome text asks you to import your key or deposit. *Detect:* open the bot only from the link on the tool's verified website or X account; compare the @username character by character; real bots that generate wallets do not need your existing seed phrase.
+2. **Fake "support" DMs** — after you post about a problem, an account DMs offering help and asks for your key, a "sync" or "validation" link, or a screen share. *Detect:* real support never DMs first and never needs your key; check the account's age and handle; stay in official channels only (→ 9.12).
+3. **Phishing terminal sites** — lookalike domains, often promoted via search ads or X replies, that show a copy of the terminal's login and ask you to connect a wallet, sign, or import a key. *Detect:* bookmark the real domain once from a verified source and use only the bookmark; check the exact domain; never sign a message you do not understand; treat sponsored search results as untrusted (→ 2.11).
+4. **Fake browser extensions** — "Photon helper", "Axiom toolbar", fake wallet extensions or fake "MEV protection" add-ons that read pages, swap addresses or steal keys ⏳. *Detect:* install extensions only from links on the tool's official site; check publisher, install count and reviews; review permissions ("read and change all your data on all websites" is a big ask); keep bot trading in a separate browser profile with no other extensions (→ 2.15).
+5. **Fake desktop/mobile apps** — "download the desktop version" or "beta app" links that install malware or a wallet stealer. *Detect:* if the tool's official site does not list an app, there is no app; do not run installers from DMs, Discord or Telegram groups.
+6. **Malicious open-source bots and packages** — GitHub repos promising sniping or copy-trading code, sometimes with inflated stars and forks, whose dependencies exfiltrate keys (as in the July 2025 case). *Detect:* check repo age and contributor history; inspect `package.json`/requirements for obscure, newly published packages; never run trading code with a funded key on your main machine; test with an empty wallet in an isolated environment (→ 23.28).
+7. **Fake verification / CAPTCHA bots** — joining an "alpha" group triggers a bot asking you to "verify" by pasting a command into Windows Run, PowerShell or Terminal. *Detect:* no legitimate verification ever asks you to run a command; leave the group and clear your clipboard.
+8. **"Free profit" MEV/arbitrage bot scams** — videos or posts instruct you to deploy a "front-running bot" contract and fund it; the contract's code sends the funds to the scammer. Security researchers reported variants using aged YouTube accounts and AI-generated presenters in 2025. *Detect:* any "copy this contract and fund it" bot is a scam; legitimate MEV is a professional, competitive business, not a tutorial; also, sandwich bots harm other users (→ 23.31).
+9. **Paid "premium" or "private" bots** — Telegram sellers offer a "private sniper" or "whale bot" for a fee or a deposit, then disappear or drain the deposit. *Detect:* no verifiable track record, payment only in crypto to a personal address, pressure tactics, screenshots instead of on-chain evidence.
+10. **Signal groups bundled with "auto-buy" bots** — group admins connect members' bots to their calls, then sell their own pre-bought tokens into the auto-buys. *Detect:* check whether callers' wallets bought before the call; watch for instant dumps after each call (→ 9.5, 22.13).
+11. **Fake bot tokens and airdrops** — a "$BOTNAME token airdrop" or "claim your fee rebate" link, or spam tokens in your wallet with a URL in the name. *Detect:* verify token launches only on the tool's official channels; never visit URLs embedded in token names; do not interact with unknown airdropped tokens (→ 2.13).
+12. **Referral and link hijacking** — influencers' or "guide" links that lead to clones, or legitimate tools reached via a modified link that harvests sign-ins. *Detect:* compare with the domain you bookmarked; referral codes should be entered on the real site, not reached through unknown redirectors.
+13. **Telegram account takeover** — SIM swap, session theft via a fake "log in with Telegram" QR code, or malware. Whoever controls your Telegram may control your bot wallet. *Detect/prevent:* enable Telegram 2-Step Verification (cloud password), review active sessions regularly, enable any bot-level PIN or withdrawal confirmation ⏳ (→ 2.14).
+14. **Compromised or exploited real tools** — router or backend exploits (Maestro, Unibot, Banana Gun) or key leaks (Solareum, DEXX). *Detect/limit:* keep low balances in bot wallets; sweep profits; revoke router approvals on EVM after use (→ 2.9); move funds from every linked wallet if a tool reports or users widely report an incident.
+15. **Mislabelled custody** — a tool claims to be non-custodial but stores keys centrally (the DEXX pattern). *Detect:* ask how keys are generated and stored; look for independent security reviews; if the tool can trade for you while you are offline, it can sign without you, whatever the marketing says (→ 23.4).
+16. **Insider data abuse** — staff with access to user wallet data or order flow trading against users (alleged in the Axiom case). *Detect/limit:* assume your terminal's operator can see your wallets and orders; split activity across wallets and tools; prefer tools with clear internal-access policies ⏳.
+17. **Exit scams by bot developers** — a new bot attracts deposits with high referral rewards or a token, then shuts down or drains wallets. *Detect:* anonymous team with no history, a bot launched alongside a token sale, aggressive referral payouts, no documentation; cap exposure to small balances regardless.
+18. **Recovery scams after a loss** — "we can recover your stolen funds" accounts targeting people who post about bot hacks. *Detect:* legitimate recovery services almost never cold-contact victims; anyone asking for an upfront fee or your keys is a scammer (→ 9.12).
+
+**How to use it — the defensive routine**
+1. Reach every tool via a link from its verified X account or long-standing official site, then bookmark it. Use only the bookmark from then on.
+2. Save the exact @username of each Telegram bot you use; open bots only from your saved link.
+3. Use a dedicated browser profile (or device) for bots and terminals, with only essential extensions.
+4. Use dedicated low-balance trading wallets; never connect or import your vault wallet (→ 2.8).
+5. Export and back up bot-generated keys, and enable every security option (2FA, PIN, withdrawal whitelist) the tool offers ⏳.
+6. Never paste a seed phrase or private key into anything you reached via a DM, ad, reply or group message.
+7. Never run commands, scripts or installers to "verify", "fix" or "sync" anything.
+8. Sweep profits out of bot wallets on a schedule.
+9. If anything feels off, stop, move funds from the bot wallet to a fresh wallet you control, and investigate from a calm position (→ 2.16).
+
+**Why it's good (knowing this)**
+- Almost every bot scam needs one of a small number of actions from you: paste a key, sign something, install something, run a command, or send funds. Refusing those in any unverified context blocks most of them.
+- Small balances in bot wallets turn even a real platform exploit into a survivable loss.
+
+**Why it's bad / risks / limitations**
+- Clones are visually perfect; habits, not visual inspection, are what protect you.
+- Even legitimate tools can be exploited or mismanage keys; "reputable" lowers risk, it does not remove it.
+- Reimbursement after an exploit is voluntary and has varied widely, from full refunds to nothing.
+- Malware on your device defeats every other precaution, because it can read keys and change what you see.
+- Scam tactics evolve fast; the specific examples here will be outdated, but the patterns repeat ⏳ (→ 17.31).
+
+**Expert notes**
+- The single strongest control is **blast-radius limitation**: the funds a bot can reach should be an amount you are prepared to lose to an exploit tomorrow.
+- Watch the official channels of tools you use for incident announcements, and act on credible reports from multiple independent users quickly; in several past incidents, early movers saved funds.
+- On EVM, unlimited approvals to bot routers turn a router exploit into a drain of your approved tokens; use limited approvals and revoke after trading (→ 2.9).
+- On Solana, scams increasingly use signing rather than key theft: a malicious transaction can transfer tokens or reassign ownership of token accounts. Read wallet simulation warnings before signing (→ 2.10).
+- Fake bots often have impressive but recently created social profiles; check account age, history and whether known community members actually reference them (→ 17.15).
+- When researching a new tool, search its name plus "hack", "exploit", "scam" and "drained"; absence of results is not proof of safety, but presence is a warning.
+
+**Worked example (hypothetical)**
+- A trader searches a terminal's name; the top sponsored result is a lookalike domain with one extra letter. The page asks them to "import wallet to continue".
+- Their habit — only use a saved bookmark — stops them. They report the ad and continue on the real site.
+- Later, after posting about a failed sell, they get a DM from "Support | [Tool]" offering to "re-sync" the wallet via a link. The real tool's docs say support never DMs first; they block and report.
+- Separately, a widely used bot reports an incident. The trader's bot wallet holds only 1.5 SOL, most profits having been swept to a vault the day before. They move the remainder to a fresh wallet, revoke EVM approvals, and wait for the post-mortem before returning.
+
+**Related:** → 2.10 Wallet drainers · 2.11 Phishing & fake sites · 2.14 SIM swaps & 2FA · 2.15 Device & browser hygiene · 2.16 If you're hacked · 9.11 Telegram & Discord scams · 9.12 Fake support & recovery scams · 23.4 Custody risk · 23.28 Key management · 23.31 Legal & ethical lines
+
+---
+
+## Part summary — key takeaways
+
+- Advanced features make you faster and more automatic; they do not create an edge. Automation applied to a losing approach loses faster.
+- Auto-sniping puts you in the most insider-dominated part of the market; most launches go to zero and bundlers design their tokens to pass your filters. Use filters as alerts first, and test them in watch-only mode.
+- Deployer history and funding-source checks are usually the most valuable snipe filters; bundle % and insider % are lower bounds, not truth.
+- A stop-loss is a trigger for a market sell, not a guaranteed price. On thin pools, gaps plus your own impact can turn a −25% stop into a far larger loss.
+- Put the first take-profit where you recover your stake; then trailing stops and moonbags can be wide.
+- Off-chain TP/SL and copy features need the platform to sign for you; that is custody risk, and they fail when the platform is down.
+- Copy-trading always buys higher than the leader; measure copy slippage and use your own exits. Many "smart" wallets farm their followers.
+- On Solana, priority fee = CU price × CU limit; base and priority fees are charged when a transaction lands even if it fails; tips are generally paid only on success, depending on the route ⏳.
+- Fixed per-transaction costs dominate small trades: a 0.05 SOL round trip can cost around 10% in fees alone with typical settings.
+- Separate wallets per strategy with caps, sweep rules and end dates; reconcile net SOL in vs out rather than trusting tool PnL.
+- Measure fills: effective vs quoted price, slot delta, all-in cost, markouts, landing and success rates. Slippage clustering at your limit suggests sandwiching.
+- "Did not land" and "landed and failed" have opposite fixes: send path and fees vs slippage, approvals and token traps.
+- Always have a fallback: exported keys, a self-custody wallet ready to import them, and a bookmarked aggregator.
+- Bot scams almost always require you to paste a key, sign, install, run a command or send funds; refuse all of these in any unverified context.
+- Real tools have been exploited or mismanaged keys (Maestro, Unibot, Solareum, Banana Gun, DEXX, as reported); keep bot balances at amounts you can afford to lose tomorrow.
+
+## Quick-reference card
+
+| Situation | Do this |
+|---|---|
+| Thinking about auto-sniping | Watch-only log for a week first; separate capped snipe wallet; deployer-history + authority + concentration filters; max entry MC; auto TP/SL; daily loss cap |
+| Setting exits | Plan in market cap; first TP recovers stake; stops sized for volatility and pool depth; separate sell slippage and fee presets; time stops on thin tokens |
+| Estimating a stop's real fill | Trigger × (1 − gap risk) × (1 − your impact) − fees; check pool depth before trusting it |
+| Copy-trading | Alerts first; vet over weeks; fixed small size; max entry MC; own exits; measure copy slippage vs leader |
+| Choosing fees | Price fees as % of trade; urgent exits pay more, routine entries less; MEV protection when slippage × size is meaningful |
+| Round-trip cost check | (2 × bot fee %) + (2 × (priority fee + tip)) ÷ trade size; under ~0.1 SOL trades, fixed costs dominate ⏳ |
+| Measuring execution | Log quote, click slot, landed slot, tokens received, fees; compute effective price, slippage, all-in cost, markout |
+| Transaction problem | Stop clicking → explorer → read error → table in 23.23 → one change → retry once |
+| Tool down, need out | Import exported key into a self-custody wallet → sell via aggregator from bookmark |
+| Unexpected DM, link, app, extension or command | Assume scam; use only saved bookmarks and @usernames; never paste keys or run commands |
+| Tool incident reported | Move funds from every linked wallet to a fresh wallet; revoke EVM approvals; wait for post-mortem; ignore "recovery" offers |
+
+*Not financial advice. Tool features, fees and statuses marked ⏳ change frequently; verify against official documentation reached via links you have verified yourself.*
