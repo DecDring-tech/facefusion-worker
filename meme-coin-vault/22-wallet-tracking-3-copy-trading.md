@@ -321,3 +321,153 @@
 → 8.5 Exit strategies & TP ladders · → 8.6 Initials out & moonbags · → 8.7 Stop losses · → 5.13 How to sell properly · → 16.4 Exit plan template · → 22.11 Vetting a wallet · → 22.15 Wallet clustering · → 22.19 Latency · → 22.22 Follower-farming traps
 
 ---
+## 22.21 — Confluence: when several good wallets buy the same coin
+
+**Level:** 🟠 Advanced
+
+**What it is**
+- **Confluence** means several separately vetted wallets buying the same token within a meaningful time window, which can be a stronger signal than any one wallet alone (→ 6.14, 8.12 expert notes).
+- The logic is statistical: if wallets with genuinely *independent* research and decent track records converge on the same coin, the chance that all of them are wrong for unrelated reasons is lower.
+- The key word is **independent**: five wallets controlled by one entity, or five wallets all following the same KOL post or the same alert channel, are really one signal counted five times.
+- Most terminals show a "smart money bought" count or list ⏳; that raw count is not confluence — it ignores wallet quality, linkage, timing, size and whether the price has already run.
+- Confluence is also a **double-edged signal** (→ 20.19): coordinated insider groups, bundles and paid KOL rotations look exactly like confluence on a dashboard.
+- A good confluence read asks: *Who* bought (tier/type)? *Are they independent* (funding, timing, behaviour)? *How much* (conviction vs test)? *When* (window and order)? *At what price vs now* (drift)? *Is anyone already selling*?
+
+**What it's used for**
+- Prioritising which of many daily alerts deserve research time.
+- Raising (slightly) the size or confidence of a copy that already passed your safety checks — never replacing them.
+- Filtering out single-wallet bait buys, which rarely come with independent confirmation.
+- Spotting emerging narratives early: several unrelated good wallets rotating into the same meta (→ 8.13, 22.28).
+
+**How to use it**
+1. **Gate first:** run the token through your safety checks (authorities, honeypot, dev/bundle/sniper share, holder concentration → 16.2, 17.x). A failed gate means the confluence score is irrelevant.
+2. **List every tracked wallet that bought**, with tier (from 22.16), type (trader, KOL, fund, unknown), time, size and entry market cap.
+3. **Collapse linked wallets**: anything sharing funding sources, funded within minutes of each other, or historically trading in lockstep counts as one entity (→ 22.15, 22.27).
+4. **Weight by quality**: a Tier-A, long-record trader is worth more than a Tier-C or a public KOL wallet whose buys may be paid or pre-arranged.
+5. **Adjust for conviction**: a buy at or above the wallet's normal size is stronger than a dust/test-sized buy.
+6. **Adjust for timing**: buys clustered within a window you define (e.g. an hour) are more meaningful than buys spread over days; also check the order — independent wallets rarely buy within the same few slots.
+7. **Penalise price drift**: compare the first smart-wallet entry market cap with now; if it has already multiplied, the confluence may be the crowd's exit, not your entry.
+8. **Penalise sells**: any scored wallet that has started selling removes its points and adds a negative.
+9. **Map the score to an action band** you decided in advance (ignore / watch & research / eligible for a small, pre-sized position).
+10. **Log every scored token, including ones you skipped**, so you can later test whether your scoring actually predicts anything (→ 22.24, 22.25).
+
+**Worked example — confluence scoring (hypothetical token, illustrative weights, not advice)**
+
+*Example scoring rules:* Tier A = 3 pts · Tier B = 2 · Tier C = 1 · public KOL wallet = 0.5 · unvetted = 0. Buy ≥ the wallet's median size: +0.5; test-sized (< 25% of median): ×0.5. Bought > 30 min after the first scored buy: ×0.5. Linked wallets count once (keep the highest). Drift penalty (current mcap ÷ first scored entry mcap): ≤ 2× → 0; 2–4× → −2; > 4× → −4. Each scored wallet already selling: −2. Bands: **< 4 ignore · 4–7.5 watch & research · ≥ 8 eligible for a small pre-sized position after full checks.**
+
+Token `$PONDX` (hypothetical, graduated, Solana). Passed safety gate. First scored buy at $250k market cap; now $400k (1.6×).
+
+| Wallet | Tier / type | Time | Size vs median | Notes | Points |
+|---|---|---|---|---|---|
+| `9aQ1…Lm3P` | A trader | 10:02 | 8 SOL vs 6 | Above-median size | 3 + 0.5 = **3.5** |
+| `4bR7…Xy9T` | A trader | 10:09 | 1 SOL vs 10 | Test-sized | 3 × 0.5 = **1.5** |
+| `Fh2K…Qp8W` | B trader | 10:15 | 5 SOL vs 4 | Above-median | 2 + 0.5 = **2.5** |
+| `Dz6M…Rt2N` | B trader | 10:16 | 5 SOL vs 5 | Funded from same intermediary as `Fh2K…Qp8W` 3 days ago → linked | **0** (counted once) |
+| `Kp3V…Ub5S` | KOL wallet | 10:20 | — | Posted the ticker 2 min later | **0.5** |
+| `2cHn…Ef7G` | C trader | 10:58 | 2 SOL vs 2 | 56 min after first buy | 1 × 0.5 = **0.5** |
+
+- **Naive dashboard read:** "6 smart wallets bought!"
+- **Scored read:** 3.5 + 1.5 + 2.5 + 0 + 0.5 + 0.5 = **8.5**; drift 1.6× → 0; no sells → 0. **Total 8.5 → "eligible for a small, pre-sized position after full checks".**
+- **Really independent entities:** five, of which one is a test buy and one is a KOL — so the genuine high-conviction core is two or three wallets, not six.
+- **Forty minutes later:** `9aQ1…Lm3P` sells half (its 3.5 points become −2) and the market cap is $1.1M (4.4× → −4). New score: 1.5 + 2.5 + 0.5 + 0.5 − 2 − 4 = **−1 → ignore**; the same "6 smart wallets" badge is still showing on the dashboard.
+- **The lesson:** confluence decays fast; a score is a snapshot, and the most important inputs (linkage, drift, sells) are the ones dashboards hide.
+
+**Why it's good**
+- Independent convergence genuinely is more informative than one wallet, and it naturally filters lone bait buys.
+- A written score forces you to check linkage, size, timing and drift instead of reacting to a badge.
+- Logging scores over time lets you test and refine weights with your own data instead of folklore (→ 22.25).
+- It encourages patience: most alerts score low, which keeps you out of most trades — usually a good thing in meme coins.
+
+**Why it's bad / risks / limitations**
+- **Fake independence** is common: insider groups, bundlers and coordinated KOL rings spread buys across unlinked-looking wallets precisely to manufacture confluence (→ 9.6, 22.12, 22.22).
+- **Shared-information herding**: independent wallets reacting to the same tweet, alpha group or alert channel aren't independent opinions — they're one piece of information.
+- Wallets copying *each other* (good traders also run copy bots) create apparent confluence that is really one decision.
+- Confluence typically appears *after* the first move; by the time three or four wallets are in, price drift may have consumed the edge.
+- Weights are judgement calls; without logged results, a score can give false precision to a guess.
+- Clustering tools miss links (CEX withdrawals, bridges, mixers, long-dormant wallets), so "independent" is always a probability, not a fact.
+
+**Expert notes**
+- **Order and spacing matter:** genuinely independent traders usually arrive in a ragged sequence over minutes to hours; several "smart" wallets landing within the same few slots is more consistent with coordination or a shared bot trigger.
+- **Funding-age check:** wallets created or funded within days of each other that then "discover" the same token are suspect, even if their funding paths look different.
+- **Check the counter-flow:** confluence on the buy side means little if dev, snipers or bundles are distributing into it at the same time (→ 17.11, 20.6).
+- Weight **previously correct, uncorrelated** wallets more: if two wallets have overlapped on many past tokens, their joint buy adds less than two wallets that rarely overlap (→ 22.27).
+- **Sell-side confluence** (several good wallets exiting) is often a more reliable signal than buy-side confluence — insiders find it harder to fake exits.
+- Keep the score simple enough to do in two minutes; a complex model you can't run live is useless for meme-coin speed.
+
+**Related**
+→ 6.7 Bubblemaps & clusters · → 6.14 Smart-money tools · → 8.12 Copy trading · → 20.14 Smart-money moon signals · → 20.19 Double-edged signals · → 20.23 Decision matrix · → 22.15 Wallet clustering · → 22.25 Wallet-scoring model · → 22.27 Cohort analysis
+
+---
+
+## 22.22 — Copy-trade traps: wallets that farm their followers
+
+**Level:** 🟠 Advanced → 🔴 Expert
+
+> *Explained defensively so you can detect and avoid these patterns. Deliberately engineering any of them to profit from followers can amount to market manipulation or fraud in many jurisdictions — don't.* (→ 12.8)
+
+**What it is**
+- **Follower farming** is when a wallet (or the entity behind it) profits not from picking good coins, but from the predictable flow of copy bots and alert-followers that its trades trigger.
+- It works because copiers are **mechanical and late**: a known wallet's buy reliably pulls in follow-on buys over the next seconds to minutes, and that inflow is liquidity someone can sell into.
+- **Bait buy:** a visible buy (often modest) from a famous wallet triggers copiers; the entity sells a larger, earlier, cheaper position held in *other* wallets into the copier inflow.
+- **Pre-loaded alts:** the entity accumulates through unlinked wallets before the public wallet buys; the public wallet may even lose a little, while the cluster profits overall.
+- **Instant flip into copiers:** the public wallet buys and sells within seconds, timed to the copier flow it knows will arrive — the "alpha" is the followers themselves.
+- **Own-token farming:** the wallet buys tokens deployed by its own dev wallets or launch partners, then followers fund the exit (→ 17.12).
+- **Cooked PnL / curated wallets:** a "showcase" wallet keeps only winners (losers are traded on other wallets), is fed tokens by transfer, or wash-trades to manufacture an impressive leaderboard record (→ 22.12).
+- **Paid wallet lists & "alpha" groups:** sellers market lists of "smart wallets" that are in fact their own bait wallets, or that they front-run.
+- **KOL wallet theatre:** a publicly known wallet buys right before a post, so followers see "on-chain proof" while larger positions exit through alts (→ 22.13, 21.13).
+- **Hidden exits:** tokens are transferred out to fresh wallets before selling, so copy bots that only watch swaps never mirror the exit (→ 22.20).
+
+**What it's used for** *(by you, defensively)*
+- Removing farming wallets from your watchlist before they cost you money.
+- Explaining otherwise-confusing results: "the wallet keeps winning and I keep losing on the same tokens".
+- Adding specific checks to your vetting process (→ 22.11, 22.12) and to your copy filters (→ 22.18).
+- Recognising when a whole wallet "meta" (a famous leaderboard wallet everyone copies) has become an exit-liquidity machine.
+
+**How to use it — detection checklist**
+1. **Measure the copier wave:** for the wallet's past 20–50 buys, total the buy volume from *other* wallets in the 5–60 seconds after its buy; a wave much larger than its own buy, made of many similar round-number buys, means it is heavily copied.
+2. **Measure time-to-sell vs. the wave:** if the wallet (or wallets linked to it) consistently sells *during* that wave, typically within seconds to a minute, treat it as farming.
+3. **Compare peak timing:** if price usually peaks within ~60 seconds of its buy and then fades, the price move is the copier flow, not the coin.
+4. **Look for pre-loaded holders:** pull the token's early holders and check whether wallets that bought *before* the public wallet share funding sources or timing patterns with it (→ 22.15, 17.13).
+5. **Check who sells first into the wave:** if the earliest sellers after the public buy are the pre-loaded wallets, the public buy was bait.
+6. **Check token transfers out of the wallet**, not only swaps; repeated transfers to fresh wallets that then sell are hidden exits.
+7. **Check deployer links:** are many of its winning tokens deployed by wallets funded from the same sources as the wallet itself?
+8. **Audit the PnL story:** realised vs unrealised, losers missing, incoming token transfers counted as "buys" at zero cost, and whether wins cluster on tokens with tiny liquidity (→ 22.11).
+9. **Look at follower-growth timing:** does the wallet's profitability *improve* after it becomes famous (on leaderboards, in KOL posts)? Genuine traders usually find it harder once copied; farmers find it easier.
+10. **Compare the public buy size with the cluster's position:** a 1 SOL public buy alongside 30 SOL accumulated by linked wallets an hour earlier is a bait profile.
+11. **Read the holder list for copier fingerprints:** dozens of fresh wallets each holding similar amounts bought in the same minute often means copy bots — check whether those are the wallets ending up as bagholders.
+12. **Test with paper copies:** in alert-only mode, record the copier's hypothetical result over 30 trades; if the wallet wins and the hypothetical copier consistently loses, stop.
+
+**Why it's good** *(why learning these patterns pays off)*
+- It is the single biggest defence against the "follow the leaderboard" trap that drains many new copy traders.
+- Many of these checks are possible with free explorers and a little patience; you don't need paid tools to spot the obvious cases.
+- It makes you sceptical of social proof — screenshots, wallet "receipts", and dashboard badges — in a healthy, evidence-based way.
+- It improves your general on-chain forensics, which also helps with rug avoidance (→ 17.x, 20.x).
+
+**Why it's bad / risks / limitations** *(of detection)*
+- Sophisticated operators break funding links (CEX withdrawals, bridges, long dormancy), so the cluster that profits may be invisible to you.
+- Some fast flips are legitimate: a skilled scalper might simply be quick. You can't prove intent from timing alone — treat patterns as reasons to stop copying, not as accusations.
+- Copier-wave measurement needs slot-level data; terminals summarise and can hide the sequence ⏳.
+- A wallet can be genuine for months and then start farming once it becomes famous; old vetting goes stale (→ 22.29).
+- Publicly accusing a named or identifiable person based on your analysis can expose you to defamation or harassment complaints; keep conclusions to your own decisions, and report suspected fraud through proper channels (in the UK, Action Fraud; the FCA for regulated-firm concerns) ⏳ (→ 22.31).
+
+**Expert notes**
+- **The core signature** is *profit correlated with follower flow rather than with the coin's later performance*: the farmer's best trades are the ones that attracted the most copiers, regardless of where the coin ended up.
+- **Slot sequencing:** public buy in slot N → copier cluster in N+1 to N+20 → linked-wallet sells beginning inside that window is the classic pattern; keep a note of slot gaps for every flagged wallet.
+- **Size asymmetry:** compare the public wallet's buy with the entity's total exposure across its cluster; bait buys are usually small relative to cluster holdings.
+- **Leaderboard gravity:** wallets at the top of popular leaderboards attract the most copiers and therefore the most incentive to farm; rank is a risk factor as well as a credential.
+- **Copy bots are predictable:** many users choose round sizes (0.1/0.25/0.5/1 SOL) and similar slippage; a farmer can estimate the inflow per buy fairly accurately, which is why the pattern repeats.
+- **Selling-wallet ≠ copied wallet:** assume the exit can come from anywhere in the cluster; this is why mirrored exits fail against farmers (→ 22.20).
+- If you find a farming wallet, it can still be *useful* — as a **contra-indicator** or as a map of a cluster to avoid on other tokens.
+
+**Worked example (hypothetical)**
+- Wallet `Lx9P…Tc6R` is #3 on a popular leaderboard with a high win rate. You review its last 30 buys.
+- In 24 of 30, between 15 and 60 small buys (mostly 0.1–0.5 SOL) from different wallets land within 20 slots of its buy — a heavy copier wave each time.
+- In 19 of those 24, wallets `Vb2E…Kq8A` and `Np5S…Gy3J` — funded from the same intermediary as `Lx9P…Tc6R` two weeks earlier — bought 10–40 minutes *before* the public buy and sold inside the copier wave.
+- `Lx9P…Tc6R` itself often makes only a small profit or loss; the cluster's combined profit is large.
+- Your paper-copy log shows the hypothetical copier lost money on 21 of 30 trades.
+- **Verdict:** follower-farming profile — remove from watchlist, add the three wallets to a "contra / avoid" list, and do not post accusations; it's your trading decision, not a public verdict.
+
+**Related**
+→ 9.5 Pump & dumps · → 9.6 Bundled launches · → 12.8 Market manipulation law · → 17.12 Dev wallet forensics · → 17.13 Cluster analysis · → 21.13 KOL tiers · → 22.12 Detecting fake smart money · → 22.13 KOL wallets · → 22.15 Wallet clustering · → 22.20 Exits · → 22.29 Wallet decay
+
+---

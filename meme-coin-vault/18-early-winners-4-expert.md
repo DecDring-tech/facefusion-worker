@@ -117,7 +117,7 @@
 - *Ratings:* F1 4 → 12 · F2 3 → 6 · F3 4 → 12 · F4 3 → 6 · F5 2 → 4 · F6 3 → 6 · F7 4 → 8 · F8 3 → 6 · F9 4 → 8. Raw total **68**.
 - *Penalties:* funded cluster present below the gate −3, giving **65 → band B → half unit, $25**.
 - *Counterfactual:* the same coin with an unrevoked freeze authority is an automatic reject, even if every factor were 5/5. That is the point of the gate.
-- *Re-score at $1M two hours later:* two independent proven wallets have entered (F5 → 4), holders are at 2,100 (F3 stays 4), but asymmetry falls (F9 → 2). The new total of about 68 still says B, so no add. The plan stays as written.
+- *Re-score at $1M two hours later:* two independent proven wallets have entered (F5 → 4), holders are at 2,100 (F3 stays 4), but asymmetry falls (F9 → 2). The net change is zero, so the score stays 65 → B and there is no add. The plan stays as written.
 
 **Related**
 → 6.15 Full research checklist · → 16.1 Pre-buy checklist · → 17.26 Personal rug-risk scoring model · → 18.8 First-five-minutes filter · → 18.26 Pipelines · → 18.27 Sizing · → 18.30 Backtesting
@@ -776,7 +776,7 @@ if __name__ == "__main__":
 - **Gate:** of 22 survivors, 17 fail: 6 on insider/cluster supply, 4 on authorities or Token-2022 extensions, 3 on LP, 2 on dev history, 2 on exit feasibility. That leaves 5 gate-passers.
 - **Score:** one A (82), one B (67), three C (51–60). The A gets $50, the B gets $25, and the Cs go to the watchlist with milestone alerts. Exit plans are written for both buys before clicking.
 - **Monitor/exit (over the following days):** the B coin hits its time stop flat and is sold for ~−4% after costs. The A coin runs to 4x, initials come out at 2.5x, a rung sells at 4x, then it falls back. The moonbag trails out at 2.2x, so the position realises ~2.6x overall. One C coin later goes 8x without you, and the counterfactual is logged, not chased.
-- **Review:** session net ≈ +$54 on $75 deployed. That is a tiny number, which is exactly the point: the result is a data point, the bankroll is intact, and the protocol was followed 100%.
+- **Review:** session net ≈ +$79 on $75 deployed. That is a tiny number, which is exactly the point: the result is a data point, the bankroll is intact, and the protocol was followed 100%.
 
 **Related**
 → 6.15 Full research checklist · → 14.10 Rules & routines · → 16.1 Pre-buy checklist · → 16.6 Daily routine · → 16.9 Decision flowchart · → 17.32 Master rug-avoidance protocol · → 18.8 First-five-minutes filter · → 18.25–18.31 (this part)
