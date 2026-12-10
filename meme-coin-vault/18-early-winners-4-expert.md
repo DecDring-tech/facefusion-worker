@@ -623,3 +623,199 @@ if __name__ == "__main__":
 → 8.15 EV & win-rate maths · → 8.16 Trade journaling · → 12.5 Record-keeping · → 16.5 Trade journal template · → 17.29 Forensic post-mortems · → 18.1 Survivorship bias · → 18.25 Scorecard · → 18.26 Pipelines · → 18.27 Sizing
 
 ---
+
+## 18.31 — Traps disguised as gems
+
+**Level:** 🔴 Expert
+
+**What it is**
+- Coins **engineered to show the exact signals early-winner hunters look for**: healthy distribution, smart-money buys, organic-looking hype, locked liquidity. The aim is to attract discovery-driven buyers as exit liquidity.
+- They are the mirror image of Parts 1–3. Every positive signal in 18.9–18.24 has a counterfeit version, and the better your scorecard gets known (public checkers, popular screeners), the more precisely it gets gamed.
+- This topic covers the *discovery-side* view: how good-looking signals are faked and how to tell. The rug mechanics themselves are covered defensively in Section 17 (→ 17.10–17.25).
+- Coordinated pump-and-dumps, undisclosed paid promotion and wash trading are **harmful and, in many jurisdictions including the UK, potentially illegal** market abuse (→ 12.8). This topic explains them only so you can avoid being the victim.
+
+**Trap gallery: what's faked, and the tell**
+
+| Trap | What it looks like | The tell | Where to check |
+|---|---|---|---|
+| Disguised bundle | "Perfect" distribution: hundreds of holders, top 10 low | Many wallets first funded in the same few minutes, near-identical amounts, no history, same funding source a hop or two back | Bubblemaps, Solscan funding trace (→ 17.10, 17.13) |
+| Fake smart money | Tagged "smart"/high-win-rate wallets buying early | The wallet's PnL comes mostly from coins deployed by the same cluster; it buys at launch and sells into followers | GMGN/Cielo wallet history (→ 18.18) |
+| KOL preload | Big account calls a fresh gem | Linked wallets bought minutes before the post, and sell within minutes after | Wallet timing vs post timestamp (→ 18.19, 17.22) |
+| Bot-made chart | Smooth staircase, constant activity, "strong volume" | Uniform trade sizes, low unique makers vs transactions, vol/liq extreme, price barely moves on big volume | DexScreener makers count, trade tape (→ 17.14) |
+| Bought attention | Trending lists, boosts, "organic" threads | Paid boost/trending badge, coordinated identical posts, new or renamed accounts | Screener boost labels, account age (→ 17.15) |
+| Copycat ticker | Same name as a live runner, "the real one", "v2" | Different CA, recent deploy, liquidity tiny vs claims | Verify CA from the original's own channels (→ 17.4) |
+| Fake revival/CTO | "Community took over a dead gem" | Old insider wallets re-accumulating, new "community" Telegram run by unknowns | Holder overlap with original insiders (→ 17.21, 18.24) |
+| Delayed switch | Clean at launch | EVM: tax/blacklist modifiable, upgradeable proxy; Solana: Token-2022 authorities (e.g. transfer-fee or delegate) retained | Contract code and authorities, not just checker score (→ 17.18, 17.19) |
+| Lock theatre | "LP locked 🔒" | Only part of LP locked, very short lock, or lock on a different pool | Lock contract, amount, expiry (→ 17.25) |
+| Holder inflation | Holder count rocketing | Thousands of dust airdrops, or tiny wallets that never traded | Distribution by balance size; buys vs transfers |
+| News-race cabal | Instant coin on a viral news story | Dozens of same-name coins in minutes, and the "winner" picked by insider buying and paid promotion | Compare all same-name launches and their funding (→ 18.16) |
+
+**What it's used for**
+- Adding a **"counterfeit check"** to every positive signal before it earns points on your scorecard (→ 18.25).
+- Explaining why the *most* convincing early setups sometimes deserve *more* suspicion, not less.
+- Updating your gates and pipeline as manipulators adapt (→ 17.31, 18.26).
+- Protecting your wallet watchlist from being poisoned by farmed "smart" wallets (→ 18.18).
+
+**How to spot & avoid it**
+1. **Treat every positive signal as a claim to verify.** Ask: "How would someone fake this, and what would the fake look like?"
+2. **Trace funding two hops back** on the earliest 20–50 buyers. Shared sources, same-minute funding and near-identical amounts point to one operator. A shared *CEX* hot wallet alone is weak evidence, because thousands of real users withdraw from it, so look for timing and amount patterns too.
+3. **Audit any "smart" wallet before trusting its buy:** where did its profits come from? Did it buy *other* teams' coins early and hold, or only this cluster's coins at launch?
+4. **Line up timestamps:** KOL post time vs linked-wallet buys vs first big sells. Buys just before a post and sells into it is the classic preload pattern.
+5. **Check the tape, not just the totals:** unique makers vs transaction count, trade-size variety, and whether big "volume" actually moves price.
+6. **Ignore paid placement as a signal.** Boosts, trending slots and paid profiles only tell you someone spent money, and that someone is often the dev.
+7. **Read the contract/authorities yourself** for anything a checker marks as "fine but…". Delayed switches live in the "warnings" section.
+8. **Compare against same-name competitors** on news-driven launches, and ask why *this* one is the winner.
+9. If two or more counterfeit tells appear, **reject outright**. Don't try to trade the manipulation "early". You are not faster than the operator.
+
+**Why it's good**
+- Learning the counterfeits makes every real signal more valuable, because you stop paying for fake ones.
+- It saves your biggest losses, which usually come from high-conviction entries into convincing traps rather than random small punts.
+- It keeps your scorecard honest as tactics evolve, so you don't end up optimising for exactly what scammers optimise against.
+- It protects your watchlist, alerts and copy-trading inputs from contamination.
+
+**Why it's bad / risks / limitations**
+- Some tells are **ambiguous**. Real communities also coordinate raids, and real early buyers also cluster on CEX withdrawals, so false positives will make you skip some genuine winners.
+- Thorough tracing takes time, and on fast coins the opportunity (or the trap) is gone before you finish.
+- Operators adapt: once a tell becomes well known (e.g. same-block bundles), they spread across blocks, hops and CEXs. Your checks age.
+- Tools disagree. Bubblemaps, GMGN tags and RugCheck can give conflicting pictures ⏳, and none sees off-chain coordination.
+- A coin can be a trap **and** still pump hard for a while. Being right about the manipulation doesn't stop the chart going up first, which tempts people to "play it anyway".
+
+**Expert notes**
+- **The convincingness paradox:** organic launches are usually messy, with uneven early distribution, scrappy art and bursty volume. A launch that looks textbook-perfect in its first 30 minutes may have been built to look that way.
+- **Smart-money decay:** wallets that were genuinely sharp get copied, so they sometimes start *selling into* their followers. A wallet's edge can turn into an exit strategy against you (→ 18.17).
+- Insider clusters often rotate across many coins. If you map one cluster, add it to a **blocklist** that your pipeline checks automatically against early buyers (→ 18.26).
+- **Social-signal laundering:** paid posts are routed through mid-size accounts and "alpha" group screenshots so they look grassroots. Undisclosed paid promotion is a consumer-protection and market-abuse issue in the UK (FCA financial-promotion rules ⏳, → 12.11).
+- **Timing tell:** genuine attention usually grows in waves with pauses. Manufactured attention often arrives as a single synchronised burst across many accounts within minutes.
+- **Second-order trap:** "anti-rug" branding (renounced, locked, "fair launch", "no team tokens") is cheap to claim. Verify each claim; the branding itself carries zero points.
+- On news-race coins, the first coin with real organic traction often isn't the first deployed, and the insider-picked one can look the most polished.
+- Keep a personal **trap archive**: CA, screenshots, what fooled you, the tell you missed. Revisit it monthly. It's the fastest-improving part of most experts' process (→ 17.29).
+
+**Worked example (hypothetical)**
+- **$NOVA**, 30 minutes old: 1,800 holders, top 10 at 12%, three GMGN-tagged "smart" wallets in, a 400k-follower account posting "early gem 👀", #3 on a screener trending list, "LP locked". On a naive scorecard it scores ~85, band A.
+- **Funding trace:** ~1,100 of the 1,800 holders were funded within a 4-minute window with 0.11–0.13 SOL each, routed through a handful of intermediate wallets back to two sources. That is a disguised bundle holding ~38% of supply.
+- **Smart wallets:** all three earned most of their 90-day PnL on five earlier coins whose deployers were funded from the same two sources. They are farmed wallets, not independent smart money.
+- **KOL timing:** the three wallets bought 6 minutes *before* the post. The trending slot was a paid boost. The lock covered ~20% of LP for 7 days.
+- **Outcome (illustrative):** the cluster distributed into the post-driven buying, and the price fell ~85% within 40 minutes. A gate check on G7 (insider supply) would have rejected it in under five minutes.
+- **Lesson:** each signal looked positive on its own. Only verifying the *source* of each signal exposed the trap.
+
+**Related**
+→ 9.5 Pump & dumps · → 9.8 Fake volume & holders · → 9.9 Fake socials · → 12.8 Market-manipulation law · → 17.10 Bundle detection · → 17.13 Cluster analysis · → 17.21 CTO traps · → 17.22 KOL-coordinated dumps · → 18.18 Fake smart wallets · → 18.19 KOL dynamics
+
+---
+
+## 18.32 — The master early-discovery protocol (full SOP)
+
+**Level:** 🔴 Expert
+
+**What it is**
+- A single **standard operating procedure** that chains everything in Section 18 (and the defensive core of Section 17) into one repeatable loop: **Prepare → Discover → Reject fast → Gate → Score → Size → Enter → Monitor → Exit → Journal → Review.**
+- It's designed to be followed the same way every session, so results reflect the *process*, which can be measured and improved, rather than mood or luck.
+- It assumes nothing about outcomes. Even run perfectly, most entries lose. Its goals are to keep each loss small, give rare winners room, and produce honest data on whether you have any edge.
+
+**What it's used for**
+- Running discovery as a disciplined routine instead of doom-scrolling feeds.
+- Making sure no step that prevents catastrophe (CA check, gate, sizing cap, exit plan) is ever skipped under FOMO.
+- Producing consistent journal data for backtesting (→ 18.30).
+- Handing your process to a future you who is tired, excited or on tilt.
+
+**How to use it: the protocol**
+1. **[Prepare] Bankroll check:** confirm the bankroll is money you can lose entirely (→ 14.9). Note current bankroll, unit size (0.25–0.5%, → 18.27), open positions and today's maximum new entries (e.g. 3–5).
+2. **[Prepare] State check:** sober, rested, not chasing a loss (→ 14.5). If any answer is "no", run discovery in watch-only mode.
+3. **[Prepare] Wallet hygiene:** trade from a dedicated hot wallet holding only the day's working capital. Vault funds stay separate. Approvals are clean (→ 2.8, Revoke.cash on EVM).
+4. **[Prepare] Market regime:** is meme season hot or cold, which chain and launchpad hold attention, and what's the meta (→ 7.4, 18.21)? Adjust factor weights if your rules allow it.
+5. **[Discover] Pull candidates** from your pipeline alerts (→ 18.26), wallet-watchlist alerts (→ 18.18), launchpad and new-pair feeds (→ 18.6) and catalyst scans (→ 18.16). Note the source of each.
+6. **[Reject fast] First-five-minutes filter (→ 18.8):** copycat ticker, no meme, dead socials, absurd mcap ÷ liquidity, obvious dev dump. Most candidates die here, so log the reason code and move on.
+7. **[Gate] Verify the CA** from two independent sources (G1).
+8. **[Gate] Authorities and contract:** mint/freeze revoked, no dangerous Token-2022 extensions, no EVM tax/blacklist/proxy switches (G2–G3).
+9. **[Gate] Liquidity:** on curve, or LP burned/locked with expiry checked (G4).
+10. **[Gate] Sellability:** honeypot simulation plus a tiny test buy and sell if warranted (G5).
+11. **[Gate] Holders and insiders:** top-10 excluding pools, bundle/sniper share, cluster map, dev funding and history (G6–G8). Use the counterfeit checks from 18.31 on every positive-looking signal.
+12. **[Gate] Exit feasibility:** planned size ≤ ~1–2% of the quote reserve (G9, → 18.29). Any gate fail means reject and log, no exceptions.
+13. **[Score] Rate F1–F9 with written evidence**, apply penalties, compute the band (→ 18.25). Write a one-line bear case.
+14. **[Size] Band to size:** A = 1 unit, B = ½ unit, C = watchlist plus milestone alerts. Then apply the caps: max open gems, max % of bankroll in unrealised early positions.
+15. **[Plan] Write the exit plan before buying:** ladder rungs, moonbag rule, thesis-invalidation triggers, time stop (→ 18.28, 16.4).
+16. **[Enter] Execute carefully:** correct CA, sensible slippage, MEV protection where available, a priority fee appropriate to congestion (→ 5.8–5.10). Don't chase more than your pre-set entry range.
+17. **[Enter] Log immediately:** entry price/mcap, size, fees, score, band, screenshots (→ 18.30).
+18. **[Monitor] Set alerts:** price at each rung, liquidity drop (e.g. −20%), dev or cluster wallet sells, authority or LP changes (→ 17.27).
+19. **[Monitor] Check on a schedule** (e.g. at rungs and at fixed times), not by staring. Re-score only at milestones.
+20. **[Exit] Execute rungs as written.** Get initials out at rung 1. Size each sell to liquidity, and switch to flow-based selling if the position is large relative to the pool (→ 18.29).
+21. **[Exit] Thesis or gate break = full exit now,** whatever the price (→ 17.28). Volatility alone is not a thesis break.
+22. **[Exit] Time stop:** if nothing has happened within the window you wrote down (e.g. 24–72h for early gems), exit and free the capital.
+23. **[Journal] Close the record:** realised multiple, costs, followed protocol Y/N, what you'd change. Schedule outcome snapshots for watched and rejected coins.
+24. **[Bank] Move profits out on schedule:** a fixed share of realised gains to the vault, stables or fiat (→ 5.15), with CGT set aside (→ 12.2).
+25. **[Review] Weekly:** funnel metrics, band hit rates, off-protocol trades, the trap archive. **Monthly:** at most one or two rule changes, version-logged, and forward-tested at reduced size.
+26. **[Circuit breakers]:** bankroll −25% from peak → halve the unit; −40% → stop for two weeks and audit; three off-protocol trades in a week → watch-only mode for a week.
+
+**Why it's good**
+- Every known way to lose catastrophically (wrong CA, honeypot, unlocked LP, oversizing, no exit plan, tilt) has a dedicated step, so it can only happen if you skip a step, and the journal will show it.
+- The order is cost-efficient: cheap rejections first, expensive analysis only on survivors, and money only after everything else.
+- It produces clean, comparable data, which is the only route to knowing whether your edge is real.
+- Pre-commitment (written exits, circuit breakers) protects you from your own worst moments.
+- It scales: the same protocol works with manual discovery or a full pipeline. Only the Discover step changes.
+
+**Why it's bad / risks / limitations**
+- It's slow compared with pure sniping. You will miss some explosive curve-stage runners, deliberately.
+- No protocol removes the base rate. Most entries still lose, and long losing streaks remain normal (→ 18.27).
+- Protocols decay: launchpad mechanics, scam tactics and tools change ⏳, so an unreviewed SOP slowly turns into theatre.
+- Following it rigidly in edge cases (a coin with genuinely unusual mechanics, say) can be wrong. Deviations should be rare, written and reviewed, never improvised.
+- The biggest risk is human: the protocol only works if you follow it when you're excited, which is exactly when you won't want to.
+
+**Expert notes**
+- **Measure protocol adherence as a key metric.** Many experienced traders find that following their own rules matters more to PnL than any single signal.
+- **Make skipping expensive:** a physical or digital checklist that must be ticked before the buy button, and pre-filled journal entries.
+- **Watch-only days are productive:** gating and scoring without buying still builds data, and keeps you sharp without risk.
+- The protocol is **chain-agnostic, but the thresholds aren't**. Keep a small per-chain/per-launchpad config (liquidity floors, default authorities, typical fees ⏳) and review it monthly.
+- Split roles mentally: "researcher you" fills the scorecard, "risk-manager you" sizes and gates, "trader you" only executes. When they disagree, risk-manager you wins.
+- Expect the protocol to feel boring when it's working. Excitement usually means a step is being skipped.
+- **UK practicalities:** keep the journal CGT-ready (dates, GBP values, fees), remember token-to-token swaps are disposals, and don't rely on offshore platforms that may not be accessible or permitted for UK users ⏳ (→ 12.2, 12.7).
+- Re-read Section 17 Part 4 (→ 17.32) alongside this SOP. Defence and discovery are two halves of one process.
+
+**Worked example (hypothetical session)**
+- **Prepare:** bankroll $10,000, unit $50 (0.5%), 7 open gems, max 3 new entries today. Rested and not tilted. Market regime: warm, with Solana launchpads leading ⏳.
+- **Discover → Reject:** 140 pipeline alerts and watchlist pings over three hours; 118 rejected by the five-minute filter (reason codes logged).
+- **Gate:** of 22 survivors, 17 fail: 6 on insider/cluster supply, 4 on authorities or Token-2022 extensions, 3 on LP, 2 on dev history, 2 on exit feasibility. That leaves 5 gate-passers.
+- **Score:** one A (82), one B (67), three C (51–60). The A gets $50, the B gets $25, and the Cs go to the watchlist with milestone alerts. Exit plans are written for both buys before clicking.
+- **Monitor/exit (over the following days):** the B coin hits its time stop flat and is sold for ~−4% after costs. The A coin runs to 4x, initials come out at 2.5x, a rung sells at 4x, then it falls back. The moonbag trails out at 2.2x, so the position realises ~2.6x overall. One C coin later goes 8x without you, and the counterfactual is logged, not chased.
+- **Review:** session net ≈ +$54 on $75 deployed. That is a tiny number, which is exactly the point: the result is a data point, the bankroll is intact, and the protocol was followed 100%.
+
+**Related**
+→ 6.15 Full research checklist · → 14.10 Rules & routines · → 16.1 Pre-buy checklist · → 16.6 Daily routine · → 16.9 Decision flowchart · → 17.32 Master rug-avoidance protocol · → 18.8 First-five-minutes filter · → 18.25–18.31 (this part)
+
+---
+
+## Part summary — key takeaways
+
+- Nobody reliably finds 100x coins. A system only nudges the odds and keeps you solvent long enough for rare outliers to matter.
+- Run a **hard rug gate before any scoring**. No amount of meme quality outweighs a live mint/freeze authority, unlockable LP or a bundled supply.
+- Score with written evidence, map the score to coarse bands, and size by band. Never upsize on a hunch.
+- Automate the boring 90% (sourcing, cheap gates, logging) but keep judgement and execution manual. "Alert" means "review", never "buy".
+- Log **everything, including rejects**, with snapshots at decision time. That's the only way to measure false negatives and backtest honestly.
+- Gem portfolios follow power laws: the mean can be positive while the **median batch loses**, and in the illustrative model about 54% of 50-bet batches lost money.
+- In fat-tailed distributions the growth-optimal bet is tiny (~0.5% in the illustrative model), and 2–5% bets turned a positive edge into likely ruin.
+- A handful of winners must pay for dozens of zeros: ~4–5 realised 10x to cover 40 zeros, or one 40x.
+- Exit ladders should bank initials early, sell roughly equal *dollar* amounts at milestones and keep a moonbag with a pre-set rule. Separate volatility from thesis failure.
+- **Market cap is paper.** Total extractable value is capped by the quote reserve plus new buyer flow. Keep positions ≤ ~1–2% of the quote reserve.
+- Backtest on **realisable** multiples, not peaks. Use confidence intervals, and beware survivorship, look-ahead and multiple-testing bias.
+- Every positive signal has a counterfeit. Verify the *source* of distribution, smart money, hype and locks before giving them points.
+- The master SOP puts a dedicated step against every known catastrophic loss. Adherence to it is your most important metric.
+- UK: every rung and every swap is a CGT disposal. Keep the journal tax-ready and set tax aside as you realise gains.
+
+## Quick-reference card
+
+| Stage | Rule of thumb | Ref |
+|---|---|---|
+| Bankroll | Only money you can lose entirely; unit 0.25–0.5% of current bankroll | 18.27, 14.9 |
+| Fast reject | Copycat, no meme, dead socials, absurd mcap ÷ liq, dev dumping → log and skip | 18.8 |
+| Gate (all must pass) | CA ×2 sources · mint/freeze revoked · no Token-2022/EVM switches · LP curve/burned/locked · test sell OK · top-10 ≤ ~25–30% · insiders ≤ ~10–15% · clean dev · size ≤ 1–2% of Q | 18.25, Sec. 17 |
+| Score | F1 meme 15 · F2 meta 10 · F3 holders 15 · F4 volume 10 · F5 wallets 10 · F6 social 10 · F7 liq 10 · F8 dev 10 · F9 asymmetry 10, minus penalties | 18.25 |
+| Bands | A ≥80 = 1 unit · B 65–79 = ½ unit · C 50–64 = watch · <50 = reject | 18.25 |
+| Counterfeit check | Trace funding 2 hops · audit "smart" wallets · KOL timing · tape quality · ignore paid placement | 18.31 |
+| Exit plan (pre-written) | Initials out at 2–3x · equal-$ rungs at $1M/$5M/$10M/$25M · 10–25% moonbag with wide trail · thesis break = full exit · time stop | 18.28 |
+| Liquidity | Impact ≈ V ÷ (Q + V); Q ≈ ½ displayed liquidity; split large exits into buyer flow | 18.29 |
+| Caps | ≤ ~20 open gems · ≤ ~10% of bankroll in unrealised early positions · max 3–5 new entries/day | 18.27, 18.32 |
+| Circuit breakers | −25% from peak → halve unit · −40% → 2-week stop + audit · 3 off-protocol trades/week → watch-only | 18.32 |
+| Journal | Log every candidate + rejects; snapshots at +1h/+24h/+7d/+30d; label realisable multiple | 18.30 |
+| Review | Weekly funnel + band hit rates; monthly ≤ 2 rule changes, forward-tested at reduced size | 18.30, 18.32 |
+
+> **Not financial advice.** Illustrative numbers come from hypothetical models, not predictions. Tools, endpoints, launchpad
+> mechanics and UK rules marked ⏳ change. Verify before relying on them.
