@@ -577,7 +577,7 @@ export async function buyWithEth(token: Address, weth: Address, amountWei: bigin
 10. **Set "kill criteria" in advance:** e.g. stop if live results after N trades fall outside the backtest's worst plausible range (→ 23.30).
 
 **Meme-coin-specific pitfalls**
-- **Survivorship bias:** screeners, "top gainers" lists and many API endpoints show tokens that still exist and still have liquidity. A strategy tested on those never meets the 90%+ of launches that die, so it looks brilliant (→ 18 on why winners are rare).
+- **Survivorship bias:** screeners, "top gainers" lists and many API endpoints show tokens that still exist and still have liquidity. A strategy tested on those never meets the large majority of launches that die, so it looks brilliant (→ 18 on why winners are rare).
 - **Look-ahead bias:** using information that wasn't available at decision time, such as "final" holder counts, a token's eventual peak, tags like "migrated", or a dataset filtered by later market cap.
 - **Unrealistic fills:** assuming you buy at the candle's open or close. In meme pools a 1–5 SOL buy can move price several percent, and the candle price itself is often your own or someone else's trade (→ 5.11, 10.4).
 - **Ignoring the competition:** the first seconds after a launch or graduation are dominated by snipers and bundles (→ 9.6, 9.7). If your backtest enters at the "first price", it is assuming you beat professional infrastructure.
@@ -787,3 +787,148 @@ class Breaker:
 → 9.5 Pump & dumps · → 9.6 Bundled launches · → 9.8 Fake volume · → 10.6 MEV in depth · → 10.13 Market making & volume bots · → 11.13 Ethics & disclosure · → 12.7 Regulators' view · → 12.8 Market manipulation law · → 12.11 Legal risk for promoters
 
 ---
+
+## 23.32 — The master bot & terminal protocol (full SOP)
+
+**Level:** 🔴 Expert
+
+**What it is**
+- A single **standard operating procedure** for any automated or semi-automated trading tool: a Telegram bot, a web terminal, a browser extension or your own code. It pulls together Sections 23.1–23.31 with the wallet (2), execution (5), scam (9), rug (17) and early-winner (18) protocols.
+- It runs in **eight phases**: 0 Decide → 1 Choose → 2 Wallet & security setup → 3 Configure → 4 Pre-trade → 5 Execute & manage → 6 Exit & reconcile → 7 Review & maintain, plus an incident-response branch that can interrupt any phase.
+- Each phase has **hard gates** (stop if failed) and **soft checks** (proceed with reduced size or more caution).
+- The SOP is deliberately conservative. Speed matters less than not losing the bankroll to custody failures, bugs, scams and fees.
+
+**What it's used for**
+- Making tool use repeatable and auditable instead of improvised.
+- Preventing the expensive classics: connecting a vault wallet to a bot, mis-set slippage, phishing clones, runaway bots and fee bleed.
+- Giving self-built bots the same discipline as off-the-shelf tools, and vice versa.
+- Providing a checklist for periodic reviews, upgrades and incident response.
+
+**How to use it — Phase 0: Decide whether to automate at all**
+1. **Write the goal:** speed (sniping), discipline (TP/SL), convenience (mobile trading), monitoring (alerts) or research. Many goals are met by **alerts plus manual execution** (→ 10.11), which keeps keys in your own wallet.
+2. **Gate:** if you can't state your risk limits (per-trade size, daily loss, max positions), you're not ready to automate. Go back to 14.9 and 8.16.
+3. **Gate:** if the strategy hasn't been paper-traded (self-built) or tested at minimum size (off-the-shelf), it doesn't get real size (→ 23.29).
+
+**Phase 1: Choose the tool**
+4. **Off-the-shelf:** shortlist using the comparison matrix (→ 23.16); prefer tools with a long track record, clear custody model, transparent fees and documented incident history (→ 23.4, 23.5) ⏳.
+5. **Verify the genuine link** from at least two independent official sources (the project's verified X account, docs and pinned messages), then bookmark it. Never use links from DMs, replies, ads or search ads (→ 23.24, 2.11).
+6. **Self-built:** follow the 23.25 architecture; start with data + logging + alerts, and add execution last.
+7. **Gate:** reject any tool or code that asks for your **seed phrase**, a vault wallet's key or unlimited approvals, or that arrived as an unsolicited "free bot" (→ 9.11, 23.24).
+
+**Phase 2: Wallet & security setup**
+8. **Create dedicated trading wallet(s)** for the tool, with a seed separate from your vault (→ 2.8). Never connect or import a vault wallet.
+9. **Export and back up** any bot-generated private key immediately, offline, so you can recover funds if the bot disappears (→ 23.6).
+10. **Enable every account protection:** 2FA (authenticator app, not SMS) on the bot/terminal account, Telegram (cloud password), email, exchange, cloud and GitHub (→ 2.14).
+11. **Fund with a fixed working balance** you can lose completely, and set a sweep schedule that moves profits to the vault.
+12. **Self-built:** keys from a secret manager or env vars, never in code; `.env` in `.gitignore`; secret scanning on; dependencies pinned; signer isolated where possible (→ 23.28).
+13. **Write down** (offline) which wallets exist, what each is for, its cap, and where its key lives.
+
+**Phase 3: Configure**
+14. **Set slippage deliberately** per context: tight for liquid tokens, wider only when needed for thin pools, never "auto" without a cap (→ 5.8).
+15. **Set priority fee and tip caps** proportional to trade size, and count them as P&L (→ 5.9, 23.20).
+16. **Enable MEV protection** where available and understand what it actually does on that chain (→ 5.10, 23.20) ⏳.
+17. **Set default TP/SL and auto-sell rules** before the first trade, not during it (→ 23.18).
+18. **Configure risk limits in the tool where possible** (max buy, daily limits), and in your own written rules where not.
+19. **Self-built:** run with `DRY_RUN=true`; check the kill switch, circuit breakers and alerts in paper mode; and test the kill switch once before going live (→ 23.30).
+
+**Phase 4: Pre-trade (every trade)**
+20. **Run the rug gates and score** (→ 17.26, 17.32). Any hard-gate failure = no trade, regardless of what the bot or a caller says.
+21. **Run the opportunity score** (→ 18.25) and decide size from the combined risk/opportunity picture (→ 17.30).
+22. **Check liquidity and price impact** for both your entry *and* your planned exit size (→ 5.11, 10.4).
+23. **Check sell-ability:** simulate or test-sell a tiny amount on suspicious tokens; check taxes, freeze authority and transfer hooks (→ 9.4, 19).
+24. **Check the tool's health:** is it degraded, rate-limited or having an outage (→ 23.23)? A degraded tool is a reason to skip the trade.
+25. **Gate:** if you're tilted, tired or chasing a loss, no trade (→ 14).
+
+**Phase 5: Execute & manage**
+26. **Execute at the pre-decided size**, using presets rather than typing amounts under pressure.
+27. **Verify the fill on the explorer:** amount received, fees paid, and signs of being sandwiched (same signer immediately before and after you) (→ 5.10, 23.22).
+28. **Set or confirm the exits on the tool** (TP/SL, trailing stop) immediately after the fill, and check they're actually active.
+29. **Monitor with alerts, not by staring at charts:** dev or whale sells, liquidity drops, holder concentration changes (→ 17.27).
+30. **Self-built:** watch the health metrics (landing rate, slippage, data lag) and leave the breakers alone; don't override them mid-session.
+
+**Phase 6: Exit & reconcile**
+31. **Exit by plan:** TP ladder, stop-loss or time stop; mid-trade rug signals trigger the exit protocol (→ 17.28).
+32. **Confirm the sell landed** and the proceeds arrived. Stuck or failed sells need the troubleshooting path (→ 5.14, 23.23), not panicked repeated clicks with ever-higher slippage.
+33. **Revoke approvals** on EVM bot wallets after exiting positions you won't trade again (→ 2.9).
+34. **Sweep profits** above the working balance to the vault on schedule.
+35. **Reconcile balances** against the tool's or bot's records; investigate any mismatch.
+
+**Phase 7: Review & maintain**
+36. **Journal every trade** with tool, fees, slippage, landing time, outcome and lesson (→ 8.16). Fees and failed transactions are part of P&L.
+37. **Weekly:** compare realised fills with quotes, total fees as % of volume, landing rate and rule violations. If fees or slippage eat most of the edge, change tools or stop.
+38. **Monthly:** re-verify the tool's status, ownership, fees and incident news ⏳; rotate keys if anything changed; test the kill switch and restore from backup (self-built).
+39. **After any tool update or API change:** paper/dry-run again before full size (→ 23.26, 23.27).
+40. **Keep tax records** complete and exportable: every swap, fee and transfer between your own wallets (→ 12.2, 12.5).
+
+**Incident-response branch (can interrupt any phase)**
+41. **Trigger:** unexplained outflow, suspected phishing, a tool's announced exploit, a runaway bot or a lost device.
+42. **Stop:** kill switch or stop all automations; pause entries everywhere.
+43. **Secure:** move remaining funds from affected wallets to a **fresh** wallet created on a clean device; revoke EVM approvals (→ 2.16).
+44. **Rotate:** bot keys, API keys, Telegram/terminal sessions, passwords and 2FA where compromised.
+45. **Record and report:** document everything with timestamps and transaction hashes. In the UK, report fraud through the national reporting service (Action Fraud at the time of writing ⏳), and beware "recovery" scammers who follow (→ 9.12).
+46. **Post-mortem:** root cause, fix and SOP update before resuming (→ 17.29).
+
+**Why it's good**
+- Converts lessons from every earlier section into one repeatable routine.
+- Makes custody and security decisions once, calmly, instead of mid-trade.
+- Works for any tool, so switching from a Telegram bot to a terminal to your own code doesn't reset your discipline.
+- The review phase catches slow bleeds (fees, slippage, failed transactions) that individual trades hide.
+
+**Why it's bad / risks / limitations**
+- It's slower than "click buy". In the fastest launch races the SOP will cost you entries, which is by design.
+- A checklist followed mechanically without understanding can still miss a novel scam. Keep reading the scam-evolution topics (→ 17.31, 23.24).
+- Tool facts go out of date quickly ⏳. The SOP's tool-specific steps need re-verification, not memorisation.
+- No protocol makes meme coins safe: most tokens still go to zero, and the SOP only limits how much of that you absorb (→ 17.30).
+
+**Expert notes**
+- **Print the gates** (steps 2, 3, 7, 20, 25) and keep them visible. Gates fail in practice through skipping, not misunderstanding.
+- **Treat every new tool as untrusted for its first two weeks:** minimum size, small balance, extra verification of every fill.
+- **Diversify infrastructure, not just positions:** a backup tool and a backup RPC (and, for self-built, a manual way to sell via a normal wallet) mean one outage doesn't trap you.
+- **Make "do nothing" a valid, logged outcome.** Many of the best days for a meme bankroll are the days the SOP said no.
+- **Measure the SOP itself:** track how often each gate blocked a trade and what those tokens did afterwards. That's how you tune gates with evidence (→ 17.29).
+
+**Worked example (hypothetical)**
+- A UK trader moves from a Telegram bot to a self-built Solana bot. Phases 0–2: the goal is discipline (automated TP/SL on manually chosen tokens), with a new wallet, a 2 SOL working balance, keys in a secret manager and the signer isolated.
+- Phase 3: three weeks of dry runs reveal a decimals bug for one token standard, which is fixed. Phase 4–6: live at 0.1 SOL per trade with exits automated; one trade is skipped because the sell simulation failed (later confirmed as a honeypot).
+- Phase 7: the weekly review shows fees at 4% of volume, driven by an uncapped priority-fee percentile. Capping it halves fees with no measurable change in landing rate. The incident branch has never been used, but the kill switch is tested monthly.
+
+**Related**
+→ 2.8 Wallet architecture · → 2.16 If you're hacked · → 5.8 Slippage · → 8.16 Trading journal · → 14.9 Bankroll · → 16 Checklists · → 17.32 Master rug-avoidance protocol · → 18.32 Early-winner protocol · → 23.6 Setting up your first bot safely · → 23.16 Choosing a tool
+
+---
+
+## Part summary — key takeaways
+
+- Build a bot as a **pipeline** (data → signal → risk → execution → logging) with one state store, and design every module to **fail closed**.
+- The **risk engine has the final veto** and lives in config the strategy can't change; most kill states block entries but still allow exits.
+- **Start alert-only**, then paper, then tiny live size. Most traders get most of the benefit from alerts plus manual execution.
+- On Solana, Jupiter's documented API has moved to **Swap API V2** (`/order` + `/execute`, or `/build` for self-assembly) and old v6/v1 endpoints are retired or deprecated ⏳. Check current docs before coding.
+- **Simulate before every send**, sign locally, cap priority fees and tips in lamports, and track blockhash expiry.
+- **Simulate the sell path too:** a buy that simulates fine says nothing about whether you can exit.
+- On EVM, **allow-list router addresses**, approve exact amounts, send swaps through a **private RPC** where available, and run a **persistent nonce manager** ⏳.
+- **Keys:** dedicated bot wallets, small working balances, profit sweeps, secrets from env vars or a secret manager, never in code, logs or chats; isolate the signer and pin dependencies.
+- **Supply-chain attacks and fake "free bots" are real key-theft channels**, as the compromised `@solana/web3.js` releases of December 2024 showed.
+- **Backtests in meme coins are biased optimistic:** survivorship, look-ahead, unrealistic fills, ignored latency, fees, failed transactions and MEV. Model them pessimistically and test out-of-sample.
+- **Paper trading** validates the pipeline; only tiny live trades reveal true execution cost.
+- **Monitoring** needs structured logs with correlation IDs, health metrics, severity-based alerts, an external heartbeat and an independent wallet watcher.
+- **Kill switches** must be multi-channel, tested regularly, and **manually reset** after tripping.
+- **Never build** sandwich/front-running, wash-trading/volume, spoofing, pump-coordination or exploit bots. They harm other people and are unlawful or likely to become so.
+- **UK:** fraud, proceeds-of-crime and computer-misuse law apply now; the FCA's crypto market-abuse regime (MARC) is scheduled to go live on **25 October 2027** ⏳.
+- **The master SOP** (23.32) applies to every tool: decide → choose → secure → configure → pre-trade → execute → exit → review, with an incident branch.
+
+## Quick-reference card
+
+| Area | Do | Don't |
+|---|---|---|
+| Architecture | Pipeline, single state store, separate risk veto, fail closed | Let strategy code call the signer directly |
+| Build order | Data + logs → alerts → paper → tiny live → scale | Go live on day one |
+| Solana exec ⏳ | Quote → validate → build → simulate → sign → send → confirm; cap fees; track blockhash | Copy v6-era tutorials; uncapped "auto" fees |
+| EVM exec ⏳ | Allow-list routers, exact approvals, `eth_call` simulation, private RPC, nonce manager | Unlimited approvals; public mempool for big swaps |
+| Keys | Dedicated wallet, small balance, sweeps, secret manager/env, isolated signer, pinned deps | Hard-code, commit, log or paste keys anywhere |
+| Backtesting | Survivorship-free data, latency + fees + MEV haircut, out-of-sample | Screener "top" lists, candle-close fills |
+| Monitoring | Structured logs, heartbeat, wallet watcher, severity alerts, daily summary | Alert on everything; monitor only on the bot's own box |
+| Kill switch | Multi-channel, tiered (pause / flatten / hard stop), tested monthly, manual reset | Auto-resume after a loss limit |
+| Ethics/law ⏳ | Trade your own capital on your own signals; disclose; keep records | Sandwich, wash trade, spoof, front-run followers, exploit bugs |
+| Incident | Stop → secure funds to fresh wallet → revoke → rotate → report → post-mortem | Panic-click; trust "recovery" services |
+
+**Golden rules:** dedicated wallet · simulate before send · caps on everything · tested kill switch · never hard-code keys · never manipulate · check current docs ⏳ · not financial advice.
