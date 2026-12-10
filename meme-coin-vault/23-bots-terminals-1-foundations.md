@@ -320,3 +320,177 @@
 → 2.1 Custodial vs self-custodial · → 2.8 Wallet architecture · → 2.9 Token approvals · → 2.14 2FA & account security · → 2.16 If you're hacked · → 9.11 Telegram scams · → 16.8 Emergency checklist · → 23.23 Failure modes · → 23.24 Bot scams · → 23.28 Key management
 
 ---
+
+## 23.5 — Fees: per-trade %, referrals, priority fees & tips ⏳
+
+**Level:** 🔵 Beginner
+
+**What it is**
+- Every bot trade carries several **layers of cost**, and only one of them is the "bot fee". Beginners usually see the headline percentage and miss the rest.
+- **Layer 1 — Platform fee.** A percentage of each trade taken by the bot or terminal. Commonly advertised somewhere around 0.5–1% per trade, sometimes lower with referral discounts or volume tiers ⏳. Check the tool's current fee page; rates change.
+- **Layer 2 — Network base fee.** The blockchain's own fee for including a transaction. On Solana the base fee per signature is tiny; on Ethereum mainnet gas can be large; on Base and BNB Chain it is usually small ⏳ (→ 3.9).
+- **Layer 3 — Priority fee.** An optional extra you pay validators to process your transaction sooner. On Solana it is a price per unit of compute; bots usually offer presets such as "fast" or "turbo" ⏳ (→ 5.9).
+- **Layer 4 — Tip / bribe.** A separate payment to a block-engine operator (such as Jito on Solana) or a builder on EVM, used for bundles and MEV-protected sending (→ 10.6, 23.20).
+- **Layer 5 — Venue fee.** The launchpad curve or DEX pool takes its own fee on each swap (the liquidity-provider and protocol fee). It is built into the price you get, so it never appears as a separate line in the bot ⏳ (→ 5.5).
+- **Layer 6 — Price impact and slippage.** Not fees, but real costs. In a thin pool, a large order moves the price against you, and slippage tolerance decides how bad a fill you will accept (→ 5.8, 5.11).
+- **Layer 7 — Token taxes (mostly EVM).** Some tokens charge a buy or sell tax that the bot can't avoid (→ 4.12, 19.20).
+- **Layer 8 — Account rent (Solana).** Buying a new token creates a token account that locks a small amount of SOL (around 0.002 SOL ⏳). It is refundable when you close the empty account, which some bots do automatically and some don't.
+- **Referral programmes.** If you sign up with someone's referral code, they earn a share of your platform fees, and you may get a small discount. Many programmes are multi-level, paying people for referrals of referrals ⏳.
+- **Points, cashback and airdrops.** Some tools reward trading volume with points that may or may not turn into a token or rebate. They are an incentive to trade more, not a fee reduction you can count on.
+
+**What it's used for**
+- **Knowing your break-even.** A trade has to rise by at least the total round-trip cost before you make anything.
+- **Choosing trade sizes.** Fixed costs such as priority fees and tips hurt small trades much more than large ones.
+- **Comparing tools fairly** on total cost per round trip, not on the headline percentage.
+- **Tax records.** In the UK, costs directly incurred in buying and selling are generally allowable when working out a capital gain or loss, so a record of fees matters (→ 12.2, 12.5) ⏳.
+- **Spotting hidden charges,** including malicious ones such as an extension that adds an extra transfer (→ 23.4).
+
+**How to use it (work out your real round-trip cost)**
+1. Find the tool's **current** platform fee on its official docs, not in a review or affiliate post.
+2. Make a small test buy and sell, then open both transactions on an explorer (→ 23.3).
+3. For each, note: platform fee transfer, priority fee, tip, and network fee. Add them up in SOL/ETH/BNB.
+4. Compare the amount of tokens you received with what an aggregator quoted at the same moment, to estimate price impact plus venue fee.
+5. Add buy costs and sell costs together to get your **round-trip cost** as a percentage of trade size.
+6. Repeat at two or three trade sizes. You will see fixed costs dominate small trades.
+7. Set a **minimum trade size** where round-trip costs stay below a level you accept (for example, under 3–4%).
+8. Turn priority and tip presets down for calm conditions and up only when speed actually matters (selling into a crash, landing at migration).
+9. Close empty token accounts periodically to reclaim rent, using the bot's feature or a reputable wallet tool.
+10. Export trade history (CSV) monthly for your records, because many tools only keep limited history ⏳.
+
+**Why it's good**
+- Knowing costs stops "death by a thousand cuts", where you are slightly right on many trades but still lose money.
+- Tuning fees per situation can cut costs a lot without hurting results when the market is calm.
+- Referral discounts and rebates, used knowingly, can lower costs for genuinely active traders.
+- On-chain fee transfers make platform fees auditable, which is not true of many traditional brokers.
+
+**Why it's bad / risks / limitations**
+- **Fees compound.** At 1% each way, 100 round trips cost about twice your average position size in platform fees alone, before priority fees, tips and slippage.
+- **Small trades get eaten.** Fixed costs on a 0.05–0.1 SOL trade can be several percent of the position each way.
+- **Overpaying for speed is common.** Many users leave "turbo" settings on all the time and pay high tips even when nothing is competing for the block.
+- **Referral incentives distort advice.** Influencers recommending a bot may earn a share of every trade you make. Treat tool recommendations as sales pitches unless the person discloses no affiliation.
+- **Points and airdrop farming encourages overtrading.** Trading more to farm a reward that may never arrive turns fees into a gamble on top of a gamble.
+- **Failed transactions still cost** the network and priority fee, and some tools retry automatically, which multiplies the cost.
+- **Fee schedules change without much notice,** and dashboards may show PnL without subtracting all fees ⏳.
+
+**Expert notes**
+- **Price the trade, not the fee.** A 1% fee that lands your sell in a crash can be cheaper than a 0.5% fee that lands three blocks later at a 15% worse price. Measure net fill, not just fee rate (→ 23.22).
+- Priority fees work as an auction. Paying far above what the current block needs buys little extra. Some tools offer dynamic fees based on recent network data ⏳.
+- On Solana, the tip and priority fee are separate. Bundled (MEV-protected) sending usually needs a minimum tip, so "MEV protection" can raise your cost per trade ⏳ (→ 23.7).
+- PnL cards shared on X often exclude fees, rent and failed transactions. Your own on-chain-verified records are the only honest scoreboard.
+- Some tools charge a different fee on certain venues or features (for example copy-trading, limit orders or launchpad trades). Read the fee page for each feature you use ⏳.
+- Referral income is taxable income in many jurisdictions, including potentially in the UK, if you earn it (→ 12.2) ⏳.
+- If you trade very frequently, ask whether your activity could look like a trade rather than investment for UK tax purposes. This is a complex area, so get advice if your volume is large (→ 12.2).
+
+**Worked example (hypothetical numbers)**
+- Hamid trades 0.1 SOL positions with a bot charging 1% per side, and his preset uses 0.002 SOL of priority fee plus tip per transaction.
+- **Buy costs:** 0.001 SOL platform fee + 0.002 SOL priority/tip = 0.003 SOL (3% of the trade). Token account rent of ~0.002 SOL is locked but refundable.
+- **Sell costs:** about the same again, roughly 0.003 SOL (3%).
+- **Venue fees and price impact** on a small pump.fun token might add another 1–2% round trip.
+- **Total:** about 7–8% round trip. The token must rise around 8% before Hamid breaks even.
+- He raises his position size to 0.5 SOL and lowers the priority preset for calm periods. Round-trip cost falls to about 3%. He also stops trading tokens where he expects only small moves.
+
+**Related**
+→ 3.9 Gas & fees · → 5.8 Slippage · → 5.9 Priority fees & tips · → 5.11 Price impact · → 12.2 UK tax · → 12.5 Record-keeping · → 14.9 Bankroll · → 23.20 Priority fees & landing rates · → 23.22 Measuring fill quality
+
+---
+
+## 23.6 — Setting up your first bot safely
+
+**Level:** 🔵 Beginner
+
+**What it is**
+- A **step-by-step setup procedure** for a Telegram bot or web terminal that assumes, from the start, that the tool, your device or your login could one day be compromised.
+- The goal is not to make the bot "safe". You can't. The goal is to make any failure **small, recoverable and obvious**.
+- The procedure has seven phases: **prepare → find the genuine tool → create the wallet → back up the key → lock down security → fund and test → maintain and retire.**
+- It works the same way for most tools. Where a tool lacks a feature (for example withdrawal 2FA), note the gap and lower the balance you are willing to keep there.
+
+**What it's used for**
+- Your first ever bot or terminal.
+- Adding a new tool to an existing setup without mixing it with other wallets.
+- Rebuilding after a hack, a lost phone or a provider incident.
+- Teaching a friend, because most beginner losses come from skipping one of these steps.
+
+**How to use it (the procedure)**
+
+*Phase A — Prepare (before you search for any bot)*
+1. **Decide your cap:** the maximum you will ever keep in this tool's wallet. A good starting point is an amount you would shrug off losing, well below your total bankroll (→ 14.9).
+2. **Make sure your vault exists first:** a separate wallet, ideally on a hardware wallet with its own seed, that will never connect to or be imported into any bot (→ 2.7, 2.8).
+3. **Clean the device:** updated operating system and browser, no cracked software, no unknown browser extensions. Malware that reads your clipboard or screen defeats everything else (→ 2.15).
+4. **For terminals, create a dedicated browser profile** used only for trading, with a password manager and no other extensions.
+5. **For Telegram bots, secure Telegram first:** turn on *Two-Step Verification* (a cloud password, separate from the SMS code), add a recovery email, set a passcode lock on the app, and hide your phone number from strangers.
+6. **Check Telegram's active sessions** (Settings → Devices) and end any you don't recognise.
+7. **Protect your phone number against SIM swaps** by asking your mobile network for a port-out PIN or extra account security where available (→ 2.14).
+
+*Phase B — Find the genuine tool*
+8. **Start from a source you already trust,** such as the tool's official X account (check its age and follower history) and cross-check it against an independent listing (for example, a reputable aggregator, analytics site or established news coverage).
+9. **Follow the link from the official website** to the Telegram bot or app. Don't search Telegram for the bot name, and don't use search-engine ads, which are a common source of phishing clones.
+10. **Check the bot's exact username character by character** against the official site. Impostors use lookalikes (extra underscore, `I` instead of `l`, "official" or "support" added).
+11. **Bookmark the terminal's URL** and only ever open it from the bookmark.
+12. **Remember the golden rule:** no genuine bot or support team will DM you first, ask for your seed phrase or private key, or ask you to run a command or "verify" through another bot (→ 9.11, 23.24).
+
+*Phase C — Create the wallet*
+13. **Let the tool generate a brand-new wallet,** or generate a new one yourself and import it. Never import your vault seed, your main Phantom/MetaMask seed or any wallet that already holds funds.
+14. **Use one wallet per tool.** Don't import the same key into a second bot later; generate a new one for each.
+15. **Label the wallet** in your notes (for example "Bot A – trading – Dec 2026") without writing down the key in the same place.
+
+*Phase D — Back up the key*
+16. **Export the private key immediately** using the tool's export function, before you fund the wallet.
+17. **Store it offline or in a strong password manager,** never in screenshots, cloud photo libraries, email drafts, chat messages or notes apps that sync unencrypted.
+18. **Test the backup:** import the key into a separate wallet app (on a trusted device) and confirm the same address appears. Then remove it from that app if you don't need it there.
+19. **Delete the export from your clipboard** by copying something harmless afterwards, since some malware watches the clipboard.
+
+*Phase E — Lock down the tool's security settings*
+20. **Turn on every security option the tool offers:** withdrawal PIN or password, 2FA using an authenticator app or passkey (not SMS), login alerts, and withdrawal address whitelists ⏳.
+21. **Turn on trade confirmations** for now, even though they slow you down, so a mis-tap doesn't buy instantly.
+22. **Turn OFF auto-buy, auto-snipe and copy-trading** until you understand them (→ 23.17, 23.19). These are the features that spend money without you pressing a button.
+23. **Set conservative defaults:** small buy presets, moderate slippage, standard priority fee, MEV protection on if offered (→ 23.7).
+
+*Phase F — Fund and test*
+24. **Send a small first deposit** from your exchange account or trading wallet, never directly from your vault if you can avoid linking them on-chain (→ 2.8).
+25. **Test a withdrawal before you trade:** send a tiny amount back to your own address and confirm it arrives. Knowing you can get money out is more important than knowing you can get it in.
+26. **Do one tiny round trip** (buy and sell) in an established, liquid token rather than a new launch. Check both transactions on an explorer and work out your real costs (→ 23.5).
+27. **Only then raise the balance to your cap,** and no higher.
+
+*Phase G — Maintain and retire*
+28. **Sweep profits** to your vault on a schedule (daily, or after any big win), keeping the bot balance at or below the cap.
+29. **Review weekly:** active sessions, linked devices, approvals on EVM (→ 2.9), and the tool's official channel for incident news.
+30. **Keep records:** export trade history regularly for tax and for checking your performance (→ 12.5, 16.5).
+31. **Retire cleanly:** when you stop using a tool, sell or withdraw everything, close empty token accounts to reclaim rent, revoke approvals, and treat the old key as retired. Never reuse it for a new tool.
+32. **If anything looks wrong** (an unknown transaction, a changed setting, a login alert you didn't cause), move remaining funds to a brand-new wallet straight away and follow the hacked checklist (→ 2.16, 16.8).
+
+**Why it's good**
+- Each step removes a specific, documented way people lose money: clone bots, SIM swaps, leaked screenshots, malware, untested withdrawals.
+- The balance cap turns a catastrophic hack into a bounded, survivable loss.
+- The exported key means you can always reach your funds, even if the tool pauses or shuts down.
+- Testing withdrawals first catches scams and broken setups before any real money is at risk.
+
+**Why it's bad / risks / limitations**
+- It takes time (realistically 30–60 minutes the first time), and impatient traders skip steps when a token is pumping.
+- A backed-up private key is another thing to protect. If your backup is stolen, the bot wallet is gone regardless of the provider.
+- None of this protects against a provider-side breach. It only limits the damage (→ 23.4).
+- Some tools offer few security settings. Missing withdrawal protection means you should keep an even smaller balance there.
+- Confirmation prompts and conservative settings will sometimes make you miss a fast move. That is a deliberate trade-off.
+
+**Expert notes**
+- **Fund through an exchange where practical.** Sending directly from your vault to a bot wallet links them publicly on-chain, which helps anyone targeting you (→ 2.8, 22.30).
+- **Keep a written "break-glass" note** (stored safely) listing: which tool uses which wallet, where each key backup is, and the official channels. In a crisis you won't remember.
+- **Use a separate email address** for trading accounts, with its own strong password and 2FA, so a leak elsewhere doesn't expose them.
+- **Phone loss plan:** if your phone is stolen, can you log in to Telegram from another device using the two-step password, and end the stolen session? Test this calmly before you need it.
+- **Rotate wallets** every few months, or after any security scare, by generating a new wallet and moving the balance. It costs a few cents and limits long-term exposure.
+- **Don't link your trading identity** (X handle, ENS/SNS name) to bot wallets you use actively.
+- For EVM tools, check whether the bot approves **unlimited** token allowances to its router. If you hold a token for a while, revoke and re-approve rather than leaving unlimited approvals live (→ 2.9).
+- Beware **"set-up help" from strangers** in group chats. Screen-sharing your setup or sending a screenshot of settings can reveal export screens and keys.
+
+**Worked example (hypothetical)**
+- Isla has £2,000 for meme trading and decides her bot cap is £150 worth of SOL.
+- She turns on Telegram two-step verification, sets a passcode, removes an old laptop session and adds a port-out PIN with her mobile network.
+- She finds the bot through its official X account, which links to its website, and from there opens the bot. The username matches the website exactly. A search in Telegram showed three lookalikes, which she ignores.
+- The bot generates a wallet. She exports the key into her password manager, imports it into a spare wallet app to check the address, then removes it again.
+- She enables the bot's withdrawal PIN, turns on trade confirmations, turns off auto-buy, and sets buy presets of 0.1 and 0.25 SOL.
+- She sends £50 of SOL from her exchange, withdraws 0.01 SOL to test, then does a tiny buy and sell of a well-established token and checks the fees on Solscan.
+- Only then does she top up to her £150 cap. Every Sunday she sweeps profits to her hardware-wallet vault and exports her trade history.
+
+**Related**
+→ 2.8 Wallet architecture · → 2.14 2FA & SIM swaps · → 2.15 Device hygiene · → 2.16 If you're hacked · → 9.11 Telegram scams · → 14.9 Bankroll · → 16.3 Wallet security checklist · → 16.8 Emergency checklist · → 23.24 Bot scams
+
+---
