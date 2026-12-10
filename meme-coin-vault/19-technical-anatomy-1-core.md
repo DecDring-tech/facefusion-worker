@@ -814,7 +814,7 @@ print("FDV excluding dead :", (total_supply - dead_balance) * price_usd)  # $78,
 
 **Worked example (hypothetical)**
 - Solana launchpad meme: supply 1,000,000,000, mint revoked, no vesting. Price $0.00025 → MC = FDV = **$250,000**. The pool holds 85 SOL (~$12,750 at a hypothetical $150 SOL) → MC ÷ quote-liquidity ≈ 20×.
-- Twenty minutes later, a 30 SOL buy pushes price to ~$0.00034: MC jumps to ~$340,000 (+$90k) on a $4,500 purchase (ignoring fees, ⏳ actual pool math varies).
+- Twenty minutes later, a 10 SOL buy into that 85 SOL pool multiplies spot price by (95 ÷ 85)² ≈ 1.25 (→ 10.2): price ≈ $0.00031 and MC jumps to ≈ $312,000 — about +$62k of "market cap" from a $1,500 purchase (ignoring fees).
 - EVM variant: the screener shows FDV $120k for the token in the code example, but honest circulating MC is $66k — targets based on the screener number would be off by ~45%.
 
 **Related:** → [1.8 Core numbers](01-foundations.md) · → [4.3 Supply & tokenomics](04-creation-launch.md) · → [7.7 Market-cap tiers](07-market-dynamics.md) · → 18.2 The maths of a 100x · → 18.29 Liquidity reality · → 19.16 Burning technically

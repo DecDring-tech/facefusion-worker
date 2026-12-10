@@ -201,3 +201,99 @@ for w, r in runners.most_common():
 **Related:** → 18.17 Smart-money discovery · → 10.7 Bundle forensics · → 17.10 Bundle detection · → 17.11 Sniper & insider supply · → 17.12 Dev wallet forensics · → 22.14 Bots vs humans · → 22.15 Clustering · → 10.9 On-chain analytics
 
 ---
+
+## 22.11 — Vetting a wallet: realised vs unrealised PnL, sample size & consistency
+
+**Level:** 🟡 Intermediate
+
+**What it is**
+- The process of turning a candidate address into a verdict, using its *whole* history rather than the headline numbers on a profile card (→ 22.6).
+- **Realised PnL** is profit locked in by actual sells: proceeds of tokens sold, minus what those tokens cost, minus fees. **Unrealised PnL** is the paper value of what the wallet still holds at the current quoted price, which it may never be able to sell at.
+- **Sample size** means the number of *independent decisions* in the record (distinct tokens, spread over distinct weeks), not the number of transactions. Fifty buys of one token is one decision.
+- **Consistency** means whether profit is spread across many trades and many weeks, or comes from one trade, one week or one narrative.
+- Vetting answers three separate questions, and a wallet must pass all three: **Is the record real?** (→ 22.12) **Is it skill rather than luck?** (this topic) **Can *I* copy it?** (speed, size, entry market cap → 22.14, 22.19)
+
+**What it's used for**
+- Deciding whether a candidate from 22.9 or 22.10 goes on the watchlist, which tier it gets, or whether it is rejected (→ 22.16).
+- Giving each wallet a written, testable reason for being on the list, so later reviews compare evidence with a hypothesis instead of with a feeling.
+- Re-vetting existing wallets on a schedule to catch decay (→ 22.29).
+- Calibrating your trust in commercial "smart money" tags: vet a few tagged wallets yourself and see how many would pass.
+
+**How to use it**
+1. **Pull at least 60–90 days of history**, ideally longer, from a wallet profile tool (GMGN, Birdeye, Cielo ⏳) *and* from raw trade data for spot checks (explorer, indexed API → 10.10).
+2. **Rebuild positions per token**: every buy, sell, transfer in and transfer out. Do it by hand for at least the 5 most profitable tokens and 5 random ones, because tool summaries can mislead (→ 22.12).
+3. **Calculate realised PnL net of fees** in the base asset (SOL or ETH) as well as in USD. If the base asset rallied in the period, USD PnL flatters every wallet that held it.
+4. **Mark dead bags to zero.** Tokens still held whose liquidity has collapsed are realised losses in all but name. Treat them as losses when you score the wallet.
+5. **Check how much of total PnL is realised.** A wallet whose "profit" is mostly unrealised in thin tokens has not proven it can get out (→ 10.4 price impact).
+6. **Measure profit concentration.** What share of realised profit came from the single best trade, and from the top 3? Then recalculate PnL with the top 1 and top 3 trades removed. If it turns negative, the record is one lucky (or privileged) hit.
+7. **Measure consistency over time.** Split the history into weeks and count how many weeks were net profitable. Look at the last 30 days separately from the rest.
+8. **Look at win rate together with payoff.** A 35% win rate with average wins 4× average losses is strong. A 90% win rate usually means losers are being held, hidden or moved, not that the wallet never loses.
+9. **Profile entries and exits**: median entry market cap, share of entries in the first 1–2 slots after creation, median hold time, and how it exits (ladders, full exits, rides to zero).
+10. **Check acquisition type.** What share of profit came from tokens received by transfer rather than bought? Those are allocations, not trades.
+11. **Check copyability.** Compare its median buy size and entry market cap with the pool liquidity at the time, and with your own intended size and reaction time.
+12. **Check funding and cluster** (→ 22.15): where its first funds came from, and whether it shares funders with deployers or with other "smart" wallets.
+13. **Check crowding**: whether it appears on public smart-money lists and whether small buyers pile in right after its buys (→ 22.12 follower-impact test).
+14. **Score it against the checklist below**, write a one-line thesis ("mid-cap swing trader, sells into strength, independent funding"), and set a review date.
+
+**Vetting checklist — pass/fail thresholds (⚠️ all thresholds are heuristics, not rules)**
+These numbers are starting points for a manual trader on Solana memes. Adjust them for your chain, style and the market regime, and treat a borderline wallet as "Caution", not "Pass". No single row decides the verdict.
+
+| # | Metric | Why it matters | ✅ Pass (heuristic) | ⚠️ Caution | ❌ Fail (heuristic) |
+|---|---|---|---|---|---|
+| 1 | Active history | Short records are anecdotes | ≥ 60 days of active trading | 30–60 days | < 30 days |
+| 2 | Distinct tokens traded (window) | Sample size of decisions | ≥ 50 | 25–49 | < 25 |
+| 3 | Active weeks | Spreads luck across time | Trades in ≥ 8 of last 12 weeks | 5–7 weeks | ≤ 4 weeks |
+| 4 | Net realised PnL in SOL/ETH, after fees | Real, base-asset profit | Clearly positive | Positive in USD only, or near zero in SOL | Negative |
+| 5 | Realised share of total PnL | Has it proven it can exit? | ≥ 70% realised | 40–70% | < 40% (mostly paper) |
+| 6 | Top-1 trade share of realised profit | One-hit wonders | < 25% | 25–50% | > 50% |
+| 7 | Top-3 trades share of realised profit | Concentration | < 50% | 50–75% | > 75% |
+| 8 | PnL with top 3 trades removed | Robustness | Still positive | Around break-even | Negative |
+| 9 | Profitable weeks | Consistency | ≥ 60% of active weeks | 40–60% | < 40% |
+| 10 | Win rate *with* payoff ratio | Skill shape | 25–70% win rate and avg win ≥ 2× avg loss | > 80% win rate (check for hidden losers) | > 90% with dead bags held, or < 20% with no fat-tail winners |
+| 11 | Largest realised loss | Risk control | ≤ ~2–3× its median position | One loss erased 30–50% of period profit | One loss erased > 50% of period profit |
+| 12 | Entries in creation slot / first 2 slots | Sniper or insider? | < 10% of tokens | 10–30% | > 30% |
+| 13 | Profit from transfer-in acquisitions | Allocations, not trades | < 5% of profit | 5–20% | > 20% |
+| 14 | Median hold time | Can a human follow? | ≥ 10 minutes | 1–10 minutes | < 1 minute |
+| 15 | Trades per day (median) | Bot signature | < 30 | 30–100 | > 100 |
+| 16 | Median entry market cap | Can you get its price? | Inside the range you can execute | Mostly sub-$30k curve entries | Mostly creation-block entries |
+| 17 | Its median buy vs pool liquidity | Copyable size | < 2% of liquidity | 2–10% | > 10% (its own buy moves price) |
+| 18 | Funding source | Independence | Aged main wallet, or CEX withdrawal long ago | Unknown or multi-hop | Shared with deployers or other "smart" wallets |
+| 19 | Last 30 days vs earlier history | Decay or takeover | Similar style and results | Weaker but same style | Abrupt change in style, size or funding |
+| 20 | Crowding | Bait and latency risk | Not on public lists; price steady after its buys | On one public board | Heavily promoted; small buyers spike after its buys and its cluster sells into them |
+
+**Why it's good**
+- It replaces "this wallet made $2M" with evidence you can actually check, which is the difference between research and following a rumour.
+- Realised-and-net-of-fees accounting removes the most common illusions (paper profits, zero-cost allocations, USD drift) in one pass.
+- Concentration and consistency checks are cheap and catch most lucky and insider records without any advanced forensics.
+- Writing a thesis and review date turns your watchlist into a set of testable hypotheses you can drop when they fail.
+- The same checklist works on *you*. Running it on your own wallet is a sobering way to measure whether you have an edge (→ 8.15, 22.24).
+
+**Why it's bad / risks / limitations**
+- It takes time. A thorough vet of one wallet, with hand-rebuilt positions, can take 30–60 minutes. You can only properly vet a handful per week.
+- Tool PnL methods differ: average cost vs first-in-first-out, whether fees are included, how transfers and closed accounts are treated, and whether open positions count ⏳. Two tools can show the same wallet very differently.
+- **Statistical noise is large.** With 50 trades and an observed 50% win rate, a rough 95% confidence range for the true win rate is about 36–64%. Small samples cannot separate a good trader from a lucky one.
+- Meme returns are **fat-tailed**: one 50× trade can outweigh a hundred small losses. That makes means misleading and makes even honest records look more concentrated than in other markets.
+- Trades are not independent. Twenty buys in the same narrative on the same day are closer to one bet than twenty.
+- Passing the checklist does not mean the wallet will keep winning. You found it *because* it looked good, so some regression towards average is expected (→ 22.29).
+- Market regime dominates. In a hot meme season most active wallets pass. In a cold one, genuinely skilled wallets can fail several rows (→ 7.4).
+
+**Expert notes**
+- **Median beats mean** for every metric describing the trades you would copy: entry market cap, hold time, return per trade. Means are dominated by outliers.
+- **Bootstrap the record.** Resample its trades with replacement a few thousand times and see how often total PnL is positive. If it is only positive in, say, 60% of resamples, the "edge" is fragile.
+- **Benchmark it.** Compare the wallet's returns with simple baselines over the same period: holding SOL, or a naive "buy every graduate at $X and sell at 2× or −50%" rule. Beating a rising tide is not skill.
+- **Fees are a real cost.** Many Telegram bots and terminals charge a fee per trade (commonly around 1% ⏳), on top of priority fees and tips. A wallet doing hundreds of small trades can be gross-positive and net-negative.
+- **Separate entry skill from exit skill.** Some wallets pick well and exit badly. Some are average pickers with excellent exits. Know which one you're copying, because you'll copy their weakness too.
+- **Weight recent data, but not too much.** A useful rule is "the last 30 days must not contradict the 90-day story". A sudden change needs explaining before it earns or loses a tier.
+- **Look at the losses closely.** How a wallet loses (small, quick cuts versus big round-trips) tells you more about repeatability than how it wins.
+- **Size relative to its own bankroll.** A $500 buy from a wallet that usually buys $5,000 is a test or a lottery ticket, not conviction. Note each wallet's normal size band so alerts can be read in context (→ 22.16).
+- **Check the denominator in tools.** "Win rate" may be per token, per sell or per closed position, depending on the tool ⏳. Recalculate it per token yourself before comparing wallets.
+
+**Worked example (hypothetical)**
+- **Wallet A** (`9fQe…Lm2P`): 74 days, 118 tokens, +210 SOL realised net of fees, 81% of PnL realised. Top trade is 18% of profit and top 3 are 39%. With the top 3 removed it is still +128 SOL. Profitable in 9 of 11 weeks. Win rate 41%, average win 3.1× average loss. Median entry $340k, median hold 3.5 hours, 4% creation-slot entries, funded from a CEX 11 months ago. **Verdict: Pass, Tier 2 candidate**, thesis "mid-cap swing trader with good exits".
+- **Wallet B** (`3kVd…Wx8T`): the profile card shows +$1.4M and an 88% win rate. Rebuilt: 21 days, 31 tokens, 64% of profit from one token bought in the creation slot, and 22 dead bags still held that the tool didn't count as losses.
+- Marking B's dead bags to zero cuts its win rate to 45%. Removing the top trade turns realised PnL negative. **Verdict: Fail** (rows 1, 2, 6, 8, 10 and 12), then hand it to 22.12 checks to see whether it's an insider or a farmed record.
+- **Wallet C** (`5pNr…Ty7Q`): genuinely profitable over 120 days, but median hold is 25 seconds and it averages 400 trades a day. **Verdict: real but uncopyable.** It goes on a "bots" reference list (→ 22.14), not on the watchlist.
+
+**Related:** → 22.6 Reading a wallet profile · → 22.12 Fake smart money · → 22.25 Wallet-scoring model · → 22.29 Wallet decay · → 8.15 Expected value & win-rate math · → 18.18 Watchlists · → 10.4 Price impact
+
+---
