@@ -581,3 +581,276 @@ These numbers are starting points for a manual trader on Solana memes. Adjust th
 **Related:** → 10.6 MEV in depth · → 8.8 Sniping new launches · → 10.13 Volume bots · → 17.11 Sniper & insider supply · → 22.3 The wallet zoo · → 22.19 Latency · → 22.11 Vetting
 
 ---
+
+## 22.15 — Wallet clustering: linking alt wallets through funding sources
+
+**Level:** 🟡 Intermediate → 🟠 Advanced
+
+**What it is**
+- **Clustering** means grouping addresses that are probably controlled by the same person or group, using on-chain links such as who funded whom, where leftovers are swept, and shared fee payers or deposit addresses.
+- It matters for wallet tracking in two directions. **Defensively**, it shows that "five independent smart wallets" are really one operator, or that a "smart" wallet is a dev alt (→ 22.12). **Offensively**, it lets you keep following a skilled trader who rotates to fresh wallets.
+- 6.7, 10.7 and 17.13 cover clustering for *token holder* analysis (is the supply concentrated?). This topic applies the same techniques to *trader* analysis (who is this wallet, really?).
+- Clustering produces **probabilities, not proof**. Each link has a strength, and only several independent links together make a solid case.
+- It works on public data, but it edges towards identifying people. Keep it to linking *wallets to wallets*, not wallets to real-world identities (→ 22.31).
+
+**What it's used for**
+- Counting independent signals correctly: convergence rules (→ 22.21) only mean something if the converging wallets are not one entity.
+- Exposing dev alts, bundle groups, wallet farms and bait clusters behind an impressive wallet (→ 22.12).
+- Following a vetted trader's capital when they move to new wallets, before any tool labels the new ones.
+- Netting out a cluster's true profit and loss to catch self-dealing.
+- Keeping your watchlist tidy: one cluster ID per entity, so one operator never takes up five slots (→ 22.16).
+
+**How to use it**
+1. **Find the first funding transaction.** For the wallet you're investigating, locate its oldest incoming SOL/ETH transfer (explorer "first transaction" views, funding labels in some terminals ⏳, or the script below).
+2. **Classify the funder.** Is it a CEX hot wallet, a bridge, a known service, a launchpad or terminal fee account, or an ordinary wallet? Only an ordinary wallet is a meaningful *direct* link. A big service funds millions of people.
+3. **Look at the funder's other children.** List every wallet the funder sent SOL/ETH to around the same time. Similar amounts within minutes or hours is a strong sign of a batch of alts.
+4. **Follow the money forward.** Where do the wallet's profits go? Repeated sweeps of leftovers to the same address, or regular top-ups from it, are strong links.
+5. **Check shared fee payers (Solana).** If another account repeatedly pays the transaction fees for this wallet's trades, the two are almost certainly linked, unless the fee payer is a known relayer or service.
+6. **Check where reclaimed rent goes (Solana).** Closing token accounts returns their rent deposit to a chosen destination. If several wallets keep sending reclaimed rent to the same address, they are very probably linked.
+7. **Check CEX deposit addresses.** Many exchanges give each user a personal deposit address. If several wallets send to the *same* deposit address, they very likely belong to the same exchange account.
+8. **Check token transfers between wallets.** Moving tokens (not swapping) between wallets is one of the strongest links, because strangers rarely gift each other meme tokens.
+9. **Look at behavioural fingerprints.** Identical unusual amounts (for example 2.137 SOL), the same priority-fee and tip presets, buying the same tokens in the same order within seconds, and the same daily rhythm. These are supporting evidence only.
+10. **Grade the links** using the table below and record the cluster with an ID, its member wallets, the links found and a confidence level.
+11. **Visualise it.** Bubblemaps-style maps and Arkham's graph view (→ 6.7, 10.9) make clusters easy to see. Treat the drawn links as leads to verify, not as conclusions.
+12. **Re-check periodically.** Operators add new wallets all the time. A cluster you mapped last month may have twice as many members now.
+
+| Link type | Strength | Notes and false positives |
+|---|---|---|
+| Direct funding from an ordinary wallet, especially in batches | Strong | Weaker if the funder is a payment service, faucet or OTC desk |
+| Token transfers between the wallets | Strong | Exceptions: airdrops, giveaways, payments for services |
+| Shared fee payer (Solana) | Strong | Some relayers, apps and gasless services pay fees for many users |
+| Same rent-reclaim or sweep destination | Strong | Check the destination isn't a service or terminal account |
+| Same CEX deposit address | Strong | Exchange-specific; some exchanges reuse or rotate addresses ⏳ |
+| Same CEX hot wallet, similar amounts within minutes | Medium | Big exchanges make thousands of withdrawals an hour; needs other links |
+| Multi-hop chain (A→B→C) with timing match | Medium | Each hop adds uncertainty |
+| Same tokens bought in the same order within seconds | Medium | Could be several copy bots following the same leader (→ 22.14) |
+| Identical unusual amounts, fee presets, daily rhythm | Weak | Supporting evidence only; many people use the same tool presets |
+| Same launchpad, terminal or program | Very weak | Millions of users share these |
+
+A rough sketch for step 1 on Solana (⏳ the public RPC is rate-limited, use your own provider key for volume; this only checks top-level instructions, so funding via programs will be missed; very active wallets may need more pages):
+
+```python
+import requests
+RPC = "https://api.mainnet-beta.solana.com"
+
+def rpc(method, params):
+    r = requests.post(RPC, json={"jsonrpc": "2.0", "id": 1, "method": method, "params": params}, timeout=20)
+    return r.json().get("result")
+
+def oldest_signatures(addr, max_pages=20):
+    before, page = None, []
+    for _ in range(max_pages):
+        opts = {"limit": 1000}
+        if before:
+            opts["before"] = before
+        batch = rpc("getSignaturesForAddress", [addr, opts]) or []
+        if not batch:
+            break
+        page, before = batch, batch[-1]["signature"]
+    return list(reversed(page))[:10]          # oldest first
+
+def first_funder(addr):
+    for s in oldest_signatures(addr):
+        tx = rpc("getTransaction", [s["signature"], {"encoding": "jsonParsed", "maxSupportedTransactionVersion": 0}])
+        if not tx:
+            continue
+        for ix in tx["transaction"]["message"]["instructions"]:
+            parsed = ix.get("parsed")
+            info = parsed.get("info", {}) if isinstance(parsed, dict) else {}
+            if ix.get("program") == "system" and info.get("destination") == addr:
+                return info.get("source"), info.get("lamports", 0) / 1e9, s.get("blockTime")
+    return None
+
+# print(first_funder("PASTE_WALLET"))
+```
+
+**Why it's good**
+- It is the only way to know whether "convergence" is real, which makes it the foundation of any multi-wallet signal.
+- One good cluster map often unmasks a whole operation: the dev alts, the bait wallet, the exit wallets and the next launch's funding.
+- Following a skilled trader's funding to fresh wallets gives you an edge over people who only follow labelled addresses.
+- The strong link types (fee payer, rent destination, deposit address, token transfers) are cheap to check and hard to fake by accident.
+
+**Why it's bad / risks / limitations**
+- **CEX withdrawals break the trail.** Funding fresh wallets from an exchange is the simplest and most common way to look independent, and it defeats direct funding analysis.
+- Mixers, privacy tools, bridges, instant-swap services and multi-hop chains add further breaks. Using these may also carry legal or compliance risks of their own ⏳.
+- **False positives are common and costly.** Exchange hot wallets, popular services, airdrop distributors and terminal fee accounts link thousands of unrelated people. Treating these as "the same entity" will blacklist innocent wallets.
+- Clustering tools draw links using their own rules, which can differ from yours and are not always explained ⏳.
+- It takes time, and the cost grows with each hop you trace.
+- Linking wallets can drift into identifying people, particularly when a cluster touches an ENS/SNS name, a social profile or a known exchange account. Under UK data-protection law, information that can be linked to an identifiable person may count as personal data ⏳. Keep your analysis about wallets and don't publish identity guesses (→ 22.31).
+
+**Expert notes**
+- **Two strong links or three medium ones** is a sensible bar (heuristic) before you treat wallets as one entity for blacklisting or convergence purposes.
+- **Timing turns weak links into strong ones.** Ten wallets funded by the same exchange is nothing. Ten wallets funded by the same exchange with near-identical amounts within four minutes, which all buy the same token an hour later, is a cluster.
+- **Look at the exit, not just the entry.** Operators often take care to fund wallets independently but get lazy when consolidating profits. Sweep destinations and deposit-address reuse catch many "clean" clusters.
+- **Clusters persist across tokens.** Once mapped, a cluster's wallets tend to reappear. Saving cluster IDs and members makes every future investigation faster (→ 22.16, 22.27).
+- **Skilled traders rotate too.** If a vetted wallet goes quiet, check its last outgoing transfers. A new wallet receiving its balance and immediately trading in the same style is probably the same trader.
+- **Use clustering to net PnL.** Add realised PnL across a suspected cluster. Big profits in one wallet and matching losses in its siblings is the signature of staging or a wallet farm (→ 22.12).
+- **Beware link-planting.** Anyone can *send* a small amount to any address. A transfer *into* a wallet from a famous address proves the famous wallet sent it, but dust sent *from* an unknown wallet *to* famous wallets proves nothing about who controls them.
+- **Write down what would break your conclusion.** For each cluster, note the weakest link. If it turns out to be a service account, you'll know immediately which conclusions fall apart.
+
+**Worked example (hypothetical)**
+- Three wallets on your list (`Ab3x…Lq9W`, `Cr7m…Ve2K`, `Kt5p…Hn8D`) all bought a new token within 40 minutes, which looks like strong convergence.
+- **First funders:** each was funded from the same exchange hot wallet, which on its own means little. But the withdrawals were 4.80, 4.85 and 4.90 SOL within six minutes of each other, five weeks ago.
+- **Exits:** all three regularly send profits to the same exchange deposit address, `Zp2q…Ty4C`. That is a strong link.
+- **Rent:** two of the three close their token accounts with the rent going to the same wallet. Another strong link.
+- **Verdict:** one entity with three wallets. You merge them under one cluster ID and count them as one vote in your convergence rule (→ 22.21). The "three-wallet convergence" was really one trader buying in three places.
+
+**Related:** → 6.7 Bubblemaps · → 17.13 Cluster & Bubblemaps analysis · → 10.7 Bundle forensics · → 10.9 On-chain analytics · → 22.12 Fake smart money · → 22.21 Confluence · → 22.27 Cohort analysis · → 22.31 Ethics & law
+
+---
+
+## 22.16 — Organising a watchlist: tiers, tags & review cycles
+
+**Level:** 🟡 Intermediate
+
+**What it is**
+- The system that turns a pile of vetted addresses into a **working tool**: each wallet gets a tier (how much its activity should change what you do), tags (what kind of wallet it is and in what context its moves mean something) and a review date.
+- It extends the watchlist basics in 22.7 and 18.18 with explicit tier rules, a tag scheme, a data layout and a review cycle.
+- A watchlist is really a set of **hypotheses**: "this wallet is a mid-cap swing trader with good exits and independent funding". Reviews test those hypotheses against new data.
+- Alongside the whitelist you need a **reference list** (bots and uncopyable wallets that are useful context), a **blacklist** (operators and clusters you never want to be near) and a **graveyard** (removed wallets with the reason they left).
+
+**What it's used for**
+- Making alerts meaningful: a buy from a Tier 1 swing trader and a buy from a Tier 3 experimental wallet should trigger very different responses.
+- Stopping duplicate signals: cluster IDs make sure one operator with several wallets counts once (→ 22.15).
+- Catching decay early through scheduled reviews instead of noticing after a string of bad copies (→ 22.29).
+- Measuring which sources and archetypes actually produce useful wallets (→ 22.9, 22.24).
+- Feeding a later scoring model, which needs clean, consistent data to work (→ 22.25).
+
+**How to use it**
+1. **Define tiers with entry and exit rules** (see the table below) and write them down before you place any wallet.
+2. **Give every wallet a cluster ID**, even if the cluster has one member. Linked wallets share an ID and one tier.
+3. **Tag each wallet** with archetype, chain, typical entry market-cap band, median hold band, normal size band, source, vetting date, confidence and crowding level.
+4. **Record a one-line thesis** for each wallet and the evidence behind it, ideally a link to your vetting notes (→ 22.11).
+5. **Route alerts by tier** in your tracking tool ⏳: Tier 1 alerts on any buy; Tier 2 only above its normal size band, or when it agrees with another wallet; Tier 3 goes to a quiet log you review later; sells by any tier alert you if you hold the token.
+6. **Log every alert outcome** in a simple sheet: whether you acted, the entry gap, and the result after 24 hours and 7 days. This is the data your reviews depend on (→ 22.24).
+7. **Run reviews on a fixed cycle** (see the review table below) and promote, demote or retire wallets using pre-written rules, not mood.
+8. **Cap the list size.** Most people can't properly use more than about 20–60 active wallets (heuristic). Beyond that, alerts turn into noise and reviews get skipped.
+9. **Keep the blacklist and reference list next to the whitelist** so you can check any new token's early buyers against all three at once.
+10. **Back up and keep it private.** The list is research you've invested time in, and a public list becomes crowded and baited (→ 22.30). Avoid storing notes that guess at real-world identities.
+
+**Tier definitions (heuristics; adapt to your style)**
+
+| Tier | Meaning | Entry rule | Alert routing | Demote / remove when |
+|---|---|---|---|---|
+| **Tier 1** | Core, high-confidence | Passed the full vet (→ 22.11) with no fails; independent funding; at least 30 days on Tier 2 or 3 with good alert outcomes | Any buy or sell, instantly | Two monthly reviews with poor alert outcomes, a style break, or signs of crowding or bait |
+| **Tier 2** | Good but with caveats | Passed the vet with some "Caution" rows | Buys above its normal size, or in agreement with another tier; all sells | Fails a review, or goes quiet for over 30 days |
+| **Tier 3** | Probation or experimental | Promising but small sample, or new source | Silent log; reviewed weekly | No promotion after 60 days, or any fail |
+| **Reference** | Real but uncopyable (bots, insiders, big funds) | Classified as uncopyable (→ 22.14) | Context only, e.g. sniper exits or fund moves | Behaviour changes |
+| **Blacklist** | Operators, dev and bundle clusters, bait | Proven or strongly suspected (→ 22.12) | Alert if seen early in any token you're researching | Rarely; record why if removed |
+| **Graveyard** | Retired wallets | Removed from any tier | None | — keep the reason for removal, for learning |
+
+**Suggested columns for a watchlist sheet**
+
+| Column | Example |
+|---|---|
+| Address (full, stored privately) / short form | `9fQe…Lm2P` |
+| Cluster ID | C-014 |
+| Tier | 2 |
+| Archetype | Swing trader |
+| Chain | Solana |
+| Entry market-cap band | $200k–$1M |
+| Median hold band | 1–6 hours |
+| Normal size band | 3–8 SOL |
+| Source | Early buyer of runners (May batch) |
+| Thesis | Mid-cap swing, good exits, independent funding |
+| Last vetted / next review | 2026-11-20 / 2026-12-20 |
+| Confidence / crowding | Medium / Low |
+| Alert outcomes (30 days) | 9 acted, +14% average after 7 days (example) |
+
+**Review cycle (heuristic)**
+
+| When | What to do |
+|---|---|
+| Daily (5 minutes) | Scan alerts and log outcomes; note anything odd, such as an unusual size or a brand-new token |
+| Weekly | Review Tier 3; check for wallets that have gone quiet; add new candidates from sources (→ 22.9) |
+| Monthly | Recalculate key metrics for Tiers 1–2; compare alert outcomes by wallet; promote and demote by the written rules |
+| Quarterly | Full re-vet of every Tier 1 wallet; check whether each source still produces survivors; purge stale wallets; refresh the blacklist |
+| On any trigger | Immediate review if a wallet changes style, funding or size, appears on a public list, or fails a follower-impact test |
+
+**Why it's good**
+- Tiers and routing cut alert noise dramatically, so you only react to the alerts that justify it.
+- Cluster IDs prevent the commonest convergence error: counting one operator many times.
+- Written promotion and demotion rules stop you clinging to a favourite wallet after its edge has gone.
+- The alert-outcome log lets you measure whether the whole list is adding value, which most copy-traders never find out (→ 22.24).
+- A well-kept blacklist gives fast, high-confidence rejections that protect your capital even if the whitelist adds nothing.
+
+**Why it's bad / risks / limitations**
+- It is admin. Without the discipline to run reviews, the structure decays and gives false confidence.
+- Tool limits on tracked wallets, labels and alerts vary by plan and change often ⏳, so your system may need to live partly in a spreadsheet.
+- Tiers can create overconfidence. A Tier 1 buy is still only one input, not a reason to skip your own checks (→ 16.2, 18.8).
+- Alert outcomes are noisy over short periods. A month of results is a small sample, especially in a changing market (→ 22.11).
+- A list stored in cloud tools, shared groups or bots you don't control can leak, and a leaked list becomes crowded or targeted.
+
+**Expert notes**
+- **Store the thesis, not just the stats.** In a review, ask "is this still a mid-cap swing trader with good exits?", not just "is PnL still positive?". A wallet can stay profitable while turning into something you shouldn't copy.
+- **Use the normal size band to read intent.** A buy far smaller than normal is often a test or bait. A buy much larger than normal is the most informative alert a wallet can send.
+- **Promote slowly, demote fast.** Asymmetric rules suit a market where wallets decay and get baited far more often than they improve.
+- **Track agreement between wallets.** Record when wallets in *different* clusters buy the same token. Over time this shows which wallets carry independent information and which merely echo each other (→ 22.27).
+- **Keep a "do not alert" tag** for wallets whose activity you want logged but never pushed to you, such as reference bots or large funds. It keeps the data without the noise.
+- **Version the list.** Keep monthly snapshots, so you can later test whether your tiering decisions actually predicted results (→ 22.25).
+- **Separate lists per chain**, because bots, launchpads and fee structures differ, and a skilled Solana curve trader may be average on Base (→ 18.18).
+- **Have a crowding tripwire.** When a wallet appears on a public board, in a Telegram drop or in a popular copy-trading leaderboard, move it to probation automatically and re-run the follower-impact test (→ 22.12).
+
+**Worked example (hypothetical)**
+- You have 42 wallets in 31 clusters: 6 Tier 1, 14 Tier 2, 11 Tier 3, plus 25 reference wallets and 120 blacklisted addresses in 18 clusters.
+- In the monthly review, Tier 1 wallet `9fQe…Lm2P` shows a fall in alert outcomes and its median hold has dropped from 3.5 hours to 6 minutes since it appeared on a public smart-money feed two weeks ago. A follower-impact test shows copy waves after 8 of its last 10 buys.
+- Your rules say demote fast, so it moves to Tier 3 with a "crowded" tag and alerts go to the silent log.
+- Tier 3 wallet `Dq7f…Pv2A` has had 60 days of good alert outcomes, independent funding and no "Fail" rows in a re-vet, so it is promoted to Tier 2. It will be eligible for Tier 1 after another 30 days.
+- Two Tier 2 wallets are found to share a sweep destination. You merge them into one cluster ID, so they now count as one vote.
+
+**Related:** → 22.7 Your first watchlist · → 18.18 Watchlists · → 22.11 Vetting · → 22.15 Clustering · → 22.24 Measuring results · → 22.25 Wallet-scoring model · → 22.29 Wallet decay · → 22.30 Privacy & opsec
+
+---
+
+## Part summary — key takeaways
+
+- Sourcing sets the ceiling: candidates from early buyers of runners, your own counterparties and co-occurrence beat public leaderboards and social "wallet drops" (→ 22.9).
+- Read leaderboards on 30-day or longer windows, from the middle ranks, and copy the addresses rather than the PnL figures.
+- Reverse-engineer runners using a **market-cap** definition of "early", strip out infrastructure, dev, bundle, sniper, insider, MEV and volume wallets, and keep only entries you could have had (→ 22.10).
+- Always use a **control set** of dead tokens. Recurrence in runners only means something compared with how often the wallet buys tokens that die.
+- Vet on **realised PnL net of fees, in SOL/ETH**, with dead bags marked to zero. Unrealised profit in thin tokens isn't proof of anything (→ 22.11).
+- Check concentration (top 1 and top 3 trades) and recalculate with them removed. If the record collapses, it was luck or privilege.
+- Very high win rates are a warning sign, not a recommendation. Hidden or moved losers are the usual explanation.
+- Small samples are noisy and meme returns are fat-tailed. Prefer medians, use many weeks, and expect regression after you pick a wallet *because* it looked good.
+- Fakes come in five families: privileged entries, accounting artefacts, manufactured trades, curated presentation and follower farming. Real fakes stack several (→ 22.12).
+- The single best test for a wallet with a genuine past is the **follower-impact test**: does a copy wave follow its buys, and do linked wallets sell into it?
+- Judge KOLs by **follower expectancy**, not their own PnL. Pre-positioning, transfer-in allocations and selling within an hour of posting are the key patterns (→ 22.13).
+- Never copy snipers, sandwich or arbitrage bots, or copy bots. Their edge is speed and position, and copying a sniper means buying its exit (→ 22.14).
+- Clustering produces probabilities. Two strong or three medium links before you merge wallets, and watch for exchange and service false positives (→ 22.15).
+- Organise the list with tiers, cluster IDs, a thesis per wallet and fixed review cycles. Promote slowly, demote fast (→ 22.16).
+- Keep everything about wallet **behaviour**. Don't try to identify or expose people behind wallets, and don't publish accusations (→ 22.31).
+- A well-vetted list is a modest, decaying research edge that improves your odds on small bets. It isn't a way to guarantee profits, and nothing here is financial advice.
+
+## Quick-reference card
+
+```
+FIND (22.9)      Early buyers of runners > own counterparties > co-occurrence > 30d+ boards
+                 > tool tags > social drops (assume bait). Log source + date for every candidate.
+
+PULL (22.10)     Runners (10–30) + controls (same size, same period). Early = < ~10% of peak mcap.
+                 Remove: infra/fee/CEX → dev + dev-funded → bundles (whole cluster) → slot 0–2 snipers
+                 → transfer-in/insiders/catalyst front-runners → MEV/arb → volume/wash.
+                 Keep: "could I have got this?" entries. Count recurrence; compare lift vs controls.
+
+VET (22.11)      ≥60 days · ≥50 tokens · ≥8/12 active weeks · net realised PnL in SOL > 0
+                 · ≥70% realised · top-1 < 25%, top-3 < 50% · still positive ex-top-3
+                 · creation-slot entries < 10% · transfer-in profit < 5% · hold ≥ 10 min
+                 · < 30 trades/day · independent funding · not crowded.   (all heuristics)
+
+FAKE? (22.12)    Acquisition type · slots after creation · buy vs first public mention · funder vs deployer
+                 · dead bags + transfers out · fees + base-asset PnL · counterparties of best sells
+                 · sibling records · follower-impact test · fame date.  Fails 3 = fake.
+
+KOL (22.13)      Call log → pre-call lead · entry gap · % sold < 1h · transfer-ins · follower expectancy.
+
+BOT? (22.14)     >100 trades/day · hold < 1 min · same-slot round trips · multi-pool tx · slot 0–2 entries
+                 · high fail rate · 24h rhythm · fixed sizes · buys 1–2 slots after a leader.
+
+CLUSTER (22.15)  Strong: direct batch funding · token transfers · shared fee payer · same rent/sweep
+                 destination · same CEX deposit address. Need 2 strong or 3 medium. Beware CEX/service FPs.
+
+ORGANISE (22.16) T1 / T2 / T3 / Reference / Blacklist / Graveyard · cluster ID · thesis · size band
+                 · daily log · weekly T3 · monthly T1–2 · quarterly re-vet · promote slow, demote fast.
+
+ALWAYS           Behaviour, not identity. Not financial advice. Tool features change ⏳.
+```

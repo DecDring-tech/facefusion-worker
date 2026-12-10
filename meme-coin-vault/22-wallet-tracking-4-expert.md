@@ -635,3 +635,135 @@ for (a, b), k in co.most_common():
 
 ---
 
+## 22.30 — Privacy & opsec: being tracked yourself
+
+**Level:** 🔴 Expert
+
+**What it is**
+- Everything in this section works on **your** wallets too. If you trade well, or simply trade visibly, other people's trackers will label, score and copy you, and some will try to profit from you.
+- **Opsec** (operational security) means controlling what your on-chain activity reveals: your strategy, your size, your other wallets and, worst of all, your real identity.
+- The threats range from mild to serious: copiers crowding your entries, bots front-running your known patterns, scammers targeting you with tailored phishing, and, in rare but real cases, people with large visible holdings being targeted offline.
+- Opsec is about **privacy, not concealment from the law.** In the UK you still owe HMRC full records of every wallet and every disposal (→ 12.2, 12.5), and exchanges still apply KYC and AML checks (→ 12.9).
+- The goal is a sensible separation of identities and wallets, not paranoia. Most traders need a few habits, not a spy manual.
+
+**What it's used for**
+- Keeping your edge yours: if your best wallet is on a public leaderboard, copiers will raise your entry prices, as described in → 22.19 from the other side.
+- Stopping bait and front-running aimed at you: once people know your patterns, they can position before you or design tokens to attract you.
+- Reducing scam targeting: visible large balances attract address-poisoning, fake airdrops and tailored phishing (→ 2.11, 2.12, 2.13).
+- Protecting your physical safety and your family's privacy by keeping your name, face and location away from your wallets.
+- Avoiding legal and reputational trouble from what you post: PnL screenshots, calls and wallet reveals can create promotion or disclosure issues (→ 21.31, 22.31).
+
+**How to use it**
+1. **Use a wallet architecture** (→ 2.8): a vault wallet that never trades, separate trading wallets, and burners for new or untrusted sites. Never let the vault interact with meme coins directly.
+2. **Separate your public identity from your wallets.** Don't attach a name service domain (.sol, ENS) that's linked to your identity to trading wallets, and don't use NFTs you're known for as a public profile picture tied to them.
+3. **Don't post wallet addresses**, transaction links or uncropped PnL cards. Many PnL cards and terminal screenshots show addresses, exact sizes or times that let anyone find the wallet ⏳.
+4. **Delay what you share.** If you post trades at all, post after you've exited, without exact times or sizes.
+5. **Rotate trading wallets periodically**, especially after a wallet becomes visible on leaderboards, and fund new ones in ways that don't link straight back to your vault in one hop.
+6. **Keep your records complete as you rotate.** Every wallet goes into your tax records and crypto-tax software (→ 12.5, 12.6). Rotation must never mean "lost track for HMRC".
+7. **Check whether you're being copied:** run the cohort method (→ 22.27) on your own trades. A cluster of wallets buying seconds after you on most trades is a copy cohort.
+8. **Harden your accounts:** hardware wallet for the vault, unique email for crypto services, app-based 2FA rather than SMS, and SIM-swap protection with your mobile provider (→ 2.14).
+9. **Limit offline exposure:** don't discuss holdings in public places or with people you don't know, and be cautious about attending events where you're known as "the wallet that made X".
+
+**Why it's good**
+- It preserves your own fills: fewer copiers on your wallets means less latency tax on your own entries.
+- It shrinks your attack surface for phishing, drainers and social engineering, which are where most individual losses actually happen (→ 9.1).
+- Separation limits the blast radius: a drained burner costs a little, while a drained vault can cost everything.
+- Habits are cheap once set up; the cost is a little friction per trade.
+- Disciplined records across rotated wallets make tax reporting easier, not harder.
+
+**Why it's bad / risks / limitations**
+- **Perfect privacy on a public chain is not realistic.** Funding links, timing, sizes and venue habits can re-link wallets for a determined analyst (→ 22.15, 22.27).
+- **Over-rotation creates its own risks:** more wallets mean more keys to secure, more records to keep and more chances to send funds to the wrong place.
+- **Mixers and privacy tools carry legal and practical risk.** Exchanges may freeze or close accounts that receive funds from mixers, and sanctions treatment of specific mixers has changed over time ⏳. For a UK trader this is generally a bad trade-off.
+- **Bots and terminals can see your trades.** Telegram bots and many terminals generate and may hold your trading wallet keys (→ 23.4), so the service operator can see everything those wallets do.
+- **Your CEX knows who you are.** Withdrawals from a KYC'd exchange link wallets to your identity in the exchange's records, which is normal and lawful, but it means the exchange and authorities can connect them.
+- **Opsec can slide into deception.** Using hidden wallets to sell while publicly claiming to hold, or to dump on people who follow you, is not opsec; it is the farming behaviour described in → 22.22.
+
+**Expert notes**
+- **The single biggest leak is self-inflicted:** posting PnL screenshots or "look at this entry" tweets. Analysts can often match an exact buy size and minute to a wallet in seconds.
+- **Funding hops matter more than wallet count.** Ten wallets all funded directly from one vault are one cluster to any analyst. Funding via a CEX withdrawal to each wallet breaks the *public* link (though not the exchange's own records).
+- **Vary your fingerprint** if you're being copied: priority-fee settings, trade sizes and active hours are all used to re-identify rotated wallets.
+- **Dust and "tracking tokens":** unsolicited tokens or tiny transfers to your wallet can be marketing, phishing bait or attempts to probe activity. Don't interact with them (→ 2.13).
+- **Address poisoning targets visible wallets.** Lookalike addresses appear in your history hoping you copy the wrong one. Always verify full addresses from your own saved book (→ 2.12).
+- **Physical-security risk is real, if rare.** Violent "wrench attack" robberies and extortion targeting people known to hold crypto have been reported in several countries. Keeping identity and holdings separate is the main defence.
+- **Watch what your tools see.** Hosted trackers know your watchlist; copy bots know your settings; browser extensions can read pages you visit. Minimise what each service can learn (→ 2.15).
+- **Don't confuse privacy with immunity.** Hiding wallets doesn't change your legal obligations, and law enforcement can obtain exchange and provider records through lawful process.
+- **Being copied can be turned into information.** If a copy cohort reliably follows you, your own fill gaps will show it; that's a reason to rotate, not to bait them (baiting followers is the farming you'd be condemning in others).
+
+**Worked example (hypothetical)**
+- *Situation:* your trading wallet `8qZe…Mn3r` has a strong three months and appears on a public PnL leaderboard ⏳. Within two weeks your average fill gap on entries rises, and a cohort check shows 7 wallets buying within 2–10 seconds of you on most trades.
+- *Leak audit:* you find two old posts with uncropped PnL cards showing exact sizes and times, and the wallet was funded directly from your vault in one hop.
+- *Fix:* delete the posts where possible, open a new trading wallet funded by a fresh CEX withdrawal, change priority-fee presets and typical sizes, and move the vault's remaining funds to a new hardware-wallet address.
+- *Records:* add both new wallets to your tax software the same day, with a note linking the transfers, so your CGT records stay complete (→ 12.5).
+- *Result:* after a month the copy cohort is gone from your new wallet's trades and your average fill gap is back near earlier levels. The old wallet is retired with a note in your own log.
+
+**Related**
+→ 2.8 Wallet architecture · → 2.12 Address poisoning · → 2.14 SIM swaps & 2FA · → 12.5 Record-keeping · → 12.9 KYC/AML · → 22.2 Why wallets are public · → 22.27 Cohort analysis · → 23.4 Bot custody risk
+
+---
+
+## 22.31 — Ethics & law: public data, insider dealing & doxxing ⏳
+
+**Level:** 🔴 Expert
+
+**What it is**
+- The ethical and legal limits of wallet tracking and copy trading. Blockchain data is public, but **what you do with it** (combining it, publishing it, acting on it) can still be unethical or unlawful.
+- Three areas matter most for a UK trader: **personal data and privacy**, **harassment and doxxing**, and **market abuse** (insider dealing and manipulation), plus the overlapping rules on **financial promotions** and **fraud**.
+- UK law on cryptoasset market abuse is changing: a dedicated FCA cryptoasset regime with its own market-abuse rules is planned, with the vault's current understanding being a start around **October 2027** ⏳ (→ 12.8). Check the FCA and HM Treasury before relying on any of this.
+- This topic is **general information, not legal advice.** If you run a public tracking service, a paid signals group or anything involving other people's money or identities, take professional advice.
+
+**What it's used for**
+- Knowing where tracking stops being analysis and starts being surveillance of a person.
+- Avoiding offences and civil liability while researching, posting and sharing wallet data.
+- Recognising when "copying a wallet" could amount to trading on inside information, or helping someone else to.
+- Staying on the right side of promotion rules if you share trades, wallets or calls publicly (→ 21.31).
+- Holding yourself to the same standard you expect from others: no farming, no bait, no undisclosed shilling.
+
+**How to use it**
+1. **Analyse wallets, not people.** Keep your notes about addresses and behaviour. Don't try to attach names, faces, employers or locations to wallets unless there's a clear, lawful public-interest reason (for example, a well-documented public figure's own disclosed wallet).
+2. **Don't publish compiled profiles of identifiable private individuals.** Under UK GDPR and the Data Protection Act 2018, a wallet address linked to an identifiable person can be personal data, and publishing profiles generally falls outside the "purely personal or household" exemption ⏳.
+3. **Never harass, threaten or pile on.** Repeatedly contacting, tagging or publicly targeting someone over their wallet activity can amount to harassment (Protection from Harassment Act 1997) or communications offences ⏳.
+4. **Never access anything you're not authorised to.** Guessing passwords, using leaked databases or social-engineering a provider to unmask a wallet risks offences under the Computer Misuse Act 1990 and data-protection law.
+5. **Ask the "inside information" question before copying a wallet you suspect is an insider:** do you know something specific and non-public (a listing, a partnership, a launch) and are you trading because of it? If yes, stop and take advice. Rules differ by jurisdiction and asset ⏳.
+6. **Don't run or join schemes that trade against followers:** buying before you alert subscribers and selling into their buying (scalping) is the farming you are trying to avoid, and it can amount to fraud or market manipulation (→ 12.8, 22.22).
+7. **If you share calls, wallets or trades publicly, check promotion rules.** UK cryptoasset financial promotions must generally be made or approved by an authorised or registered firm, with prescribed risk warnings ⏳ (→ 21.31, 12.11).
+8. **Disclose your own positions** when you discuss a coin publicly, and never present a curated or bait wallet as your genuine record.
+9. **Keep records** of your research, decisions and trades. They help with tax (→ 12.2) and show good faith if anyone later questions your trading.
+
+**Why it's good**
+- It protects the people behind wallets, most of whom are ordinary traders with a right to privacy.
+- It protects you from legal exposure that could cost far more than any copied trade could earn.
+- Ethical limits keep the useful parts of wallet tracking (defence, research, accountability for KOLs) from being lost to harassment and scams.
+- Clear personal rules make borderline situations easier: if you've already decided you won't unmask people, a bounty or a leaked dataset isn't a temptation.
+
+**Why it's bad / risks / limitations**
+- **The law is unsettled and differs by country.** What's lawful in one jurisdiction may not be in another, and crypto-specific regimes are still arriving ⏳.
+- **"Public" is not a defence for everything.** Combining public data points into a profile of a person can create privacy, harassment or defamation exposure that no single data point would.
+- **Labels can be wrong.** Publicly accusing a wallet (and by extension a person) of insider dealing or rugging on weak evidence can be defamatory and can direct abuse at the wrong person.
+- **De-anonymisation markets exist.** Some analytics platforms have run bounty systems that pay for linking wallets to identities (Arkham's "Intel Exchange" is one example ⏳). Participating raises real ethical and legal questions about the people being identified.
+- **Enforcement is patchy,** which tempts people to treat grey areas as safe. Cases are brought years later, and a lack of current enforcement is not permission.
+
+**Expert notes**
+- **UK insider dealing (Criminal Justice Act 1993, Part V)** applies to defined securities; most meme coins are unlikely to fall within it, and UK MAR covers financial instruments on regulated venues, which most meme coins are not ⏳. That gap is what the planned cryptoasset market-abuse regime is meant to close (→ 12.8).
+- **Fraud and money-laundering law apply regardless of asset type.** Running bait wallets with cooked PnL to attract copiers, or lying about holdings to pump a coin, can be fraud by false representation under the Fraud Act 2006, and its proceeds can engage the Proceeds of Crime Act 2002 (→ 12.8).
+- **EU:** MiCA Title VI prohibits insider dealing, unlawful disclosure and market manipulation for crypto-assets admitted to trading on EU platforms, and applies to UK residents' conduct in those markets in some circumstances ⏳.
+- **US:** prosecutors have treated trading ahead of a platform's own token listings or featured items as wire fraud or insider trading, with outcomes that have varied on appeal ⏳ (→ 12.8). Copying a wallet you *know* belongs to such an insider is not a safe harbour.
+- **Copying public trades is generally not insider dealing in itself:** you're acting on public on-chain information. The risk arises when you have the *non-public* information behind the trade, for example because someone in a private group told you why the wallet is buying.
+- **Data protection applies to services, not only individuals.** If you build a public tracker or a paid wallet-intelligence feed that names people, you may be a data controller with duties under UK GDPR, which is a reason for advice before launch ⏳.
+- **Doxxing has no single offence in England and Wales,** but the conduct can fall under harassment, stalking, communications or data-protection law, and platforms' terms usually ban it outright ⏳.
+- **Online Safety Act 2023** duties sit mainly with platforms, but it also created individual communications offences such as threatening communications ⏳. Don't post threats or knowingly false claims about wallet owners.
+- **Sanctions:** some addresses are on UK (OFSI) and US (OFAC) sanctions lists. Interacting with them can be an offence; most terminals and exchanges screen for them, but not all ⏳.
+- **Tax is not optional because data is public.** Profits from copy trading are taxable like any other; HMRC treats each disposal, including token-to-token swaps, as a CGT event, and frequent trading may in some cases be treated as income ⏳ (→ 12.2).
+
+**Worked example (hypothetical)**
+- *Situation:* you discover through funding analysis that the wallet `6tRw…Hc8s`, a big holder of a coin you're researching, links to the dev team's deployer. An online group offers a bounty to "find out who's behind it".
+- *Ethical path:* you treat it as a **defensive** signal (insider-held supply → 22.28, 17.12), you reduce or avoid the position, and you note the link in your own log.
+- *What you don't do:* you don't try to find the person's name, you don't post the link alongside guesses about someone's identity, and you don't join the bounty.
+- *If you post at all:* you share the on-chain facts (the funding path, the supply percentage) without accusations about a named individual, and you disclose whether you hold the coin.
+- *Inside-information check:* a friend in a private chat says "this wallet is the team buying before a CEX listing next week". You now hold specific, non-public information; the safe course is not to trade on it, and to take advice if you're unsure ⏳.
+
+**Related**
+→ 12.2 UK tax · → 12.7 Regulators' view · → 12.8 Market manipulation & insider-trading law · → 12.11 Legal risk for promoters/KOLs · → 21.31 Promotion & finfluencer rules · → 22.2 Why wallets are public · → 22.22 Follower farming
+
+---
+
