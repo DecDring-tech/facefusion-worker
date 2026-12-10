@@ -32,4 +32,4 @@ A zero-to-expert knowledge base on meme coins. Start at **[00-ROADMAP.md](00-ROA
 > ⏳ marks time-sensitive facts: verify before relying on them.
 
 ## Vault size (December 2026)
-23 sections · 420 topics · ~12,200 notes · 250 rug/moon/double-edged signals · ~425,000 words
+23 sections · 420 topics · ~12,300 notes · 367 glossary terms · 250 rug/moon/double-edged signals · ~425,000 words
