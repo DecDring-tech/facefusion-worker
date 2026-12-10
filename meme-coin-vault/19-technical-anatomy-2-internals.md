@@ -423,7 +423,7 @@ print(f"parked at dead/zero: {parked / supply:.2%} of current totalSupply")
 **Worked example**
 - *Hypothetical:* a Base token claims "50% supply burned, LP burned".
 - `totalSupply()` = 1,000,000,000e18 and `balanceOf(0x…dEaD)` = 500,000,000e18 → it was a dead-address park, not a true burn; DexScreener's FDV still counts it unless the site subtracts it.
-- The V2 pair's LP `totalSupply()` = 31,622,776e18 (≈ √(tokens × ETH) for the seed), and 31,622,775e18 sits at `0x…dEaD` with 1000 raw units at `0x0` → LP is genuinely burned.
+- The V2 pair's LP `totalSupply()` ≈ 31,622.78e18 (= √(400M tokens × 2.5 ETH) for the seed), of which everything except the 1000 raw `MINIMUM_LIQUIDITY` units at `0x0` sits at `0x…dEaD` → LP is genuinely burned.
 - But the deployer still holds 20% of the circulating tokens in three wallets. Burned LP stops a pool withdrawal; it does nothing to stop those wallets selling into the pool.
 - Net reading: supply claim was cosmetic, LP claim was real, and the remaining risk is concentration (→ 17.9).
 
@@ -506,7 +506,7 @@ def curve_state(rpc_url: str, mint: str) -> dict:
 - *Hypothetical read using historical parameters:* `curve_state()` returns `virtual_sol = 55_000_000_000` (55 SOL) and `virtual_tokens = 585_272_727_272_727`.
 - Price = 55 / 585,272,727 ≈ 9.40 × 10⁻⁸ SOL per token → market cap ≈ 94 SOL. Real SOL raised ≈ 55 − 30 = 25 SOL.
 - Tokens sold so far ≈ 1,073M − 585.3M ≈ 487.7M, so progress ≈ 487.7 / 793.1 ≈ 61%.
-- A 2 SOL buy (fees ignored) gives `585,272,727 − (55 × 585,272,727) / 57 ≈ 20.5M` tokens; the same buy at 30 virtual SOL would have given ~66M. Early slots are worth 3× more tokens per SOL here.
+- A 2 SOL buy (fees ignored) gives `585,272,727 − (55 × 585,272,727) / 57 ≈ 20.5M` tokens; the same buy at 30 virtual SOL would have given ~67M. Early slots are worth over 3× more tokens per SOL here.
 - When `complete` flips to true, your next buy on the curve fails; you must route through the AMM pool created by the migration transaction (→ 19.26).
 
 **Related:** → 4.5 pump.fun & bonding curves · → 4.6 Graduation · → 4.7 Other launchpads · → 8.9 Trading the curve · → 10.3 Bonding curve math · → 17.17 Launchpad rug patterns · → 18.10 Graduation dynamics · → 19.26 Full lifecycle
@@ -595,7 +595,7 @@ def v3_price(sqrt_price_x96: int, dec0: int, dec1: int) -> float:
 **Worked example**
 - *Hypothetical V2 pool:* `reserve0` = 400,000,000 FROG (18 dp), `reserve1` = 20 WETH; price = 20 / 400M = 5 × 10⁻⁸ ETH per FROG.
 - You sell 10M FROG: `amountInWithFee = 10M × 997`; `out = (9,970,000,000 × 20) / (400M × 1000 + 9,970,000,000) ≈ 0.4864 WETH`.
-- Spot value at the pre-trade price would have been 0.5 WETH, so you lose ~2.7% to fee + price impact; the new price is ≈ 19.51 / 410M ≈ 4.76 × 10⁻⁸ (−4.9%).
+- Spot value at the pre-trade price would have been 0.5 WETH, so you lose ~2.7% to fee + price impact; the new price is ≈ 19.51 / 410M ≈ 4.76 × 10⁻⁸ (−4.8%).
 - *Same token on a V3 1% pool* with most liquidity placed in a narrow range just above price: a large *buy* fills cheaply, but a large *sell* crosses ticks with little `L` and slips far more than the "TVL" suggests.
 - *Same token on a V4 pool* with a non-zero hooks address: before trading, read the hook's `beforeSwap`/`afterSwap` logic; if unverified, treat the pool as unknown code.
 
