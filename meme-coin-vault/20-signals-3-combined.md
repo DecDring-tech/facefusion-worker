@@ -126,3 +126,161 @@
 **Related:** → 6.10 Volume authenticity · → 6.7 Bubblemaps · → 9.6 Bundled launches · → 17.10 Bundle detection · → 17.13 Cluster analysis · → 18.11 Holder growth · → 18.18 Fake smart wallets · → 18.31 Traps disguised as gems
 
 ---
+
+## 20.20 — Signal combinations most predictive of rugs
+
+**Level:** 🟡 Intermediate → 🟠 Advanced
+
+**What it is**
+- A catalogue of named *clusters* of rug signals that tend to appear together, because each cluster is the visible footprint of one underlying scam mechanism.
+- The idea: single rug signals are often false alarms, but when three or four signals that one mechanism would produce show up together, the false-alarm explanations stop fitting all of them at once.
+- Each combination is named (e.g. "The bundled pump", "The KOL exit ramp") so you can recognise it as a whole pattern in seconds, the way a doctor recognises a syndrome rather than ticking off symptoms.
+- Combinations are labelled **RC-1, RC-2…** (rug combination) to keep them separate from the individual signal IDs used across the library.
+- These are descriptions of how rugs *look from the outside*, written for defence; they are not and must not be read as instructions.
+
+**What it's used for**
+- Fast pattern recognition: two signals from a known combination should send you looking for the third and fourth immediately.
+- Upgrading weak or moderate individual signals: three ⚪/🟡 signals that belong to the same combination are, together, roughly a 🟠 Strong or 🔴 Deal-breaker read.
+- Exit decisions on open positions: seeing the second stage of a combination (e.g. dispersal after bundling) is your cue to leave (→ 17.28).
+- Post-mortems: naming which combination caught you tells you which check to add to your routine (→ 17.29).
+- Explaining risk to others in plain language — "this looks like a KOL exit ramp" is clearer than a list of on-chain facts.
+
+**How to use it**
+1. Run your normal checks (→ 16.2, 16.1) and write down every rug-side observation, including weak ones you'd normally ignore.
+2. Scan the table below for any combination where you already have two or more of the listed signals.
+3. For each match, actively look for the remaining signals in that combination — you now know exactly what to check next.
+4. Treat a combination as **confirmed** when you have most of its signals and they are linked by the same wallets, accounts or timing.
+5. Treat any confirmed combination as overriding moon signals: do not buy, and if holding, follow your exit protocol.
+6. If you only have a partial match, count it as one 🟠 Strong rug signal in the score (→ 20.23), not as several separate small ones.
+7. Record which combination it was and what the outcome was; over time you learn which ones are most reliable in the current market.
+
+**Why it's good**
+- Patterns are far harder to explain away than single signals, so they cut through the "every coin has some red flags" rationalisation.
+- They make your checking efficient: the combination tells you which next check is most likely to be decisive.
+- They map directly to known scam mechanisms in Section 9 and Section 17, so each combination has a ready-made explanation and defence.
+- They make the scoring more honest by grouping correlated signals that come from one mechanism.
+
+**Why it's bad / risks / limitations**
+- Scammers adapt: once a pattern is widely known, they change the visible parts (e.g. funding sybils via CEX withdrawals so Bubblemaps shows no links).
+- Partial matches are common in legitimate coins too — a fast curve plus a KOL post can happen with no insider at all.
+- Naming a pattern can create false certainty; a named label is still a probability statement, not a verdict.
+- Combinations are mostly retrospective knowledge — written from rugs already seen — so a novel scam may match none of them.
+- Data latency (indexers lagging by seconds to minutes ⏳) means that stage two of a combination may already be happening before your tools show stage one.
+
+**Expert notes**
+- The strongest combinations involve **the same wallets** doing several things (bundling, then dispersing, then selling); link-by-wallet beats link-by-timing beats link-by-coincidence.
+- Watch the **sequence**, not just the set: most rug combinations unfold in a predictable order (accumulate → manufacture attention → distribute → exit), so the stage you're seeing tells you how much time remains.
+- "Hard" combinations (code-level: modifiable tax, active mint, Token-2022 trapdoors) are binary — one signal is enough. "Soft" combinations (market-level: bundles, KOL timing) need several signals together.
+- Several of these combinations can stack in one token; a celebrity launch can also be a bundled pump and a KOL exit ramp at the same time.
+- The most common rug combination on launchpad tokens is market-level, not code-level, because standardised launchpad contracts remove many code tricks (→ 9.1, 17.17).
+- A combination doesn't need a "rug pull" in the narrow sense to cost you everything — a coordinated insider dump with liquidity left in place still takes the price to near zero (→ 9.3, 9.7).
+- Expect *cosmetic* moon signals to be bolted onto rug combinations: paid profile, boosted trending, renounced contract — the cheap, visible bits are exactly what a scammer pays for.
+- Speed is a tell: genuine communities rarely achieve thousands of holders, multiple KOL posts and a paid profile in the first few minutes; manufactured launches often do.
+
+**Worked example (hypothetical)**
+- $DRIP launches on a Solana launchpad and graduates within about a minute; GMGN flags a large bundle share and the top 20 holders are mostly fresh wallets — two signals from "The bundled pump" (RC-1).
+- You look for the rest: three KOLs post the CA within the same five minutes, and two of the KOL-linked wallets you know of bought in the first block — this adds "The KOL exit ramp" (RC-3).
+- Holder count jumps from 300 to 1,400, but most new holders received tokens by transfer from three of the bundle wallets — "Dispersal before the dump" (RC-13).
+- Three overlapping combinations from one cluster of wallets: verdict is a firm no trade, regardless of the clean, standard contract and burned LP.
+
+### Rug combination table
+
+| Combo | Name | Signals that appear together | Why together it's damning | Defensive response |
+|---|---|---|---|---|
+| RC-1 | **The bundled pump** | Launch-block buys from linked wallets · very fast curve fill/graduation · huge early volume · top holders are fresh wallets | One group owns much of the supply at near-zero cost and needs exit liquidity; every bullish-looking metric is them | Skip; check bundle %, launch-block buyers and funding (→ 9.6, 17.10) |
+| RC-2 | **The fresh-wallet army** | Holder surge · near-equal balances · same funding source · Bubblemaps cluster | Holder count and "distribution" are manufactured; real concentration is hidden | Sample holders' funding; count the cluster as one wallet (→ 17.13) |
+| RC-3 | **The KOL exit ramp** | KOL-linked wallets buy before posts · several KOLs post within minutes · insiders sell into the post spike | The posts exist to create buyers for wallets that already hold (→ 17.22) | Check KOL wallets vs post time; never buy the post candle |
+| RC-4 | **The fake-renounce shuffle** | "Renounced" claimed · ownership moved to another wallet or proxy admin retained · tax/blacklist still adjustable | Code risk remains while marketing says it's gone (→ 17.25) | Verify owner and proxy admin yourself; simulate sells |
+| RC-5 | **The lock-expiry cliff** | LP locked not burned · lock expiry near · dev quiet or shifting LP · team holding unlocked supply | Liquidity can legally be withdrawn on expiry; quiet devs before expiry are a classic precursor | Check locker expiry; exit before it if any other signal present |
+| RC-6 | **The ghost chart** | High volume, low makers · flat holders · robotic candles · paid trending/boosts | Activity is simulated to attract real buyers into a coin nobody holds (→ 10.13, 17.14) | Treat volume as zero; judge holders and makers only |
+| RC-7 | **The dev drip (slow rug)** | Dev wallet funds new wallets · each sells small amounts regularly · upbeat socials and "updates" | Distribution is disguised as normal selling; price bleeds while hope is maintained (→ 17.20) | Track dev outflows weekly; leave once confirmed |
+| RC-8 | **The serial relauncher** | Deployer funded by a wallet linked to many dead tokens · copy-paste site and art · same TG admins | Past behaviour of the same operator is the best predictor (→ 17.12) | Check deployer funding and past launches; skip on any match |
+| RC-9 | **The honeypot lure (EVM)** | Only buys in the tx list · unverified or proxy contract · high or undisclosed tax · trending | Buyers can't sell; volume is one-way by design (→ 9.4) | Simulate sell; look for successful sells from non-owner wallets |
+| RC-10 | **The CTO trap** | "Dev abandoned it" story · original insiders still hold big bags · CTO leaders linked to launch wallets | A takeover is staged to restart hype and sell remaining supply (→ 17.21) | Bubblemap CTO leaders vs launch wallets |
+| RC-11 | **The celebrity insider** | Famous name · rushed launch · large team allocation · thin/one-sided liquidity · early extraction | Insiders capture the attention wave and extract liquidity (→ 13.11, 17.23) | Check allocation, vesting and LP structure before anything else |
+| RC-12 | **The Token-2022 trapdoor** | Permanent delegate, transfer hook or active freeze authority · new token · aggressive promotion | The code can seize, block or tax your tokens whatever the chart says (→ 17.19) | RugCheck extensions; any unexplained one is a no |
+| RC-13 | **Dispersal before the dump** | Big wallet splits to many wallets · holder count up via transfers · top-10 % falls · then those wallets sell | Concentration is hidden to pass holder checks before selling | Check how new holders received tokens (transfer vs swap) |
+| RC-14 | **The copycat ticker** | Same name as a trending coin · created after it · CA in replies/DMs · small liquidity | You're buying the imitation; the original keeps the attention | Get the CA from the original's official source (→ 16.2) |
+| RC-15 | **The migration phish** | "V2 / migration / claim" announcement · new site · request to connect wallet or send tokens | It's a drainer or a supply swap, not a migration (→ 2.10) | Verify on multiple long-standing official channels; use a burner |
+| RC-16 | **The paid-attention mirage** | Profile, boosts, ads and KOL posts all within minutes of launch · holders and makers lag far behind spend | Marketing budget is outrunning organic demand — spend is recouped from buyers | Compare makers/holders growth with visible spend |
+
+**Related:** → 9.15 Master red-flag checklist · → 17.24 Chart patterns that precede rugs · → 17.26 Rug-risk scoring · → 17.28 Exit protocols · → 20.22 Side-by-side table · → 20.23 Decision matrix
+
+---
+
+## 20.21 — Signal combinations seen behind past runners
+
+**Level:** 🟡 Intermediate → 🟠 Advanced
+
+**What it is**
+- The moon-side mirror of 20.20: named clusters of moon signals that tend to appear together in coins that went on to large multiples, labelled **MC-1, MC-2…**.
+- Each combination reflects a real mechanism of sustained demand — spreading culture, widening ownership, independent conviction, structural upgrades — rather than a single loud number.
+- These are drawn from patterns discussed across the vault's case studies (→ Section 13) and the early-winner track (→ Section 18), described generically rather than as claims about any one coin.
+- **Survivorship bias warning:** these combinations are visible in winners partly because we only study winners; many coins showed the same combination and still died.
+- A matching combination raises the *odds* of a run from very poor to merely poor-to-fair; it never makes a coin "safe" or "certain".
+
+**What it's used for**
+- Distinguishing a coin with a mechanism for demand from a coin with merely a loud chart.
+- Deciding position size and holding period: combinations built on culture and widening distribution justify more patience than ones built on a single catalyst.
+- Knowing what *breaks* a runner — each combination has a typical failure mode you can watch for.
+- Building a watchlist: partial combinations are reasons to monitor, not reasons to buy.
+- Balancing the rug-side analysis: after a token passes the gates, these combinations tell you whether there's any upside worth the remaining risk.
+
+**How to use it**
+1. Only start here after the token has passed the hard gates (code, liquidity, no confirmed rug combination — → 20.20, 16.2).
+2. Write down every moon-side observation and check which have actually been resolved (→ 20.19) rather than assumed.
+3. Match them against the table and note any combination where you have most of the signals.
+4. Check the combination's **typical failure mode** and look for early signs of it right now.
+5. Count a confirmed combination as one strong moon input (🟢, occasionally 💎 for the rarest) in the score, not as several separate signals.
+6. Decide size and exit plan based on the combination's typical shape — a catalyst spark fades faster than a staircase grind.
+7. Re-check the combination at each market-cap milestone (→ 18.22); combinations dissolve, and when they do your thesis is gone.
+
+**Why it's good**
+- Combinations describe *why* demand might persist, which is what separates a run from a spike.
+- They are harder to fake end-to-end than single signals: faking organic holder growth, cross-platform spread *and* independent smart money at once is expensive.
+- Naming the failure mode in advance protects you from holding through the moment the thesis breaks.
+- They push you to wait for confirmation that most impulsive buyers skip, at the cost of a higher entry.
+
+**Why it's bad / risks / limitations**
+- Survivorship bias is built in — we saw these combinations because those coins became famous.
+- By the time a combination is fully confirmed, much of the move may have happened; early entries necessarily rely on partial combinations.
+- Insiders can and do imitate parts of these combinations (e.g. staggered, varied-size buys to fake an organic breakout).
+- Market regime dominates: in a falling market or after a meta has peaked, even perfect combinations fail at high rates (→ 7.4, 7.6).
+- A good combination says nothing about *your* exit — many people correctly identified runners and still round-tripped (→ 14.4).
+
+**Expert notes**
+- The most durable combinations mix **different kinds** of evidence: cultural (meme spreading off-chain), structural (distribution widening on-chain) and behavioural (holders retaining through dips).
+- Watch for the **top-10 share falling while market cap rises** without dispersal transfers — it means new money is buying from early holders and ownership is genuinely widening.
+- Organic runners usually have **ugly moments**: dev sells, a sharp shakeout, FUD threads. A perfectly smooth story is more often a manufactured one (→ 18.31).
+- Independent conviction is the scarce ingredient — many unrelated wallets and accounts making the same bet for their own reasons.
+- Catalyst-only runs (one news event, no culture) tend to be short; culture-plus-distribution runs tend to have second and third legs (→ 18.23).
+- On launchpads, the graduation itself is not the signal; what happens in the hour after migration is (→ 18.10).
+- Cross-platform spread (TikTok, Reddit, non-English communities — → 18.20) is valuable because it brings buyers who aren't already holding other memes, i.e. new money rather than rotation.
+- Each confirmed moon combination still sits on top of residual rug risk; size as if the rug-side analysis could be wrong.
+
+**Worked example (hypothetical)**
+- $NUBB has been live for four days at around $3M market cap; holder count has risen every day and the top-10 (excluding the pool) has fallen from about 28% to about 17% with no dispersal transfers — part of "The holder-floor build" (MC-10).
+- Its chart shows higher lows after two 50%+ shakeouts, with holder count retained through both — "The staircase grind" (MC-4).
+- Three wallets with long, independent histories added through the dips — part of "The stealth accumulation" (MC-5), though not yet confirmed.
+- No catalyst and no major KOL coverage yet: the combination is structural rather than attention-driven, which supports a small starter position with a written exit ladder (→ 16.4) — and an explicit failure trigger if holders start falling while price holds.
+
+### Runner combination table
+
+| Combo | Name | Signals that appear together | Why together it matters | How it still fails |
+|---|---|---|---|---|
+| MC-1 | **The organic breakout** | Makers, holders and volume rising together · varied trade sizes · low insider/bundle share · clean contract and LP | Demand is broad-based and not manufactured; many independent buyers | Attention moves to a newer coin; early holders take profit into it and no new wave arrives |
+| MC-2 | **The culture-catalyst spark** | A real-world viral moment · this coin becomes the canonical CA · spreads beyond crypto Twitter | Attention from outside crypto brings new money (→ 18.16) | Story fades within days; dozens of copies split attention |
+| MC-3 | **The CTO phoenix** | Dev dumped early · supply cleaned up · genuine new community · holders grow for days (→ 18.24) | The worst seller has already sold; what remains is conviction | Fake CTOs (→ 20.20 RC-10); community burns out without a meme engine |
+| MC-4 | **The staircase grind** | Higher lows over days · holder count rising through dips · steady (not spiky) volume | Sellers are being absorbed by new holders at rising prices | A single large holder exits and breaks structure; volume dries up |
+| MC-5 | **The stealth accumulation** | Independent aged, profitable wallets accumulating · before socials get loud · no links to launch cluster | Experienced money is taking risk before the crowd (→ 18.17) | "Smart" wallets were wrong, or were faked (→ 18.18); they exit first |
+| MC-6 | **Clean graduation with follow-through** | Steady curve fill by many buyers · holds above migration price · new holders keep arriving post-migration | Demand survived the point where snipers usually dump (→ 18.10) | Post-migration bleed as curve buyers take profit |
+| MC-7 | **The meta leader** | First or largest coin of a new meta · copycats launch *around* it · it's the reference ticker | Leaders of a meta tend to capture a disproportionate share of its flows (→ 7.2) | Meta ends abruptly; a later coin steals leadership |
+| MC-8 | **The second-leg reclaim** | 50–80% retrace with insiders and LP unchanged · holders retained · reclaim of prior range with volume | The shakeout cleared weak hands without breaking the holder base (→ 18.23) | Reclaim fails and becomes a lower high; distribution resumes |
+| MC-9 | **The cross-platform spill** | TikTok/Reddit/4chan/non-English activity before CT notices · rising fresh but diverse wallets | New buyers outside the usual meme pool (→ 18.20) | Off-platform buzz never converts to buyers, or converts to a copycat CA |
+| MC-10 | **The holder-floor build** | Holder count up daily · top-10 % falling as market cap rises · no dispersal transfers | Ownership genuinely widening; fewer wallets can crash it | Many small holders all sell together when sentiment turns |
+| MC-11 | **The listing ladder** | Growing on-chain liquidity and holders · smaller CEX listings · then larger venues/perps interest ⏳ | Each venue adds new buyers and liquidity (→ 7.10) | "Sell the listing"; insiders use the listing as exit liquidity |
+| MC-12 | **The meme-native community** | User-made memes and lore · engagement from aged accounts · no paid raids needed · criticism tolerated | The meme is self-propagating, which is the real engine of a meme coin (→ 18.4) | Culture peaks and goes stale; community moves to the next meme |
+
+**Related:** → 7.14 What separates long-lasting memes · → 13.17 Lessons across case studies · → 18.3 What past winners had in common · → 18.25 Scoring early candidates · → 18.31 Traps disguised as gems · → 20.23 Decision matrix
+
+---

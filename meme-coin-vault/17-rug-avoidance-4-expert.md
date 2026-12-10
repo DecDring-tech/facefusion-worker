@@ -454,3 +454,139 @@ REPORTED TO: ____ (ref ____)          TAX NOTE: ____
 
 ---
 
+## 17.30 — Probabilistic thinking: no coin is "safe" — sizing for rug risk
+
+**Level:** 🔴 Expert
+
+**What it is**
+- **Probabilistic thinking** means treating every token as carrying a *probability* of rugging (or soft-rugging, or simply dying), never a yes/no "safe/unsafe" label.
+- Your checks don't make a token safe; they **shift the probability**. Passing every gate might move a token from "very likely to fail" to "likely to fail", which is still not safe.
+- **Sizing for rug risk** means choosing a position size such that if the rug happens (loss ≈ 100%), the damage fits inside your risk budget, and such that a *string* of rugs can't ruin you.
+- It connects your scorecard (→ 17.26) to your bankroll rules (→ 8.2, 14.9): score → estimated rug probability → size multiplier.
+
+**What it's used for**
+- Replacing "is it a rug?" (unanswerable) with "what's my maximum loss, and is the potential payoff worth that risk?" (answerable).
+- Preventing the most common expert-level blow-up: correct analysis, oversized position, one undetectable rug wipes out a month of gains.
+- Handling **correlated risk**: several positions from the same deployer network, launchpad meta or KOL wave can rug together.
+- Comparing trades: a 20% rug-probability token with 5x potential vs a 5% rug-probability token with 1.5x potential.
+
+**How to use it**
+1. **Start from the base rate.** Most new meme tokens fail; on launchpads, only a small minority even graduate, and many that do are later dumped on (→ 18.1) ⏳. Your prior for a random new token should be "probably fails", before any checks.
+2. **Adjust with evidence.** Gates and scorecard factors move the estimate up or down. Odds form helps: *posterior odds = prior odds × likelihood ratio* of each signal (see expert notes on independence).
+3. **Translate score bands into rough probabilities** from your own journal over time. Until you have data, use a conservative placeholder such as 🟢 ~10–20%, 🟡 ~20–35%, 🟠 ~35–50% chance of a rug/soft-rug within your holding period — these are *illustrative placeholders*, not measured statistics.
+4. **Set loss-given-rug to 100%** for sizing purposes. Partial recovery via a good exit (→ 17.28) is a bonus, not a planning assumption.
+5. **Size = risk budget ÷ loss-given-rug × band multiplier.** With a 2% per-trade risk budget and 100% loss-given-rug, the base position is 2% of bankroll; a 🟠 token at 0.25× is 0.5%.
+6. **Cap portfolio "rug heat"**: sum of (position size × estimated rug probability) across open positions, e.g. ≤ 3–5% of bankroll. Treat positions sharing a deployer network, funder, KOL wave or launchpad cohort as **one** combined position.
+7. **Check expected value before entry** (worked example below): if EV is marginal after fees and realistic rug probability, skip.
+8. **Re-estimate mid-trade**: when a monitoring alert moves the score up a band, the position's *current* size should be cut to what you'd size it at *now* (→ 17.27, 17.28).
+9. **Track realised outcomes** by band to replace the placeholders with your own numbers (→ 17.29).
+
+**Why it's good**
+- Makes rugs **survivable by design**: if each one costs ≤ 2% of bankroll, even a bad week of five rugs is −10%, not game over.
+- Removes the emotional trap of "I checked everything, so it's safe" — a belief that causes oversizing.
+- Gives you a rational reason to trade higher-risk tokens *small* instead of either avoiding them entirely or going all-in.
+- Reveals when a trade has negative expected value even though it "feels" promising.
+
+**Why it's bad / risks / limitations**
+- **The probabilities are estimates, often poor ones.** Rug rates vary by chain, launchpad, market phase and month; numbers from one period don't transfer cleanly ⏳.
+- **Small sizes can feel pointless**, tempting you to "just this once" size up on a token you're excited about, which is exactly the token where your judgement is weakest (→ 14.2).
+- **Fat tails cut both ways:** sizing small for rug risk also means small winners; that's the cost of survival, and why power-law outcomes (→ 18.27) matter.
+- **Execution costs are part of the maths:** priority fees, platform/terminal fees and slippage can take several % round-trip on small micro-cap trades ⏳; at tiny sizes, fees dominate.
+- **Correlation is easy to underestimate:** in a market-wide meme sell-off, "independent" positions fall together.
+
+**Expert notes**
+- **Probability of at least one rug compounds fast.** With a 1-in-3 rug chance per token, the probability of at least one rug in 10 trades is 1 − (2/3)¹⁰ ≈ 98%; even at 20% per token it's 1 − 0.8¹⁰ ≈ 89%. Plan for rugs as a certainty over a series, not a possibility.
+- **Naive Bayes overcounts.** Many red flags are correlated (bundles, clusters and a serial dev often describe the same insider group). Multiplying their likelihood ratios as if independent overstates your confidence; dampen combined evidence or treat correlated flags as one.
+- **Kelly-style sizing is dangerous here.** The Kelly criterion needs accurate probabilities and payoffs, which you don't have; misestimated Kelly oversizes. If used at all, a small fraction (e.g. ¼ Kelly or less) of a conservative estimate is the professional norm.
+- **Variance drag:** losing 50% requires +100% to recover. Avoiding large drawdowns matters more than finding the next winner (→ 8.15).
+- **"Safe" tokens are where sizing errors hurt most.** Traders accept 0.5% on obvious gambles but put 20% on a "clean" token. Cap every single meme position (e.g. ≤ 5–10% of the meme bankroll) regardless of score.
+- **Time is a risk factor.** Rug probability accumulates with holding period; a token with a moderate daily rug hazard becomes very likely to have rugged after weeks. Long holds need lower rug-risk scores, not just conviction.
+- **Separate rug risk from "fade" risk.** Even a perfectly honest token usually fades (→ 7.13). EV models need both: P(rug), P(fade), P(modest win), P(big win).
+- **Use loss-given-rug < 100% only with evidence.** If your post-mortems show you typically recover 30% through monitoring and protocol exits, you *may* size slightly up, but only for slow-rug-prone setups, never for hard-rug-capable contracts.
+- **Pre-commit the bankroll consequence.** Write: "a rug on this costs me £X = Y% of bankroll; I'm fine with that." If you can't write that sentence comfortably, the position is too big.
+- **UK framing:** money you can lose entirely without consequence is the only appropriate bankroll (→ 14.9); the FCA warns that people investing in cryptoassets should be prepared to lose all their money ⏳.
+
+**Worked example (illustrative probabilities, not measured data)**
+- Bankroll £2,000; per-trade risk budget 2% = £40. A token scores 33 (🟡 Moderate) → 0.5× → position £20.
+- Your outcome estimates for this kind of token (placeholders): rug/soft-rug 30% (−100%), fade 40% (−60%), modest win 25% (+100%), big win 5% (+900%, i.e. 10x).
+- EV per £1 = 0.30×(−1) + 0.40×(−0.6) + 0.25×(+1) + 0.05×(+9) = −0.30 − 0.24 + 0.25 + 0.45 = **+0.16** before costs.
+- With ~4% round-trip costs (fees + slippage on a small trade ⏳), EV ≈ +0.12: marginally positive, and **entirely dependent on actually capturing the 10x** — if you typically sell big winners at 3x, the big-win term drops to 0.05×2 = 0.10 and EV turns negative (≈ −0.19 − costs).
+- If the rug probability is really 45% (taken from the modest-win bucket, which drops to 10%), EV = −0.45 − 0.24 + 0.10 + 0.45 = −0.14 → skip.
+- Lesson: small changes in rug probability or in your exit discipline flip the sign of EV. That's why sizing must assume your estimates are wrong.
+
+**Related**
+→ 1.12 Realistic expectations · → 8.2 Position sizing · → 8.3 Risk management rules · → 8.15 Expected value & win-rate maths · → 14.9 Bankroll management · → 17.26 Scoring model · → 18.27 Sizing a gem portfolio
+
+---
+
+## 17.31 — Evolving scam tactics & staying current ⏳
+
+**Level:** 🔴 Expert
+
+**What it is**
+- Scam tactics **co-evolve with defences**: each time a check becomes standard (honeypot scanners, LP-lock checks, bundle flags, Bubblemaps), scammers shift to methods those checks don't see.
+- The *goal* of a rug never changes (get buyers' money into insider hands); the *mechanism* migrates from contract tricks → liquidity tricks → supply-distribution tricks → social/promotion tricks → hybrid tricks.
+- "Staying current" is a **deliberate routine**: tracking new patterns, testing whether your scorecard still catches them, and updating gates, factors and alerts.
+- Everything in this topic is time-sensitive ⏳; treat specific tactics as examples of *categories*, which are more durable.
+
+**What it's used for**
+- Preventing **model decay**: a scorecard that caught most rugs last year can quietly stop working as tactics change.
+- Recognising **checker-gaming**: tokens engineered to look clean on popular tools.
+- Knowing **where the current risk concentrates** (which chains, launchpads, promotion channels) so you can tighten rules there ⏳.
+- Avoiding **new wallet-level threats** that ride on meme trading (fake terminals, malicious bots, drainers).
+
+**How to use it**
+1. **Learn the evolutionary arc** (below) so new tactics slot into a known category.
+2. **Follow a few high-signal sources**: credible on-chain investigators who publish evidence, analytics/security firms' reports (e.g. Chainalysis's annual crypto-crime research, SlowMist, Scam Sniffer on drainers ⏳), the blogs/changelogs of the tools you rely on (RugCheck, Bubblemaps, GoPlus, your terminal) ⏳, and your launchpad's announcements.
+3. **Read with scepticism**: X threads alleging rugs are often partisan or wrong; prefer write-ups that publish transaction hashes and methods you can verify yourself.
+4. **Monthly "red-team" review**: for each recent post-mortem (→ 17.29) and each notable public rug, ask "would my current gates and scorecard have caught this at entry?" If not, add or adjust one rule.
+5. **Track tool changes**: when a checker changes how it labels insiders, bundles or LP, your thresholds may need re-calibration ⏳.
+6. **Watch platform changes**: new launchpads, new token standards/extensions, new AMM/liquidity designs and fee models each open new rug surfaces ⏳.
+7. **Retire stale rules** too: a gate that never fires and protects against a dead tactic adds time without value; move it to a lower-priority check rather than deleting it.
+
+**The evolutionary arc (categories, with examples)**
+- **Contract-level traps (classic):** honeypots, hidden mint, changeable taxes, blacklists. Countered by scanners like Honeypot.is, Token Sniffer, GoPlus → now more common on manual EVM deploys than on standardised launchpads.
+- **Liquidity-level traps:** unlocked LP pulls, short locks, fake lockers. Countered by LP burn/lock checks and launchpads that handle liquidity → evolved into one-sided or concentrated-liquidity extraction (LIBRA, → 13.11) and lock-expiry tricks (→ 17.25).
+- **Supply-distribution traps:** bundled launches and snipers holding hidden supply. Countered by bundle/sniper flags and Bubblemaps → evolved into **distribution across many fresh wallets** funded via different CEX withdrawals, multiple hops or bridges, so no wallet looks large and clusters don't link directly.
+- **Optics-gaming:** inflating holder counts with dust transfers, volume bots creating "unique makers", aged/purchased wallets to fake organic history, paid trending/boosts to look popular (→ 17.14).
+- **Social & promotion traps:** coordinated KOL waves, paid call groups, fake CTOs, renamed aged X accounts, impersonation of celebrities/brands, AI-generated personas and media (→ 17.15, 17.21, 17.22) ⏳.
+- **Token-standard traps:** Solana Token-2022 extensions (permanent delegate, transfer hooks, transfer fees) re-introducing control on "renounced" tokens (→ 17.19).
+- **Ecosystem attacks on traders:** fake trading terminals/bots and browser extensions, malicious "sniper bot" repos, drainer links in "claim/migrate your tokens" posts after a rug, address-poisoning with lookalike CAs (→ 2.10, 2.12, 9.11).
+
+**Why it's good**
+- Keeps your edge from decaying; most traders run last year's checklist against this year's scams.
+- Shifts you from memorising tactics to recognising **categories**, which survive mechanism changes.
+- Makes you sceptical of any single tool, which is the right posture when tools are actively gamed.
+- Red-team reviews often reveal cheap new checks (e.g. "follow outgoing transfers from flagged wallets") with large protective value.
+
+**Why it's bad / risks / limitations**
+- **Information overload:** following too many sources becomes doom-scrolling; a few verified sources and a monthly review beat constant feeds.
+- **Recency bias:** the latest scam story can make you over-weight one tactic and under-weight older, still-common ones (plain insider dumps remain the bread and butter).
+- **Misinformation:** "rug alerts" are sometimes FUD from competitors or shorts; verify on-chain before acting on them.
+- **Your knowledge always lags:** new tactics are by definition invisible until someone documents them, so sizing (→ 17.30) is your defence against the unknown.
+
+**Expert notes**
+- **Goodhart's law is the engine of scam evolution:** any public threshold (top-10 < 30%, bundles < 15%, "LP burned") becomes a design target. Prefer checks that are **expensive to fake** (funding provenance, timing correlation, money-out destinations) over cheap-to-fake ones (holder count, follower count, checker scores).
+- **Fingerprinting beats address-matching.** Fresh wallets defeat blacklists, but behaviour leaks: wallets funded within the same minutes, identical buy sizes, the same priority-fee settings, the same account-creation patterns, or the same final CEX deposit address.
+- **Timing correlation is hard to hide.** Many wallets buying in the same slot or within seconds of each other, or all being funded in a short window before launch, remains one of the most robust insider tells even when amounts are randomised.
+- **Watch the "clean" tokens most closely** in a new meta: when a tactic is fresh, checker-clean tokens are where it hides.
+- **Follow the money-out, not the money-in:** scammers randomise funding more easily than cash-out; exits converge on a few CEX accounts, bridges or OTC routes.
+- **Platform defences change the game too:** launchpads and terminals add anti-bundle measures, creator-fee models or verification badges; each change shifts which rug type dominates ⏳. Re-read your gates after any major platform change.
+- **Assume your tools are known to scammers.** If a terminal's bundle detector looks at same-slot buys, expect insiders to spread buys across slots; if Bubblemaps links direct transfers, expect CEX-routed funding.
+- **AI lowers the cost of fake legitimacy**: polished websites, whitepapers, images, video and reply-bot armies are cheap now ⏳. Production quality is no longer evidence of a real team.
+- **Keep a "tactics changelog"** in your vault/journal: date, tactic, how it evaded checks, rule added. Reviewing it shows how fast your environment changes.
+
+**Worked example (hypothetical "checker-clean" token)**
+- **$SPRK** (hypothetical) passes every scanner: mint/freeze revoked, LP platform-controlled, top-10 at 14%, terminal bundle flag 2%, no obvious Bubblemaps clusters.
+- A deeper look finds 60 wallets each holding 0.3–0.8% (together ~31% of supply). None are flagged as bundles because they bought across 12 different slots in the first 40 seconds.
+- **Funding provenance:** all 60 received SOL in a 25-minute window before launch, via withdrawals from two exchanges; amounts are randomised but each wallet's first transaction ever is the buy.
+- **Behavioural fingerprint:** identical priority-fee settings and the same token-account creation pattern on every buy.
+- **Scoring correction:** F4 (insider supply) should be ~31% (gate fail), not 2%; F6 should be 3. A checker-only process would have called it clean.
+- **Outcome (hypothetical):** after a KOL wave, the 60 wallets sell over 90 minutes, and the price falls ~90%.
+- **Rule added:** "If > 20 top-100 wallets have no history before this token and were funded within 60 minutes pre-launch, treat them as one insider cluster."
+
+**Related**
+→ 9.1 How people lose money · → 10.7 Bundle detection forensics · → 13.11 LIBRA · → 17.10 Bundle detection · → 17.13 Cluster analysis · → 17.19 Token-2022 risks · → 17.25 Fake renounces & locks · → 17.29 Post-mortems · → 18.31 Traps disguised as gems
+
+---
+

@@ -387,3 +387,172 @@
 **Related:** → 11.1 Why community is everything · → 11.4 Telegram · → 11.6 Raids & engagement farming · → 9.11 Telegram & Discord scams · → 14.7 Confirmation bias · → 18.13 Social velocity
 
 ---
+
+## 18.15 — Dev & team behaviour signals
+
+**Level:** 🟡 Intermediate
+
+**What it is**
+- Dev and team behaviour signals are the observable actions of the deployer or creator wallet and of anyone claiming to run the project: holdings, sells, transfers, buys, fee claims, social updates, paid listings, communication and launch history.
+- On launchpads, most devs are anonymous and many hold only a small initial buy, so behaviour is often a better guide than identity (→ 6.8).
+- Signals come in two kinds. **On-chain signals** (sells, transfers, funding, fee claims) are hard to fake. **Off-chain signals** (posts, promises, profile updates) are easy to fake and need checking.
+- Creator-fee models ⏳ (→ 4.15) mean many devs now earn from trading volume. That changes their incentives and therefore how to read their behaviour.
+- Bad dev behaviour is a strong *negative* signal. Good dev behaviour is a weak *positive* signal, because looking trustworthy is cheap until the moment it matters.
+
+**What it's used for**
+- Predicting the likeliest next move of the single wallet with the most information and, often, a large share of supply.
+- Separating "dev is building the meme" coins from "dev is farming fees or dumping" coins.
+- Spotting CTO situations, where the dev has left and the community carries on (→ 4.14, 18.24).
+- Ruling out serial deployers before you spend time on deeper research.
+
+**How to use it**
+1. Find the deployer on the launchpad page, GMGN's dev tab or an explorer (Solscan, Etherscan, Basescan) ⏳, and list its previous launches and how high they peaked (→ 6.8).
+2. Heuristic: a deployer with dozens of past tokens that all died within an hour is an immediate pass. One or two prior launches with honest outcomes is neutral to mildly positive.
+3. Trace the dev wallet's funding: a fresh exchange withdrawal, a wallet linked to known ruggers, or a mixer (→ 6.8, 10.1).
+4. Check the dev's current position and history in this coin: bought, held, sold, or transferred tokens out to fresh wallets (a hidden sell).
+5. Set wallet alerts on the dev and any linked wallets (Cielo, GMGN or terminal watchlists ⏳) so you hear about a sell or transfer immediately.
+6. Look at creator-fee claims ⏳. Note how often the dev claims fees and whether claimed funds are sold, sent to an exchange, or used to support the coin.
+7. Check off-chain behaviour. Is the dev's X or Telegram active, consistent and in keeping with the meme? Are they making unverifiable promises (CEX listings, "partnerships", utility roadmaps)?
+8. Note paid marketing: who paid for the DexScreener profile, boosts or ads, and when. A payment from the dev wallet before graduation means the dev is investing, which is not the same as being trustworthy (→ 11.10).
+9. For claimed doxxed teams, verify through long-standing personal accounts, not newly created profiles (→ 6.8).
+
+**Why it's good**
+- On-chain dev actions are public and timestamped, so you can often see the most important seller coming.
+- Serial-rugger histories are among the fastest and most reliable rejection signals available (→ 18.8).
+- Wallet alerts give you a mechanical, emotion-free exit trigger.
+- Reading incentives (bag size, fee share, vesting) lets you predict behaviour rather than just react to it.
+
+**Why it's bad / risks / limitations**
+- Experienced bad actors use a fresh wallet for every launch, so "no history" proves nothing either way (→ 6.8).
+- Devs can hold supply through bundles and side wallets that are not obviously linked to the deployer (→ 9.6, 10.7).
+- "Dev sold" is extremely common on launchpads and does not automatically mean the coin is dead. Many runners began after the dev exited.
+- Friendly, active, responsive devs can still slow-rug or abandon (→ 9.3). Charisma is not evidence.
+- Fee claims and buybacks can be performative marketing that hides larger sells elsewhere.
+
+**Expert notes**
+- **Dev sold early and small** (selling the initial buy in the first minutes) is often neutral, because it removes an overhang. **Dev sold into the first big community bid** after promising to hold is a character signal, and a bad one.
+- **Dev → many fresh wallets** transfers shortly after launch is one of the clearest hidden-supply patterns. Map it with Bubblemaps before trusting any distribution figure (→ 6.7).
+- Fee-farming devs often launch many similar coins and "support" whichever one catches. Repeated launches of the same meme from one deployer is a warning (→ 4.15).
+- A dev who keeps posting memes, engaging with the community and adapting the brand after a 60% drawdown is showing the rarest positive signal: commitment when it isn't paying.
+- Watch for **narrative pivots**. A meme coin that suddenly announces "utility", an AI agent or a roadmap after a dump is often trying to reset the story to sell remaining supply. Sometimes it is a genuine evolution, so check whether anything is actually shipped.
+- Disclosed, on-chain-visible arrangements (locked team tokens, published market-maker wallets, transparent fee use) are better than verbal promises. Verify each claim on-chain.
+- After a CTO, apply all of these checks to the new community leaders. They become the "team", and some CTOs are run by groups who later dump too (→ 11.8).
+- Promises of exchange listings or partnerships deserve extra scepticism. Fake listing claims are a classic distribution tactic, and knowingly false claims can amount to fraud (→ 12.8).
+
+**Worked example (hypothetical)**
+- **Token N**: deployer has 3 prior launches, one of which reached $2M before fading over weeks. The wallet was funded from an exchange withdrawal. The dev bought 1.8%, sold 0.6% at 4x and announced it, and has held the rest for 5 days.
+- N's dev claims creator fees about weekly, and the claimed SOL has twice gone to pay for meme contests, which is visible on-chain. The dev posts daily and answered a criticism thread calmly.
+- **Token O**: deployer has 140 prior tokens, 137 of which died within 2 hours. Ten minutes after launch, the dev wallet sent 12% of supply to 9 fresh wallets, which then sold into the first pump.
+- O is an instant pass. N clears the dev check, but that only lets it proceed to the other signals.
+- An alert on N's dev wallet stays active. A sudden large transfer to an exchange would trigger a planned partial exit without debate.
+
+**Related:** → 6.8 Dev wallet & deployer history · → 4.13 Dev allocations · → 4.14 CTOs · → 4.15 Creator fees · → 9.3 Soft & slow rugs · → 9.7 Sniper & dev-insider dumps · → 18.24 CTO revivals
+
+---
+
+## 18.16 — Catalyst hunting: news, viral moments & culture events
+
+**Level:** 🟡 Intermediate
+
+**What it is**
+- A **catalyst** is any event that can suddenly direct attention at a meme: a viral news story, an online trend, a culture event, or something crypto-specific such as a big account posting or an exchange listing (→ 7.12).
+- **Catalyst hunting** means watching for these events, and anticipating scheduled ones, so you can find the token that will capture the attention, or avoid the ones that won't.
+- Catalysts come in two kinds. **Scheduled** ones (elections, sports finals, film releases, holidays, launch dates) can be prepared for. **Unscheduled** ones (a viral animal, an unexpected celebrity post, a breaking story) reward speed and judgement.
+- The core judgement is **legs**: does the story keep generating new content and new audiences (ongoing), or is it a one-day headline (one-off)?
+- Every catalyst spawns many copycat tokens within minutes. Most of the work is identifying which one, if any, becomes the market's chosen token (→ 13.15).
+
+**What it's used for**
+- Getting in before attention arrives, or before it moves from the mainstream into crypto.
+- Choosing the "OG" token among dozens of copies for the same story.
+- Timing exits around predictable attention peaks ("sell the news").
+- Building a calendar of upcoming events so you are prepared rather than reacting.
+
+**How to use it**
+1. **Build feeds.** Use news accounts and lists on X, trending pages on TikTok, Reddit and Google Trends, and Telegram news bots ⏳. Diversity of sources matters more than speed alone (→ 18.20).
+2. **Keep a catalyst calendar** of scheduled events: elections, big sports finals, major film or game releases, holidays, famous anniversaries, crypto events and known launch dates.
+3. **Score each story for legs.** Is there an ongoing character (an animal, a person, a saga) and a stream of new content? Does it reach audiences outside crypto? Is it simple enough for a ticker?
+4. **When a story breaks,** search new pairs and launchpad feeds for the name and its variations, and expect dozens of tickers.
+5. **Find the OG candidate.** It is usually the earliest credible launch, with the cleanest structure (no heavy bundle, reasonable dev), the most organic community, and backing from accounts close to the story. Verify the contract address from multiple sources.
+6. **Apply all of 18.9–18.15 quickly.** A catalyst does not override bad structure, and a bundled token on a great story is still a trap.
+7. **Respect the decay curve.** Most news pumps peak within minutes to days (→ 7.12). Take initials early and scale out into strength (→ 8.5, 8.6).
+8. **Plan "sell the news" for scheduled events.** The run-up is often the trade, and the event itself is often the local top.
+9. **Verify the news itself.** Fake screenshots, hacked celebrity accounts posting contract addresses, and impersonation tokens are common (→ 9.10).
+
+**Why it's good**
+- Catalysts are the main source of new, outside attention, the fuel that turns a $100k coin into a $10M+ one in the rare cases it happens (→ 18.2).
+- Scheduled catalysts can be prepared for, which is a real edge over people who react late.
+- Judging legs is a skill that improves with study and does not depend on being the fastest bot.
+- Real-world catalysts produce organic social signals that are hard to fake, making 18.13 and 18.14 easier to read.
+
+**Why it's bad / risks / limitations**
+- You compete with bots and insiders who launch and buy within seconds of a story breaking. Retail often arrives at the peak.
+- Most catalyst tokens are copycats that die within hours, and even good stories usually back only one or two tokens.
+- Fake news and hacked accounts are deliberately used to create catalysts for rugs (→ 9.10).
+- Tokens built on real people, animals or tragedies raise ethical issues, and on real people's names or likeness, legal ones. Owners and creators have publicly objected (→ 13.15, 11.13).
+- Trading on genuinely confidential information (for example an unannounced listing) may be illegal insider dealing in some jurisdictions, and a UK crypto market-abuse regime is planned ⏳ (→ 12.8).
+
+**Expert notes**
+- Ongoing storylines beat one-offs. MOODENG had a stream of new zoo videos, and PNUT was a story that became politically charged during the US election. Both kept producing fresh content after launch (→ 13.15).
+- The market often settles on its chosen ticker within the first hours. After that, copies rarely overtake the leader unless it rugs. Leadership is path-dependent, not a matter of merit.
+- **Celebrity and "official" tokens** are their own category. They have huge instant attention but frequently extreme concentration and insider supply. TRUMP launched with roughly 80% held by affiliated entities, and HAWK collapsed within hours amid sniper and insider selling (→ 13.10, 13.14).
+- **Second-order plays**: a big catalyst can lift a whole category (animal coins, a chain's ecosystem, a launchpad's tokens) rather than just one ticker. Sometimes the related, already-established coin is the better risk/reward (→ 18.21).
+- An anticipated listing, launch or event date that everyone knows about is usually priced in, so the edge is in the run-up, not the day (→ 7.10).
+- Viral moments on TikTok and Reddit often reach crypto hours to days later, which is the window cross-platform watchers try to use (→ 18.20).
+- Keep a **catalyst journal**: story, time of first token, which ticker won, peak multiple and time to peak. Within months you will have your own base rates instead of anecdotes (→ 18.30).
+- Ask "who benefits if I believe this?" every time. A catalyst you only heard about from the token's own promoters is not a catalyst.
+
+**Worked example (hypothetical)**
+- A video of a zoo's newborn animal goes viral on TikTok on Monday morning, UK time. By noon there are 60+ tokens named after it across two launchpads.
+- Applying the filters: 45 are rejected in the first five minutes (bundled, serial deployers, no socials). Of the rest, one launched early, graduated in 70 minutes with about 600 holders and a top-10 of 18%, and has fan art from accounts outside crypto.
+- That token is the OG candidate. A small position (for example 0.5–1% of a speculative bankroll) is opened with initials planned at 2–3x.
+- The zoo posts new videos daily for the next week, keeping the story alive. The token reaches about 8x from entry, then fades as posts slow. A scaled exit banks most of the gain.
+- Counter-case: the next week a celebrity posts a meme with no ongoing story. The top token peaks within 40 minutes and falls 85% in a day. A pre-set rule (no ongoing storyline = scalp only, or skip) keeps losses small. Most catalyst trades look like this second case, not the first.
+
+**Related:** → 7.12 News & catalyst trading · → 7.10 CEX listings · → 13.15 MOODENG, PNUT & animal tokens · → 13.10 TRUMP & MELANIA · → 9.10 Celebrity & impersonation scams · → 18.4 What makes a meme spread · → 18.20 Cross-platform signals
+
+---
+
+## Part summary — key takeaways
+
+- Every signal in this part answers one question: **is this demand genuine or manufactured?** Ask it of curves, graduations, holders, volume, socials, communities, devs and catalysts.
+- Healthy signals **improve odds; they don't create winners**. Most coins that pass every check still fade, so size positions as small, asymmetric bets (→ 18.27).
+- On the curve, look for **many independent buyers, varied sizes, absorbed sells and stepwise price**. A vertical rush with few holders is usually coordinated.
+- Graduation is a **liquidity event, not a bullish signal**. Judge time-to-graduate, holders at migration, and whether the post-migration dump gets bought back.
+- **Holders are harder to fake than volume**, but clean the count (dust, pools, clusters) and compare holder growth with price growth.
+- **Net flow beats gross volume.** Count vs value, transactions vs makers, and volume vs holders separate real demand from churn.
+- **Social velocity matters more than social size.** Rising numbers of unique, varied, unpaid posters and derivative memes beat synchronised KOL bursts.
+- The **best community test is a drawdown**. Genuine communities keep making memes and buying. Bot and mercenary ones go silent.
+- **Bad dev behaviour is a strong negative. Good dev behaviour is only a weak positive.** Use wallet alerts so dev moves trigger planned exits.
+- **Catalysts need legs.** Ongoing stories outlast one-off headlines, the market picks one OG ticker early, and scheduled events are often "sell the news".
+- No single signal is enough. Look for **several independent signals agreeing** (on-chain + social + community), and treat any strong contradiction as a reason to pass.
+- All numeric thresholds here are **heuristics** that shift with platforms, fees and market conditions ⏳. Re-check them against your own journal regularly (→ 18.30).
+- Manipulation tactics (bundles, wash volume, paid undisclosed shilling, fake news) are described for **defence only**. Taking part in them is harmful and can be illegal (→ 12.8, 12.11).
+- Record every observation you act on. Your own base rates will soon be worth more than any rule of thumb in this vault.
+
+---
+
+## Quick-reference card
+
+| Signal | Healthier pattern (heuristic ⏳) | Manufactured / warning pattern | Section |
+|---|---|---|---|
+| Curve buying | Many wallets, varied sizes, sells absorbed, staircase price | Repeated near-identical buys, vertical rush, few holders | 18.9 |
+| Curve concentration | Bundle+sniper under ~5–10%; top-10 (excluding curve) under ~25–30% | Bundle+sniper over ~15–20%; top-10 over ~40% | 18.9 |
+| Time-to-graduate | 20 min to hours, with holders rising | Under ~5 min with few holders | 18.10 |
+| Post-migration | Dump bought back by new wallets, graduation level reclaimed | Slow bleed, falling holders, late "DEX paid" | 18.10 |
+| Holder growth | Holders rising at least in step with price; top-10 drifting down | Dust airdrops, fresh-wallet clusters, top-10 rising in a pump | 18.11 |
+| Volume | Low txns per maker (about 1–3), positive net flow, volume expands on breakouts | Over ~5–10 txns per maker, flat price on big volume, identical sizes | 18.12 |
+| Buy/sell | About 1.1–2:1 count with value also buy-heavy | Buy-heavy counts but sell-heavy value (distribution) | 18.12 |
+| Social | Rising unique authors, varied wording, original memes, non-crypto reach | Burst from few or young accounts, contract address in every reply, synchronised KOLs | 18.13 |
+| Community | Varied chat, honest admins, content creators, survives drawdowns | High members with few chatters, critics banned, silent after a dump | 18.14 |
+| Dev | Clean history, small and transparent actions, visible commitment | Serial deployer, dev → fresh wallets, sells into first bid, fake listing claims | 18.15 |
+| Catalyst | Ongoing storyline, crosses into mainstream, earliest credible clean token | One-off headline, copycat ticker, unverifiable news, "official" with insider supply | 18.16 |
+
+**Before any entry checklist:**
+- [ ] Passed the first-five-minutes filter (→ 18.8)
+- [ ] At least three independent signals agree (on-chain + social + community)
+- [ ] No hard red flag (serial dev, heavy bundle, dust holders, bot volume)
+- [ ] Position is lottery-ticket sized and you can afford to lose all of it
+- [ ] Exit triggers written down (dev sells, net flow flips, holders stall, story decays)
+- [ ] Take-profit ladder planned (→ 8.5, 8.6) and trade logged for tax and journaling (→ 12.5, 18.30)
+
+*Not financial advice. Heuristics marked ⏳ depend on platform mechanics and market conditions that change often.*

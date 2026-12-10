@@ -78,7 +78,7 @@ Every threshold here is a **rule of thumb that traders use, not a law**. Thresho
 - The #1 holder (21%) is the PumpSwap pool vault, which you verify is owned by the DEX program. Ex-pool, the top 10 is about 24%: caution, but not alarming on its own.
 - Positions #4–#19 are sixteen wallets each holding 1.4–1.6%, roughly 24% in total. All were created about 3 hours before launch and have no other history: a textbook staircase.
 - Of the 1,200 holders, around 700 hold under $2 each. The realistic count of meaningful holders is closer to 300.
-- **Verdict:** the effective top entity probably controls ~24% on its own, more than the ~22% pool share. One sell from that group could take out most of the pool's SOL. Pass, or at most a tiny "lottery" size with a hard exit plan.
+- **Verdict:** the effective top entity probably controls ~24% on its own, more than the pool's own ~21% token reserve. By constant-product maths, one full sell from that group would pull out roughly half the pool's SOL. Pass, or at most a tiny "lottery" size with a hard exit plan.
 
 **Related:** → 6.6 Holder distribution · → 9.8 Fake holders · → 17.10 Bundle detection · → 17.13 Cluster analysis · → 17.26 Rug-risk scoring · → 10.2 AMM math
 
@@ -399,3 +399,169 @@ Every threshold here is a **rule of thumb that traders use, not a law**. Thresho
 **Related:** → 6.10 Volume authenticity · → 9.8 Fake volume & holders · → 10.13 Market making & volume bots · → 11.10 DexScreener boosts · → 12.8 Market manipulation law · → 17.20 Slow rugs · → 17.24 Pre-rug chart patterns
 
 ---
+## 17.15 — Social due diligence: account age, follower quality, renamed accounts
+
+**Level:** 🟡 Intermediate
+
+**What it is**
+- Social due diligence is checking whether the **people and accounts** around a token are what they claim to be: the project's X account, the dev's personal account, the promoters, and the crowd replying under posts.
+- It covers three areas. **Account age and history:** when the account was made, and what it posted before this token. **Follower quality:** real people or bought, botted or farmed followers. **Identity continuity:** renamed, recycled or impersonating accounts.
+- Meme coins are attention assets, so faked attention is a direct form of fraud. Bought followers and bot replies manufacture the social proof that turns browsers into buyers (→ 9.9).
+- 6.12 gave the overview. This topic gives **concrete checks and rules of thumb** you can run in about 5–10 minutes.
+
+**What it's used for**
+- Catching **renamed accounts**: an old account with 80k followers that was a giveaway page, a sports fan page or a previous rug last month, now rebranded as "the official $TOKEN".
+- Separating **organic attention** (people who chose to talk about it) from **purchased attention** (bought followers, engagement farms, paid shills).
+- Linking a "new" project to **past rugs** through recycled accounts, art styles, admins or writing patterns (→ 17.12).
+- Spotting **impersonation**: fake "official" accounts for real celebrities, brands, viral animals or news events (→ 9.10).
+
+**How to spot & avoid it**
+1. **Confirm which account is official.** Start from the CA. Does the X account link to the exact CA, and does the token's on-chain metadata or DexScreener profile link back to that same account? One-way links prove nothing.
+2. **Check the join date.** An account days old claiming "the community since 2021" is lying. An account with a recent join date but **many** followers was almost certainly boosted.
+3. **Read X's account-information panel** where available. In late 2025 X began showing an "About this account" section with details such as join date, an approximate country/region and the **number of username changes** ⏳ (features and availability change).
+4. **Check handle history** with third-party lookup tools or archives where they still work ⏳. Rule of thumb: **one** rename before the token is worth investigating; **several** renames is a pass unless there's a clear, honest explanation.
+5. **Scroll back to the first posts.** If the timeline was deleted down to the token launch, or the oldest surviving posts are about a different coin, product or giveaway, the account is recycled.
+6. **Check follower-to-engagement ratio.** Rough rule of thumb: if typical posts get likes from **well under ~0.1%** of followers (for example, under 50 likes on 60k followers), the follower count is probably inflated. Engagement norms vary by niche ⏳.
+7. **Sample 20 followers.** Default avatars, random-number handles, created in the same month, following thousands and followed by almost no one: that's a bought follower base. Real followers have varied ages and real timelines.
+8. **Check "followed by" / known followers.** If no one you recognise follows the account, it's unknown at best. Smart-follower scoring tools (TweetScout-style ⏳) can speed this up.
+9. **Read the replies, not the likes.** Generic copy-paste replies ("LFG 🚀", "next 100x gem", "dev based") from low-quality accounts within seconds of posting are bots or engagement farms. Critical replies hidden or ignored is another tell.
+10. **Search the ticker and CA on X, sorted by latest.** Organic tokens produce varied posts: memes, jokes, complaints, art. Purchased campaigns produce **identical wording** across many accounts within a short window.
+11. **Check the dev's or team's personal accounts** if they claim to be public. Look for real history outside crypto, prior projects and how those ended. Old posts promoting previous rugs are a strong negative.
+12. **Check verification badges correctly.** On X, a blue check can be bought with a subscription. Gold (organisations) and grey (government) badges mean something different ⏳. A blue check is **not** proof of identity.
+13. **For real-world memes** (a viral animal, a person, a news event), check whether the original creator or subject has **endorsed or disowned** the token. Fake affiliation claims are common (→ 13.15).
+
+**Why it's good**
+- Social fakery is cheap to buy but also fairly cheap to detect, and a fake social layer usually means the rest of the project is fake too.
+- Renamed-account and impersonation checks are quick and catch some of the most direct deceptions.
+- Organic meme production is one of the hardest things to fake at scale, so checking for it is a genuine positive signal as well as a filter.
+
+**Why it's bad / risks / limitations**
+- **AI-generated accounts and replies** are increasingly convincing, so the "obviously a bot" tell is fading ⏳.
+- Third-party X tools come and go with API access changes. Handle-history and scoring tools may stop working without notice ⏳.
+- Many legitimate meme coins start with **brand-new accounts**, because that's how memes are launched. A new account alone is normal; a new account **pretending to be old or big** is the red flag.
+- Real KOLs with real audiences still take undisclosed paid deals, so a strong account doesn't mean honest promotion (→ 17.22).
+- Social checks say nothing about **on-chain** supply. A token can have genuinely organic hype and still be 30% bundled (→ 17.10). Always combine both.
+
+**Expert notes**
+- **Inflated followers with real engagement** is ambiguous (an old account that grew legitimately). **Inflated followers with dead engagement** is fakery. The *combination* matters more than either number.
+- **Look at who quote-posts,** not just who replies. Organic attention produces quote-posts with original takes; paid attention produces replies and reposts.
+- **Recycled-account fingerprints** carry over between rugs: the same banner layout, the same bio formula, the same posting times, the same handful of "community" accounts replying first. Save screenshots in your post-mortem notes (→ 17.29).
+- **Engagement pods and raid groups** (→ 11.6) produce bursts of engagement from the same 30–200 accounts on every post. Check whether the same names appear in the first replies on multiple posts.
+- **A dev who deletes critical replies or blocks people asking about holder concentration** is managing perception, not building a community.
+- **Time-zone and language mismatches** (an account claiming to be a US meme community that only posts in one non-US time window, with machine-translated phrasing) are weak signals on their own but useful when combined with others.
+- Undisclosed paid promotion can breach advertising rules, and in the UK the FCA's financial promotion rules apply to cryptoasset promotions (→ 12.7, 12.11) ⏳. You can't rely on enforcement, but disclosure (or its absence) is a useful honesty test.
+
+**Worked example** *(hypothetical)*
+- $HAMSTR's X account has 48k followers and a blue check, and its bio says "OG community since 2022".
+- The account panel shows it joined in 2019 with **4 username changes**. The oldest surviving post is from 9 days ago. Search archives turn up the previous handle: a giveaway account that promoted a token that went to zero last spring.
+- Engagement: the last 10 posts average 31 likes (≈0.06% of followers). A sample of 20 followers shows 14 with default avatars and number-suffixed handles, mostly created in the same two months.
+- Replies: the first 15 replies on each post come from the same ~25 accounts posting "🚀 LFG 100x". A latest-sorted search for the ticker shows 40 near-identical posts in one hour.
+- **Verdict:** recycled account, bought followers, farmed engagement, and a link to a previous failed token. Pass, and add the account to your watchlist for future launches.
+
+**Related:** → 6.12 Social analysis · → 9.9 Fake socials & shills · → 9.10 Impersonation scams · → 11.3 X · → 11.6 Raids & engagement farming · → 12.11 Promoter legal risk · → 17.16 Website/Telegram/Discord · → 17.22 KOL dumps
+
+---
+
+## 17.16 — Website, Telegram & Discord red flags
+
+**Level:** 🟡 Intermediate
+
+**What it is**
+- The token's **off-chain infrastructure** (website, Telegram group, Discord server, link hubs) can reveal how much effort and honesty sits behind a project, and is also a common **attack surface** for scams that steal funds directly (→ 9.11).
+- **Website red flags** include very new domains, cloned templates, copied text, fake partners, mismatched CAs and wallet-connect prompts on a site that has no reason to need them.
+- **Telegram and Discord red flags** include padded member counts, fake verification bots, admin impersonation, censorship of questions, and "presale" or "claim" instructions that send you off-chain.
+- Two separate risks: the **rug risk** (the project is set up to extract money from buyers) and the **drain risk** (the group or site is set up to steal your keys, session or funds). One malicious link can cost you more than the token ever could.
+
+**What it's used for**
+- Checking claims of age, team, partners and roadmap against **verifiable timestamps**.
+- Avoiding **wallet drainers, session hijacks and malware** that spread through fake verification and "airdrop" flows.
+- Judging community quality: real discussion vs scripted hype and banned critics.
+- Linking launches: the same template, bot set-up or admin accounts reused across past rugs (→ 17.12, 17.29).
+
+**How to spot & avoid it**
+1. **Reach every link from the CA outwards,** never from a DM or reply. Use the links on the token's verified DexScreener/launchpad profile and the official X account, and check they all agree (→ 17.4).
+2. **Check domain age** with a WHOIS/RDAP lookup. Rule of thumb: a domain registered days before launch is normal for a meme. A domain registered days before launch on a project claiming a **multi-year history or roadmap** is a lie.
+3. **Check certificate-transparency logs** (e.g. crt.sh) and the **Wayback Machine**. The first certificate and first archived snapshot show when the site really appeared, and what it looked like before (sometimes a previous token).
+4. **Search a distinctive sentence** from the site in quotes. Identical copy across several token sites usually means a template farm, and the other sites are often dead tokens.
+5. **Verify the CA on the website** character by character against the one you're about to trade. Some scam sites show a different CA, or swap it after launch.
+6. **Treat "Connect Wallet" on a meme site as a warning.** A pure meme coin rarely needs you to connect to its website. "Claim", "airdrop", "stake to unlock" or "migrate your tokens" pages are classic drainer bait (→ 2.10).
+7. **Reverse-image search team photos** and check claimed partners on the partners' own channels. Fake "backed by" logos are common.
+8. **Telegram join flow:** if joining requires a bot to "verify you're human" by opening a web app, entering a phone number or code, connecting a wallet, or **pasting anything into your computer**, leave immediately (→ 9.11).
+9. **Telegram activity check:** compare total members with online members and with the number of distinct people actually chatting. Rule of thumb: a "20k member" group with a handful of distinct chatters and an online figure in the low dozens has padded or dead membership. Normal ratios vary ⏳.
+10. **Ask a fair, specific question** in the group, such as "why is wallet X holding 12%?". Getting banned, deleted or mocked for a polite on-chain question is a strong red flag.
+11. **Watch for off-chain payment instructions:** "send SOL to this address for presale/whitelist", "DM an admin to buy the dip at a discount". These are scams; legitimate meme buys happen on-chain through a DEX.
+12. **Check admins:** how many, how old their accounts are, and whether they match the admins listed on the official X. Note their exact usernames, because impostors use near-identical spellings.
+13. **Discord:** check the server's creation date. Discord IDs are "snowflakes" that encode a creation timestamp, which you can decode with developer mode and an online snowflake decoder. Be wary of verification bots that ask for wallet signatures or links outside Discord.
+14. **Check analytics where available.** Telegram analytics sites (TGStat/Combot-style ⏳) can show member-growth curves. Sudden vertical jumps of thousands of members in an hour usually mean bought members.
+
+**Why it's good**
+- Timestamps from WHOIS, certificate logs and archives can't be faked retroactively, so they're strong evidence against false age claims.
+- Most drainer and malware flows are defeated by a few strict personal rules: never verify with a wallet, never paste commands, never trust DMs.
+- Community behaviour under pressure (how admins treat hard questions) reveals intent better than any roadmap.
+
+**Why it's bad / risks / limitations**
+- **A good website proves almost nothing.** Professional sites cost little and templates are everywhere. Some of the most polished projects have been the biggest rugs.
+- **A bad website proves little too.** Many genuine memes have a one-page site, or none at all.
+- Telegram groups are easy to **lock and spin up again**. A clean new group after a rug can hide the history of the old one.
+- Entering groups exposes you to scammers watching for newcomers. Every interaction carries some security risk (→ 2.11).
+- Member-count and analytics tools differ in accuracy and can disappear or change ⏳.
+
+**Expert notes**
+- **Template and infrastructure reuse links rugs.** The same site template, the same hosting set-up, the same Telegram bot configuration or the same admin accounts across launches can link projects when on-chain links are broken. Record these in your post-mortems (→ 17.29).
+- **"Chat locked, only admins can post"** is sometimes used legitimately during raids or spam waves, but a permanently locked group with constant hype announcements and no way to ask questions is a broadcast channel for exit liquidity.
+- **Buy-bot alerts in Telegram show only buys,** not the sells or transfers happening at the same time. A group full of 🟢 alerts while the chart drifts down is a slow-rug set-up (→ 17.14, 17.20).
+- **Telegram user IDs** roughly increase over time, so a very high numeric ID suggests a newer account. It's a rough heuristic only, but useful for spotting a team of admins all created the same week ⏳.
+- **Sudden "migration" announcements** ("we're moving to a new contract, swap your tokens on this site") are one of the most dangerous messages a group can post. Verify on-chain and through multiple official channels, and assume it's a drainer until proven otherwise (→ 17.25).
+- **The worst sign is a group that is compromised but looks official.** A hacked admin account posting a "surprise airdrop" link can drain hundreds of wallets in minutes. The rule "never connect your main wallet to a link from a group" protects you even from genuine projects that get hacked.
+- If you clicked something suspicious, follow the emergency steps in 16.8 and 2.16 immediately: move funds from a clean device, revoke approvals (Revoke.cash for EVM), and treat the device as compromised if you ran any command.
+
+**Worked example** *(hypothetical)*
+- $SHIBO's website claims "building since 2023" with a roadmap of partnerships and a "Stake to earn 400% APY" button.
+- WHOIS shows the domain was registered 6 days ago. crt.sh shows the first certificate issued 5 days ago. The Wayback Machine has a capture from 3 months earlier showing the same domain for a different token, now dead.
+- A sentence from the "About" section appears word for word on four other token sites. Three of those tokens are at near-zero market cap.
+- The Telegram shows 18,400 members, 37 online and 6 distinct chatters in the last hour. Joining required a "Safeguard"-style bot asking you to log in through a web page. A polite question about the top holder got the asker banned within a minute.
+- **Verdict:** false age claims, recycled domain, template farm, a likely session-hijack verification flow and censorship. Don't connect anything. Leave the group, pass on the token, and record the domain and bot name in your notes.
+
+**Related:** → 2.10 Wallet drainers · → 2.11 Phishing · → 9.11 Telegram & Discord scams · → 11.4 Telegram · → 11.5 Discord · → 11.9 Branding & website · → 16.8 "I've been scammed" checklist · → 17.15 Social due diligence
+
+---
+
+## Part summary — key takeaways
+
+- **"Passes RugCheck" is where forensics starts, not where it ends.** Part 2 rugs come from people and supply structure, not contract switches.
+- **Convert addresses into entities.** The number that matters is the *effective* top 10 after merging linked wallets, and it's usually worse than the screener's figure.
+- **Read the shape of the holder list.** Staircases of near-identical balances, exact-duplicate percentages and fresh-wallet blocks are supply-splitting fingerprints.
+- **Always compare concentration with liquidity.** If any one entity could drain most of the pool's SOL/ETH side, one decision ends your trade.
+- **Bundle % from a terminal is a starting point.** Walk the creation slot, fee payers, funding and later transfers yourself; tokens moved to fresh wallets are still bundled supply.
+- **Separate independent snipers from insiders.** Bots with long histories that sell fast are normal; fresh "snipers" that hold quietly are usually insiders.
+- **Measure overhang in money terms** (early supply × price vs pool depth), not as a vague worry.
+- **The deployer is disposable; the funder is the identity.** Trace 2–4 hops back and follow where past proceeds went.
+- **A clean dev plus a dirty cluster is the modern rug set-up.** Dev forensics and cluster analysis must always go together.
+- **No lines doesn't mean no links, and lines don't always mean guilt.** Weight links by strength and look for link + timing + size together.
+- **Weight volume evidence by cost to fake.** Net inflow from new, independent, meaningful wallets beats transaction counts, makers and trending ranks.
+- **A green buy feed with a falling price** is often tiny bot buys covering real sells, the start of a slow rug.
+- **Social fakery is cheap to buy and fairly cheap to detect.** Check join dates, username changes, engagement ratios, follower samples and copy-paste replies.
+- **Timestamps don't lie.** WHOIS, certificate logs and archive snapshots expose false age claims and recycled domains.
+- **Off-chain links are a drain risk as well as a rug risk.** Never verify with a wallet, never paste commands, never trust DMs.
+- **Every threshold here is a rule of thumb.** Use them to decide where to dig and how to size, and remember that no check makes a meme coin safe (→ 17.30).
+
+## Quick-reference card
+
+| # | Check | Where (⏳ tools change) | Comfortable-ish | Caution | Pass / red flag (rules of thumb) |
+|---|---|---|---|---|---|
+| 17.9 | Top-10 ex-pool/burn/CEX | Explorer holders + GMGN/Axiom | < ~20% | 20–30% | > ~30% (> ~50% = one group decides) |
+| 17.9 | Largest unexplained wallet | Holders tab | < ~3% | ~5% (click it) | > ~10% |
+| 17.9 | Fresh/no-history wallets in top 20–50 | Terminal fresh %, manual sample | Few | ~20–30% | > ~⅓ with similar sizes |
+| 17.10 | Bundle supply still held (incl. moved tokens) | Terminal + Solscan creation slot | < ~5% | 5–15% | > ~15% (> ~30% at launch = insider launch) |
+| 17.11 | Snipers + insiders still holding | First-buyers panel, labels | Mostly sold, price holding | 10–15% | > ~15% (> ~25% most pass) |
+| 17.11 | Overhang vs pool SOL/ETH side | Manual calc | Overhang < pool | ≈ pool | Overhang several × pool |
+| 17.12 | Dev / funder history | Dev panel, funding hops 1–4 | Linked to graduated, held tokens | No history (neutral) | Any confirmed rug link; > ~5 launches, 0 graduations; serial fast dumps |
+| 17.12 | Dev holding (incl. linked clusters) | Holders + clusters | < ~2% | 2–5% | > ~5% |
+| 17.13 | Largest non-benign cluster | Bubblemaps / cluster view | < ~5% | 5–10% | > ~10%; all clusters > ~20–25% |
+| 17.14 | Volume / liquidity (flat price) | DexScreener | Price moves with volume | 20–50× | 50–100×+ with flat price |
+| 17.14 | Txns per maker | DexScreener | < ~10 | 10–20 | > ~20–30 |
+| 17.14 | Net flow vs buy count | Trades list, size filter | Net inflow, growing holders | Mixed | Green feed, net outflow |
+| 17.15 | X account integrity | Account panel, archives, follower sample | Honest age, varied followers | 1 rename; low engagement | Several renames, bought followers, copy-paste replies |
+| 17.16 | Website / Telegram / Discord | WHOIS, crt.sh, Wayback, group behaviour | Claims match timestamps; questions answered | Thin site, quiet group | False age, wallet-connect "claim", verify-bot login, bans for questions |
+
+**Order of work (≈10–20 minutes):** 60-second check (16.2) → holders & shape (17.9) → bundle walk (17.10) → first buyers & overhang (17.11) → dev & funder hops (17.12) → cluster map (17.13) → volume ratios (17.14) → socials (17.15) → site & groups (17.16) → size or pass (→ 17.26, 17.30).

@@ -12,7 +12,7 @@
 ## How the vault is organised
 
 ```
-Vault → Sections (22) → Topics (numbered X.Y) → Notes inside each topic
+Vault → Sections (23) → Topics (numbered X.Y) → Notes inside each topic
 ```
 
 Every topic uses the same note template:
@@ -39,6 +39,7 @@ Every topic uses the same note template:
 6b. ⚙️ **Technical track:** Section 19 (Technical Anatomy) — read Part 1 early, Part 2 once you're advanced
 6d. 📣 **Hype track:** Section 21 (Hype, Social Media & Virality) — how coins go viral and how the market picks one winner out of 1,000 copies
 6e. 🐋 **Smart-money track:** Section 22 (Wallet Tracking & Copy Trading) — finding, vetting and copying wallets without becoming exit liquidity
+6f. 🤖 **Tools track:** Section 23 (Trading Bots & Terminals) — every bot and terminal, their features, risks, and building your own
 6c. 🚩🚀 **Signal library:** Section 20 (Rug Signals vs Moon Signals) — the quick lookup for "is this rugging or about to run?"
 7. 📖 **Always:** Section 15 (Glossary) as reference
 
@@ -326,3 +327,33 @@ Every term, slang word and acronym (ape, ATH, bags, bonding curve, CTO, dev, FDV
 22.27 Cohort analysis: wallet groups that move together · 22.28 Reading intent: accumulation, distribution & rotation ·
 22.29 Wallet decay: when a good wallet stops being good · 22.30 Privacy & opsec: being tracked yourself ·
 22.31 Ethics & law: public data, insider dealing & doxxing ⏳ · 22.32 The master wallet-tracking & copy-trading protocol (full SOP)
+
+## 🤖 Tools Track — Section 23: Trading Bots & Terminals (Zero → Expert)
+
+> Telegram bots, web trading terminals and self-built bots: how they work, how to set them up safely,
+> every major feature, how they fail, the scams around them, and how to build your own.
+> Every topic holds **30+ individual notes**. Goes deeper than 5.6, 5.7 and 10.11. ⏳ Tools change fast.
+
+### [23 — Part 1: 🟢🔵 Foundations](23-bots-terminals-1-foundations.md)
+23.1 What trading bots & terminals are — and why meme traders use them · 23.2 Telegram bots vs web terminals vs extensions vs self-built bots ·
+23.3 How they work under the hood: generated wallets, keys, RPCs & transaction sending · 23.4 Custody & security risk: who holds your keys (and past bot hacks) ·
+23.5 Fees: per-trade %, referrals, priority fees & tips ⏳ · 23.6 Setting up your first bot safely ·
+23.7 Core features explained: buy/sell presets, slippage, MEV protection & auto-sell · 23.8 The landscape map: which tools exist on which chains ⏳
+
+### [23 — Part 2: 🟡 Terminals & Bots In Depth](23-bots-terminals-2-tools.md)
+23.9 Photon ⏳ · 23.10 BullX ⏳ · 23.11 GMGN ⏳ · 23.12 Axiom ⏳ ·
+23.13 Other terminals & built-in trading (Padre, Nova, Bloom, DexScreener/Birdeye/Jupiter interfaces) ⏳ ·
+23.14 Telegram bots in depth: Trojan, BONKbot, Maestro, Banana Gun, Sigma & others ⏳ ·
+23.15 EVM, Base & BNB bots and terminals ⏳ · 23.16 Choosing a tool: comparison matrix
+
+### [23 — Part 3: 🟠 Advanced Features & Execution](23-bots-terminals-3-advanced.md)
+23.17 Sniping features: new-pair & migration snipes, auto-buy filters · 23.18 Limit orders, TP/SL, trailing stops & DCA in bots ·
+23.19 Copy-trade & wallet-tracking features · 23.20 Priority fees, Jito tips, MEV protection & landing rates ·
+23.21 Multi-wallet management & position tracking · 23.22 Speed: latency, RPC quality & measuring fill quality ·
+23.23 Failure modes: failed transactions, stuck sells, outages & rate limits · 23.24 Bot scams: fake bots, cloned Telegram bots, phishing terminals & malicious extensions
+
+### [23 — Part 4: 🔴 Building Your Own](23-bots-terminals-4-expert.md)
+23.25 Bot architecture: data → signal → risk → execution → logging · 23.26 Solana execution technically: Jupiter API, priority fees & Jito ⏳ ·
+23.27 EVM execution technically: routers, private RPCs & nonces ⏳ · 23.28 Key management & security for self-built bots ·
+23.29 Backtesting & paper trading · 23.30 Monitoring, logging & kill switches ·
+23.31 Legal & ethical lines: what bots must never do · 23.32 The master bot & terminal protocol (full SOP)

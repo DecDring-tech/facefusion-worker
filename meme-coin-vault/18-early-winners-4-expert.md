@@ -123,3 +123,188 @@
 → 6.15 Full research checklist · → 16.1 Pre-buy checklist · → 17.26 Personal rug-risk scoring model · → 18.8 First-five-minutes filter · → 18.26 Pipelines · → 18.27 Sizing · → 18.30 Backtesting
 
 ---
+
+## 18.26 — Screeners, alerts & automated discovery pipelines
+
+**Level:** 🔴 Expert
+
+**What it is**
+- A **discovery pipeline** is software that does the boring 90% of discovery for you. It pulls new tokens from feeds, enriches them with market and safety data, rejects the obvious junk, scores the rest, logs everything and pings you about the few worth a human look.
+- It extends the alert bots in → 10.11 and the API basics in → 10.10. The difference is that its job is *finding candidates*, not watching positions you already hold.
+- It has five stages: **Source → Enrich → Gate → Score → Alert/Log.** Each stage can be a different provider, so one outage doesn't blind you.
+- At the simple end are hosted screeners: DexScreener/GeckoTerminal filters, GMGN/Axiom/Photon "new pairs" and "trenches" views, and Birdeye "new listings" ⏳. At the complex end is your own code on streaming RPC data.
+- It should be **read-only.** Discovery code that also signs trades with a hot key is a much bigger security and bug risk (→ 10.11). Keep execution manual or in a separate, capped wallet.
+
+**What it's used for**
+- Covering far more launches than a human can watch. Some launchpads produce thousands of tokens a day ⏳, and nearly all are noise.
+- Applying gate rules (→ 18.25) the same way at 4 a.m. as at 4 p.m.
+- Building a **complete log including rejects**, which is what makes backtesting possible (→ 18.30). Hand-picked lists only record what you noticed.
+- Getting milestone alerts on watchlist coins ("C-band coin just crossed $1M with liquidity > 10%").
+- Spotting rotation early: counting where new launches and volume are moving across chains and launchpads (→ 18.21).
+
+**How to use it**
+1. **Pick sources.** Public REST feeds (DexScreener token profiles/boosts ⏳, GeckoTerminal `new_pools` ⏳) are easy but delayed by seconds to minutes. Launchpad websockets, Helius webhooks or Geyser/gRPC streams ⏳ are near-real-time but need more engineering.
+2. **Enrich** each new mint with price, liquidity, mcap, short-window buys/sells (DexScreener pairs endpoint), plus a safety summary (RugCheck, GoPlus ⏳) and, ideally, your own RPC check of mint/freeze authority.
+3. **Gate** with cheap rules first (liquidity floor, mcap/liquidity ratio, checker "danger" flags, zero-sells check), then the expensive ones (holder and cluster analysis) only on survivors.
+4. **Score** the automatable factors from 18.25 and leave the subjective ones to you. The alert should say "manual review", never "buy".
+5. **Log every token and decision** to a database with a timestamped snapshot, then schedule follow-up snapshots at +1h, +24h and +7d to label outcomes.
+6. **Alert** via Telegram or Discord with a link, the score and the key numbers. Add **deduplication** and a **max alerts per hour** cap, or you'll start ignoring them.
+7. **Run it for weeks in shadow mode** before trusting it. Compare its alerts with what you would have picked manually.
+
+**Illustrative pipeline sketch (Python, read-only).** Endpoints and response fields were checked in Dec 2026 but **change without notice ⏳**. Check each provider's docs and rate limits. Treat this as a teaching skeleton, not a product.
+
+```python
+"""
+discovery_pipeline.py: ILLUSTRATIVE, READ-ONLY candidate discovery sketch.
+Pulls new Solana pools + new token profiles from public APIs, enriches them,
+applies hard rug gates, scores survivors, logs EVERYTHING to SQLite, alerts on the best.
+It never trades and never touches a private key. Endpoints/fields change: check docs ⏳
+"""
+import os, time, json, sqlite3, requests
+
+UA = {"User-Agent": "personal-research-script"}       # generic client name, no personal info
+DS = "https://api.dexscreener.com"                     # ⏳ ~60 req/min profiles, ~300 req/min pairs
+GT = "https://api.geckoterminal.com/api/v2"            # ⏳ free tier is tightly rate-limited
+RC = "https://api.rugcheck.xyz/v1"                     # ⏳ summary endpoint, schema may change
+
+db = sqlite3.connect("discovery.db")
+db.execute("""CREATE TABLE IF NOT EXISTS seen(
+    mint TEXT PRIMARY KEY, first_seen INTEGER, source TEXT,
+    gate TEXT, score REAL, snapshot TEXT)""")
+
+def get(url, params=None, tries=3):
+    for i in range(tries):
+        r = requests.get(url, params=params, headers=UA, timeout=10)
+        if r.status_code == 429:            # rate-limited: back off, don't hammer
+            time.sleep(2 ** i * 5); continue
+        r.raise_for_status()
+        return r.json()
+    return None
+
+# ---------- 1. SOURCES ----------
+def new_pools_geckoterminal():
+    d = get(f"{GT}/networks/solana/new_pools", {"page": 1}) or {}
+    for p in d.get("data", []):
+        tok = p["relationships"]["base_token"]["data"]["id"].split("_", 1)[1]
+        yield tok, "gt_new_pools"
+
+def new_profiles_dexscreener():
+    for p in get(f"{DS}/token-profiles/latest/v1") or []:
+        if p.get("chainId") == "solana":
+            yield p["tokenAddress"], "ds_profiles"   # NB: profiles are PAID listings, not a quality signal
+
+# ---------- 2. ENRICH ----------
+def market(mint):
+    pairs = (get(f"{DS}/latest/dex/tokens/{mint}") or {}).get("pairs") or []
+    if not pairs: return None
+    p = max(pairs, key=lambda x: (x.get("liquidity") or {}).get("usd", 0))
+    tx = (p.get("txns") or {}).get("h1", {})
+    return {
+        "symbol": p["baseToken"]["symbol"], "dex": p["dexId"],
+        "mcap": p.get("marketCap") or p.get("fdv") or 0,
+        "liq": (p.get("liquidity") or {}).get("usd", 0),
+        "vol_h1": (p.get("volume") or {}).get("h1", 0),
+        "buys_h1": tx.get("buys", 0), "sells_h1": tx.get("sells", 0),
+        "age_min": (time.time()*1000 - (p.get("pairCreatedAt") or 0)) / 60000,
+        "socials": len((p.get("info") or {}).get("socials", [])),
+    }
+
+def rug_summary(mint):
+    d = get(f"{RC}/tokens/{mint}/report/summary") or {}
+    return {"risks": [r.get("name") for r in d.get("risks", [])],
+            "danger": [r.get("name") for r in d.get("risks", []) if r.get("level") == "danger"],
+            "lp_locked_pct": d.get("lpLockedPct")}
+
+# ---------- 3. HARD GATES (fail any = reject, no score can override) ----------
+def gate(m, r):
+    if r["danger"]:                     return "FAIL: checker danger flags " + ",".join(r["danger"])
+    if m["liq"] < 15_000:               return "FAIL: liquidity < $15k"
+    if m["mcap"] and m["mcap"] / max(m["liq"], 1) > 25: return "FAIL: mcap/liq > 25 (exit fragility)"
+    if m["sells_h1"] == 0 and m["buys_h1"] > 30:       return "FAIL: no sells (honeypot?) - test manually"
+    return "PASS"
+    # NOT covered here, still manual: bundles, dev funding, Bubblemaps clusters, top holders (→ 17.10–17.13)
+
+# ---------- 4. SCORE (crude automatable subset of the 18.25 scorecard) ----------
+def auto_score(m):
+    s = 0
+    s += 10 if 50_000 <= m["mcap"] <= 1_500_000 else 3           # asymmetry left
+    s += 10 if m["liq"] / max(m["mcap"], 1) >= 0.10 else 4        # exit depth
+    tot = m["buys_h1"] + m["sells_h1"]
+    s += 10 if tot >= 150 else 5 if tot >= 50 else 0              # activity
+    br = m["buys_h1"] / max(tot, 1)
+    s += 10 if 0.52 <= br <= 0.70 else 4                          # healthy, not fake-one-sided
+    vl = m["vol_h1"] / max(m["liq"], 1)
+    s += 10 if 0.3 <= vl <= 5 else 2                              # very high vol/liq = wash flag
+    s += 5 if m["socials"] >= 2 else 0
+    return s   # out of 55 here; a human adds meme/narrative/social/dev factors (other 45)
+
+# ---------- 5. ALERT ----------
+def alert(text):
+    tok, chat = os.environ.get("TG_BOT_TOKEN"), os.environ.get("TG_CHAT_ID")   # secrets from env, never in code
+    if not tok: print("ALERT:", text); return
+    requests.post(f"https://api.telegram.org/bot{tok}/sendMessage",
+                  json={"chat_id": chat, "text": text}, timeout=10)
+
+# ---------- 6. LOOP ----------
+def cycle():
+    for mint, src in list(new_pools_geckoterminal()) + list(new_profiles_dexscreener()):
+        if db.execute("SELECT 1 FROM seen WHERE mint=?", (mint,)).fetchone(): continue
+        m = market(mint)
+        if not m: continue
+        r = rug_summary(mint); time.sleep(1)
+        g = gate(m, r)
+        sc = auto_score(m) if g == "PASS" else None
+        db.execute("INSERT INTO seen VALUES (?,?,?,?,?,?)",
+                   (mint, int(time.time()), src, g, sc, json.dumps({**m, **r})))
+        db.commit()                                     # log rejects too: needed for backtests (→ 18.30)
+        if sc is not None and sc >= 40:
+            alert(f"{m['symbol']} score {sc}/55 mcap ${m['mcap']:,.0f} liq ${m['liq']:,.0f} "
+                  f"→ MANUAL REVIEW, not a buy signal\nhttps://dexscreener.com/solana/{mint}")
+
+if __name__ == "__main__":
+    while True:
+        try: cycle()
+        except Exception as e: print("cycle error:", e)
+        time.sleep(60)
+```
+
+**What the sketch deliberately leaves out (your homework, and the hard part):** holder/cluster analysis (needs RPC or Birdeye/Helius-type data ⏳), bundle detection at launch (→ 10.7, 17.10), deployer history (→ 17.12), the follow-up outcome-labelling job, and a check that "new pools" isn't just a fresh pool on an *old* token.
+
+**Why it's good**
+- Scale and consistency: it never gets tired, bored or FOMO'd, and it applies exactly the same rules to the 4,000th token as to the first.
+- Cheap rejection: crude gates remove most rugs and dead launches before you spend any attention on them.
+- The log of rejects is gold. It's the only way to measure **false negatives** (winners your rules threw away), which most traders never see.
+- Separating discovery (automated) from execution (manual) keeps the human in the loop exactly where judgement matters.
+- Running several sources in parallel builds redundancy: if one API goes down or changes its schema, discovery degrades rather than stops.
+
+**Why it's bad / risks / limitations**
+- **Latency.** Public REST feeds lag. By the time a coin appears in `new_pools` and passes a liquidity floor, snipers and bots have been in for minutes. A REST pipeline finds *early-ish*, not *first*. It is better suited to graduation-stage and later entries than to curve sniping.
+- **Paid listings pollute feeds.** DexScreener token profiles and boosts are paid products ⏳. Appearing there means someone paid, not that anyone cares.
+- **Checker APIs are inputs, not verdicts.** They can be wrong, late or evaded, as Token-2022 tricks, proxies and new launchpad mechanics show (→ 17.18, 17.19). Verify gate-critical facts on-chain.
+- Rate limits, outages and silent schema changes break pipelines quietly. Without monitoring you may not notice a week of empty logs.
+- **Security:** never put secrets in code, never run "free sniper bot" repos without reading every line, and keep any trading component in a separate, capped wallet (→ 9.11, 10.11).
+- Tuning thresholds to past winners overfits fast. The pipeline then finds yesterday's meta perfectly and today's not at all.
+- Alert fatigue is real. A pipeline that pings 200 times a day trains you to ignore it, including the one alert that mattered.
+
+**Expert notes**
+- **Two-speed architecture:** a fast lane (websocket or stream on launchpad events, with cheap gates in milliseconds) for curve-stage coins, and a slow lane (REST, every 30–60s, with full enrichment) for graduates and milestone crossings. Most humans can only act on the slow lane anyway.
+- **Snapshot on a schedule, not just on discovery.** Store the state at T0, +15m, +1h, +6h, +24h and +7d. Outcome labels must come from *future* snapshots, or your backtest leaks look-ahead information (→ 18.30).
+- Record **why** each token failed the gate, as a reason code. Aggregated reason codes show how the scam landscape is shifting (e.g. a sudden rise in Token-2022 extension flags) (→ 17.31).
+- Normalise across chains. A "$15k liquidity floor" means different things on Solana, Base and BNB Chain at different times. Express floors relative to recent medians where you can.
+- **Cluster detection is where the edge is.** Anyone can poll DexScreener. Far fewer people automatically trace first-buyer funding sources a couple of hops back, and that's what catches disguised bundles.
+- Watch **velocity, not levels**: holders per minute, unique buyers per 5 minutes and the liquidity growth rate predict better than absolute counts, which bots can inflate in one block.
+- Add a **"new pool on old token" filter**. Fresh pools on long-dead or established tokens are common and aren't new launches.
+- Use **exponential backoff and caching**, and respect documented limits. Getting your IP rate-banned in the middle of a run is a self-inflicted outage.
+- Treat token names, symbols and metadata as hostile input: they can contain links, lookalike Unicode or injection strings, so never auto-open URLs from them.
+- Measure the pipeline itself: alerts per day, share of alerts you acted on, and hit rate of acted-on alerts vs ignored ones. Sometimes the ignored ones do better, which tells you something about your discretion.
+
+**Worked example (illustrative run)**
+- A shadow-mode test run of the sketch above, on one cycle in December 2026, saw 28 new tokens. 16 failed the $15k liquidity floor and 10 failed on checker "danger" flags (e.g. "single holder ownership", "creator history of rugged tokens"). 1 passed and scored 55/55 on the automatable factors.
+- That 55/55 coin had $117k mcap and $22k liquidity. On automatable factors alone it looked perfect. Manual review then has to check clusters, dev funding and the meme itself, and on fresh launchpad coins those checks fail more often than not.
+- The lesson: a perfect automated score means "worth five minutes of human time", nothing more. Assume a large share of automated passes will still be rejected by hand.
+- Over a hypothetical month, a pipeline like this might log tens of thousands of tokens, alert on a few hundred and lead to a few dozen actual entries. The log of everything else is what lets you test whether those entries beat random gate-passers (→ 18.30).
+
+**Related**
+→ 6.2 DexScreener · → 10.10 APIs for data · → 10.11 Alerts & bots · → 10.12 RPC infrastructure · → 18.6 Where new coins appear · → 18.7 Discovery setup · → 18.25 Scorecard · → 18.30 Backtesting
+
+---

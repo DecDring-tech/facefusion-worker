@@ -318,3 +318,156 @@
 → 6.6 Holder distribution · → 6.7 Bubblemaps & cluster analysis · → 9.6 Bundled launches · → 9.7 Sniper & dev-insider dumps · → 10.7 Bundle detection forensics · → 17.9 Holder distribution red flags · → 17.10 Bundle detection · → 17.11 Sniper & insider supply · → 17.13 Cluster analysis
 
 ---
+
+## 20.5 — Dev & insider-wallet rug signals
+
+**Level:** 🟡 Intermediate → 🔴 Expert
+
+**What it is**
+- Signals from the deployer ("dev") wallet and any wallet that can be linked to it: its funding, its history, what it does with its tokens, and where its money goes.
+- "Insider" here means anyone with privileged early access: the dev, friends who were tipped off, paid callers given an allocation, or the dev's own sock-puppet wallets.
+- Unlike contract signals, these are behavioural: they tell you about intent and habit, inferred from on-chain actions (→ 6.8, 17.12).
+- Many serial ruggers re-use infrastructure (funding wallets, exit wallets, CEX deposit addresses), which is what makes history-based signals so useful.
+
+**What it's used for**
+- Judging whether the person who launched the coin has rugged before, and how.
+- Detecting the slow rug (dev or insiders selling steadily into every bounce) before it has done most of its damage (→ 9.3, 17.20).
+- Predicting the next move: devs who are preparing a new launch or moving funds to exits tend to show it on-chain first.
+
+**How to use it**
+1. Identify the deployer/creator address from the explorer or launchpad page (not from the team's own claims).
+2. Open its full history: previous tokens created, how long they lived, and what the dev did with each (sold at launch, sold slowly, held, abandoned). Terminals often show "dev created N tokens" ⏳.
+3. Trace the funding: where did the gas/SOL/ETH for deployment come from, and does that funder link to other deployers or to known rug wallets?
+4. Check the dev's current token balance against launch, and whether any decrease came from sells or transfers.
+5. Follow transfers from the dev to other wallets; those wallets are part of the dev's footprint until shown otherwise.
+6. Follow the money out: where the dev's SOL/ETH goes after sells (CEX deposits, bridges, mixers, fresh wallets, a new deploy).
+7. Set a wallet alert on the dev and its main linked wallets while you hold (→ 17.27).
+
+**Why it's good**
+- Past behaviour is the best single predictor of future behaviour, and on-chain history cannot be deleted.
+- Dev-wallet monitoring gives you minutes-to-hours of warning in slow rugs, often enough to exit with most of your capital.
+- It catches insider schemes that contract checks are blind to, such as a dev who sells through twenty wallets instead of one.
+
+**Why it's bad / risks / limitations**
+- Careful scammers use a fresh deployer for every launch, funded through exchanges or bridges, so a clean history proves little.
+- Wallet-linking is probabilistic: shared funding through a popular CEX or bridge can create false links between strangers.
+- Some honest devs sell part of their allocation to cover costs or take profit; a sale alone is not a rug.
+- Terminal labels like "dev sold" can be wrong if the dev moved tokens to another of their own wallets first (looks like holding) or if the label tracks the wrong wallet.
+- Investigating takes time; in the first minutes of a launch you may only be able to check the most basic history.
+
+**Expert notes**
+- On launchpads, a dev who sells their whole initial buy within minutes is extremely common; it signals a "launch and leave" mindset, not necessarily a scam, but it removes any reason for the dev to keep promoting.
+- The more worrying pattern is the reverse: the dev appears to hold, while linked wallets (funded by the dev or from the same source) sell steadily.
+- A serial deployer creating many tokens per day is usually farming launches; the coin you are looking at is statistically one of many intended to be dumped.
+- Funding through instant-swap services or mixers is not proof of a scam (privacy is legitimate), but in combination with other signals it fits the profile of someone trying to break links.
+- Creator-fee mechanics on some launchpads ⏳ give the dev ongoing income from volume; a dev who collects those fees while doing nothing for the coin has an incentive for volume (including fake volume), not for price.
+- A dev wallet funding a new deployer mid-pump is one of the clearest "attention is moving elsewhere" signals.
+- Multisigs reduce key-person risk only if the signers are genuinely independent; a 2-of-3 multisig whose signers were all funded by the same wallet is one person.
+- Insider allocations given to callers/KOLs show up as wallets that received tokens before or at launch and then appear in those callers' public PnL screenshots (→ 17.22).
+- Keep a personal list of deployer, funder and exit addresses from rugs you investigate; overlaps across launches are powerful evidence (→ 17.29).
+
+**Worked example (hypothetical)**
+- A Solana meme shows "dev holds 0%" and the dev wallet sold only a small amount, which looks benign.
+- Tracing transfers shows the dev sent supply to eight fresh wallets before launch, and those wallets have sold a little on every pump for two days (R-48, R-49).
+- The dev's SOL from earlier sales was sent to a wallet that has just funded a new token deploy (R-53).
+- Verdict: a slow rug by a dev who is already working on the next launch; 🟠 to 🔴 depending on how much the linked wallets still hold.
+
+**Signal table**
+
+| ID | Signal | What you see & where to check | Strength | False alarm when… |
+|---|---|---|---|---|
+| R-45 | Serial deployer with dead/rugged tokens | Dev address created many tokens that died fast or had dev dumps (explorer "created tokens", RugCheck creator history, terminal dev stats ⏳) | 🔴 | Experienced creator with a mix of real survivors and openly experimental launches; still treat with caution |
+| R-46 | Funding linked to known rug wallets | Deployer funded by a wallet that also funded past rug deployers (trace funder; your own blacklist) | 🔴 | Shared source is a large CEX hot wallet or popular bridge used by many unrelated users |
+| R-47 | Dev sells early and heavily | Dev sold most/all of initial buy within minutes (terminal "dev sold" tag; trade feed filtered by dev) | 🟡 | Dev publicly gave the coin to the community (CTO) and holders know; or sold a small, disclosed amount for costs |
+| R-48 | Dev pre-splits supply to fresh wallets | Transfers from dev to new wallets before/at launch (explorer token transfers) | 🟠 | Documented airdrop to known community wallets or partners, announced beforehand |
+| R-49 | Linked wallets sell on every pump | Wallets funded by or receiving from dev sell into each green candle (cluster view + trade feed) | 🔴 | Wallets are actually unrelated arbitrage bots that only share a common CEX funding hop |
+| R-50 | Dev self-buys through many wallets | Dev-funded wallets buy at launch to fake demand (same funder, same slot) | 🟠 | Rare; a disclosed "dev buy" from one wallet is normal and visible |
+| R-51 | Dev "burn" or "lock" from the wrong wallet | Dev burns/locks a small amount from one wallet while main bag sits elsewhere | 🟡 | Burned amount is genuinely the full dev bag and no linked wallets hold supply |
+| R-52 | Proceeds moving to exits | Dev SOL/ETH sent to CEX deposits, bridges or mixers after sells (explorer, Arkham-style labels ⏳) | 🟡 | Normal profit-taking by a dev who keeps building; look at whether the dev is still active |
+| R-53 | Dev funding a new deploy while coin is live | Dev or linked wallet funds a new token creation during the current pump | 🟠 | Openly announced sister project with same team and transparent wallets |
+| R-54 | Insider wallets received tokens pre-launch | Wallets holding tokens with zero buy transactions, appearing at/before pool creation | 🟠 | Documented team/advisor allocations in a verified vesting contract |
+| R-55 | Pseudo-multisig | Multisig whose signers were funded by the same wallet or never act independently | 🟡 | Signers are publicly known independent parties with their own on-chain histories |
+| R-56 | Creator fees drained, nothing delivered | Dev claims creator/launchpad fees regularly but no activity, comms or buybacks (launchpad fee claims ⏳) | ⚪ | Normal and disclosed income for a dev who is visibly building and communicating |
+| R-57 | Dev wallet goes dormant after cash-out | Dev stops all activity right after selling, socials quiet (cross-check 20.8) | 🟡 | Coin was always meant as a one-off community meme; dev openly stepped away |
+| R-58 | Team wallets approve a new spender on the token | Approvals or delegate grants from team wallets to unknown contracts just before large moves (explorer approvals) | 🟡 | Approval to a known DEX router, locker or vesting contract |
+
+**Related**
+→ 4.13 Dev allocations & vesting · → 6.8 Dev wallet & deployer history · → 9.3 Soft rugs & slow rugs · → 9.7 Sniper & dev-insider dumps · → 17.12 Dev wallet forensics · → 17.20 The dev who keeps selling · → 17.22 KOL-coordinated dumps · → 18.15 Dev & team behaviour signals
+
+---
+
+## 20.6 — Trading, chart & order-flow rug signals
+
+**Level:** 🟡 Intermediate → 🟠 Advanced
+
+**What it is**
+- Signals read from the price chart and the live trade feed: who is buying, who is selling, in what sizes, and how price reacts.
+- Order flow means the actual sequence of swaps, which on a DEX is public in real time; you can see which wallets sell into which buys.
+- These signals are usually *late* compared with contract and holder signals, but they are often the first thing that shows a rug is actively happening (→ 17.24).
+- On DEXs there is no traditional order book; "walls" and "absorption" show up as repeated sells from the same wallets or as liquidity changes rather than visible resting orders (except where on-chain limit orders exist ⏳).
+
+**What it's used for**
+- Spotting a honeypot from the outside (lots of buys, no successful sells).
+- Detecting distribution: insiders selling into retail buying while the chart still looks fine.
+- Deciding when to exit an open position because the trade feed shows the people with the cheapest bags are leaving.
+
+**How to use it**
+1. Open the trade feed (DexScreener/Birdeye/terminal "Trades") and filter by large trades and by the top holders, dev and tagged insiders.
+2. Check that ordinary wallets have sold successfully, not just bought; on EVM, compare sells against Honeypot.is results.
+3. Look at the sequence around each pump: who bought first, who sold into it, and whether the sellers are linked (cluster view).
+4. Compare candle size with volume and number of unique traders; big moves on few wallets are fragile.
+5. Watch average trade size per side: growing sell sizes from early wallets and shrinking buy sizes from new wallets signal a demand shift.
+6. Compare quoted price impact for a small buy vs a small sell in your terminal before trading.
+7. If a sudden large red candle appears, check liquidity events (20.3) and the dev's wallet (20.5) immediately rather than waiting for the next candle.
+
+**Why it's good**
+- Live, unfakeable-in-hindsight evidence: swaps are on-chain, so you see what wallets actually did, not what they said.
+- Catches slow rugs and coordinated dumps that pass every static check.
+- Gives you something actionable even mid-trade, when there is no time for a full investigation.
+
+**Why it's bad / risks / limitations**
+- Chart patterns are noisy; meme coins routinely retrace 50–80% even when nothing malicious is happening (→ 6.11).
+- By the time a rug is visible on the chart, a hard rug is often already over; order-flow reading helps more with slow rugs than with instant pulls.
+- Trade-feed labels and wallet tags can be wrong, and bots can split one seller into many wallets to look like organic profit-taking.
+- Reading order flow well takes practice; beginners over-interpret every red candle as a rug and panic-sell bottoms.
+- Fake volume (20.7) contaminates the feed, so "lots of buyers" may be one bot.
+
+**Expert notes**
+- A chart with only green candles and no sells is not strength; it is a classic honeypot shape, because nobody can (or is allowed to) sell (→ 9.4).
+- "Selling into strength" by linked wallets is the signature of a managed distribution: every time retail pushes price up, the same cluster sells just enough to cap it.
+- Bonding-curve tokens often show a run toward graduation followed by an immediate dump from bundles once liquidity migrates; the migration itself creates the exit liquidity for insiders.
+- A staircase down where each small bounce is met by sells from the same wallets is the visual fingerprint of a slow rug (→ 17.20).
+- Perfectly smooth, wick-less, evenly spaced green candles on low unique-trader counts usually mean a bot is painting the chart.
+- Sells only appearing from a small set of wallets while many wallets have bought can indicate a whitelist (only privileged wallets can sell).
+- Large token transfers to fresh wallets right before sells are a way to dodge "top holder sold" alerts; follow transfers, not just swaps.
+- Sudden drops at round market caps or around graduation, lock expiry and listing announcements should send you straight to the wallet evidence rather than to chart patterns.
+
+**Worked example (hypothetical)**
+- An EVM token shows 600 buys and 4 sells over two hours with a steadily rising chart (R-59).
+- Telegram has questions about failed sells that admins delete (R-72, cross-check R-90).
+- The four sells all came from wallets that received tokens from the deployer (R-60).
+- Verdict: 🔴 — behaviourally a whitelist honeypot, regardless of what the scanner said at launch.
+
+**Signal table**
+
+| ID | Signal | What you see & where to check | Strength | False alarm when… |
+|---|---|---|---|---|
+| R-59 | Buys but (almost) no sells | Trade feed shows many buys, very few or zero sells over a long period | 🔴 | Very first minutes after launch on a launchpad, when almost everyone is buying; check again after 15–30 min |
+| R-60 | Only privileged wallets can sell | Successful sells only from dev-linked or early wallets; others report failures | 🔴 | Coincidence on low activity; test with simulation and a tiny real sell |
+| R-61 | Sell impact far above buy impact | Terminal quote shows small buy impact but large sell impact/received amount (hidden tax) | 🔴 | Concentrated-liquidity range effects on very thin pools; check tax separately |
+| R-62 | Linked wallets selling into every pump | Same cluster sells on each green candle (trade feed + cluster view) | 🟠 | Unrelated profit-takers at round numbers; check for funding links first |
+| R-63 | Staircase down with repeated sellers | Lower highs where each bounce is sold by the same wallets | 🟠 | Normal post-hype cool-down with varied sellers and no insider links |
+| R-64 | Post-graduation bundle dump | Large sells from bundle/sniper wallets immediately after migration to DEX | 🟠 | Snipers are independent bots taking profit; dump absorbed and holders broaden |
+| R-65 | Vertical candles on few wallets | Big % moves driven by a handful of wallets (unique traders low) | 🟡 | Very early stage with genuine small community; matters with other signals |
+| R-66 | Painted, wick-less chart | Evenly sized green candles with no wicks or pullbacks on bot-like trade sizes | 🟡 | Low-liquidity charting artefacts on some aggregators' timeframes |
+| R-67 | Pre-sell transfers to fresh wallets | Top holder sends tokens to a new wallet, which sells shortly after (explorer transfers) | 🟡 | Holder moving funds to a trading wallet for security, with no sell follow-up |
+| R-68 | Sell sizes growing, buy sizes shrinking | Average sell size from early wallets rising while new buys get smaller | 🟡 | Natural profit-taking phase on a coin that already did a big multiple |
+| R-69 | Huge red candle + liquidity drop | One candle wipes most of the price at the same time liquidity falls | 🔴 | Large honest holder market-selling into thin liquidity with liquidity unchanged (check pool events) |
+| R-70 | Dumps timed with lock/vesting/listing events | Sharp sells clustered around unlock dates or announcement times | 🟠 | Market-wide selloff hitting all coins at the same time (check BTC/SOL/ETH) |
+| R-71 | Buy pressure only from fresh wallets | Nearly all new buys from wallets created in the last hours | 🟡 | Genuine viral inflow from new users (e.g. a mainstream moment); check funding diversity |
+| R-72 | Users reporting failed sells | Complaints of reverted sells or "insufficient output" in chats/replies | 🔴 | User error: slippage too low, wrong route, congestion, priority fee too low (→ 5.14) |
+
+**Related**
+→ 6.11 Chart reading · → 9.4 Honeypots · → 9.5 Pump & dumps · → 5.14 Failed transactions · → 8.9 Trading the bonding curve · → 17.8 Honeypot detection · → 17.24 Chart & order-flow patterns that precede rugs · → 17.28 Exit protocols
+
+---

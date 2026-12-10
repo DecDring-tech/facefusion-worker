@@ -240,3 +240,150 @@
 **Related:** → 6.6 Holder distribution analysis · → 6.7 Bubblemaps & cluster analysis · → 17.9 Holder distribution red flags · → 17.10 Bundle detection · → 17.11 Sniper & insider supply · → 18.11 Holder growth & distribution as momentum signals · → 20.4 Holder & supply rug signals · → 9.8 Fake volume & fake holders
 
 ---
+## 20.13 — Volume & order-flow moon signals
+
+**Level:** 🟡 Intermediate → 🔴 Expert
+
+**What it is:**
+- These signals read the actual trades: how much is traded, by how many different wallets, in what sizes, and how price reacts when someone sells.
+- **Volume** is the dollar value traded. **Order flow** is the make-up of that volume: buys versus sells, many small traders versus a few large ones, aggressive buying versus passive absorption.
+- Volume is the most faked number in meme coins (→ 6.10, 9.8, 10.13). The useful signals are therefore the ones that are *expensive* to fake: lots of distinct wallets, dips absorbed with real money, persistence over days.
+- This is the moon-side mirror of rug topics 20.6 and 20.7.
+
+**What it's used for:**
+- Checking whether price strength has real demand underneath it or is a bot-painted chart.
+- Timing. Order-flow changes (dips bought faster, sells absorbed) can show up before a breakout, and fading flow can warn of a top.
+- Judging whether you could actually exit: real, two-sided volume and depth are what let you sell (→ 18.29).
+
+**How to use it:**
+1. **Open the trades tab** on DexScreener, Birdeye or a terminal. Many show makers/unique wallets, buy and sell counts, and buy and sell volume for 5m/1h/6h/24h ⏳.
+2. **Compare volume with unique traders.** $1M volume from 150 wallets is a very different thing from $1M from 5,000 wallets.
+3. **Look at trade-size spread.** Real retail produces messy, uneven sizes. Uniform sizes at regular intervals suggest bots.
+4. **Watch a dump.** When a large sell hits, how quickly is it bought back, and by how many distinct wallets?
+5. **Check the volume-to-liquidity ratio** (→ 6.9, 6.10). Very high turnover against thin liquidity, sustained over many hours, can suggest wash trading. As a heuristic, investigate whenever 24h volume is dozens of times liquidity.
+6. **Check persistence.** Is day-2 and day-3 volume holding up, or did everything happen in the launch hour?
+7. **Compare with the market.** On a day when SOL or the meme sector is red, does this coin's volume and price hold up?
+8. **Look for MEV and bot share.** Terminals and explorers show sandwich and arbitrage activity (→ 5.10, 10.6). A falling bot share means more of the volume is human.
+
+**Why it's good:**
+- Real money changing hands is the most direct evidence of demand you can get.
+- Absorption is hard to fake at scale. Buying back a $20k dump with real buyers costs real money.
+- Order-flow signals update minute by minute, so they're the best tools for timing entries and exits.
+- They tie directly to exit feasibility, which most other moon signals ignore.
+
+**Why it's bad / risks / limitations:**
+- Volume bots, wash trading and self-trading are cheap and common, especially on low-fee chains (→ 10.13).
+- Data sites count and label trades differently, so "makers", "buys" and "volume" can disagree across DexScreener, Birdeye and GMGN ⏳.
+- Order flow is noisy at small market caps, where one wallet can make any pattern.
+- "Buy pressure" can come from insiders deliberately pumping into an exit. The chart looks healthiest just before a coordinated dump (→ 17.24).
+- Aggregator routing and multi-pool trading can double-count or split volume, which distorts ratios.
+
+**Expert notes:**
+- **Unique wallets per $ of volume** is the best quick authenticity metric. Wash trading creates lots of volume from few wallets, and real popularity creates the opposite.
+- **Buy count versus buy volume.** Many small buys with sells in bigger sizes means retail is buying while larger holders exit. That is a *distribution* pattern, not a moon signal, even though the buy-count number looks great.
+- **Absorption with higher lows is the cleanest order-flow tell.** Big red candles that get bought back while each dip bottoms higher than the last suggest new buyers keep stepping in.
+- **Volume should expand on up-moves and contract on pullbacks.** The reverse, heavy volume on red and light volume on green, often marks distribution (→ 6.11).
+- **Relative strength during market stress** is underrated. Coins that hold up while the sector bleeds often lead when it turns, though they can also be propped up by one supporter.
+- **Trade timing patterns.** Humans trade unevenly and cluster around news and time zones. Perfectly regular intervals, or the same wallets buying and selling in alternation, are bot signatures.
+- **Liquidity growth is part of order flow.** On concentrated-liquidity or DLMM pools (→ 10.5), third parties adding liquidity is a sign others expect continued trading. Check who added it, though, since it's often the dev.
+
+**Worked example (hypothetical):**
+- At $3M market cap, a token shows $5M of 24h volume, which looks great. A closer look shows only 420 unique wallets, and trade sizes cluster at 0.5 SOL and 1 SOL in alternating buy/sell pairs. You skip it, because it's probably wash volume (R-signals, 20.7).
+- Another token at $3M shows $2.2M of volume from 6,800 wallets, with trade sizes from $5 to $8,000. A $25k sell dropped price 12%, and it was bought back within 9 minutes by more than 200 wallets. Volume held up on day 3.
+- The second token shows M-27, M-30, M-32, M-33 and M-35 together. It's a strong read, but you still check holders (20.12) to make sure the buyers aren't one operator.
+
+### Signal table — volume & order flow
+
+| ID | Signal | What you see & where to check | Strength | False alarm when… |
+|---|---|---|---|---|
+| M-27 | Unique traders rising with volume | Makers/unique wallets (DexScreener/Birdeye ⏳) climbing in step with volume | 🟢 | Operator uses hundreds of funded wallets to raise maker count; check wallet age and funding |
+| M-28 | Buy count above sell count with diverse sizes | Trades tab: more buys than sells, sizes varied and uneven | 🟡 | Bots do many tiny buys while one wallet sells big; compare buy *volume* to buy *count* |
+| M-29 | Net buying across several timeframes | Buy volume > sell volume on 5m, 1h, 6h and 24h together | 🟡 | Insiders buy to paint net-buying before a planned dump; one large buy can skew all timeframes |
+| M-30 | Dips bought quickly, higher lows | Each pullback bottoms higher; red candles recovered in minutes | 🟢 | A single supporting wallet (dev or MM) defends levels; check whether dip-buyers are many distinct wallets |
+| M-31 | Volume expands on rises, contracts on pullbacks | Volume bars bigger on green legs than red legs (→ 6.11) | 🟡 | Bot volume scripted to follow price; pattern is noisy at small caps |
+| M-32 | Organic trade-size distribution | Many odd-sized trades, a few large, long tail of small; no uniform clusters | 🟡 | Sophisticated bots randomise sizes and timing; absence of uniformity isn't proof |
+| M-33 | Large sells absorbed without collapse | Whale sell causes a drop that is bought back by many wallets quickly | 🟢 | Insider re-buys their own sell from another wallet to look resilient; check buyer diversity |
+| M-34 | Liquidity depth growing | Pool liquidity rising beyond price effects; third-party LP adds; multiple pools | 🟢 | Dev adds LP to look strong (and it may be removable if unlocked); liquidity rising only because price rose |
+| M-35 | Volume sustained over days | Day-2/3/7 volume holds near or above day-1 levels | 🟢 | Volume bots on a schedule keep the 24h number steady; compare with unique traders |
+| M-36 | Falling MEV/bot share of volume | Fewer sandwiches and arbitrage loops visible in trades and explorer | ⚪ | Hard to measure reliably; bots switch to strategies that are harder to label |
+| M-37 | Organic multi-venue trading | Aggregators route through several pools; new pools created by unrelated wallets | 🟡 | Dev creates extra pools to look "everywhere"; multi-pool can split and thin liquidity |
+| M-38 | Retail flow from many front-ends | Trades tagged from various terminals/bots (where visible ⏳) | ⚪ | Every bot operator uses popular front-ends too; tags are incomplete |
+| M-39 | Relative strength on red market days | Holds price and volume while SOL/ETH or the meme sector falls | 🟢 | One wallet or MM props the price; thin liquidity means nobody is selling *or* buying, which can look like strength |
+
+**Related:** → 1.10 Volume explained · → 6.9 Liquidity analysis · → 6.10 Volume authenticity & wash trading · → 6.11 Chart reading · → 10.4 Price impact · → 10.13 Market making & volume bots · → 18.12 Volume quality & buy/sell ratios · → 20.6 Trading & order-flow rug signals · → 20.7 Volume & data-manipulation rug signals
+
+---
+
+## 20.14 — Smart-money moon signals
+
+**Level:** 🟠 Advanced → 🔴 Expert
+
+**What it is:**
+- "Smart money" means wallets with a track record of buying early and taking profits on tokens that ran. You watch what they buy before the crowd does.
+- Wallet-tracking tools (GMGN, Cielo, Arkham, Nansen, and terminals with "smart" or "KOL" tags ⏳, see 6.14) label these wallets and send alerts when they trade.
+- It is one of the most *gamed* signal families. Because people copy smart wallets, insiders build wallets that *look* smart in order to be copied.
+- Done properly, it means curating your own list of wallets whose results you've verified, not trusting a platform's "smart" badge (→ 18.17, 18.18).
+
+**What it's used for:**
+- Early discovery: a few strong, independent wallets buying the same small token can surface it before social media does.
+- Conviction checks: whether experienced wallets are *adding* or *distributing*.
+- Measuring whether a run is driven by experienced traders, which often precedes retail, or only by retail and bots.
+
+**How to use it:**
+1. **Build your own watchlist.** Pick wallets with *months* of history, many tokens traded, positive realised PnL across many trades (not one lucky hit), and sensible sizes (→ 18.18).
+2. **Check the wallet's funding and links.** Does a candidate "smart" wallet share funders with devs it bought from? If so, it's an insider, not a skilled trader.
+3. **Track buys and also holds.** Note entry market cap, size relative to the wallet's usual size, and whether it adds or sells over the next hours.
+4. **Count independent confirmations.** Three wallets with different funding and styles buying is far stronger than ten wallets that always move together.
+5. **Check entry timing.** Did they buy in the same slot as launch (sniper or insider) or later at a higher market cap (conviction)? Later conviction buys are often more informative.
+6. **Read the token's top-PnL list.** Many explorers and terminals show the most profitable wallets on a token ⏳. Do known good traders show up, or only fresh wallets with perfect timing?
+7. **Re-check exits.** Smart money's sells are as important as its buys. Set alerts for sells too (→ 10.11).
+
+**Why it's good:**
+- Real skilled wallets sometimes find runners before they trend, which is one of the few true *leading* signals.
+- On-chain behaviour is harder to fake than social posts, because it costs real money.
+- Tracking exits as well as entries gives you an outside check on your own greed.
+- Building your own list makes you study why trades worked, which improves your judgement over time.
+
+**Why it's bad / risks / limitations:**
+- **Fake smart wallets** are common. Devs farm wallets that "win" on their own launches so the wallets get labelled smart and copied (→ 18.18, 20.19).
+- **Survivorship in wallets.** A wallet that bought 500 coins will have caught some runners. Hit *rate* and *size-weighted* PnL matter more than headline wins.
+- **Latency.** By the time an alert reaches you, bots copying the same wallet may have moved the price, so you buy their exit.
+- **Different horizons.** A smart flipper's buy might be a 20-minute trade. Copying the entry without the exit is how you become the bag holder.
+- **Mislabels.** Tools label market makers, CEX hot wallets or arbitrage bots as "whales" or "funds". An Arkham entity label may be wrong or incomplete.
+- **KOL wallets** are a special case. KOLs often buy before they post and sell into their followers (→ 18.19, 17.22).
+
+**Expert notes:**
+- **Score wallets by realised PnL over time,** not unrealised peak PnL. Many "smart" leaderboards show paper gains on tokens that later rugged.
+- **Look for buys of unusual size.** A wallet that usually buys $500 and puts in $15k is giving a stronger signal than its routine buys.
+- **Independence beats count.** Wallets that always co-buy are probably one person or one group. Treat a correlated group as a *single* signal.
+- **Entry market cap reveals thesis.** Smart wallets entering at $5M–$20M, rather than at launch, are betting the coin can move up a tier, which is more relevant to a breakout than sniper entries.
+- **Smart money holding through the first dump** shows conviction. Selling into the first leg means they see it as a trade, not a runner.
+- **Rotation trails.** Within a meta, experienced wallets often rotate from the cooling leader into the next candidate. Following the rotation can be more useful than following any single wallet (→ 18.21).
+- **Your watchlist decays.** Wallets change strategies, get abandoned or get sold. Prune regularly and keep a journal of each wallet's last 20 trades (→ 18.30).
+
+**Worked example (hypothetical):**
+- Your list of 40 vetted wallets flags three buys in a dog token at $1.1M within two hours. Wallet A usually buys $1k and bought $6k. B and C bought typical sizes.
+- Funding check: A, B and C were funded from three different CEXs months ago and have never co-traded before. None share funders with the deployer. They didn't snipe. All bought 40–90 minutes after launch.
+- Six hours later A has added, while B sold half at 2x and kept the rest. That's M-40, M-41, M-45 and M-47. You size a small speculative position and set your own exits, because B's half-sell shows at least one wallet treats it as a trade.
+
+### Signal table — smart money
+
+| ID | Signal | What you see & where to check | Strength | False alarm when… |
+|---|---|---|---|---|
+| M-40 | Several independent, proven wallets buy early | Your vetted watchlist or tracker alerts (Cielo/GMGN/Nansen ⏳) show multiple distinct wallets buying | 🟢 | "Smart" wallets are dev-farmed and labelled from wins on their own launches; they share funders with the deployer |
+| M-41 | Smart wallets add on dips | Same wallets buy more after a pullback rather than selling | 🟢 | One insider "adds" from a wallet that will be used to exit later; dip-adding is also normal bot behaviour |
+| M-42 | Smart wallets hold through the first doubling | Positions unchanged or reduced only slightly after 2x | 🟡 | They hold because they hold huge supply they can't exit without crashing price; or they're insiders waiting for a bigger exit |
+| M-43 | Long-horizon whales accumulate | Large wallets known for holding weeks/months build positions gradually | 🟢 | Whale is a market maker or OTC desk; accumulation is for a planned distribution |
+| M-44 | Independent trackers flag it separately | Different tools' smart-money feeds pick it up without one wallet triggering all | 🟡 | All tools label the same one wallet; copycat bots buying after an alert then show up as "more smart money" |
+| M-45 | Smart money still buying at higher market caps | Experienced wallets entering at $5M+ rather than only at launch | 🟡 | Buying to provide exit for their earlier position in other wallets; MM inventory management |
+| M-46 | Labelled fund/entity wallets buy on-chain | Arkham/Nansen entity labels on buyers ⏳ | 🟡 | Label wrong or stale; the entity is a market maker paid by the project; fund is doing a token-allocation deal (insider supply) |
+| M-47 | Early buyers have aged, diverse funding | Early buyer wallets funded from different sources months ago | 🟡 | Aged wallets are bought or pre-farmed precisely to pass this check |
+| M-48 | Exited insiders aren't re-entering | Fresh-wallet buys low; sniper wallets that sold don't send funds to new buyer wallets | 🟡 | Re-entry via CEX round-trip or bridges is invisible to most tools |
+| M-49 | KOL wallets buy quietly and hold | KOL-tracking tools (e.g. Kolscan-type sites ⏳) show KOL buys without posts, held for days | 🟡 | KOLs pre-buy before paid posts and dump on followers; KOL wallets are often not their real main wallets |
+| M-50 | Token's top-PnL list is many mid-size winners | PnL leaderboard on the token shows dozens of varied wallets, not 2–3 insiders | 🟡 | Insiders spread profit across many wallets; leaderboards show unrealised PnL that may never be realised |
+| M-51 | Smart money rotating in from a cooling leader | Wallets sell the meta's leader and buy this token | 🟡 | Rotation is into a coin they launched; or they're just catching a short-lived beta play |
+| M-52 | Wallets that caught earlier runners in *this* meta buy early | Track record shows multiple hits in the same theme | 🟢 | Survivorship: they buy everything in the meta; check hit **rate** and size-weighted PnL, not just the hits |
+
+**Related:** → 6.14 Smart-money & wallet-tracking tools · → 7.9 Whales & insiders · → 8.12 Copy trading & wallet tracking · → 10.9 On-chain analytics · → 18.17 Smart-money tracking for early discovery · → 18.18 Building a wallet watchlist · → 18.19 KOL dynamics · → 20.19 Double-edged signals
+
+---
