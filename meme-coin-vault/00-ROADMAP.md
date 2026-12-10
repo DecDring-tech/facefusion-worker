@@ -12,7 +12,7 @@
 ## How the vault is organised
 
 ```
-Vault → Sections (18) → Topics (numbered X.Y) → Notes inside each topic
+Vault → Sections (20) → Topics (numbered X.Y) → Notes inside each topic
 ```
 
 Every topic uses the same note template:
@@ -36,6 +36,8 @@ Every topic uses the same note template:
 4. 🟠 **Advanced:** Sections 08 → 11 → 12
 5. 🔴 **Expert:** Sections 10 → 13 → 16
 6. 🛡️💎 **Mastery tracks:** Section 17 (Rug Avoidance) and Section 18 (Finding Early Winners) — each runs Zero → Expert in four parts
+6b. ⚙️ **Technical track:** Section 19 (Technical Anatomy) — read Part 1 early, Part 2 once you're advanced
+6c. 🚩🚀 **Signal library:** Section 20 (Rug Signals vs Moon Signals) — the quick lookup for "is this rugging or about to run?"
 7. 📖 **Always:** Section 15 (Glossary) as reference
 
 ---
@@ -215,3 +217,49 @@ Every term, slang word and acronym (ape, ATH, bags, bonding curve, CTO, dev, FDV
 18.27 Sizing a gem portfolio: many small bets & power-law returns · 18.28 Exit planning for winners: scaling out & holding through volatility ·
 18.29 Liquidity reality: can you actually sell at that market cap? · 18.30 Journaling & backtesting your discovery process ·
 18.31 Traps disguised as gems · 18.32 The master early-discovery protocol (full SOP)
+
+## ⚙️ Technical Track — Section 19: Technical Anatomy of a Meme Coin (Zero → Expert)
+
+> Exactly what a meme coin *is* at the protocol level: the token, the pool, the transactions, the data.
+> Every topic holds **30+ individual notes**. Goes deeper than 03, 04 and 10.
+
+### [19 — Part 1: 🟢→🟡 Core Anatomy](19-technical-anatomy-1-core.md)
+19.1 A meme coin is just a token: what actually exists on-chain · 19.2 Addresses, accounts & keys ·
+19.3 The token itself: mint/contract fields (supply, decimals, authorities) · 19.4 Decimals, raw amounts & supply maths ·
+19.5 Token metadata: name, symbol, image & URIs · 19.6 How balances are stored (ERC-20 mapping vs Solana token accounts/ATAs) ·
+19.7 Transfers, approvals, allowances & delegates · 19.8 Transactions, signatures, fees, blocks/slots & finality ·
+19.9 Where price comes from (there is no "price" field) · 19.10 Liquidity pools technically: reserves, LP tokens & pool accounts ·
+19.11 How market cap, FDV & circulating supply are calculated · 19.12 Where the numbers you see come from: RPCs, indexers & data sites
+
+### [19 — Part 2: 🟠→🔴 Deep Internals](19-technical-anatomy-2-internals.md)
+19.13 The ERC-20 standard in full (functions, events, code) · 19.14 SPL Token & Token-2022 in depth ·
+19.15 Ownership, authorities & renouncing — technically · 19.16 Burning technically: burn instructions vs dead addresses ·
+19.17 Launchpad program internals: bonding-curve state & graduation · 19.18 AMM pools technically: Uniswap V2/V3/V4, Raydium, PumpSwap, Meteora ·
+19.19 Anatomy of a swap, instruction by instruction · 19.20 Fee-on-transfer & tax-token mechanics ·
+19.21 Proxies & upgradeable contracts · 19.22 Verified source code & how to read it ·
+19.23 Events, logs & how explorers decode them · 19.24 Cross-chain & wrapped versions of a token ·
+19.25 Transaction ordering & MEV at protocol level · 19.26 The life of a meme coin at protocol level, start to finish
+
+## 🚩🚀 Signal Library — Section 20: Rug Signals vs Moon Signals
+
+> Separated, numbered signal lists: **R-xx** = signals a coin is going to rug, **M-xx** = signals a coin could run,
+> **D-xx** = double-edged signals that can mean either. Every signal has where to check it, a strength rating and
+> its false-alarm cases. **No signal is a guarantee** — they shift probabilities, nothing more.
+
+### [20 — Part 1: 🚩 Rug Signals](20-signals-1-rug.md)
+20.1 How to use the signal library (strength scale, combining signals) · 20.2 Contract & authority rug signals ·
+20.3 Liquidity rug signals · 20.4 Holder & supply rug signals · 20.5 Dev & insider-wallet rug signals ·
+20.6 Trading, chart & order-flow rug signals · 20.7 Volume & data-manipulation rug signals ·
+20.8 Social, marketing & community rug signals · 20.9 Launch-context & timing rug signals
+
+### [20 — Part 2: 🚀 Moon Signals](20-signals-2-moon.md)
+20.10 What "going to blow" really means — and the honest odds · 20.11 Meme & narrative moon signals ·
+20.12 Holder-growth & distribution moon signals · 20.13 Volume & order-flow moon signals ·
+20.14 Smart-money moon signals · 20.15 Social-velocity & organic-community moon signals ·
+20.16 Dev & team moon signals · 20.17 Catalyst & market-context moon signals ·
+20.18 Milestone & structural moon signals (graduation, listings, holder thresholds)
+
+### [20 — Part 3: ⚖️ Double-Edged Signals & Reading Them Together](20-signals-3-combined.md)
+20.19 Double-edged signals (look like both) · 20.20 Signal combinations most predictive of rugs ·
+20.21 Signal combinations seen behind past runners · 20.22 Side-by-side table: rug vs moon, category by category ·
+20.23 Decision matrix & combined score · 20.24 Case drills: reading tokens signal by signal

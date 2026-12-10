@@ -22,6 +22,8 @@ A zero-to-expert knowledge base on meme coins. Start at **[00-ROADMAP.md](00-ROA
 | 16 | [Checklists & Cheat Sheets](16-checklists.md) | 🟠–🔴 |
 | 17 | 🛡️ Rug Avoidance Mastery — [Part 1](17-rug-avoidance-1-foundations.md) · [Part 2](17-rug-avoidance-2-intermediate.md) · [Part 3](17-rug-avoidance-3-advanced.md) · [Part 4](17-rug-avoidance-4-expert.md) | 🟢–🔴 |
 | 18 | 💎 Finding Early Winners — [Part 1](18-early-winners-1-foundations.md) · [Part 2](18-early-winners-2-intermediate.md) · [Part 3](18-early-winners-3-advanced.md) · [Part 4](18-early-winners-4-expert.md) | 🟢–🔴 |
+| 19 | ⚙️ Technical Anatomy — [Part 1: Core](19-technical-anatomy-1-core.md) · [Part 2: Internals](19-technical-anatomy-2-internals.md) | 🟢–🔴 |
+| 20 | 🚩🚀 Rug vs Moon Signals — [Rug](20-signals-1-rug.md) · [Moon](20-signals-2-moon.md) · [Double-edged & combined](20-signals-3-combined.md) | 🔵–🔴 |
 
 > Not financial advice. Meme coins are extremely high-risk; most go to zero.
 > ⏳ marks time-sensitive facts: verify before relying on them.
