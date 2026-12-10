@@ -602,3 +602,278 @@ def v3_price(sqrt_price_x96: int, dec0: int, dec1: int) -> float:
 **Related:** → 4.9 Pools & seeding · → 5.3 How a DEX swap works · → 5.5 Major DEXs · → 10.2 AMM math · → 10.4 Price impact · → 10.5 Concentrated liquidity & DLMM · → 19.10 Pools technically · → 19.19 Swap anatomy
 
 ---
+
+## 19.19 — Anatomy of a swap, instruction by instruction
+
+**Level:** 🔴 Expert
+
+**What it is**
+- A "swap" is never one action. It is a transaction containing several calls (EVM) or instructions (Solana) that move tokens in, run the pool's maths, move tokens out and enforce your slippage limit — all-or-nothing.
+- **EVM, Uniswap V2 router, buying with ETH** — `swapExactETHForTokens(amountOutMin, path, to, deadline)` (selector `0x7ff36ab5`): the router checks the deadline, computes `getAmountsOut`, reverts if the output is below `amountOutMin`, wraps your ETH into WETH, transfers the WETH to the pair, and calls `pair.swap(...)`.
+- Inside `pair.swap`, the pair *optimistically* transfers the meme tokens to you first, then reads its new balances, infers how much came in, checks the fee-adjusted `x·y ≥ k`, updates reserves, and emits `Sync` then `Swap`.
+- **EVM log order** for that buy is therefore typically: WETH `Deposit` → WETH `Transfer(router → pair)` → TOKEN `Transfer(pair → you)` → pair `Sync(reserve0, reserve1)` → pair `Swap(sender, amount0In, amount1In, amount0Out, amount1Out, to)`.
+- Selling on EVM adds an earlier step: `approve` (or a Permit2 signature), then `transferFrom(you → pair)` inside the router, then `pair.swap` sends WETH to the router, which unwraps and sends ETH to you.
+- Modern front-ends usually call Uniswap's **Universal Router** `execute(commands, inputs, deadline)` (selector `0x3593564c`), where `commands` is a byte string of opcodes (wrap ETH, Permit2 permit, V2/V3/V4 swap, sweep, unwrap) ⏳.
+- **Solana, typical buy with SOL through an AMM/aggregator** has a fixed shape: compute-budget instructions, create token accounts if needed, wrap SOL into WSOL, the DEX swap (with inner token transfers), close the WSOL account, and sometimes a tip transfer.
+- Solana requires every account a transaction touches to be listed up front with read/write flags; that is how the runtime runs non-conflicting transactions in parallel — and why everyone trading the same hot pool contends for one write lock.
+
+```text
+Annotated Solana swap (SOL → MEME via a constant-product AMM). Typical, not universal ⏳
+
+#1  ComputeBudget  SetComputeUnitLimit(…)        how much compute you reserve (max 1.4M CU per tx)
+#2  ComputeBudget  SetComputeUnitPrice(…)        priority fee in micro-lamports per CU
+#3  AssociatedToken CreateIdempotent  (WSOL ATA)  no-op if it already exists
+#4  System         Transfer  you → WSOL ATA       lamports to wrap
+#5  Token          SyncNative (WSOL ATA)          token amount := lamports above rent
+#6  AssociatedToken CreateIdempotent  (MEME ATA)  first-time buyers pay ~0.002 SOL rent here
+#7  AMM program    Swap(amount_in, min_out)       ← slippage check lives in this instruction
+      inner: Token TransferChecked  WSOL ATA → pool WSOL vault   (signed by you)
+      inner: Token TransferChecked  pool MEME vault → MEME ATA   (signed by pool PDA via invoke_signed)
+#8  Token          CloseAccount (WSOL ATA)        unwrap leftovers, refund rent
+#9  System         Transfer  you → tip/fee acct   Jito tip or bot fee (optional)
+```
+
+**What it's used for**
+- Verifying exactly what you (or a dev, sniper or bot) did in a trade: amounts in/out, fees, tips, which pool, which route.
+- Debugging failed transactions: knowing which instruction failed tells you whether it was slippage, rent/ATA, compute, a frozen account or a token-level revert.
+- Recognising non-standard swaps: aggregators splitting across pools, bots charging fees, tax tokens swapping back, sandwich bots wrapping your trade (→ 19.25).
+
+**How to use it**
+1. Open the transaction on Etherscan/Basescan (EVM) or Solscan/SolanaFM (Solana).
+2. **EVM:** read "Transaction Action" and then the **Logs** tab in order. Map each `Transfer` to a hop; count the `Swap` events to see how many pools were used.
+3. **EVM:** decode input data ("Decode input data" button). Check `amountOutMin` — a value of 0 means the user accepted any price (sandwich bait).
+4. **Solana:** read the **instruction list** top to bottom, then expand inner instructions for the DEX/aggregator call; check pre/post token balances for the true net change.
+5. **Solana:** in the compute-budget instructions, calculate the priority fee: `CU limit × CU price / 1,000,000` lamports (plus 5,000 lamports base per signature ⏳).
+6. If a transaction failed, find the failing instruction index in the error (`InstructionError: [7, Custom(…)]`) and look up the custom code in that program's IDL/docs; Anchor custom errors start at 6000 (`0x1770`), and their meaning is program-specific.
+7. Before signing anything unusual, simulate it: `eth_call`/wallet simulation on EVM, `simulateTransaction` on Solana, and compare simulated balance changes with what you expect.
+
+**Why it's good**
+- Atomicity: if any step fails, everything reverts — you never end up with WETH sent and no tokens received.
+- Slippage and deadline checks are enforced by code at execution time, not by the website.
+- Every hop is publicly inspectable, so routing, fees and MEV can be audited after the fact.
+- Solana's declared-accounts model makes parallel execution possible, which is why it can process many meme trades per second.
+
+**Why it's bad / risks / limitations**
+- Atomic execution also means a mis-set `amountOutMin`/`min_out` is enforced exactly as signed: set it to zero and a sandwich bot can legally take almost everything.
+- Hot-pool write-lock contention on Solana means many transactions compete for the same slot; fees and tips spike and many transactions fail or land late.
+- Aggregator and bot transactions are hard to read: dozens of inner instructions, lookup tables (v0 transactions) hiding account lists, and custom fee transfers.
+- On EVM, unlimited approvals given for convenience remain after the swap and are a standing risk (→ 2.9).
+- Simulations can differ from execution if state changes in between, or if a malicious contract detects simulation conditions.
+
+**Expert notes**
+- V2 pairs don't pull tokens; they compare balances against stored reserves. That's why a router (or anyone) must *transfer first, then call swap* in the same transaction, and why tokens sent directly to a pair can be taken by the next `swap`/`skim`.
+- Multi-hop V2 swaps chain pairs: the router sends output of pair A directly to pair B by setting `to = pairB`, so intermediate tokens never touch your wallet.
+- For tax tokens, routers offer `…SupportingFeeOnTransferTokens` variants that measure the pair's balance change instead of trusting the computed input (→ 19.20).
+- Solana v0 transactions use **Address Lookup Tables** to fit many accounts into the 1,232-byte packet limit; explorers resolve them, raw RPC output lists them under `loadedAddresses`.
+- A Solana transaction references a recent blockhash and expires roughly 150 slots (~60–90 seconds) later ⏳; that's why stuck buys simply disappear instead of filling late.
+- pump.fun curve buys don't use WSOL: SOL moves by System Program transfers to the bonding-curve account and fee accounts, and tokens move by a Token transfer from the curve's ATA signed by the curve PDA ⏳.
+- Pool vault transfers out are signed by a PDA using `invoke_signed` with the pool's seeds; no private key exists for pool authorities, which is why "the dev has the pool key" is not a thing for PDA pools — only for LP tokens or admin keys.
+- `Swap` event amounts on V2 are gross; to get the true price paid including fees, use `amountIn / amountOut` from the event, not the pre-trade reserves.
+- Bots often bundle the ATA creation, buy and a fee transfer to themselves; the extra System transfer in your transaction is the bot's fee, not a hack — but check the amount.
+
+**Worked example**
+- *Hypothetical EVM buy:* you send 0.5 ETH to Router02 with `amountOutMin = 9.5M FROG` and a 5-minute deadline.
+- Logs show: WETH `Deposit(router, 0.5)`, WETH `Transfer(router→pair, 0.5)`, FROG `Transfer(pair→you, 9,876,543)`, `Sync(390,123,457 FROG, 20.5 WETH)`, `Swap(router, 0, 0.5 WETH in, 9,876,543 FROG out, 0, you)`.
+- You received more than `amountOutMin`, so the check passed; effective price = 0.5 / 9,876,543 ≈ 5.06 × 10⁻⁸ ETH/FROG.
+- *Hypothetical Solana failure:* error `InstructionError: [6, Custom(6001)]` (index 6 = the swap after two compute-budget and three wrapping/ATA instructions). You check the program's IDL: 6001 is its slippage error. Price moved past your `min_out` while you waited — not a honeypot.
+- *Contrast:* if instead the error were a Token program error saying the account is frozen, the freeze authority was used on your account (→ 19.15) — a completely different, and alarming, diagnosis.
+
+**Related:** → 5.3 How a DEX swap works · → 5.8 Slippage · → 5.9 Priority fees · → 5.14 Failed transactions · → 10.1 Reading raw transactions · → 19.8 Transactions & fees · → 19.18 AMM pools · → 19.25 MEV
+
+---
+
+## 19.20 — Fee-on-transfer & tax-token mechanics
+
+**Level:** 🟠 Advanced → 🔴 Expert
+
+**What it is**
+- A **tax token** (fee-on-transfer token) charges a percentage on transfers — usually only on buys and sells, i.e. transfers *from* or *to* the DEX pair — and routes it to a marketing wallet, the contract itself, holders (reflections) or the pool.
+- On EVM this is custom code inside the token's transfer path (`_transfer` in older templates, `_update` in OpenZeppelin v5). The token decides who pays and how much; nothing in ERC-20 limits it.
+- The contract tells a buy from a sell by comparing addresses: `from == pair` is a buy, `to == pair` is a sell, anything else is a wallet-to-wallet transfer (often untaxed).
+- Most templates also keep an **exclusion list** (`isExcludedFromFee`) — the deployer, the contract and sometimes favoured wallets pay no tax.
+- Collected tokens usually accumulate in the token contract; when the balance passes a threshold, a later sell triggers a **swapback**: the contract sells its own tokens for ETH/BNB through the router and sends proceeds to a wallet.
+- On Solana, classic SPL tokens *cannot* tax. Taxes require Token-2022's **TransferFee** extension, where the fee (basis points plus a maximum per transfer) is protocol-enforced and withheld in the recipient's token account.
+- "Reflection" tokens (the 2021 SafeMoon/RFI pattern) redistribute fees to all holders by keeping balances in a scaled "reflected" space, so `balanceOf` changes without any `Transfer` event (→ 13.13).
+
+```solidity
+// Teaching sketch of a buy/sell tax using OpenZeppelin v5's _update hook. NOT for deployment.
+import {ERC20} from "@openzeppelin/contracts/token/ERC20/ERC20.sol";
+import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
+
+contract TaxedExample is ERC20, Ownable {
+    address public pair;                         // DEX pair, set after liquidity is added
+    uint256 public buyTaxBps = 300;              // 3%
+    uint256 public sellTaxBps = 300;             // 3%
+    mapping(address => bool) public isExcluded;
+
+    constructor() ERC20("Taxed Example", "TAXEX") Ownable(msg.sender) {
+        isExcluded[msg.sender] = true;
+        isExcluded[address(this)] = true;
+        _mint(msg.sender, 1_000_000_000 * 1e18);
+    }
+
+    function setPair(address p) external onlyOwner { pair = p; }
+
+    function _update(address from, address to, uint256 value) internal override {
+        uint256 fee;
+        if (from != address(0) && to != address(0) && !isExcluded[from] && !isExcluded[to]) {
+            if (from == pair) fee = value * buyTaxBps / 10_000;        // buy
+            else if (to == pair) fee = value * sellTaxBps / 10_000;    // sell
+        }
+        if (fee > 0) {
+            super._update(from, address(this), fee);                   // fee leg: its own Transfer event
+            value -= fee;
+        }
+        super._update(from, to, value);                                // net leg
+    }
+
+    // The dangerous part in real scams: owner-adjustable taxes with no cap.
+    function setTaxes(uint256 buyBps, uint256 sellBps) external onlyOwner {
+        buyTaxBps = buyBps;
+        sellTaxBps = sellBps;      // if this can reach 10_000 (100%), every sell returns nothing
+    }
+}
+```
+
+**What it's used for**
+- Legitimately (in intent): funding marketing/dev wallets, auto-adding liquidity, or "rewarding holders" — common in 2021–2023 BNB/ETH meme coins.
+- Anti-sniper launches: very high taxes in the first blocks that step down to a low steady rate.
+- Maliciously: delayed honeypots (raise sell tax to ~100% after buyers arrive), hidden dev income, or selectively taxing non-insiders (→ 9.4, → 9.13).
+- On Solana Token-2022: protocol-enforced royalties/fees with a declared cap and authority.
+
+**How to use it**
+1. Before buying, run a simulator (Honeypot.is, Token Sniffer, GoPlus, DEXTools audit ⏳) that performs a simulated buy and sell and reports effective taxes and gas.
+2. Read the source for: tax variables, `setFee/setTaxes/updateFees` functions, any upper bound (`require(newFee <= 10)`), and who can call them.
+3. Check `isExcludedFromFee`/whitelist functions: who is excluded now, and who can add addresses?
+4. Look for trading controls packaged with taxes: `tradingOpen`/`enableTrading`, `maxTxAmount`, `maxWalletSize`, cooldowns, `blacklist`/`isBot` mappings.
+5. Set slippage above the total tax (e.g. 5% tax needs >5% slippage plus price impact), and use routers/aggregators that support fee-on-transfer tokens.
+6. On Solana, check whether the mint is Token-2022 with `TransferFeeConfig`; read `transfer_fee_basis_points`, `maximum_fee`, the config authority and the withdraw-withheld authority; also check the *newer* fee scheduled for a future epoch.
+7. After a trade, compare what you received with what the pool's `Swap` event says left the pool; the difference is the tax.
+
+**Why it's good**
+- Transparent, capped taxes can fund a project's marketing/development in a way that is visible on-chain.
+- Token-2022 transfer fees are enforced by the shared token program with an explicit max fee and an epoch delay on changes, which is much safer than arbitrary EVM tax code ⏳.
+- Initial anti-snipe taxes can reduce the advantage of block-0 bots when implemented honestly and decay as promised.
+
+**Why it's bad / risks / limitations**
+- Adjustable, uncapped taxes are the single most common EVM honeypot mechanism: the dev sets sell tax to 99–100% and buyers can no longer exit.
+- Swapbacks are automatic sell pressure: the contract dumps accumulated tokens into the pool on someone else's sell, often at the worst moment.
+- Excluded wallets (team, "marketing") trade tax-free while everyone else pays — an asymmetric edge for insiders.
+- Taxes break many integrations: V3/V4-style pools, some aggregators, bridges and CEX deposit systems may fail or mis-credit tax tokens.
+- Taxes compound with price impact and slippage: a 10/10 tax token needs ~21%+ round-trip movement just to break even.
+- Reflection tokens make balances and events disagree, which corrupts holder analytics, tax records and some explorers' displays.
+
+**Expert notes**
+- Each taxed transfer emits **two** `Transfer` events in the same transaction (fee leg to the contract/wallet, net leg to the recipient). Explorers show both; that pattern alone identifies a tax token.
+- Swapbacks use a reentrancy flag (`inSwap`/`lockTheSwap`) so the contract's own sell isn't taxed recursively; in a transaction trace you'll see the user's sell *plus* an extra `Swap` from the token contract.
+- Routers' `swapExactTokensForETHSupportingFeeOnTransferTokens` (and siblings) compute output from the pair's actual balance change rather than the requested input — necessary because the pair receives less than the user sent.
+- Uniswap V3-style pools verify the balance increase after the callback, so tokens that tax inbound transfers to the pool typically make sells revert there ⏳ — tax tokens almost always live on V2 forks (Uniswap V2, PancakeSwap V2).
+- Anti-bot patterns like "deadblocks" (`if (block.number <= launchBlock + N) isBot[to] = true`) blacklist anyone who buys in the first N blocks — sometimes honestly aimed at snipers, sometimes used to trap early buyers.
+- Some scams tax only *sells by non-excluded addresses above a size* or switch tax based on `tx.origin`, so simulators with small amounts or a fresh address may see low tax while real users pay high tax.
+- Token-2022 fees are withheld in the *destination* account's `withheld_amount`; the withdraw-withheld authority can harvest them to the mint and withdraw them. Pools that hold the token accumulate withheld fees too ⏳.
+- Token-2022 fee config holds an "older" and a "newer" fee with an epoch at which the newer applies; changes take effect after a delay (documented as two epochs) so holders get warning ⏳.
+- Gas: taxed transfers write extra storage (contract balance, maybe swapback), making buys/sells noticeably more expensive on Ethereum L1.
+
+**Worked example**
+- *Hypothetical:* a BNB token advertises "3/3 tax". You buy with 1 BNB; the pair's `Swap` event shows 1,000,000 tokens out; you receive 970,000 (two `Transfer` events: 30,000 to the contract, 970,000 to you).
+- Later the contract holds 2,000,000 tokens (over its 1,500,000 swap threshold). Your next sell of 500,000 triggers a swapback: the contract first sells its 2,000,000 tokens, crashing price ~X%, then your sell executes at the lower price.
+- Two weeks in, the deployer calls `setTaxes(300, 9900)`; Honeypot.is now shows 99% sell tax. Buys still work; sells return ~1% of value.
+- Your defence would have been reading `setTaxes` and noticing there was no `require(sellBps <= …)` cap and that the owner was not renounced (→ 19.15).
+- *Solana contrast:* a Token-2022 coin with a 1% transfer fee and `maximum_fee` set; even if the authority raises it, the new rate only applies after the scheduled epoch, and the cap is visible in the mint.
+
+**Related:** → 4.12 Buy/sell taxes & contract features · → 9.4 Honeypots · → 9.13 Hidden functions · → 13.13 SafeMoon · → 17.8 Honeypot detection · → 17.18 EVM red flags · → 17.19 Token-2022 risks · → 19.13 ERC-20
+
+---
+
+## 19.21 — Proxies & upgradeable contracts
+
+**Level:** 🔴 Expert
+
+**What it is**
+- EVM bytecode is immutable once deployed. A **proxy** gets around this: users talk to a proxy contract that holds all the storage (balances, allowances), and the proxy forwards every call with `delegatecall` to a separate **implementation** contract holding the logic.
+- `delegatecall` runs the implementation's code *in the proxy's storage context* — so swapping the implementation address changes the token's behaviour while keeping every balance.
+- **EIP-1967** standardised where proxies keep the implementation and admin addresses, using pseudo-random slots to avoid collisions: implementation slot `0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc` (= `keccak256("eip1967.proxy.implementation") − 1`) and admin slot `0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103`.
+- Main patterns: **Transparent proxy** (upgrades via a separate ProxyAdmin contract), **UUPS** (EIP-1822; upgrade function lives in the implementation, `upgradeToAndCall`), **Beacon** (many proxies read one beacon's implementation), and **Diamond** (EIP-2535; many "facets" selected per function).
+- **Minimal proxies/clones (EIP-1167)** forward to a fixed implementation and are *not* upgradeable; launchpads and factories use them to deploy many tokens cheaply.
+- Proxies can't use constructors for setup (constructor code runs in the implementation's context), so they use `initialize()` functions guarded by an `initializer` modifier.
+- On Solana, *programs* are upgradeable by default through the BPF Upgradeable Loader (an upgrade authority can redeploy the code), but a classic SPL meme coin is data owned by the shared token program, not a program of its own.
+
+```solidity
+// Teaching sketch: the heart of every EIP-1967 proxy (no admin/upgrade logic shown).
+contract MiniProxy {
+    bytes32 private constant IMPL_SLOT =
+        0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc;
+
+    constructor(address impl) { assembly { sstore(IMPL_SLOT, impl) } }
+
+    fallback() external payable {
+        assembly {
+            let impl := sload(IMPL_SLOT)
+            calldatacopy(0, 0, calldatasize())
+            let ok := delegatecall(gas(), impl, 0, calldatasize(), 0, 0)   // runs impl code on OUR storage
+            returndatacopy(0, 0, returndatasize())
+            switch ok
+            case 0 { revert(0, returndatasize()) }
+            default { return(0, returndatasize()) }
+        }
+    }
+}
+// Whoever can write IMPL_SLOT (the admin, via an upgrade function) can change every rule of the token.
+```
+
+**What it's used for**
+- Legitimate protocols and stablecoins (e.g. USDC on Ethereum is a proxy) use upgradeability to fix bugs, add features and respond to legal requirements.
+- Some launch factories deploy tokens as clones to save gas — not upgradeable, but you must read the shared implementation.
+- In meme coins, upgradeability is almost never needed — and it gives whoever controls the admin key the power to add minting, blacklists, taxes or a drain function later.
+
+**How to use it**
+1. On Etherscan/Basescan, look for "This contract may be a proxy" or the **Read as Proxy / Write as Proxy** tabs; that means calls are forwarded.
+2. Read the implementation slot directly: `cast storage <TOKEN> 0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc --rpc-url $RPC` (Foundry ⏳). Non-zero = implementation address (last 20 bytes).
+3. Read the admin slot (`0xb531…6103`) the same way; if it points to a ProxyAdmin, call that contract's `owner()` to find who can upgrade.
+4. For UUPS, search the implementation for `upgradeToAndCall`/`_authorizeUpgrade` and see which modifier guards it.
+5. Check upgrade history: filter the proxy's logs for `Upgraded(address indexed implementation)` events — every one is a code change.
+6. Read the **implementation's** verified source, not just the proxy's; and check whether `initialize()` on the implementation has been called/disabled.
+7. On Solana, for launchpads, AMMs or transfer-hook programs: check the program's upgrade authority (`solana program show <PROGRAM_ID>` ⏳ or the explorer's program page). "None" means immutable.
+
+```python
+# Read EIP-1967 slots with web3.py (read-only ⏳)
+IMPL = "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc"
+ADMIN = "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103"
+def slot_addr(contract: str, slot: str) -> str:
+    raw = w3.eth.get_storage_at(Web3.to_checksum_address(contract), int(slot, 16))
+    return Web3.to_checksum_address(raw[-20:])
+print("implementation:", slot_addr(TOKEN, IMPL), "admin:", slot_addr(TOKEN, ADMIN))
+```
+
+**Why it's good**
+- Upgradeability allows bug fixes without migrating balances — essential for complex protocols and stablecoins.
+- EIP-1967 slots and `Upgraded` events make upgradeability detectable and auditable by anyone.
+- Timelocked, multisig-controlled upgrades (with public delays) give users time to exit before changes apply.
+
+**Why it's bad / risks / limitations**
+- An upgradeable meme coin is a trust-me token: everything you verified today (no mint, no tax, no blacklist) can be replaced tomorrow in one transaction.
+- "Ownership renounced" on the implementation means nothing if the proxy admin can still upgrade (→ 19.15).
+- Scanners and simulators analyse the *current* implementation only; they cannot predict the next one.
+- Storage-layout mistakes during upgrades can corrupt balances; uninitialised implementations have historically allowed attackers to take control.
+- Diamonds and custom proxies with non-standard slots can hide upgradeability from naive scanners.
+
+**Expert notes**
+- Transparent proxies route admin calls to the proxy's own functions and everyone else's to the implementation, avoiding "function selector clashes"; UUPS moves the upgrade function into the implementation, so a bad upgrade that omits it can brick upgrades forever.
+- The ProxyAdmin pattern in OpenZeppelin v5 creates a ProxyAdmin per proxy, owned by an `initialOwner`; the token's `owner()` and the ProxyAdmin's `owner()` can be different addresses — check both.
+- A beacon proxy's implementation is read from the beacon contract (`implementation()` on the beacon); upgrading the beacon upgrades every token pointing at it at once.
+- EIP-1167 clones have a recognisable 45-byte runtime (`363d3d373d3d3d363d73<impl>5af43d82803e903d91602b57fd5bf3`); the embedded address is the implementation, fixed forever.
+- "Metamorphic" contracts (redeploying different code to the same address via `CREATE2` + `selfdestruct`) were largely killed by EIP-6780 (Dencun, March 2024), which restricts `selfdestruct` to contracts created in the same transaction.
+- Hidden upgradeability can also live in plain contracts: a token that calls an external "fee calculator" or "anti-bot" contract whose address the owner can change is effectively upgradeable logic.
+- On Solana, the BPF Upgradeable Loader stores programs as a program account plus a programdata account holding the upgrade authority; setting the authority to none makes the program immutable.
+- Token-2022 `TransferHook` points a mint at a program; if that hook program is upgradeable, the token's transfer behaviour is upgradeable too, even if the mint's own authorities are revoked ⏳.
+
+**Worked example**
+- *Hypothetical:* a Base meme coin's page shows "Read as Proxy". `get_storage_at(IMPL)` returns implementation `0xAAA…`; admin slot returns `0xBBB…` (a ProxyAdmin).
+- `ProxyAdmin(0xBBB).owner()` returns an EOA that also deployed the token and received 15% of supply.
+- The implementation's source looks clean (OpenZeppelin ERC20, no tax), and `owner()` on the token returns `0x0` — "renounced".
+- Log filter for `Upgraded` shows two events: the initial implementation, and a second one three days later whose code adds `function rescue(address from, uint256 amt) onlyAdmin`. That function moves anyone's balance.
+- Conclusion: renounce badge irrelevant; the token is fully controlled by one EOA through the proxy admin. On Solana the equivalent check is the upgrade authority of any program the token depends on (hook program, launchpad, AMM).
+
+**Related:** → 9.13 Malicious contracts & hidden functions · → 10.8 Contract red flags · → 17.18 Upgradeable proxies · → 19.15 Ownership & authorities · → 19.22 Verified source code
+
+---

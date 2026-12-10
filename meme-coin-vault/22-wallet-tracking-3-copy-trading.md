@@ -353,7 +353,7 @@
 
 **Worked example — confluence scoring (hypothetical token, illustrative weights, not advice)**
 
-*Example scoring rules:* Tier A = 3 pts · Tier B = 2 · Tier C = 1 · public KOL wallet = 0.5 · unvetted = 0. Buy ≥ the wallet's median size: +0.5; test-sized (< 25% of median): ×0.5. Bought > 30 min after the first scored buy: ×0.5. Linked wallets count once (keep the highest). Drift penalty (current mcap ÷ first scored entry mcap): ≤ 2× → 0; 2–4× → −2; > 4× → −4. Each scored wallet already selling: −2. Bands: **< 4 ignore · 4–7.5 watch & research · ≥ 8 eligible for a small pre-sized position after full checks.**
+*Example scoring rules:* Tier A = 3 pts · Tier B = 2 · Tier C = 1 · public KOL wallet = 0.5 · unvetted = 0. Buy ≥ the wallet's median size: +0.5; test-sized (< 25% of median): ×0.5. Bought > 30 min after the first scored buy: ×0.5. Linked wallets count once (keep the highest). Drift penalty (current mcap ÷ first scored entry mcap): ≤ 2× → 0; 2–4× → −2; > 4× → −4. Each scored wallet already selling: loses its points and scores −2 instead. Bands: **< 4 ignore · 4–7.5 watch & research · ≥ 8 eligible for a small pre-sized position after full checks.**
 
 Token `$PONDX` (hypothetical, graduated, Solana). Passed safety gate. First scored buy at $250k market cap; now $400k (1.6×).
 
