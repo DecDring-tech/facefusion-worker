@@ -578,3 +578,44 @@
 **Related:** → 6.9 Liquidity analysis · → 14.3 FUD · → 14.6 Sunk-cost & bag-holding · → 14.8 Gambling warning signs · → 24.12 The emotional cycle · → 24.16 Dead-cat bounces · → 24.24 Copium & bagholder psychology
 
 ---
+## Part summary — key takeaways
+
+- **Meme coins are pure crowd assets.** With no cash flows or use value, their price is the crowd's guess about what the next crowd will pay (24.1).
+- **Crowds are wise only when people think independently.** Meme markets destroy independence — everyone watches the same chart, posts and wallets — so they swing to extremes (Surowiecki, 24.1).
+- **Le Bon's "mindless crowd" is outdated; shared identity is the better model.** Holder communities act on group norms such as "we don't sell" (24.1, → 24.17).
+- **Social proof is the most exploited shortcut in crypto.** Holder counts, trending lists, raids and PnL cards are all social proof, and all can be faked (24.2).
+- **One credible dissenter breaks conformity** (Asch). Always seek out the strongest bearish case before buying (24.2).
+- **Information cascades make big crowds out of tiny amounts of information.** Count independent judgements, not mentions; ten reposts of one caller are one signal (24.3).
+- **Cascades start easily, are often wrong and reverse suddenly** when one public fact (a dev sale, a bubblemap) challenges them (24.3).
+- **Reflexivity is the main engine:** price creates story, listings, "smart money" and community, which create price — in both directions, with the down-loop usually faster (24.4).
+- **"Good news, no pump" is a classic reflexive warning** that the loop has run out of new participants (24.4).
+- **Most meme trading is musical chairs in a negative-sum game.** Fees, slippage, priority fees and MEV mean traders lose collectively even if price goes nowhere (24.5).
+- **Market cap is a scoreboard, not a bank balance.** Only a fraction of paper value can be taken out through the liquidity pool (24.5).
+- **You win a beauty contest by predicting the crowd's pick, one step ahead of it — not five.** Focal points (first credible, cleanest ticker, most liquidity, source endorsement) usually win (24.6).
+- **When everyone agrees which token won, the contest — and most of the edge — is over** (24.6).
+- **Crowd FOMO = scarcity + urgency + envy, multiplied across a crowd.** It drives the near-vertical final leg and is the easiest time for holders to sell (24.7).
+- **Panic is a bank run on a narrow door.** Shallow liquidity, bots, copy-sellers and leverage make meme-coin crashes faster than their rises (24.8).
+- **Capitulation in a meme coin usually means death, not a bottom.** "Be greedy when others are fearful" was written for businesses that recover (24.8).
+- **Treat your own emotions as crowd data.** If you feel urgency, envy or panic, thousands of others probably do too.
+- **Understanding crowds is for defence.** Engineering pumps, coordinated dumps or misleading promotion is market abuse and fraud in many jurisdictions, including under the UK FCA's regime and its planned crypto market-abuse rules ⏳ (→ 24.31, 12.8).
+- **Not financial advice.** If trading is affecting your money, sleep or relationships, see 14.8 for free UK support.
+
+## Quick-reference card
+
+| Concept | Everyday analogy | Key source | Meme-coin question to ask |
+|---|---|---|---|
+| Crowd asset (24.1) | The Mexican wave | Mackay 1841 · Le Bon 1895 · Surowiecki 2004 · Kindleberger 1978 | "Who would have to arrive next for this to go up?" |
+| Herding & social proof (24.2) | The queue outside a restaurant | Sherif 1935 · Asch 1950s · Cialdini 1984 | "Am I interested in the coin, or in how many people seem interested?" |
+| Information cascade (24.3) | Motorway brake lights | Bikhchandani, Hirshleifer & Welch 1992 · Banerjee 1992 · MusicLab 2006 | "How many *independent* judgements are behind this?" |
+| Reflexivity (24.4) | The "popular" nightclub queue | Soros 1987 · Shiller 2000 · Minsky | "Is the loop accelerating, stalling or reversing?" |
+| Greater fool (24.5) | Musical chairs | Malkiel 1973 · South Sea 1720 · Prince 2007 | "Who is the next buyer — and is there still a chair for me?" |
+| Beauty contest (24.6) | Office jumper-vote sweepstake | Keynes 1936 · Nagel 1995 · Schelling 1960 | "Will the crowd see this as *the* one?" |
+| Crowd FOMO (24.7) | Black Friday doors | Worchel 1975 · Kahneman & Tversky 1979 · Festinger 1954 | "Which is acting on me: scarcity, urgency or envy?" |
+| Panic & capitulation (24.8) | Fire alarm in a cinema | Diamond & Dybvig 1983 · Shefrin & Statman 1985 | "How wide is the door, and who is already through it?" |
+
+**Five crowd rules to remember**
+1. **Price follows new people, not total people.** Watch crowd growth, not crowd size.
+2. **Count independent signals.** Reposts, copies and bundled wallets are echoes, not evidence.
+3. **Sell into crowd FOMO; plan exits before crowd fear.** The door is widest when everyone is trying to get in.
+4. **Every meme trade is musical chairs in a negative-sum game.** Size it so being left standing is survivable.
+5. **Understand the crowd — never engineer it.** Reading crowds is a skill; manipulating them is market abuse.
