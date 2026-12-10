@@ -200,3 +200,190 @@
 **Related:** → 6.6 Holder distribution analysis · → 6.7 Bubblemaps & clusters · → 9.8 Fake volume & fake holders · → 18.12 Volume quality · → 18.17 Smart-money tracking
 
 ---
+
+## 18.12 — Volume quality & buy/sell ratios early on
+
+**Level:** 🟡 Intermediate
+
+**What it is**
+- **Volume quality** is the share of reported volume that comes from real, independent people making genuine bets. The rest is wash trades, volume bots, MEV sandwich trades and arbitrage churn.
+- The **buy/sell ratio** compares the count or value of buys with sells over a window. DexScreener and Birdeye show transaction counts, buy/sell volume and maker counts per timeframe ⏳.
+- **Net flow** is buy value minus sell value. It is the cleanest single answer to "is money actually coming in?"
+- On young coins, volume is the easiest metric to fake and the most aggressively faked, because it drives trending lists (→ 6.10, 10.13).
+- What you are really estimating is **organic net demand**: new money from new, independent wallets.
+
+**What it's used for**
+- Confirming price moves, and rejecting coins whose activity is manufactured.
+- Spotting distribution. Watch for buy-heavy *counts* alongside sell-heavy *value*: many small buys, few big sells.
+- Detecting trending-list manipulation, where volume bots are combined with paid boosts.
+- Seeing when momentum is fading before price makes it obvious.
+
+**How to use it**
+1. **Transactions vs makers** per timeframe. Heuristic ⏳: on a young coin, more than about 5–10 transactions per maker in the 5-minute or 1-hour window suggests bots churning (→ 6.10).
+2. **Counts vs value.** Compare buy count, buy volume, sell count and sell volume. Many small buys with a few large sells means someone big is distributing into retail.
+3. **Net flow.** Work out rough net flow over 5 minutes, 1 hour and 6 hours. Positive net flow with rising price and rising holders is the confirming pattern.
+4. **Volume vs liquidity.** Heuristic: on a young coin, 24-hour volume of 5–20x liquidity can be organic mania. Much more than that, with a flat price and flat holders, is suspicious.
+5. **Trade sizes.** Scan the tape for identical sizes, metronome-like timing, and wallets that buy then sell within seconds. All three point to wash trading or bots.
+6. **Trader histories.** Click 5–10 random traders. Real traders have histories across many tokens. Bots and fresh wallets have traded only this one.
+7. **MEV.** Remove sandwich pairs around large buys from your mental volume count. Some terminals flag MEV bots ⏳ (→ 5.10).
+8. **Consolidation behaviour.** Healthy volume falls during consolidation and expands on breakouts. Constant, uniform volume whatever the price does looks like a bot.
+9. **Volume vs holders.** Check against holder growth (→ 18.11). Volume rising without holders rising is churn.
+10. **Buy/sell ratio.** Heuristic ⏳: a count ratio of about 1.1–2 buys per sell with a rising price is typical of healthy early demand. Extreme ratios (5:1 or more) with little price impact often mean buys are split into tiny orders by bots, or sellers are using a few large orders.
+
+**Why it's good**
+- The data is visible, fast and available on every screener.
+- Net flow and maker counts are much harder to fake convincingly than gross volume.
+- Volume patterns often reveal distribution before price breaks down.
+- Checking volume quality is one of the quickest ways to reject a coin, so it saves time.
+
+**Why it's bad / risks / limitations**
+- Volume bots are cheap, especially on Solana, and increasingly randomise size, timing and wallets ⏳.
+- Some legitimate projects use market makers, which blurs the line between "fake" and "supported" volume (→ 10.13).
+- Order splitting and bundling can manipulate buy/sell counts.
+- Aggregators disagree, and different timeframes give different ratios, so one snapshot can mislead.
+- In the first few minutes the sample is too small to mean much.
+
+**Expert notes**
+- A ratio weighted by value beats a ratio by count. One 40 SOL sell outweighs eighty 0.1 SOL buys.
+- "Volume without price" (huge volume, flat price) is either a large seller absorbing demand, which is bearish, or wash trading. Either way it is not breakout fuel.
+- "Price without volume" (price up on thin volume) is fragile, especially at low liquidity (→ 5.11).
+- Check who is selling. Large sells from early or insider wallets are distribution. Sells spread across many small wallets are normal profit-taking.
+- DexScreener trending rank depends on several factors, including paid boosts ⏳ (→ 11.10). A trending rank is a marketing signal, not proof of demand.
+- Watch whether each dip is met by *larger* buys. Rising absorption size on dips is one of the stronger organic signals (heuristic).
+- A sudden crowd of buyers paying unusually high priority fees often means bots competing, not retail discovering the coin.
+- Paying for fake volume to mislead buyers is market manipulation and can be illegal (→ 12.8). It is described here only so you can defend against it.
+
+**Worked example (hypothetical)**
+- **Token G**, last hour: 4,200 transactions from 210 makers (20 per maker). Buy/sell count is about 1.05. Price is flat within ±3% and holders rose by only 12. That is bot churn, and G gets rejected.
+- **Token H**, last hour: 1,350 transactions from 640 makers (about 2.1 per maker). Buy count is about 1.6:1, buy volume $92k against sell volume $61k, so net flow is about +$31k. Holders rose by 230 and price is up 45%.
+- H looks organic. Drilling in, though, about $25k of the sells came from two early wallets. That is distribution, so you want to see those wallets finish selling before sizing up.
+- A reasonable action is a small starter position in H with a plan to add only if net flow stays positive after the two wallets exit.
+- If net flow turns negative while price holds up, that is the warning to trim. Most coins in H's position still fade within days.
+
+**Related:** → 6.10 Volume authenticity & wash trading · → 9.8 Fake volume & fake holders · → 10.13 Market making & volume bots · → 11.10 DexScreener boosts · → 18.11 Holder growth
+
+---
+
+## 18.13 — Social velocity: organic vs paid attention
+
+**Level:** 🟡 Intermediate
+
+**What it is**
+- **Social velocity** is how fast attention is changing: mentions, unique posters, views and searches over time.
+- **Organic attention** is unprompted: posts, memes and reposts by people with no financial arrangement with the project.
+- **Paid attention** includes KOL posts paid in cash or token allocations, raid groups, engagement farms, bot replies and paid placement (DexScreener boosts, ads) ⏳.
+- Velocity matters more than level. A coin going from 20 to 400 unique posters in a day is more interesting than one stuck at a steady 2,000 shill posts.
+- Paid attention isn't automatically bad (clearly disclosed ads exist), but undisclosed shilling is deceptive. In the UK, promoting cryptoassets is a regulated financial promotion, and unauthorised promotion can be a criminal offence (→ 12.11).
+
+**What it's used for**
+- Early detection, because social activity often moves before price.
+- Working out what stage the coin is at: organic seeding → organic spread → KOL wave → mainstream → exhaustion.
+- Avoiding becoming the exit liquidity for a paid campaign (→ 18.19).
+- Judging whether a meme can spread beyond crypto Twitter, which is what separates large winners from small pumps (→ 18.4).
+
+**How to use it**
+1. Search the ticker and the contract address on X (Latest tab). Count unique authors per hour, and repeat over several hours to get a trend.
+2. Compare unique authors with total posts. A few accounts posting repeatedly is a raid. Many authors posting once or twice each is genuine spread.
+3. Check the authors' account age, follower-to-engagement ratio and posting history. Shill-only accounts post a new contract address every few hours.
+4. Look for **derivative content**: original memes, edits, videos and fan art. This is the hardest thing to fake at scale.
+5. Look for synchronised KOL posts. Several influencers posting within the same hour, with similar wording or the same contract address, suggests a paid round. Check whether their known wallets bought before posting (→ 6.14).
+6. Check beyond crypto Twitter: TikTok, Reddit, Instagram and news outlets (→ 18.20). Attention from outside crypto is the most valuable kind.
+7. Use tools with care: social dashboards, mindshare trackers and Google Trends ⏳. X's API restrictions on post-to-earn apps in early 2026 disrupted some of these tools (→ 6.12) ⏳.
+8. Note paid placement, such as DexScreener boosts and ads, and log it as paid attention, not organic.
+9. Map the timing. If price moved first and shills arrived afterwards, insiders were early. If social moved first and price followed, organic discovery may be happening.
+
+**Why it's good**
+- Meme coins have no cash flows. Attention *is* the fundamental, so measuring its quality goes straight to what drives price (→ 7.1).
+- Organic velocity is hard to fake at scale over many hours, even if a burst is easy to fake.
+- It catches the off-chain half of the story that on-chain tools cannot see.
+- Tracking unique authors over time needs only a search bar and a notebook.
+
+**Why it's bad / risks / limitations**
+- Followers, likes, replies and views are cheap to buy, and AI-generated replies and accounts are increasingly convincing.
+- Search results on X are filtered and personalised, so what you see is incomplete ⏳.
+- By the time organic velocity is obvious, price has often already moved a lot. Social confirms as often as it leads.
+- Echo chambers make every coin look as if it is "going to $1B" (→ 14.7).
+- Social tooling changes quickly with platform API and policy changes ⏳, so a workflow that worked last quarter may break.
+
+**Expert notes**
+- The single best organic signal is **unprompted meme production**: people making their own content without being asked or paid (→ 6.12).
+- Engagement from accounts with a reputation *outside* crypto shilling (artists, journalists, niche communities) is worth more than any number of crypto KOLs.
+- Paid waves have a recognisable shape: a sharp burst of posts with the contract address in a 30–90 minute window, then a fast drop-off (heuristic). Organic spread looks more like a rising, uneven curve.
+- "Contract address in every reply" is a shill tell. Organic posters often talk about the meme without mentioning the token at all.
+- Engagement is suspicious when like counts are high but replies are generic and quote-posts are rare. Real interest produces arguments, jokes and quote-posts.
+- Real stories have their own momentum. MOODENG (2024) is the textbook case: a baby hippo at a Thai zoo was already viral on mainstream social media, so the token rode attention it did not have to buy (→ 13.15).
+- A KOL wave arriving *after* sustained organic growth is normal and can extend a run. A KOL wave arriving *instead of* organic growth usually marks the top of a paid pump (→ 7.8).
+- Remember the legal side. Coordinated undisclosed promotion and front-running your own calls can be fraud or manipulation (→ 12.8, 12.11). Learn to spot it; do not join it.
+
+**Worked example (hypothetical)**
+- **Token J**: unique posters per hour on X went 4 → 9 → 22 → 51 over four hours. Posts vary in wording, several are original edits of the meme, and a mid-sized non-crypto meme page reposted the image without mentioning the token.
+- **Token K**: 300 posts in 40 minutes from about 35 accounts, most of them under 6 months old, nearly all including the contract address and the same three emojis. Then six KOLs posted within 20 minutes of each other.
+- On-chain, two of those KOL-linked wallets bought K about 15 minutes before posting.
+- J has rising organic velocity. K is a paid campaign whose promoters are positioned to sell into their followers.
+- Size J small and watch whether velocity holds over the next day. Skip K, or at most treat it as a fast scalp with a strict exit, knowing you are trading against the promoters.
+
+**Related:** → 6.12 Social analysis · → 9.9 Fake socials, bots & paid shills · → 11.6 Raids & engagement farming · → 7.8 KOLs & influencers · → 18.19 KOL dynamics · → 18.20 Cross-platform signals
+
+---
+
+## 18.14 — Genuine community vs bot community
+
+**Level:** 🟡 Intermediate
+
+**What it is**
+- A coin's community is the people in its Telegram, X Community, Discord and reply threads who hold it, talk about it and promote it.
+- A **genuine community** is real people who chose to be there. A **bot community** is fake accounts that inflate member counts and spam hype.
+- In between is a **mercenary community**: real people paid in tokens, whitelist spots or raid rewards to engage. They are real, but they leave when the payments stop.
+- Community matters because meme coins are kept alive by holders who create content and buy dips. Without that, every pump is a one-off (→ 11.1).
+- Faking a community's *size* is cheap. Faking its *behaviour* over days, especially through drawdowns, is hard.
+
+**What it's used for**
+- Judging whether a coin can survive its first major dump and form a base for a second leg (→ 18.23).
+- Telling coins with lasting staying power from coins sustained by a marketing budget.
+- Spotting coordinated scams that use fake communities to manufacture social proof (→ 9.9, 9.11).
+- Finding the real community leaders. They often matter more than the dev, especially after a CTO (→ 4.14).
+
+**How to use it**
+1. Join with a separate, low-value Telegram or X profile. Never act on DMs from "admins" or "support", which are almost always scams (→ 9.11).
+2. Compare active chatters with members. Heuristic: only a small share of members ever talk. But 10,000 members with five people chatting suggests bought members, while a very high message rate from the same 20 accounts suggests bots.
+3. Read for message variety. Real chats wander off-topic, argue, joke and reference earlier conversations. Bot chats repeat "LFG", "🚀" and "next 100x" with no context.
+4. Ask a specific, slightly awkward question, such as "why did the dev wallet move tokens yesterday?" Watch whether admins answer honestly, deflect, or ban you.
+5. Check time-zone spread. Activity at all hours from different regions points to organic spread. Activity that switches on only during "raid times" points to coordination.
+6. Look for community-made content: memes, stickers, art, videos, websites, music. Count the distinct creators, not the number of posts.
+7. Check whether raids are organic (members choose to post) or run by raid bots and paid raid services that reward engagement ⏳ (→ 11.6).
+8. Where groups use holder-verification bots ⏳, active members can be cross-checked against on-chain holders. Members who hold nothing are a warning sign.
+9. Revisit after a big drop. A genuine community keeps posting memes and buying. A bot or mercenary community goes silent or turns to "dev rugged" spam.
+
+**Why it's good**
+- Community quality is one of the few signals that predict *staying power*, not just the next hour's move.
+- Behaviour-based tests (variety, honesty, reaction to drawdowns) cost you nothing and are hard for scammers to fake.
+- Genuine communities often produce the cross-platform content that brings in buyers from outside crypto (→ 18.20).
+- Joining the group yourself gives you information that on-chain dashboards can't.
+
+**Why it's bad / risks / limitations**
+- Token groups are full of phishing links, fake admins and drainer "verification" bots (→ 2.10 Wallet drainers, 2.11 Phishing, 9.11). One careless click can empty a wallet.
+- AI-driven bots now produce context-aware, varied messages, which makes "message variety" a weaker test than it used to be ⏳.
+- Genuine communities can still be wrong. Lots of sincere believers have held coins to zero (→ 14.6).
+- Communities are echo chambers that push you towards confirmation bias and oversized positions (→ 14.7).
+- Assessing a community takes time. In fast markets, the price may have moved before you finish.
+
+**Expert notes**
+- The strongest community test is behaviour during a 50%+ drawdown. Survival plus continued meme production is a much better signal than any amount of hype at all-time highs.
+- Look for **ownership culture**: members who speak as if the coin is theirs ("we", "our meme") and organise without being asked. That is what powered many successful CTOs (→ 11.8).
+- Moderation quality matters. Good mods remove scams fast and tolerate criticism. Bad mods delete every critical question, which is often a sign of an insider-run group.
+- One or two highly active, credible community leaders who are not the dev is a strong positive. Check that they hold, and that they are not being paid undisclosed fees to promote.
+- Telegram member counts drift up as spam accounts join any public group. Compare *growth of active participants* over time instead.
+- A vibrant community before graduation is rare and valuable. Most curve-stage "communities" are the dev and a few friends, so give some benefit of the doubt early and judge harder later.
+- Cross-check community claims ("whales accumulating", "CEX listing soon") against on-chain data and official sources. Unverifiable hype is a classic distribution tactic (→ 9.5).
+- A community that exists mainly to farm raid rewards or airdrops is mercenary. Its engagement metrics will look excellent until the rewards stop.
+
+**Worked example (hypothetical)**
+- **Token L** Telegram: 1,900 members, about 120 unique chatters a day. Members post homemade stickers and argue about which exchange to ask for a listing. When asked about a dev transfer, an admin linked the transaction and explained that it went to a market-making account, with the amount disclosed.
+- After a 55% drop over two days, L's chat slowed but kept producing memes, and holder count fell only 6%.
+- **Token M** Telegram: 14,000 members, about 15 unique chatters a day. Nearly every message is "🚀🚀 LFG" with no replies to each other, and asking about the top holder got the question deleted and the asker muted.
+- During M's own 50% drop the chat went silent, and holders fell 40% in a day.
+- L shows a genuine community and M a bot or mercenary one. Even so, L's honest admin and loyal holders do not guarantee a winner. They mean it is one of the few worth keeping on a watchlist.
+
+**Related:** → 11.1 Why community is everything · → 11.4 Telegram · → 11.6 Raids & engagement farming · → 9.11 Telegram & Discord scams · → 14.7 Confirmation bias · → 18.13 Social velocity
+
+---

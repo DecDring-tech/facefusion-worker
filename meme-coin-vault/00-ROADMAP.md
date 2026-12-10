@@ -12,7 +12,7 @@
 ## How the vault is organised
 
 ```
-Vault → Sections (21) → Topics (numbered X.Y) → Notes inside each topic
+Vault → Sections (22) → Topics (numbered X.Y) → Notes inside each topic
 ```
 
 Every topic uses the same note template:
@@ -38,6 +38,7 @@ Every topic uses the same note template:
 6. 🛡️💎 **Mastery tracks:** Section 17 (Rug Avoidance) and Section 18 (Finding Early Winners) — each runs Zero → Expert in four parts
 6b. ⚙️ **Technical track:** Section 19 (Technical Anatomy) — read Part 1 early, Part 2 once you're advanced
 6d. 📣 **Hype track:** Section 21 (Hype, Social Media & Virality) — how coins go viral and how the market picks one winner out of 1,000 copies
+6e. 🐋 **Smart-money track:** Section 22 (Wallet Tracking & Copy Trading) — finding, vetting and copying wallets without becoming exit liquidity
 6c. 🚩🚀 **Signal library:** Section 20 (Rug Signals vs Moon Signals) — the quick lookup for "is this rugging or about to run?"
 7. 📖 **Always:** Section 15 (Glossary) as reference
 
@@ -294,3 +295,34 @@ Every term, slang word and acronym (ape, ATH, bags, bonding curve, CTO, dev, FDV
 21.27 Building a viral-event radar: news feeds, trends & alerts · 21.28 The speed workflow: from news break to decision in five minutes ·
 21.29 A virality scoring model · 21.30 Manipulation, sybil networks, deepfakes & AI-generated hype ⏳ ·
 21.31 Ethics & law: promotion, disclosure & UK finfluencer rules ⏳ · 21.32 The master hype-trading protocol (full SOP)
+
+## 🐋 Smart-Money Track — Section 22: Wallet Tracking & Copy-Trading Smart Money (Zero → Expert)
+
+> How to find wallets that are genuinely good, prove they're not insiders or bait, track them,
+> copy them sensibly — and why copying so often fails. Every topic holds **30+ individual notes**.
+> Goes deeper than 6.14, 8.12, 18.17 and 18.18.
+
+### [22 — Part 1: 🟢🔵 Foundations](22-wallet-tracking-1-foundations.md)
+22.1 What "smart money" is — and isn't · 22.2 Why wallets are public: pseudonymity & what you can see ·
+22.3 The wallet zoo: insiders, snipers, whales, KOLs, bots, funds, market makers & genuine traders ·
+22.4 Wallet tracking vs copy trading — the difference · 22.5 Tool overview: GMGN, Cielo, Birdeye, Arkham, Nansen, DeBank & explorer labels ⏳ ·
+22.6 Reading a wallet profile: PnL, win rate, holdings & history · 22.7 Your first watchlist & alerts ·
+22.8 Realistic expectations: why copying rarely works the way people think
+
+### [22 — Part 2: 🟡 Finding & Vetting Wallets](22-wallet-tracking-2-vetting.md)
+22.9 Where to find wallets: leaderboards, top-trader lists & early buyers · 22.10 Reverse-engineering winners: pulling the early buyers of past runners ·
+22.11 Vetting a wallet: realised vs unrealised PnL, sample size & consistency · 22.12 Detecting fake smart money: insiders, dev alts, bundles, bait wallets & cooked PnL ·
+22.13 KOL wallets: matching public calls to on-chain behaviour · 22.14 Bots vs humans: MEV, snipers & arbitrage wallets you shouldn't copy ·
+22.15 Wallet clustering: linking alt wallets through funding sources · 22.16 Organising a watchlist: tiers, tags & review cycles
+
+### [22 — Part 3: 🟠 Copy-Trading Execution](22-wallet-tracking-3-copy-trading.md)
+22.17 Copy-trading tools: terminals & Telegram bots with copy features ⏳ · 22.18 Copy settings: fixed vs proportional size, caps, slippage, fees & filters ·
+22.19 Latency: why copiers always buy higher · 22.20 Mirroring exits vs managing your own ·
+22.21 Confluence: when several good wallets buy the same coin · 22.22 Copy-trade traps: wallets that farm their followers ·
+22.23 Risk controls for copy trading · 22.24 Measuring your results against the wallet you copy
+
+### [22 — Part 4: 🔴 Expert Systems](22-wallet-tracking-4-expert.md)
+22.25 Building a wallet-scoring model · 22.26 Building your own tracker with APIs & webhooks ⏳ ·
+22.27 Cohort analysis: wallet groups that move together · 22.28 Reading intent: accumulation, distribution & rotation ·
+22.29 Wallet decay: when a good wallet stops being good · 22.30 Privacy & opsec: being tracked yourself ·
+22.31 Ethics & law: public data, insider dealing & doxxing ⏳ · 22.32 The master wallet-tracking & copy-trading protocol (full SOP)

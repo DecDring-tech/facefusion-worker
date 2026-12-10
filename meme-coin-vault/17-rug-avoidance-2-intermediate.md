@@ -148,3 +148,254 @@ Every threshold here is a **rule of thumb that traders use, not a law**. Thresho
 **Related:** → 9.6 Bundled launches · → 10.6 MEV & Jito · → 10.7 Bundle detection forensics · → 17.11 Snipers & insiders · → 17.13 Cluster analysis · → 17.17 Launchpad rug patterns
 
 ---
+## 17.11 — Sniper & insider supply analysis
+
+**Level:** 🟡 Intermediate
+
+**What it is**
+- **Snipers** are bots or fast traders that buy in the first seconds or blocks of a launch. Many are **independent professionals** with no link to the dev; they buy everything early and sell fast (→ 8.8).
+- **Insiders** are wallets with **privileged information or access**: the dev's friends, team wallets, pre-briefed KOLs, paid call-group operators, or anyone who knew the CA, time or narrative before the public did.
+- The two overlap in practice. Insiders often **pose as snipers** so their early buys look like normal bot activity rather than an allocation.
+- Terminals now label these groups ("Sniper", "Insider", "Bundler", "Dev", "KOL", and on some tools labels like "rat trader" for insider-like wallets) and show what share each group still holds ⏳. Label definitions vary between tools and change often.
+- **Sniper/insider supply analysis** answers three questions: how much cheap supply sits in early hands, **who** those hands belong to, and **how fast they are leaving**.
+
+**What it's used for**
+- Quantifying **overhang**: tokens bought at a tiny fraction of the current price that are likely to be sold into later buyers.
+- Telling apart an **unlucky** early dump (independent snipers taking profit) and a **designed** dump (insiders exiting a launch built for them).
+- Timing: many traders wait for the sniper flush to finish before considering an entry (→ 8.11).
+- Spotting launches where a KOL or call group was **front-running its own audience** (→ 17.22).
+
+**How to spot & avoid it**
+1. **Read the group metrics first:** sniper count, sniper % held, insider %, top-holder PnL. Note which tool and time you read them at ⏳.
+2. **Open the "first buyers" panel** (for example GMGN's first-70-buyers view, which marks each wallet as holding, partly sold, sold out or bought more ⏳). This is the fastest overhang gauge available.
+3. **Count retention.** If most of the first ~70 buyers are **still fully holding** at 10×+ from their entry, a lot of very profitable supply hasn't been sold yet.
+4. **Click the biggest snipers.** An **independent sniper bot** usually has thousands of tokens in its history, buys and sells across many launches within minutes, and uses a consistent tool. A **fresh wallet** whose only trade is this token is far more likely to be an insider.
+5. **Check the pre-announcement window.** Find the first public CA post (X, Telegram, launchpad stream) and compare its timestamp with the first buys. **Buys before the CA was public, from wallets that aren't bots,** mean someone was told.
+6. **Check KOL-linked wallets.** Wallet-tracking tools (GMGN, Cielo, Arkham labels ⏳) tag many known KOL wallets. A KOL wallet buying 2–20 minutes *before* that KOL posts the call is front-running (→ 17.22).
+7. **Check whether "snipers" are linked to each other or to the dev,** using the funding and transfer checks from 17.10 and 17.13. Linked snipers are insiders, whatever the label says.
+8. **Measure sell velocity.** In the trades list, filter by the early wallets. Are they selling in steady chunks into every pump (distribution) or did they exit cleanly in one go (done)?
+9. **Estimate overhang in money terms:** tokens still held by snipers and insiders × current price, then compare with the pool's SOL/ETH side. If the overhang is larger than the pool, the chart has a ceiling until it's absorbed.
+10. **Rules of thumb:** snipers + insiders still holding **over ~15% is a red flag** (16.2); over ~25% is a pass for most traders; insider-labelled supply over ~10% on its own deserves real caution. Heuristics only.
+11. **Re-check after each pump.** Early wallets that sold 30% at the first spike and are now quietly selling the rest into a second leg are telling you who the exit liquidity is.
+
+**Why it's good**
+- It turns vague worry ("is this sniped?") into a measurable overhang you can compare with liquidity.
+- First-buyer panels and labels make a decent first pass possible in under a minute ⏳.
+- It helps you separate normal launch mechanics (snipers exist on every hot launch) from tokens designed to fleece buyers.
+
+**Why it's bad / risks / limitations**
+- Labels are heuristics. A genuine early believer can be tagged "insider", and a careful insider can be tagged nothing at all.
+- Independent snipers aren't harmless. Their profit-taking still hits your position, even if it isn't a scam.
+- KOL wallet labels cover only **known** wallets. Many promoters use unlabelled or rotating wallets.
+- Pre-announcement buying isn't always insider trading. Bots watch launchpad feeds and buy instantly, before any post exists. The key is whether the early wallets are **bots with history** or **fresh wallets with no history**.
+- Insider or front-running behaviour can be illegal in some jurisdictions and contexts (→ 12.8), but in an unregulated meme market you should assume no one will stop it.
+
+**Expert notes**
+- **A clean holder list *after* the sniper flush is a better signal than a clean list at launch.** It means the cheap supply has already been sold to people who chose the token at a higher price (→ 9.7).
+- **Snipers who hold for hours without selling are suspicious.** Profit-taking bots rarely sit through a 5× without trimming. Patient "snipers" are often insiders waiting for a bigger exit.
+- Insider wallets tend to **stage exits around catalysts**: a KOL wave, a DexScreener boost or ad, a rumoured CEX listing, or graduation. Mark those moments on the chart and watch the early wallets then.
+- Look at **entry price spread**. Real snipers enter over the first few seconds at rising prices. Insiders often all share an almost identical entry because they bought in the same slot or bundle.
+- The **"dev sold" alert** is a weaker signal than insider retention. A dev selling 2% matters less than an unlabelled 20% cluster that hasn't moved yet.
+- On celebrity/political launches, the biggest "insider" is often the **official allocation** itself. Analyse unlocks and team wallets as insider supply (→ 17.23).
+- If the panel shows nearly all early buyers **sold out** and the price is still holding with rising meaningful holders, overhang risk is lower. Remaining risk then comes from new whales, not launch insiders.
+
+**Worked example** *(hypothetical)*
+- $GOBLIN is 40 minutes old, at $1.1M market cap, with $95k of pool liquidity (about half in SOL). The terminal shows "Snipers: 31, holding 12%; Insiders: 9%".
+- The first-buyers panel shows 52 of the first 70 wallets still **fully holding**, at an average entry around $30k market cap (≈37× up).
+- Of the 31 snipers, 19 are well-known bot wallets with thousands of past trades; 12 are fresh wallets created the same morning, all funded via one exchange withdrawal pattern within a 6-minute window.
+- The 12 fresh "snipers" hold about 8% and the "insiders" another 9%: roughly 17% of supply sitting at ~37× profit. At $1.1M market cap that's about $187k of tokens, against roughly $47k of SOL in the pool.
+- **Verdict:** linked early supply of ~17% is over the ~15% line, and the overhang is about 4× the SOL side of the pool. Any rally is likely to be sold into. Pass, or wait to see whether those 12 wallets exit before reconsidering.
+
+**Related:** → 8.8 Sniping new launches · → 8.11 Second-leg plays · → 9.7 Sniper & dev-insider dumps · → 17.10 Bundle detection · → 17.22 KOL-coordinated dumps · → 17.23 Celebrity launches
+
+---
+
+## 17.12 — Dev wallet forensics: funding source, history, serial ruggers
+
+**Level:** 🟡 Intermediate
+
+**What it is**
+- Dev wallet forensics is the investigation of the **deployer/creator wallet** and, more importantly, the **wallets upstream of it**: who funded it, what else they funded and what they did before.
+- 6.8 covered the basics: checking the dev's previous launches. Here we go deeper: **tracing funding 2–4 hops back**, mapping a **launcher network**, and reading **exit flows** (where proceeds go).
+- **Serial ruggers** run launches like a factory: many fresh deployer wallets funded from a small set of hubs, launching dozens or hundreds of tokens, dumping each, and recycling the SOL/ETH into the next launch.
+- The key mindset shift: **the deployer wallet is disposable; the funding hub is the identity.** A "clean, brand-new dev" often just means a fresh mask on a known face.
+
+**What it's used for**
+- Predicting behaviour from track record: a hub whose last 60 deployers all sold within 30 minutes will very likely do it again.
+- Linking a "fresh" dev to past rugs that the screener's "dev history" panel doesn't show.
+- Spotting a dev who is **selling secretly** through other wallets while the "dev holding" figure stays flat.
+- Building your own **blacklist** of funders, deployers and patterns (→ 17.29).
+
+**How to spot & avoid it**
+1. **Identify the creator correctly.** On pump.fun-style launchpads, use the creator shown on the coin page or in RugCheck/GMGN. On EVM, use the explorer's "Contract Creator". Note that the **fee payer** of the creation transaction can differ from the creator. Record both.
+2. **Read the dev's direct history.** Launchpad profiles list coins created. GMGN-style dev panels summarise "created X tokens, Y migrated/graduated" ⏳. On Etherscan/Basescan, filter the deployer's transactions for contract creations.
+3. **For the last 5–10 launches, record:** peak market cap, time from launch to the dev's first sell, % the dev sold in the first hour, and where the token is now.
+4. **Trace funding one hop back.** Open the deployer's first incoming SOL/ETH transfer. Solscan and Etherscan may show a "Funded by" field on the address page ⏳. Note the funder's address and the amount.
+5. **Trace hops two to four.** Repeat for the funder and its funder. You're looking for a **hub**: a wallet that funded many deployers, many bundle wallets, or both.
+6. **Check what else the hub funded.** If the hub sent 1–3 SOL to dozens of wallets that each deployed a token, you've found a launcher network. Check a few of those tokens' outcomes.
+7. **Follow the exit flows.** After past launches, where did the dev's proceeds go: a CEX deposit address, a bridge, a mixer, or **straight into new deployer wallets**? Recycling into new deployers is the clearest serial-rugger tell.
+8. **Check the dev's current token movements.** Look at transfers out of the dev wallet since launch. Tokens sent to fresh wallets that then sell is **dev selling in disguise**, even while "dev holds X%" looks unchanged.
+9. **Check creator-fee behaviour where relevant.** Some launchpads pay creators a share of trading fees (pump.fun introduced creator rewards in 2025 ⏳). Claiming fees isn't a red flag in itself, but a dev who claims fees and has sold every token is farming, not building.
+10. **On EVM, look for clone contracts.** Token Sniffer-style tools flag contracts similar to known scams ⏳. A deployer that keeps reusing the same bytecode with a tax switch or hidden mint is an instant pass (→ 17.18).
+11. **Rules of thumb:** dev/funder linked to **any** confirmed rug is an instant NO. More than ~5 prior launches with zero graduations and fast dev exits: pass. Any previous token where the dev dumped more than half their bag within an hour: pass. Dev holding over ~5% (16.2): caution. Heuristics only.
+12. **Save what you find.** Note funder addresses and tags in your wallet tracker (GMGN, Cielo or your own list ⏳) so the next launch from that hub is flagged instantly.
+
+**Why it's good**
+- Track records are hard to fake. Past on-chain behaviour can't be deleted, only hidden behind hops.
+- Hub-level tracing defeats the "fresh wallet every launch" trick that makes surface-level dev checks useless.
+- A personal blacklist compounds: each investigation makes the next one faster.
+
+**Why it's bad / risks / limitations**
+- **CEX withdrawals break the trail.** If the deployer was funded straight from a major exchange hot wallet, you usually can't see the person behind it.
+- **Bridges, mixers and privacy tools** also break or blur the chain. Treat a mixer-funded deployer as a negative signal, but you won't get attribution.
+- **Innocent shared funders exist.** Trading bots, launchpad routers, faucets and payment services touch thousands of unrelated wallets. A shared link to one of those proves nothing.
+- Time cost: four-hop tracing takes 15–30 minutes. On a fast launch, decide upfront whether the trade is worth that time. If not, the default answer is no.
+- Rug history isn't the only risk. A clean dev can still abandon a token, get hacked or sell for personal reasons.
+
+**Expert notes**
+- **CEX withdrawal fingerprints still leak information.** Several deployer or bundle wallets funded from the same exchange within a few minutes, with identical odd amounts (e.g. 3.137 SOL each), are probably one person even though the exchange hides the source.
+- Serial ruggers often **reuse off-chain assets**: the same image host, metadata patterns, website template, Telegram bot or X account style. Off-chain reuse can link launches when on-chain links are broken (→ 17.15, 17.16).
+- The dangerous combination is a **clean-looking dev plus a dirty cluster**. Sophisticated teams keep the deployer squeaky clean and do all the buying through bundles and "snipers" (→ 17.10, 17.11). Dev forensics must always be paired with cluster work.
+- **"Dev bought back" is not reassurance.** Buy-backs from the dev wallet can be theatre to reset the "dev sold" alarm while linked wallets keep selling.
+- For a CTO token (→ 4.14, 17.21), the original dev's history matters less than the **new** leaders' wallets: check whether the "community" wallets that took over are funded from the same hub as the original dev.
+- Name services (ENS on Ethereum, SNS/.sol on Solana) and Arkham entity labels sometimes attach a real identity to a hub. Treat them as leads, not proof, and never publish personal details of private individuals.
+- Keep a **two-list system**: a hard blacklist (confirmed rug funders, instant NO) and a watchlist (suspicious, size down). Review both monthly; launch networks rotate (⏳).
+
+**Worked example** *(hypothetical)*
+- $SPARK's deployer is 20 minutes old and has launched nothing before. The screener's dev panel shows "0 previous tokens" and looks clean.
+- Hop 1: the deployer was funded with 2.04 SOL by wallet H1. Hop 2: H1 was funded by H0, which sent between 2.0 and 2.1 SOL to **47 different wallets** over the past three weeks.
+- You open 8 of those 47: each deployed exactly one token, each token peaked between $40k and $150k, and in every case the deployer and a set of same-slot buyers sold within 25 minutes.
+- Exit flows: proceeds from six of those eight launches went back to H0 within a day, and then out to fresh deployer wallets.
+- **Verdict:** $SPARK comes from a launcher factory with a 0-for-8 track record in your sample. Add H0 and H1 to your blacklist. Pass, regardless of how good the meme or chart looks.
+
+**Related:** → 6.8 Dev wallet history · → 4.14 CTOs · → 10.9 On-chain analytics · → 17.10 Bundle detection · → 17.13 Cluster analysis · → 17.21 CTO traps · → 17.29 Forensic post-mortems
+
+---
+## 17.13 — Cluster & Bubblemaps analysis
+
+**Level:** 🟡 Intermediate
+
+**What it is**
+- **Cluster analysis** means grouping wallets that are probably controlled by the same entity, then treating the group's combined holdings as one position.
+- **Bubblemaps** draws a token's top holders as bubbles sized by supply share and links wallets that have interacted. The V2 app (launched 2025) added features such as **"Magic Nodes"** to reveal indirect links through intermediary wallets, and **"Time Travel"** to replay how the map looked earlier ⏳ (names and availability may change).
+- Other cluster views exist: GMGN and some terminals have their own bubble or cluster panels, and Arkham's visualiser graphs fund flows between addresses ⏳.
+- Clusters are built from **link types**: token transfers between holders, a shared funding source, shared timing (same slot or block), shared behaviour (identical sizes, simultaneous sells), and later sweep-backs to a common wallet.
+- 6.7 introduced the tool. This topic is about **reading maps rigorously**: link quality, cluster shapes, innocent vs guilty connections, and turning a picture into a number.
+
+**What it's used for**
+- Converting "200 small holders" into "**one entity with 28%**". It's the main defence against supply-splitting (→ 17.9) and bundles (→ 17.10).
+- Checking whether a cluster connects to the **dev**, in which case its holdings count as dev holdings.
+- Watching an open position: a cluster beginning to sell or move tokens is one of the clearest exit signals there is (→ 17.27, 17.28).
+- Post-mortems: maps of rugged tokens show you what the set-up looked like beforehand (→ 17.29).
+
+**How to use it (and spot what matters)**
+1. **Open the token in Bubblemaps** (or the terminal's cluster view) on the correct chain. Paste the CA rather than searching by name; copycat tickers are common.
+2. **Hide or mark the non-people first:** pool/curve accounts, burn addresses, CEX wallets and contracts. Most tools let you toggle these or label them ⏳.
+3. **Identify every connected cluster** and **sum each cluster's %**. Write down the biggest cluster and the total of all clusters.
+4. **Click each link to see its type.** A direct token transfer between two holders is strong. A shared SOL/ETH funder is strong if the funder is a private wallet, and weak if it's a CEX or a widely used bot or router.
+5. **Use indirect-link features** (Magic Nodes-style) to reveal hub wallets that sit outside the top-holder list but funded many bubbles ⏳.
+6. **Check for a link to the dev or deployer.** Any cluster touching the dev, or the dev's funder (→ 17.12), counts as dev-controlled supply.
+7. **Use Time Travel or historical views** to see *when* the cluster formed. A cluster that existed from the first minute is a launch allocation. One that formed later may be a whale accumulating ⏳.
+8. **Cross-check suspicious clusters on the explorer:** same slot/block buys (→ 17.10), identical amounts, the same fee payer, funding minutes before launch.
+9. **Treat isolated equal-sized bubbles with suspicion.** A row of bubbles of near-identical size with **no visible links** is often a cluster whose links are hidden through CEX withdrawals. Check their creation times and funding amounts.
+10. **Rules of thumb:** any single non-benign cluster over **~10%** is a red flag; all clusters combined over **~20–25%** is a pass for most traders; any cluster linked to the dev is added to "dev holdings" and judged against the ~5% dev line (16.2). Heuristics only.
+11. **Re-open the map during the trade.** Bubbles shrinking inside a cluster, or new links appearing as tokens move to fresh wallets, are distribution in progress.
+
+**Why it's good**
+- It does in seconds what would take hours of explorer work, and it's especially strong at revealing **supply-splitting**.
+- Visual shapes are memorable. After a few dozen maps, you recognise a factory launch at a glance.
+- Public, shareable maps have exposed insider structures in high-profile launches. For example, Bubblemaps and other on-chain analysts published cluster analyses during the **LIBRA** episode in February 2025 (→ 13.11).
+
+**Why it's bad / risks / limitations**
+- **No lines doesn't mean no links.** CEX withdrawals, multi-hop funding, bridges and mixers can all remove visible connections.
+- **Lines don't always mean guilt.** CEX hot wallets, airdrop distributors, market makers, trading-bot fee wallets and launchpad routers create links between unrelated users.
+- Maps show only the **top holders** (roughly the top 100–250 depending on version and settings ⏳). Many small sybil wallets below that cut-off are invisible.
+- Maps can lag the chain, especially on fast-moving new launches ⏳.
+- A map is an interpretation. Two analysts can draw different conclusions from the same picture, so always verify the key links on an explorer.
+
+**Expert notes**
+- **Learn the cluster shapes:**
+  - **Hub-and-spoke:** one funder sends SOL/ETH to many wallets that all buy. This is the classic launch allocation or bundle.
+  - **Daisy chain:** A→B→C→D funding or token passing, used to add distance from the dev.
+  - **Fan-out after launch:** one early wallet sends tokens to many fresh wallets. This is someone preparing a distributed sell or dressing up holder count.
+  - **Twins:** pairs of wallets with identical balances and timing. Usually one person.
+- **Weight links by strength.** Direct token transfer, same fee payer, or funding from a private wallet: strong. Same CEX withdrawal window with identical odd amounts: medium. Same CEX hot wallet days apart: weak.
+- **Clusters selling into strength** is the moment to act. A cluster that held through a 10× and starts trimming on volume spikes is distributing, whatever the chart looks like.
+- A **cluster that grows** during a pump (new links forming as one entity adds) can mean a whale accumulating, which is less sinister. Check whether the cluster bought on the open market at rising prices or received tokens from early wallets.
+- After graduation, **pool-adjacent bubbles** (wallets that received LP-related tokens or fees) deserve a look on platforms where LP isn't fully burned ⏳ (→ 17.7, 17.25).
+- Combine three independent signals before you call a cluster: **link (transfer or funding), timing, and size**. Two of three is suspicious; three of three is close to proof.
+- Arkham or Nansen entity labels (→ 6.14) can tell you **who** a cluster is: a known fund, exchange or market maker changes the interpretation completely.
+
+**Worked example** *(hypothetical)*
+- $BLOBCAT is at $2.4M market cap. The screener shows top 10 (ex-pool) at 19%, a "healthy" figure.
+- Bubblemaps shows one large hub-and-spoke cluster: 23 wallets, each 0.6–1.0%, **26%** in total, all linked through a Magic Nodes-style intermediary that funded each with 0.8 SOL two hours before launch.
+- A second, smaller cluster of 4 wallets (4%) is linked through one CEX hot wallet, with withdrawals on different days. That's a weak link, so you note it but don't count it.
+- Time Travel shows the big cluster existed from the first minute and hasn't sold. Yesterday, 3 of its wallets transferred tokens to 9 brand-new wallets.
+- **Verdict:** one entity holds ~26%, which is over the ~10% single-cluster line, and is beginning a fan-out. Pass. If you already hold, this is an exit signal (→ 17.28).
+
+**Related:** → 6.7 Bubblemaps · → 6.14 Wallet-tracking tools · → 10.9 On-chain analytics · → 13.11 LIBRA · → 17.9 Holder distribution · → 17.10 Bundle detection · → 17.12 Dev forensics
+
+---
+
+## 17.14 — Fake volume, wash trading & bot-made charts
+
+**Level:** 🟡 Intermediate
+
+**What it is**
+- **Wash trading** is one entity trading with itself, usually across many wallets, to fake demand. **Volume bots** are paid services that automate this (→ 9.8, 10.13).
+- **Maker/transaction inflation** is many tiny trades from many wallets that make the "makers" and "txns" counts look like a crowd.
+- **Bot-made charts** (sometimes called "painted" charts) are price action shaped by bots: steady staircase uptrends, perfectly even candles, or a "support" level defended by scripted buys, designed to look organic and calm.
+- **Buy-count spam** is a stream of tiny buys (often fractions of a cent to a few dollars) that turns the transaction feed green and triggers Telegram buy-bot alerts while larger wallets quietly sell.
+- Faking volume to deceive buyers is **market manipulation** and is illegal in many jurisdictions (→ 12.8). It's described here so you can spot it, not reproduce it.
+
+**What it's used for**
+- Getting onto **trending lists** and passing volume filters on screeners and terminals, which brings in real buyers.
+- Creating **false confidence**: "$3M volume on a $500k coin, it must be hot."
+- Masking distribution: bot buys absorb attention while insiders sell into real buyers (→ 17.20).
+- Faking a **floor** so buyers think the price is being supported.
+
+**How to spot & avoid it**
+1. **Volume vs liquidity:** 24h volume of 50–100× liquidity **with a flat price** is suspicious (9.8). Real manias can reach high multiples, but they move the price.
+2. **Transactions per maker:** divide txns by makers (DexScreener shows both per timeframe ⏳). Rule of thumb: an average above ~20–30 trades per maker on a small token is bot-like.
+3. **Average trade size:** divide volume by transactions. If the typical trade is a few dollars while volume is in the millions, most of the "activity" is micro-churn.
+4. **Buy count vs buy volume:** many more buys than sells **by count**, but sell **volume** greater than buy volume, means tiny bot buys covering larger real sells. Check both numbers.
+5. **Net flow:** compare buy volume with sell volume in SOL/ETH, not counts. Huge gross volume with net flow near zero is churn, not demand.
+6. **Trade-size patterns:** filter the trades list by size. Repeated identical amounts, round numbers, or buy-sell pairs of equal size seconds apart are classic bot fingerprints.
+7. **Timing patterns:** trades at regular intervals (every 3, 5 or 10 seconds), or one buy per block for long stretches, are machines.
+8. **Chart texture:** look at the 1-minute and 1-second charts. Long runs of near-identical small green candles, perfectly smooth staircases, or a price pinned flat for hours with heavy volume are painted.
+9. **Click 5–10 traders:** fresh wallets that trade only this token, funded from the same source, often cycling SOL back to a hub, are bot wallets. Real traders have histories across many tokens.
+10. **Holder growth vs volume:** if volume explodes but the number of holders with meaningful balances doesn't grow, the activity isn't bringing in new people.
+11. **The bot-off test:** look at periods when volume suddenly collapses to near zero. Organic tokens fade gradually; botted tokens go silent instantly when the service stops (or the budget runs out).
+12. **Treat trending status as unverified.** Trending lists use activity metrics that can be gamed. Paid boosts and ads (→ 11.10) are disclosed, but they also aren't proof of demand ⏳.
+
+**Why it's good**
+- Most fake-volume patterns are visible with free tools in a few minutes once you know which ratios to compute.
+- Spotting it keeps you out of tokens whose whole appeal is fake, which is a large share of trending micro-caps on any given day.
+- It also stops you **overestimating your exit**: fake volume doesn't buy your bag when you sell.
+
+**Why it's bad / risks / limitations**
+- Modern bots **randomise** sizes, timing and wallets, so detection is about probability, not certainty.
+- On Solana, **MEV and arbitrage bots** (sandwichers, arbitrageurs) add real but non-demand volume to most active tokens (→ 10.6). That isn't wash trading by the project, but it inflates the numbers all the same.
+- Some legitimate teams run **market-making** to keep spreads tight, which muddies the signal (→ 10.13).
+- A token can have fake volume *and* a real meme. Botting proves the team is willing to manipulate perception; it doesn't guarantee the token will go to zero.
+- Thresholds vary with chain fees and the current meta ⏳. Cheap chains make faking cheap, so high transaction counts mean less there.
+
+**Expert notes**
+- **Weight evidence by cost to fake.** Transaction counts are nearly free on Solana. Makers are cheap. Net SOL inflow from **new, independent wallets holding meaningful size** is expensive to fake, so weight it most.
+- **Buy-count bots plus a quiet whale sell-off** is one of the most common slow-rug set-ups (→ 17.20). The feed looks green, the price drifts down, and the buy-bot channel in Telegram celebrates every $2 buy.
+- **"Painted" uptrends are often too smooth.** Organic meme charts are violent, with wicks, flushes and squeezes. A 6-hour, 45-degree staircase with tiny pullbacks on a micro-cap should make you more suspicious, not less.
+- **Fake floors** usually show as a **wall of small, regular buys** at one level. When those buys stop, the price can fall through the "floor" in one candle. Check whether the defending wallets are linked to the dev (→ 17.13).
+- Volume bots and some trading tools route trades through particular programs or wallets. If many trades share the same unusual route, fee wallet or intermediate hub, treat that cluster's volume as one source ⏳.
+- **Holder-to-volume ratio over time** is a good composite: real tokens add meaningful holders roughly in line with volume, while botted tokens show volume going up and holders going sideways.
+- If a team **admits** to running volume bots "for visibility", treat it as disclosure of manipulation, not transparency. Size down or pass.
+
+**Worked example** *(hypothetical)*
+- $ZAP, at $600k market cap, shows **$4.8M** 24h volume, 61,000 transactions, 1,900 makers and $70k liquidity, and sits #8 on a trending list.
+- Ratios: volume/liquidity is about 69× while price is +4% on the day (flat for that much volume). Txns/maker is about 32. Average trade is about $79, but the median trade on the size filter is under $3.
+- Buys outnumber sells about 3:1 by count, but sell volume is 12% higher than buy volume. Net flow: about −$270k of SOL left the pool in 24h.
+- Clicking traders: 7 of 10 sampled wallets are under 2 days old, trade only $ZAP, and send their SOL back to one of two hub wallets every few hours.
+- **Verdict:** botted volume masking net selling. Liquidity is real but shrinking, and the "demand" is fake. Pass.
+
+**Related:** → 6.10 Volume authenticity · → 9.8 Fake volume & holders · → 10.13 Market making & volume bots · → 11.10 DexScreener boosts · → 12.8 Market manipulation law · → 17.20 Slow rugs · → 17.24 Pre-rug chart patterns
+
+---

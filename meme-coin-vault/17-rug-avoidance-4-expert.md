@@ -282,3 +282,175 @@ while True:
 
 ---
 
+## 17.28 — Exit protocols when rug signals appear mid-trade
+
+**Level:** 🔴 Expert
+
+**What it is**
+- An **exit protocol** is a pre-written mapping from *rug signal* → *action* → *execution settings*, decided before you enter, so that when a signal appears you execute rather than deliberate.
+- It complements your normal exit plan (take-profit ladder, stop, time stop → 16.4). The normal plan handles *price*; the rug protocol handles *changes in who can hurt you*.
+- It is organised by **severity tiers**: Tier 1 (fatal: exit everything now), Tier 2 (serious: cut most now, re-score), Tier 3 (deteriorating: trim and tighten).
+- It includes **execution mechanics** for selling in a collapsing market: slippage, priority fees, MEV protection, routing, and what to do when sells fail.
+
+**What it's used for**
+- Removing the two deadliest hesitations in a rug: **"maybe it'll bounce"** (hope) and **"I'll sell after this candle"** (anchoring to a higher price).
+- Getting **maximum remaining value** out while some liquidity still exists, since in staged exits every minute of delay costs a slice of what's left.
+- Avoiding **panic mistakes**: selling into a sandwich with 50% slippage on a false alarm, or signing a "fix your tokens" transaction from a drainer site.
+- Keeping exits **consistent** so post-mortems (→ 17.29) can tell whether the protocol or its execution failed.
+
+**How to use it**
+
+**Tier table** (adapt; starting point only)
+
+| Tier | Example signals | Action | Execution |
+|---|---|---|---|
+| 🔴 1 — Fatal | LP removal started; mint/freeze/owner privilege used; tax or blacklist changed; dev or insider cluster selling > 25% of their bag; a test sell fails | **Sell 100% now** | Max-speed settings: high priority fee, wide slippage, single transaction if impact allows |
+| 🟠 2 — Serious | Dev/insider partial sells; top holders consolidating; KOL wallets fully exiting; socials deleted/locked; re-score jumps a band | **Sell 50–100%**, then re-score the rest within 10 minutes | Normal-to-fast settings; split if price impact > 3–5% |
+| 🔵 3 — Deteriorating | Volume decaying, holder count falling, slow liquidity erosion, community going quiet, narrative cooling | **Trim 25–50%** and tighten the stop / time stop | Normal settings; sell into green candles if possible |
+
+1. **Before entry**, write the tier table for this specific position (which wallets count as "insider", what % moves trigger what) in your exit plan (→ 16.4).
+2. **Pre-arm your sell**: in your terminal or bot, configure a "sell 100%" preset with your Tier 1 slippage and priority-fee settings, so the panic action is one click.
+3. **Keep gas money**: always hold enough SOL/ETH in the trading wallet for several high-priority sells; a rug while you have 0.001 SOL is a trapped position.
+4. **When an alert fires, classify first** (10 seconds): which tier is it? Don't open the chart first; charts trigger hope and anchoring.
+5. **Execute the tier action immediately.** For Tier 1 do not wait for confirmation from Telegram, the dev or anyone else; "dev says it's a fee wallet" is what every rugging dev says.
+6. **If the sell fails**: check the error, re-send with higher priority fee, then try an alternative route (aggregator vs direct pool vs a different terminal) (→ 5.14).
+7. **If the sell still fails, suspect a honeypot/freeze**: check whether *anyone* is selling successfully on the explorer. If nobody can sell, stop spending fees; document and move on.
+8. **After exiting**, re-check the remaining risk to your wallet: on EVM, revoke the token's and router's approvals you no longer need (Revoke.cash) (→ 2.9); on Solana, close empty token accounts if you want the rent back ⏳.
+9. **Log the exit** (time, signal, tier, fills, slippage) and schedule a post-mortem (→ 17.29).
+10. **No re-entry for 24h** after a Tier 1 or Tier 2 exit unless a full fresh checklist and score is run — and never as a "revenge" trade (→ 14.5).
+
+**Execution settings for Tier 1 sells** ⏳ (platform specifics change; principles don't)
+- **Slippage:** wide enough to fill in a fast-falling market (often 20–50% for micro-caps). The real loss from an unfilled sell in a rug is usually larger than the loss from wide slippage.
+- **Priority fee/tip:** raise it so the transaction lands in the next few blocks; in a rug, thousands of holders compete for the same exit.
+- **MEV protection:** on Solana, terminals offer MEV-protected/"anti-sandwich" sends (often via Jito bundles ⏳); on EVM, private RPCs (e.g. Flashbots Protect ⏳). Wide slippage without protection invites sandwiching (→ 5.10).
+- **One transaction vs split:** in a Tier 1 event, speed beats price; one sell, unless your size is so large relative to the pool that impact alone would exceed ~10–15%, in which case send 2–3 chunks back-to-back, not minutes apart.
+- **Route choice:** aggregators (e.g. Jupiter) can split across pools; if the main pool is being drained, other pools may briefly hold better prices.
+
+**Why it's good**
+- Decisions made calmly before entry are better than decisions made during a −40% candle with your heart racing.
+- Staged rugs reward the fastest exiters: earlier holders get out at higher prices because they sell before most others react.
+- A clear tier system prevents both errors: panicking on Tier 3 noise and freezing on Tier 1 danger.
+- Pre-armed settings cut execution time from a minute of fiddling to seconds.
+
+**Why it's bad / risks / limitations**
+- **False alarms cost money:** dev wallets sometimes move tokens for legitimate reasons (e.g. to a multisig), and you'll occasionally sell a token that later runs. Accept this as the insurance premium.
+- **Wide slippage + no MEV protection = sandwich bait**, turning a −30% exit into −50%.
+- **Thin liquidity makes "exit" relative:** if the pool has $8k of quote asset and you hold $5k of tokens, there is no good exit, only a less bad one. That's a sizing problem (→ 17.30), not an exit problem.
+- **Protocols can be over-fitted:** a tier table tuned to one launchpad's dynamics may misfire elsewhere.
+- **Recovery-scam risk:** after a rug, "support" DMs and "token migration/unlock" sites appear; they're drainers (→ 9.12, 2.10). An exit protocol must include "sign nothing new".
+
+**Expert notes**
+- **Pre-mortem at entry:** ask "if this rugs, which signal will I most likely see first?" and make that your Tier 1 trigger. For a bundle-heavy token it's cluster sells; for a manual EVM deploy it's owner calls; for a celebrity token it's team-wallet transfers to exchanges.
+- **Price-based stops are weak rug protection.** In thin pools, stops fill far below trigger or not at all (→ 8.7). Signal-based exits fire *before* the price move fully lands.
+- **The first −20% is the cheapest exit.** In staged exits, the first insider tranche usually costs 15–30%, the second 30–50%, the last takes it to near zero; waiting for "confirmation" typically means selling after the second tranche.
+- **Distinguish "seller exhaustion" from "insider exit".** A sharp dump followed by many *different* small wallets buying is often organic; a dump followed by quiet, then another dump from linked wallets is staged.
+- **Partial exits are a hedge against your own uncertainty.** If you can't classify a signal within a minute, default to selling 50% — you're never fully wrong.
+- **Don't negotiate with the chart after exiting.** If it bounces 30% after your Tier 1 exit, that's often a dead-cat bounce feeding exit liquidity to remaining insiders.
+- **Check your own sell transaction landed**: terminals sometimes show "sold" optimistically; confirm on the explorer before assuming you're out.
+- **EVM specifics:** if a tax was raised to near 100%, selling is effectively impossible; spending gas on repeated attempts just adds loss. If a blacklist was added, your sells will revert; check the revert reason.
+- **Solana specifics:** if freeze authority was used on your token account, the tokens cannot move at all; if a permanent delegate exists, tokens can be moved out of your account (→ 17.19). Both mean "position lost"; switch to documentation and reporting.
+- **UK note:** losses realised by actually selling (even for dust) are disposals for CGT; tokens that become worthless may support a negligible value claim — keep records either way (→ 12.2).
+
+**Worked example (hypothetical)**
+- You hold $600 of **$ZONK** (hypothetical) on Base, bought at $800k mcap. Pre-written Tier 1 trigger: any owner call to fee or limit functions; Tier 2: deployer-linked wallets selling > 1% of supply.
+- 15:40 — 🟠 alert: two deployer-linked wallets sell 1.4% of supply. Protocol: sell 60%. You sell $330 worth (60% of a position now worth ~$550) at 12% slippage with a private RPC; fill −3% vs quote.
+- 15:52 — 🔴 alert: owner calls a function that raises sell tax from 3% to 25%. Protocol: exit all immediately. Your sell of the remaining ~$180 nets ~$125 after the new tax and impact.
+- 16:05 — the owner raises tax to 99%; remaining holders are trapped.
+- Result: about $445 recovered from $600 (−26%) vs near −100% for holders who waited. Post-exit: approval for the router revoked on Revoke.cash, journal updated, the deployer added to your blacklist.
+
+**Related**
+→ 5.10 MEV & sandwich attacks · → 5.13 How to sell properly · → 5.14 Failed transactions · → 8.7 Stop losses · → 16.4 Exit plan template · → 16.8 "I've been scammed" checklist · → 17.20 Slow rugs · → 17.27 Monitoring · → 17.29 Post-mortems
+
+---
+
+## 17.29 — Forensic post-mortems: learning from every rug
+
+**Level:** 🔴 Expert
+
+**What it is**
+- A **forensic post-mortem** is a structured reconstruction of what happened in a rug (or near miss), using on-chain evidence, to answer three questions: *what happened, was it detectable before I entered, and what do I change?*
+- It covers **rugs you were caught in**, **rugs you avoided** (to confirm which checks worked) and **tokens you rejected that ran anyway** (to measure your false-positive cost).
+- Its output is concrete: an updated scorecard (→ 17.26), new blacklist entries (deployers, funders, KOLs, call groups), and changes to monitoring/exit rules.
+- It is *not* an attempt to recover funds or name-and-shame individuals; reporting is a separate, careful step.
+
+**What it's used for**
+- Closing the **learning loop**: without post-mortems, you repeat the same mistake under different tickers.
+- Building a **private intelligence base** of bad actors: deployers, funding wallets, CEX deposit addresses used repeatedly, KOL wallets that consistently dump on followers.
+- **Calibrating your model**: which factor scores were high on tokens that rugged and low on tokens that survived?
+- Producing **evidence** for reports to authorities, platforms or address-reporting databases when appropriate.
+- Distinguishing **bad luck from bad process**: a token that rugged despite a 15 score with all checks done is a different lesson from one where you skipped the cluster check.
+
+**How to use it**
+1. **Freeze the evidence quickly** (within hours): token CA, pool address, deployer, your transaction hashes, screenshots of socials/website before they vanish, the relevant terminal views, and the chat/post where you found it.
+2. **Build the timeline** from the explorer: deploy → liquidity add / bonding curve → first buys (bundles, snipers) → promotion → peak → insider sells → liquidity collapse → socials deleted. Use UTC timestamps.
+3. **Classify the rug type** (→ 17.1): hard (LP pull, mint, freeze, honeypot/tax switch), soft (insider dump into liquidity), slow (staged dev/team selling), or "not a rug" (organic death; → 7.13).
+4. **Map the wallets**: deployer, funders (trace 2–4 hops back), bundle wallets, consolidation wallets, final destination (CEX deposit addresses, bridges). Tools: Solscan/Etherscan/Basescan, Bubblemaps, Arkham, GMGN dev history, Dune queries ⏳.
+5. **Quantify**: how much supply did insiders hold at your entry? How much quote asset did they extract? How long from first insider sell to collapse?
+6. **Re-run your scorecard as of your entry time** using only information available then. What would each factor have scored? Did you score it correctly at the time?
+7. **Assign the failure category**:
+   - **(a) Skipped check** — the signal was visible and you didn't look.
+   - **(b) Misread check** — you looked but scored it wrong.
+   - **(c) Model gap** — your scorecard has no factor for it.
+   - **(d) Execution failure** — signals fired but you exited late or badly.
+   - **(e) Undetectable / bad luck** — no available signal at entry; risk was priced by sizing.
+8. **Write one change** per category hit: a new gate, a re-weighted factor, a new alert, a tighter tier rule, or "nothing — sizing worked as designed".
+9. **Update your blacklists** (deployer, funders, CEX deposit addresses reused across launches, KOL/caller wallets, Telegram groups).
+10. **Report where useful**: address-reporting databases such as Chainabuse; for UK fraud losses, Action Fraud (⏳ being replaced by Report Fraud — use whichever is live) (→ 16.8). Keep your tax records for CGT/negligible value claims (→ 12.2).
+11. **Review monthly**: aggregate post-mortems; if category (a) dominates, your problem is discipline, not knowledge.
+
+**Post-mortem template**
+
+```
+TOKEN / CA / CHAIN:                  POOL:                DEPLOYER:
+MY ENTRY: time ____ mcap ____ size ____ score ____ (band ____)
+MY EXIT:  time ____ mcap ____ result ____ (tier triggered: __ / none)
+RUG TYPE: hard / soft / slow / not-a-rug        EXTRACTED (est.): ____ SOL/ETH
+TIMELINE (UTC):  deploy → first buys → promo → peak → first insider sell → collapse → socials gone
+INSIDER SUPPLY AT MY ENTRY: ____%   (bundles __ / snipers __ / dev __ / clusters __)
+FUNDING TRACE: deployer ← ____ ← ____ (CEX? bridge? prior launches?)
+SCORECARD RE-RUN AT ENTRY TIME: F1__ F2__ F3__ F4__ F5__ F6__ F7__ F8__ F9__ F10__ F11__ = ____
+FAILURE CATEGORY: a / b / c / d / e
+ONE CHANGE I'M MAKING:
+BLACKLIST ADDITIONS:
+REPORTED TO: ____ (ref ____)          TAX NOTE: ____
+```
+
+**Why it's good**
+- Every rug becomes paid-for education rather than pure loss.
+- Your blacklist compounds: serial ruggers reuse funders, deployer patterns and promotion networks, so each post-mortem makes the next rug by the same group easier to spot.
+- It separates emotion from analysis: writing "category (a): skipped funding trace because I was rushing" is more useful than "crypto is rigged".
+- It gives you labelled data to calibrate your scoring model (→ 17.26) and sizing (→ 17.30).
+
+**Why it's bad / risks / limitations**
+- **Time cost:** a thorough post-mortem takes 30–90 minutes. Do full ones for significant losses and near misses; do a 5-minute short form for small ones.
+- **Hindsight bias:** after a rug, every signal looks obvious. Strictly limit yourself to what was visible *at your entry time*.
+- **Attribution errors:** shared funders (e.g. a CEX hot wallet or a popular bot's fee wallet) link unrelated people; don't conclude "same scammer" from one shared hop.
+- **Doxxing and defamation risk:** publicly naming a person based on your own wallet analysis can be wrong and can have legal consequences. Report evidence to platforms/authorities; leave public attribution to established investigators.
+- **Recovery-scam magnet:** posting "I got rugged" publicly invites "fund recovery" scammers (→ 9.12).
+
+**Expert notes**
+- **The biggest value is in near misses and false positives**, not just losses: if you skip ten tokens that later did 5x and none of them rugged, your model may be too strict for your goals; if your skips mostly rugged, it's working.
+- **Look for operational fingerprints**: deployers often reuse token-name styles, metadata hosting, website templates, launch times of day, initial buy sizes or priority-fee settings. These persist even when wallets are fresh.
+- **Trace the money out, not only in**: the final hop (a specific CEX deposit address, a bridge) often links many launches. Reused deposit addresses are among the strongest cluster evidence because they belong to one exchange account.
+- **Measure "time from first insider sell to −80%"** across your post-mortems. If it's typically 20 minutes on your chain/launchpad, your monitoring must alert within a few minutes to be useful.
+- **Check what the checkers said at the time.** If RugCheck/GoPlus/terminal flags were clean on a token that rugged, note which evasion was used; that's a model-gap (c) and a 17.31 trend.
+- **Use Dune or your own logged data** for aggregate questions (e.g. how often do tokens from deployers with 5+ prior launches die within 48h?) ⏳ — queries and tables change, so treat community dashboards as leads, not truth.
+- **Learn from public investigations** by credible on-chain sleuths and analytics firms; compare their method with yours. Notable public cases include LIBRA (→ 13.11) and the Squid Game honeypot (→ 13.12).
+- **Keep evidence immutable**: save transaction hashes and explorer links, not just screenshots; screenshots can be disputed, hashes can't.
+- **Do the post-mortem within 48 hours** while memory of your reasoning is fresh; your journal entry at entry time (→ 16.5) is what keeps you honest.
+
+**Worked example (hypothetical)**
+- **$MOONPUP** (hypothetical), Solana launchpad token. You bought $300 at $450k mcap; it fell to $20k over 3 hours. You exited at Tier 2, recovering $105 (−65%).
+- **Timeline (UTC):** 13:00 deploy; 13:00 same-slot buys by 14 wallets (bundle); 13:20 graduation; 13:45 three KOL posts within 4 minutes; 14:10 peak $1.1M; 14:12 first sells by 5 bundle wallets; 14:40 consolidation of 9 more into two wallets; 15:05–15:50 staged sells; 16:00 X account renamed.
+- **Insider supply at your entry (13:50):** bundles 13% (terminal showed 6% because 7 wallets had already transferred to fresh addresses), dev 0%, snipers 3%.
+- **Funding trace:** all 14 bundle wallets funded within 10 minutes before launch from two wallets that were themselves funded by one CEX withdrawal address used in two previous launches you can find with the same pattern.
+- **Scorecard re-run at entry:** you scored F4 = 2 (from the terminal's 6%) and F6 = 1; correctly scored with transfers followed, F4 = 3 and F6 = 3 → two 3s → Extreme → no trade.
+- **Failure category:** (b) misread check — trusted the terminal's bundle % without following outgoing transfers; plus (d) — exited at the second tranche rather than the first.
+- **Changes:** (1) new rule: for F4, follow outgoing transfers from flagged wallets before scoring; (2) Tier 1 trigger now includes "bundle wallets transferring to fresh wallets after a KOL wave".
+- **Blacklist:** the two funding wallets and the CEX deposit pattern; the three KOL accounts noted as "posted simultaneously; wallets sold into the post".
+
+**Related**
+→ 8.16 Trade journaling & review · → 13.17 Lessons across case studies · → 16.5 Trade journal template · → 16.8 "I've been scammed" checklist · → 17.12 Dev wallet forensics · → 17.13 Cluster analysis · → 17.26 Scoring model · → 18.30 Journaling & backtesting
+
+---
+
