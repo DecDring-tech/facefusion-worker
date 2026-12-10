@@ -478,3 +478,160 @@ for (a, b), k in co.most_common():
 
 ---
 
+## 22.28 — Reading intent: accumulation, distribution & rotation
+
+**Level:** 🔴 Expert
+
+**What it is**
+- **Reading intent** means inferring what a wallet is *trying* to do from the shape of its flows over time, rather than reacting to single buy or sell alerts.
+- **Accumulation** is building a position deliberately, usually in pieces, often on weakness, sometimes across several wallets to hide its size.
+- **Distribution** is unloading a position into other people's buying, usually in pieces, often into strength, and often disguised by transfers to fresh wallets first.
+- **Rotation** is moving capital from one place to another: from token A to token B, from one meta to the next, from one chain to another, or from tokens into SOL/stablecoins (risk-off).
+- Intent is always an **inference with a confidence level**, never a fact. The same on-chain pattern can have innocent explanations, and you see only the on-chain part of anyone's book.
+
+| Pattern on-chain | Likely intent | Innocent alternatives | What to check |
+|---|---|---|---|
+| Repeated buys on red candles, position growing while price is flat | Accumulation | DCA bot; averaging down a loser | Size pattern; does it also buy green? Total size vs its bankroll |
+| Many small sells into green candles and volume spikes | Distribution into strength | Normal laddered take-profit | Share of position sold; speed; whether it re-buys |
+| Tokens moved to several fresh wallets, which then sell | Disguised distribution | Moving to cold storage or a new trading wallet | Do the recipients sell within hours? Funding links (→ 22.15) |
+| Tokens or SOL sent to a CEX deposit address | Cash-out or selling on a CEX order book | Paying taxes, moving to a CEX listing for liquidity | Entity labels (Arkham-style ⏳); size vs holding |
+| Sell token A, buy token B within minutes | Rotation | Rebalancing; tax-loss selling | Is it repeated across a cohort? Same meta or a new one? |
+| Large swaps into stablecoins across several wallets | Risk-off rotation | Paying expenses; year-end tax planning | Cohort-wide or one wallet? Market context |
+| LP added or removed by a holder | Liquidity management, or preparing an exit | Fee farming | Who added it; is it the dev or an insider? (→ 17.7) |
+
+**What it's used for**
+- **Defence first.** Seeing Tier 1 wallets, insiders or a KOL cohort *distributing* a coin you hold is often the most valuable signal wallet tracking ever gives you (→ 6.14).
+- **Telling a test buy from conviction:** one small buy is a probe; a series of buys taking the position to a meaningful share of the wallet's bankroll is conviction.
+- **Timing your own exits:** if the wallet that got you into a trade is laddering out, you can ladder out alongside it rather than waiting for the full dump (→ 22.20).
+- **Spotting meta rotation early:** when several independent good wallets sell one meta and start buying another, that is often visible before social media notices (→ 8.13, 18.21).
+- **Avoiding traps:** "smart money accumulating" on a chart is a classic bait narrative. Proper intent reading often reveals the "accumulator" is one wallet recycling tokens between its own addresses (→ 9.8).
+
+**How to use it**
+1. **Rebuild the position timeline** for the wallet in that token: every buy, sell, transfer in and transfer out, with time, size, price and cumulative position.
+2. **Compute position as a share of the wallet's total holdings** (in SOL terms). A 2% position and a 40% position say very different things about conviction.
+3. **Classify each action against price:** buying red or green, selling red or green, and how quickly after the previous action.
+4. **Follow every outbound token transfer** one or two hops. If recipients are fresh wallets that sell within hours, count those sells as the original wallet's sells.
+5. **Check for CEX deposit addresses** among recipients, using explorer and entity labels ⏳, while remembering labels can be wrong or missing.
+6. **Look across the cohort** (→ 22.27). One wallet trimming is noise; a whole cohort trimming within an hour is a signal.
+7. **Write the intent call with a confidence level and the evidence:** for example, "distribution, medium confidence: sold 45% of the position in 9 sells into the last two green hours; 20% moved to 2 fresh wallets that sold".
+8. **Map it to an action you decided in advance:** accumulation by a Tier 1 wallet might allow a re-entry review; distribution by your source wallet triggers your exit ladder; distribution by insiders triggers your rug exit protocol (→ 17.28).
+9. **Log the call and check it later.** Was the "accumulation" followed by a run, or by a dump? This calibrates your intent reading over time.
+
+**Why it's good**
+- It turns a stream of disconnected alerts into a story you can act on, which is how experienced traders actually use wallet data.
+- Distribution signals are often visible on-chain before the chart breaks, especially when insiders use transfers to fresh wallets.
+- It reduces bait risk: one visible buy means little until you see what the wallet does next.
+- Rotation tracking across many good wallets is one of the few ways to see a meta shift while it's happening.
+- It works with data you already log; the skill is in interpretation rather than tooling.
+
+**Why it's bad / risks / limitations**
+- **You see only the on-chain part.** A wallet may be hedged with perps on a CEX, own more of the token in wallets you haven't linked, or be trading a basket where this coin is a small piece.
+- **Transfers are ambiguous.** Moving tokens to a fresh wallet can be security hygiene or opsec, not distribution (→ 22.30).
+- **Hindsight bias:** after a dump, every earlier sell looks like obvious distribution. Judge your calls by what you wrote *at the time*, not by what you remember thinking.
+- **Adversaries design fake intent:** visible accumulation from a public wallet while a hidden wallet sells is a known bait pattern (→ 22.22).
+- **Lagging by nature.** By the time a pattern is clear (five sells, not one), part of the move has happened.
+- **Entity labels are imperfect.** A "CEX deposit" tag can be wrong, and many exchange flows go through intermediate wallets that aren't labelled.
+- **Speed constraints:** fast-moving coins give you minutes, not hours, so intent reading works better on slower positions held for hours or days.
+
+**Expert notes**
+- **Track realised vs remaining position, not individual transactions.** "Sold 60% of the position, still holds 40%" is far more informative than "sold 12 SOL".
+- **Selling into strength vs into weakness:** professionals mostly sell into green candles and volume spikes; panicked or rugging insiders often sell into red, all at once. The first is normal profit-taking, the second an alarm.
+- **Watch the re-buy.** A good trader who trims and then re-buys lower is managing a position; one who trims and never returns is exiting.
+- **Transfers before sells are a classic insider tell.** Splitting a bag across 5–20 fresh wallets before selling is designed to hide distribution from holder lists and trackers (→ 17.13, 20.5).
+- **Rotation into SOL or stablecoins across many independent Tier 1 wallets** is a market-regime signal, not a single-coin one. Consider reducing overall exposure (→ 7.4).
+- **Meta rotation fingerprint:** several independent wallets exit tokens of one narrative and enter tokens of a new narrative within a day or two. Track the *category* of tokens bought, not only the tokens.
+- **Pair intent with liquidity.** Distribution into a deep pool can take days and is survivable; the same distribution into a thin pool can halve the price in minutes (→ 18.29).
+- **Bankroll-relative size beats absolute size.** A whale's 50 SOL buy may be a 0.5% probe; a small trader's 5 SOL buy may be a 30% conviction bet.
+- **Keep an "intent ledger" for held positions:** one line per relevant wallet (accumulating, holding, trimming, exited), updated by your tracker. It makes exit decisions far calmer.
+- **Look for asymmetry between words and wallets.** A KOL posting "still holding, not selling" while linked wallets distribute is among the strongest negative signals available (→ 22.13).
+
+**Worked example (hypothetical)**
+- *Setup:* you hold $GRUB after a Tier 1 wallet `3mVb…Kw7e` bought it. Its position: 42 SOL in 6 buys over 3 hours, about 12% of its holdings, mostly on red 5-minute candles. **Call: accumulation, high confidence.**
+- *Day 2:* it sells 15% of the position across three sells during a green spike, then re-buys half of that on the next pullback. **Call: active management, still holding.** No action for you.
+- *Day 3:* it sends 35% of its remaining $GRUB to two fresh wallets. Within 90 minutes both sell into a volume spike. The original wallet also sells another 30% into green. Cohort check: 2 of the 3 other Tier 1 wallets in $GRUB trim within the same hour.
+- *Call:* **distribution, medium-high confidence** (disguised transfers, cohort-wide, selling into strength).
+- *Action:* your plan said "if the source wallet and most Tier 1 holders distribute, sell 50% and trail the rest", so you do. The coin later fell around 45% from that point; you note in your journal that the transfer-then-sell pattern was the earliest reliable tell.
+- *Counterfactual:* had the transfers gone to a hardware-wallet-style address that never sold, the right call would have been "custody move, no signal", which is why you follow transfers before judging.
+
+**Related**
+→ 6.14 Smart-money tools · → 7.9 Whales & insiders · → 8.13 Narrative rotation · → 17.28 Exit protocols · → 20.5 Dev & insider-wallet signals · → 20.14 Smart-money signals · → 22.20 Mirroring exits · → 22.27 Cohorts
+
+---
+
+## 22.29 — Wallet decay: when a good wallet stops being good
+
+**Level:** 🔴 Expert
+
+**What it is**
+- **Wallet decay** is the decline in how useful a wallet is *to you*: its own performance falls, or it stays profitable but becomes impossible to copy profitably.
+- It is the wallet-tracking version of **alpha decay**: any edge that becomes widely known and copied tends to shrink, because copiers move the price before and after the original trader.
+- Decay has several distinct causes, and the cure differs for each: crowding, regime change, luck running out, lost information, the owner changing wallets or style, bankroll growth, or the wallet being sold or compromised.
+- Detection compares **recent behaviour with the wallet's own baseline**, both performance (PnL, profit factor, capture ratio) and fingerprint (size, hold time, venues, hours, cohort).
+- The response is a written process: watch, probation, demotion, retirement. It shouldn't be an emotional "it's just a bad week, keep copying".
+
+| Decay cause | What it looks like | Typical response |
+|---|---|---|
+| Crowding by copiers | Its own PnL holds up, but your fill gap and capture ratio worsen; growing follower cohorts (→ 22.27) | Demote to alert-only; copy only slower setups |
+| Regime or meta change | Losses concentrated in one launchpad, chain or meta that has gone cold | Probation; re-score after the regime settles |
+| Luck regressing | Early stats were great on a small sample, now converging to average | Demote; this is what shrinkage (→ 22.25) anticipates |
+| Lost information edge | Was early to many launches, now buys at the same time as everyone else | Retire (and question whether the old edge was insider access → 22.12) |
+| Owner moved on | Activity falls, funds move out to fresh wallets | Retire; optionally research the destination (respecting → 22.31) |
+| Style change / bankroll growth | Sizes up 5–10x, moves to bigger caps or longer holds | Re-score F4 and F9; may still be useful, differently |
+| Sold, shared or compromised | Sudden change in hours, venues, priority-fee settings; strange approvals or drains | Retire immediately |
+
+**What it's used for**
+- Stopping you from copying a wallet for months after its edge has gone, which is how many copy traders give back their early gains.
+- Separating a normal losing streak (which every good trader has) from a structural break.
+- Keeping your watchlist small and current, as the review cycle in → 22.16 intends.
+- Revealing whether your copying is part of the problem: if *you* and many others are crowding a wallet, the decay is partly self-inflicted.
+- Learning about edge itself: the reasons wallets decay teach you which kinds of edge are durable.
+
+**How to use it**
+1. **Store a baseline for every wallet at onboarding:** profit factor, ex-top-3 PnL, median hold, median size, venues, active hours, cohort membership and your capture ratio during probation.
+2. **Compute rolling metrics** weekly over a 30-day window (or the last 30 trades, whichever is larger) and compare each with the baseline.
+3. **Check performance triggers:** rolling profit factor below ~1.2, rolling drawdown beyond its historical maximum, or your capture ratio below ~0.5 for 20+ copied trades (→ 22.24).
+4. **Check fingerprint triggers:** median size changes more than ~3x, median hold changes more than ~3x, a new main chain or venue, a different active-hours pattern, or new cohort ties.
+5. **Check crowding triggers:** average fill gap at your alert time rising month over month, or a growing cloud of wallets buying seconds after it.
+6. **Apply the ladder:** any one trigger = **watch** (flag it, no change); two triggers or one severe = **probation** (alert-only, no copying, 2–4 weeks); probation fails = **demote** a tier or **retire**.
+7. **Retire, don't delete.** Keep retired wallets in the log with the date and reason, so later analysis isn't survivorship-biased and you can spot a wallet that recovers.
+8. **Write a one-line post-mortem** for each retirement: which trigger fired first, how much copying it cost after that point, and what you'll watch for next time.
+
+**Why it's good**
+- It replaces "hope it comes back" with rules decided while you were calm.
+- Fingerprint checks catch some decay **before** it shows up in PnL, for example a sudden change of hours or settings that suggests a new operator.
+- Measuring your own capture ratio over time separates "the wallet got worse" from "copying it got worse", which call for different responses.
+- Retirement post-mortems sharpen your onboarding: the wallets that decay fastest often share features you can screen for.
+- A steady flow of retirements keeps you sourcing new wallets, which is healthier than depending on one or two.
+
+**Why it's bad / risks / limitations**
+- **Variance mimics decay.** Meme trading is power-law: a good wallet can go eight weeks without a big winner. Strict triggers will retire some wallets just before their next runner.
+- **Loose triggers are worse.** They keep you copying a dead edge, and the cost compounds quietly.
+- **Small samples on both sides:** a 30-trade window is noisy, and the baseline itself was often built on a small sample.
+- **Survivorship in your own records:** if you only re-score active wallets, retired wallets vanish from your stats and your "average wallet" looks better than it was.
+- **You can't see the cause directly.** "Lost information edge" versus "bad run" is usually a judgement call.
+- **Following a wallet's new address** after it rotates can cross from analysis into tracking a person, so be careful about ethics and privacy (→ 22.31).
+
+**Expert notes**
+- **Crowding is the most common decay in copy trading.** Wallets that top public leaderboards attract copy bots and followers, which raises everyone's latency tax. The wallet's own numbers can look fine while yours fall apart.
+- **Watch the fill-gap trend.** Your tracker's "price now vs their fill" figure (→ 22.26), averaged per month, is a direct, cheap crowding gauge.
+- **Use a cumulative-sum (CUSUM-style) chart of per-trade returns** against the baseline expectancy. A persistent downward drift is more meaningful than any single bad week.
+- **Regime-tag every trade** (hot vs cold market, launchpad, meta). If losses cluster in one regime, the wallet may be fine in others; re-score per regime rather than retiring.
+- **Profitable wallets grow.** A trader who was buying 2 SOL positions at $50k market cap and now buys 50 SOL positions at $2M has changed strategy; your old copy settings are probably wrong for the new style.
+- **Abrupt fingerprint changes are a security tell.** New priority-fee settings, new hours and new venues overnight can mean a sold, shared or compromised wallet. Retire first, ask questions later.
+- **Edges built on access decay hardest.** Wallets that were consistently first into launches often had launch-adjacent information; when that access ends, so does the edge, sometimes overnight (→ 22.12).
+- **Decay is also a reason to rotate *your* sources.** Keep a pipeline of Tier 3 wallets in shadow-tracking so a retirement doesn't leave you with nothing to follow.
+- **Measure "life expectancy"** in your own records: how many weeks do your Tier 1 wallets typically stay Tier 1? That number sets how often you need to source new ones.
+
+**Worked example (hypothetical)**
+- *Wallet `5pLc…Yu4n`*, onboarded in June as Tier 1 (score 82). Baseline: profit factor 2.6, median hold 2.4 h, median size 9 SOL, your probation capture ratio 0.71.
+- *September check:* its own rolling profit factor is still 2.2, so it looks fine on a leaderboard. But your capture ratio over the last 24 copies is 0.38, and the average fill gap at alert time rose from +6% in June to +19%.
+- *Cohort re-run:* 11 new wallets now buy within 3–15 seconds of it on most trades. **Diagnosis: crowding.**
+- *Action:* demoted to Tier 2 (alert-only), with copying allowed only on entries where the fill gap is under 8%. Estimated cost of having copied it for August–September: around a third of the gains it produced for you in June–July.
+- *November:* it sends 80% of its SOL to fresh addresses and goes quiet. **Retired** with reason "owner rotated". You note it in the log and do not try to identify the person behind it.
+- *Lesson logged:* "crowding showed up in fill gap about six weeks before it showed in my PnL; add fill-gap trend to the weekly review."
+
+**Related**
+→ 8.16 Journaling · → 14.6 Sunk cost · → 18.30 Backtesting · → 22.11 Vetting · → 22.16 Review cycles · → 22.19 Latency · → 22.24 Measuring results · → 22.25 Scoring
+
+---
+
