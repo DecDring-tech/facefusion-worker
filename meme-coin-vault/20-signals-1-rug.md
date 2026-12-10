@@ -471,3 +471,155 @@
 → 6.11 Chart reading · → 9.4 Honeypots · → 9.5 Pump & dumps · → 5.14 Failed transactions · → 8.9 Trading the bonding curve · → 17.8 Honeypot detection · → 17.24 Chart & order-flow patterns that precede rugs · → 17.28 Exit protocols
 
 ---
+
+## 20.7 — Volume & data-manipulation rug signals
+
+**Level:** 🟡 Intermediate → 🔴 Expert
+
+**What it is**
+- Signals that the numbers you are looking at (volume, transactions, makers, holders, trending rank, market cap) have been manufactured or are being misreported.
+- Fake activity is cheap: volume bots, wash trading between linked wallets, dust airdrops and paid trending slots can make a dead coin look alive (→ 9.8, 10.13).
+- Manipulated data is not always a rug by itself, but it is a lie told to attract buyers, and the people telling it usually plan to sell to those buyers.
+- Data sites compute what they show from on-chain events and their own assumptions (→ 19.12); errors and gaming both creep in at that layer.
+
+**What it's used for**
+- Avoiding coins whose apparent popularity is fake, which is how many dumps recruit their exit liquidity.
+- Correctly sizing what is real: true unique buyers, true volume and true market cap.
+- Interpreting trending lists and "smart money" feeds with the right level of scepticism.
+
+**How to use it**
+1. Compare 24h volume with liquidity and with price change; enormous turnover with a flat price is suspicious.
+2. Compare transaction count and "makers" with holder count and with the number of unique wallets in the trade feed.
+3. Sort the trade feed by wallet: if a handful of wallets account for most of the volume, it is not organic.
+4. Look for repeated identical trade sizes, round-trip patterns (buy then sell same size within seconds), and regular intervals.
+5. Check how holder count grew: by swaps (buyers) or by transfers (airdrops of dust).
+6. Treat trending position, boosts and "enhanced info" badges as paid placement unless proven otherwise (→ 11.10).
+7. Recompute market cap yourself from on-chain supply and the pool price for anything that looks off (→ 19.11).
+
+**Why it's good**
+- Distinguishing real from fake activity removes a large class of traps where you buy into a chart nobody but the dev is trading.
+- Volume-quality checks also improve your read on genuine winners (→ 18.12), so the skill pays twice.
+- Most wash-trading patterns are visible to anyone patient enough to read the raw trade feed.
+
+**Why it's bad / risks / limitations**
+- Some volume bots are now randomised (varying sizes, timing and wallets), so simple pattern checks miss them.
+- Legitimate market makers and arbitrage bots also create repetitive trades; not all bot activity is fake demand.
+- Fixating on fake volume can make you miss that a coin is both bot-assisted *and* genuinely popular; the question is how much is real.
+- Data providers differ in how they count makers, holders and volume, so cross-site comparisons can mislead.
+- You cannot see off-chain deals (paid trending, paid calls) directly; you infer them.
+
+**Expert notes**
+- Volume that generates fees for an LP position controlled by an insider is effectively a way to convert fake trades into fee revenue; who earns the pool fees tells you who benefits from wash volume (link R-30).
+- On some launchpads, creator fees or rewards scale with volume ⏳, which gives devs a direct incentive to fake it.
+- Micro-buys of a fixed tiny size repeated thousands of times are a classic cheap way to inflate transaction counts and "makers" on Solana, where fees are low.
+- Wallets that buy and sell within the same slot/block are almost never human demand.
+- Bought trending slots (on DexScreener boosts, Telegram trending bots, terminal ads ⏳) are not inherently scams, but a coin whose only visibility is paid has no organic pull yet.
+- "Smart money bought" alerts can be gamed: wallets are farmed to look profitable (small wins on many coins) and then used to buy a target coin to trigger copy-traders (→ 18.18).
+- Market cap on a dashboard is price × supply as the site understands it; wrong decimals, uncounted supply or a thin side pool setting the price can all produce a fake market cap.
+- Clone tokens with the same name and ticker routinely post inflated volume to appear above the real coin in search; always search by contract address.
+
+**Worked example (hypothetical)**
+- A token shows $4M 24h volume, $90k liquidity, 9,000 transactions, and price up 2% (R-73).
+- Sorting by wallet, 12 wallets account for ~80% of volume, trading 0.1 SOL buys and sells every few seconds (R-74, R-75).
+- Holder count jumped by 3,000 in an hour, but the feed shows only ~150 distinct buyers; the rest received dust via transfers (R-79).
+- Verdict: 🟠 — activity is overwhelmingly manufactured; real demand is a fraction of what the dashboard implies.
+
+**Signal table**
+
+| ID | Signal | What you see & where to check | Strength | False alarm when… |
+|---|---|---|---|---|
+| R-73 | Volume ≫ liquidity with flat price | 24h volume many multiples of liquidity, price barely moving (DexScreener/Birdeye) | 🟡 | Highly liquid, actively arbitraged coin during genuine high-interest period; check wallet diversity |
+| R-74 | Repeated identical trade sizes | Same amount bought/sold over and over at regular intervals (trade feed) | 🟠 | Users' DCA/limit orders or a known market-making bot on a listed coin |
+| R-75 | Volume concentrated in few wallets | Top few wallets account for most of the volume (terminal "top traders", feed sort) | 🟠 | Early hours of a launch where a few large genuine traders dominate |
+| R-76 | Same-slot round trips | Wallets buying and selling within the same slot/block repeatedly | 🟠 | MEV/arbitrage bots (sandwiching, back-running), which are not fake demand but also not buyers |
+| R-77 | Makers ≫ holders | High "makers"/transaction counts but few lasting holders | 🟡 | High-churn scalping phase on a genuinely hyped coin |
+| R-78 | Micro-buy spam | Thousands of tiny fixed-size buys inflating tx counts and makers | 🟡 | Genuine retail micro-buys are possible but rarely uniform in size and timing |
+| R-79 | Holder count up via transfers, not buys | Holder count jumps with matching mass transfers (dust airdrops) rather than swaps | 🟡 | Disclosed community airdrop with real recipients |
+| R-80 | Wallets pre-funded with identical amounts | Many new wallets funded with the same SOL/ETH amount from one source just before trading | 🟠 | Common funding via a CEX batch withdrawal (check timing and destinations) |
+| R-81 | Visibility only from paid placements | Trending rank, boosts, ads, but little organic search/social mention (→ 11.10) | ⚪ | Normal marketing for a new coin; becomes a signal only alongside fake activity |
+| R-82 | Farmed "smart money" buys | Wallets tagged smart/profitable buy, but their history is many small staged wins (→ 18.18) | 🟡 | Genuinely skilled wallet with a long, varied, independent history |
+| R-83 | Displayed market cap wrong | Market cap inconsistent with on-chain supply × pool price; wrong decimals or missing supply | 🟡 | Aggregator lag or a known display bug; recompute before deciding |
+| R-84 | Price set by a thin side pool | Aggregator price driven by a tiny pool far from main pool price | 🟡 | Brief arbitrage gap that closes within minutes |
+| R-85 | Screenshot claims ≠ on-chain data | Posted holder counts, volumes, PnLs or "locked" proofs that do not match explorer data | 🟠 | Honest mistake from a different data source; ask for the on-chain link |
+| R-86 | Clone ticker with inflated volume | Several tokens with same name/ticker; the one shown first has odd volume and a different CA | 🟠 | Legitimate multi-chain deployments documented on the official site |
+
+**Related**
+→ 1.10 Volume explained · → 6.10 Volume authenticity & wash trading · → 9.8 Fake volume & fake holders · → 10.13 Market making & volume bots · → 11.10 DexScreener boosts · → 17.14 Fake volume & bot-made charts · → 18.12 Volume quality · → 19.12 Where the numbers come from
+
+---
+
+## 20.8 — Social, marketing & community rug signals
+
+**Level:** 🔵 Beginner → 🟠 Advanced
+
+**What it is**
+- Signals from X (Twitter), Telegram, Discord, websites and promoters: who is talking about the coin, how, and how the team handles questions.
+- Social signals are the easiest to fake and the easiest to misread, so most are weak or moderate on their own, with a few exceptions (impersonation, drainer links, socials deleted) that are deal-breakers.
+- They often reveal *intent* that on-chain data cannot: pressure selling, censorship of awkward questions, and false claims of partnerships or listings.
+- This topic overlaps with personal-security threats: many "rug" communities are also hunting grounds for wallet drainers (→ 9.11, 9.12).
+
+**What it's used for**
+- Spotting manufactured hype that is being used to recruit exit liquidity (→ 9.5, 9.9).
+- Catching impersonation and fake "official" tokens tied to celebrities, brands or news events (→ 9.10).
+- Early warning when a team is preparing to leave: silence, locked chats, deleted accounts.
+
+**How to use it**
+1. Find the socials from the token's on-chain metadata or the launchpad page, not from random replies; confirm they link back to the same contract address.
+2. Check X account age, handle-change history (third-party tools can show previous names ⏳), follower quality and engagement ratios (→ 17.15).
+3. Read Telegram/Discord: ask a neutral, specific question (e.g. "who holds the LP?") and watch how admins respond.
+4. Check website domain age and content: template, placeholders, copied text, broken links (→ 17.16).
+5. Map the promotion: which accounts posted, when, and whether they disclosed payment; simultaneous posts suggest a paid campaign.
+6. Verify every claim of a partnership, listing or celebrity backing on the partner's own official channel.
+7. Never click "claim", "migrate", "verify" or "sync wallet" links from a coin's community; treat them as drainer attempts until proven otherwise.
+
+**Why it's good**
+- It catches impersonation and outright fraud that on-chain checks can miss, especially fake "official" tokens.
+- Team behaviour under pressure (how they answer hard questions) is very informative and costs nothing to test.
+- Social decay (chat dying, team silence) often shows up before the final dump.
+
+**Why it's bad / risks / limitations**
+- Almost every meme coin has bots, anonymous devs, hype language and paid promotion; you must look for patterns, not single items.
+- Sophisticated campaigns use aged accounts and real paid influencers, making fake hype hard to tell from real hype.
+- Moderators deleting spam can look like censorship; context matters.
+- Social signals move fast; a check done an hour ago may already be out of date.
+- Your own echo chamber biases you: the accounts you follow shape which signals you notice (→ 14.7).
+
+**Expert notes**
+- Handle history is high-value: an X account that was a different project's account last month (or a bought, renamed account with irrelevant old followers) is a recycled shell.
+- Coordinated KOL posts in the same minute, with near-identical wording and no disclosure, are the fingerprint of a paid call; paid callers commonly sell to their own audience (→ 17.22). In the UK, undisclosed promotion also raises legal issues for promoters (→ 12.11).
+- "Guaranteed" returns, fixed price targets and "next 1000x" language are not proof of a scam, but legitimate communities rarely make specific promises.
+- A team that bans users for asking about LP, dev wallets or bundles is protecting something; honest teams usually answer or link the on-chain proof.
+- Claims of an upcoming tier-1 CEX listing are almost always unverifiable and a common pump catalyst; real listings are announced by the exchange.
+- Impersonation tokens tied to celebrities, politicians and brands are frequent; unless the person's own verified account posts the exact contract address, assume it is unofficial, and even then check for hacks (→ 9.10, 13.11).
+- Deleting the website, X account or Telegram, or making them private, is one of the most reliable "rug is happening/done" signals, though by then it is usually too late to exit.
+- A sudden pivot to "utility", staking with high APY, or a new token "V2" is frequently an attempt to extend a dying coin or set up a second extraction.
+
+**Worked example (hypothetical)**
+- A token claims to be "the official coin" of a viral news personality; the X account posting it is 9 days old and previously named after a different coin (R-89, R-87).
+- Twenty accounts posted the contract within two minutes, none disclosing payment (R-92).
+- In Telegram, a question about who holds 25% of supply is deleted and the user banned (R-90).
+- Verdict: 🔴 — impersonation plus censorship plus a coordinated paid push; the on-chain picture does not need to be checked further to say no.
+
+**Signal table**
+
+| ID | Signal | What you see & where to check | Strength | False alarm when… |
+|---|---|---|---|---|
+| R-87 | Recycled / renamed social account | X handle or Telegram previously used for another project (handle history, old posts, follower mismatch) | 🟠 | Same team openly rebranding a long-running project with a public announcement |
+| R-88 | Brand-new socials with big follower counts | Account weeks old with thousands of followers but tiny, bot-like engagement (→ 17.15) | 🟡 | A genuinely viral moment that gathered followers fast; check engagement quality |
+| R-89 | Celebrity/brand impersonation | Token presents as "official" for a person/brand that has not posted the CA on its verified account | 🔴 | The person/brand's verified account (not hacked) links the exact contract address |
+| R-90 | Censorship of risk questions | Admins delete or ban for questions about LP, dev wallet, bundles or failed sells | 🟠 | Moderation of genuine spam or repeated FUD trolling; ask once politely yourself to test |
+| R-91 | Drainer links: "claim", "migrate", "verify" | Links asking to connect a wallet or sign for airdrops/migrations (→ 2.x, 9.11) | 🔴 | Essentially none in community DMs; only trust actions announced on long-standing official channels and verified contract addresses |
+| R-92 | Simultaneous undisclosed KOL posts | Many accounts post the CA within minutes, similar wording, no ad disclosure | 🟡 | Organic pile-on after a genuine viral moment; varied wording and timing |
+| R-93 | Guaranteed returns / price targets | "Can't lose", "guaranteed 100x", fixed price targets by the team | 🟡 | Community memes and jokes by holders, not claims by the team |
+| R-94 | Pressure tactics | Countdowns, "last chance before CEX", "whitelist closing" urgency | 🟡 | Real, verifiable time-limited events (e.g. an announced, exchange-confirmed listing) |
+| R-95 | Unverifiable partnership/listing claims | Claims of CEX listing, brand deal or audit with no confirmation from the other party | 🟠 | Partner confirms on its own official channels |
+| R-96 | Template or copied website, very new domain | Domain registered days ago, placeholder text, copied whitepaper, broken links (WHOIS, archive tools) | ⚪ | Normal for brand-new honest memes; matters only with other signals |
+| R-97 | Fake "doxxed" team | Team photos are stock/AI images, LinkedIn profiles new or fake | 🟠 | Anonymous team that simply does not claim to be doxxed (anonymity itself is ⚪) |
+| R-98 | Team silence during bleed | Dev/mods stop posting while price drops and insiders sell; chat muted | 🟡 | Time-zone gaps or a short break; check the on-chain dev activity too |
+| R-99 | Socials deleted or made private | Website down, X deleted, Telegram closed or set to admin-only | 🔴 | Platform suspension due to a false report, announced quickly via another official channel |
+| R-100 | Late pivot to "utility" / "V2" / staking | Sudden new token, high-APY staking or migration announced on a fading coin | 🟠 | Long-standing team with a public roadmap and a contract you can verify, with no request to move funds through links |
+
+**Related**
+→ 6.12 Social analysis · → 9.9 Fake socials & paid shills · → 9.10 Celebrity & impersonation scams · → 9.11 Telegram & Discord scams · → 11.7 KOL marketing · → 11.13 Ethics & disclosure · → 12.11 Legal risk for promoters · → 17.15 Social due diligence · → 17.16 Website & community red flags · → 17.21 CTO traps
+
+---

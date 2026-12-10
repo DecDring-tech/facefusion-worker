@@ -130,3 +130,144 @@
 **Related:** → 21.19 Signals of the winner · 21.21 Liquidity gravity · 21.22 Ticker wars · 7.10 CEX listings · 11.8 Running a CTO · 11.11 CoinGecko & CMC listings
 
 ---
+## 21.19 — Signals of the version that wins (first mover vs first to traction, liquidity, holders, CA consensus)
+
+**Level:** 🟠 Advanced
+
+**What it is**
+- A set of observable signals that, *historically*, tended to separate the version that became canonical from its copies. None is decisive alone; what mattered was several pointing the same way.
+- The core distinction is **first mover vs first to traction**. The first token deployed with a name is often a bot or a low-effort launch that dies on the curve. The version that wins is usually the first one to *gather real buyers, liquidity and social backing* — which can be minutes or hours later.
+- The main signal families are: **liquidity lead**, **holder lead**, **age / first-to-traction**, **source acknowledgement**, **KOL / community CA consensus**, **clean distribution**, **chain mindshare**, **ticker quality**, and **external stamps** (CEX listings, aggregator pages).
+- These signals describe *the market's choice in progress*. They tell you who is winning the coordination game, not whether the meme itself is strong enough to matter (→ 21.15).
+
+**What it's used for**
+- Running a fast, repeatable **copycat triage**: turning 200 same-named tokens into a shortlist of one or two, or into "skip".
+- Avoiding the most common losing trades in a viral moment: buying the first search result, buying the "cheap" copy, or buying a manufactured leader.
+- Giving you specific, written reasons for an entry, so you can review afterwards what worked (→ 18.30).
+- Knowing when *not* to play: if no version shows a lead after a reasonable window, the moment may not support a big token at all.
+
+**How to use it — the copycat triage workflow (step by step)**
+1. **Confirm the moment is real.** Find the original source (the news article, the viral clip, the celebrity's post). If you cannot find it, stop — the "moment" may itself be fake (→ 21.25, 21.30).
+2. **Note the canonical spelling.** Write down how the source spells the name (e.g. "Moo Deng", "Peanut"). Copies often vary the spelling; the winner usually matches the obvious version or the one people actually type (→ 21.16).
+3. **List every version fast.** Search the ticker *and* the full name on DexScreener (all chains) and on a terminal such as GMGN, Axiom or Photon ⏳. Also check the launchpad's own search (e.g. pump.fun) for tokens still on the bonding curve.
+4. **Sort by liquidity first.** On DexScreener's search results or a terminal's token list, sort or scan by liquidity. Anything with negligible liquidity relative to the leader is out (→ 6.9).
+5. **Then sort by holders and by 1h/24h volume.** Keep only versions that rank near the top on liquidity *and* holders *and* volume. A token that ranks high on volume but low on holders is a red flag for wash trading (→ 6.10, 17.14).
+6. **Check age and the "first to traction" moment.** For each survivor, note deploy time and when it first passed meaningful milestones (graduation, a few hundred holders, a sharp jump in liquidity). The version that got there first, *organically*, often keeps the lead (→ 21.24).
+7. **Run safety checks on the survivors.** RugCheck/Token Sniffer/GoPlus-type checks, mint/freeze authority, LP status, and a quick bundle and sniper readout (→ 6.5, 17.5, 17.10). A leader that is 40% bundled is not a leader you want.
+8. **Check distribution.** Top-10 holders (excluding pools/curve/CEX wallets), cluster map (Bubblemaps or the terminal's own tool), dev holdings and dev history (→ 6.6, 6.7, 6.8).
+9. **Check CA consensus on X.** Search the name and ticker on X (Latest), look at which CA appears in posts from larger accounts, and *read the replies* for which CA ordinary people are posting (→ 21.10, 21.12).
+10. **Check for source acknowledgement.** Has the creator, owner, celebrity or official account mentioned or linked any version? Verify on their own profile, never via a screenshot (→ 21.20).
+11. **Check the chain.** Is the leader on the chain where current meme mindshare and liquidity are? A copy on a quieter chain rarely overtakes (→ 21.23).
+12. **Check external stamps.** Aggregator pages (CoinGecko/CMC), DexScreener enhanced profile or community-takeover badge ⏳, early CEX interest (→ 11.10, 11.11).
+13. **Score the survivors on the signal table below.** If one version leads on most rows, it is your candidate. If two are close, it is contested: size smaller or wait (→ 21.24).
+14. **Decide size and exits before buying.** Treat it as a speculative position you can lose entirely, with pre-set take-profits and an invalidation (e.g. leader loses liquidity lead, source denies, dev sells) (→ 8.2, 18.28).
+15. **Re-run the check after 30–60 minutes** for news memes. Leaders flip more often in the first hours than later.
+
+**Signal comparison table — what historically separated the winner from the copies**
+
+| Signal | What the winner tended to show | What copies tended to show | How to check fast | Reliability / caveat |
+|---|---|---|---|---|
+| **Liquidity lead** | Clearly the deepest pool, growing as price rises | Thin pools, flat or shrinking | DexScreener/GMGN search, sort by liquidity | Strong, but can be faked short-term by insiders adding LP |
+| **Holder lead** | Most holders, rising steadily | Few holders or holder count stalled | Terminal holder count over time | Strong if holders are real; bundles can inflate it (→ 17.10) |
+| **Age / first to traction** | First to graduate / first to a few hundred real holders | Either earlier but stalled, or later copies | Deploy time vs milestone times | "First deployed" is weak; "first to traction" is moderate |
+| **Volume quality** | High volume *with* many unique traders | Volume from few wallets, round sizes | Trades tab, unique makers | Volume alone is easily faked (→ 6.10) |
+| **Source acknowledgement** | Creator/subject/official account links or mentions it | No acknowledgement, or a denial | Check the source's own verified profile | Very strong when real; frequently faked (→ 21.25) |
+| **KOL / community CA consensus** | Many unrelated accounts and repliers post the same CA | CA pushed by a small set of similar accounts | X search, replies, TG groups | Moderate; can be bought (→ 21.11, 18.19) |
+| **Clean distribution** | No dominant clusters, low bundle %, dev small or sold out transparently | Bundled, sniped, top wallets linked | Bubblemaps/terminal cluster view | Doesn't create a winner, but avoids rugged "leaders" |
+| **Chain mindshare** | On the chain where meme traders currently are | On a quieter chain | Compare chain-level meme volume (→ 21.23) | Moderate; shifts by season ⏳ |
+| **Ticker / name quality** | Obvious ticker matching what people type | Odd spellings, "2.0", "real", extra words | Compare to the source's spelling | Moderate; contested when several tickers are plausible (→ 21.22) |
+| **External stamps** | CEX listing, aggregator page, mainstream articles name it | None | Exchange announcements, CoinGecko/CMC | Very strong for lock-in; can flip the leader (Neiro) |
+
+**Why it's good**
+- It gives you a disciplined, repeatable routine that works in minutes, which matters because news memes move very fast (→ 21.28).
+- Most of the work is *elimination*, which is far more reliable than prediction: deciding that 195 of 200 versions are not worth a look is usually easy and correct.
+- It forces safety checks before excitement takes over, which on its own avoids the worst outcomes.
+- The signals are mostly on-chain or public, so they can be checked rather than trusted.
+
+**Why it's bad / risks / limitations**
+- The signals describe the past few minutes. They lag a fast flip caused by a CEX listing or a source acknowledgement.
+- Each signal can be gamed: bundled holders, LP added by insiders, paid CA posts, bought DexScreener boosts (→ 9.8, 9.9, 11.10).
+- The canonical token can still go to zero, or fall 90% after you buy. Picking the right version is only half the trade; timing and exit matter just as much.
+- When every trader runs the same checklist, the obvious leader gets bid up fast, so the "safe" pick is often an expensive one.
+- Terminal tools and features change often and differ by chain ⏳, so specific sort options or badges described here may move or disappear.
+
+**Expert notes**
+- The strongest combination historically has been **liquidity lead + holder lead + organic CA consensus**, all growing together. Any one of them without the others is weaker.
+- Measure the *trend* of the lead, not just its size: a leader whose liquidity share is rising is healthier than a bigger leader whose share is shrinking.
+- Look at the **ratio** between number 1 and number 2. A narrow gap means a contested field; a wide and widening gap means lock-in is near.
+- "First deployed" is a poor predictor partly because the very first versions are often bot-deployed and sniped, so they carry the worst holder structure.
+- A token that held its lead through a sharp drawdown (buyers stepped in, holders did not collapse) usually has real support; a leader that loses 60% and half its holders in one hour is vulnerable to being flipped.
+- When several versions have similar liquidity, the next external stamp (source mention, CEX listing, major account) usually decides it. Contested fields are basically bets on who gets the stamp.
+- Read the dev's behaviour: devs who disappear are normal on pump.fun; devs who sell into the first rally and then relaunch are a red flag. Community takeovers (CTOs) of the leader after a dev exit are common and not automatically negative (→ 11.8, 18.24).
+- Write down your score for each candidate before you buy. Reviewing those notes later is how you learn which signals actually helped you (→ 18.30).
+
+**Real examples**
+- **PNUT:** the version that became canonical was a Solana pump.fun token that gathered traction quickly after the squirrel's death on 30 October 2024, and pulled away on liquidity and holders before the Binance listing on 11 November locked it in. The broad lesson is "first credible version to traction plus big-account backing", not "first deploy" (→ 13.15).
+- **MOODENG:** the Solana pump.fun version led on liquidity and holders through autumn 2024 and reached roughly $500–600M market cap. The Ethereum version had a spike driven by an external mention (Vitalik Buterin) but stayed the smaller of the two — an example of a stamp moving a copy without flipping the leader.
+- **CHILLGUY:** launched on pump.fun on 15 November 2024 and became the clear leader for the "just a chill guy" meme, reaching roughly $500–580M market cap. It held the crown even after the artist publicly objected (→ 21.20), showing that liquidity and community lock-in can outlast a source *denial*.
+- **GOAT:** launched by an anonymous user on pump.fun on 10 October 2024; it became the canonical "Goatseus Maximus" token because Truth Terminal (the AI account whose posts inspired it) acknowledged it, and it reached roughly $150M within days and much more later (figures as reported) (→ 13.8).
+
+**Related:** → 21.18 Canonical-token problem · 21.20 Source acknowledgement · 21.21 Liquidity gravity · 6.2 DexScreener · 6.6 Holder distribution · 6.7 Bubblemaps · 6.14 GMGN & wallet tools · 17.10 Bundle detection · 18.11 Holder growth
+
+---
+
+## 21.20 — Source acknowledgement: when the meme's creator/subject endorses a token
+
+**Level:** 🟠 Advanced
+
+**What it is**
+- **Source acknowledgement** means the person, account, owner or creator behind a meme publicly mentions, links, accepts or endorses one specific token.
+- Forms range from strong to weak: the source *launches* the token itself (TRUMP); the source posts a specific CA; the source accepts tokens or fees from one community; the source mentions the name without a CA; the source "likes" or replies to a post.
+- Acknowledgement can also be **negative**: the source denies involvement, objects, or threatens legal action (CHILLGUY).
+- It matters because it resolves the coordination problem: the one party everyone agrees is "real" points at one CA, so everyone can converge on it (→ 21.21).
+- It is also the **single most faked signal** in this whole area: fake screenshots, hacked accounts, impersonation accounts and lookalike websites all try to imitate it (→ 21.25, 9.10).
+
+**What it's used for**
+- Breaking ties in a contested field. When two versions are close, an acknowledgement usually decides it.
+- Judging risk: a source-endorsed token has a clearer story and often attracts mainstream buyers, but it may also mean concentrated insider supply (→ 13.10).
+- Spotting a flip early: an acknowledgement of a *smaller* version can overturn a leader within hours.
+- Avoiding legal and ethical traps: tokens using a real person's name or a copyrighted character without permission carry takedown and reputational risk (→ 12).
+
+**How to use it**
+1. Identify the true source: the meme's original creator, the subject (or their owner/keeper/family), or the official account of the person or brand.
+2. Check the source's **own verified account or official website directly** — type the address yourself; do not use links from replies or Telegram (→ 17.4).
+3. Read the exact wording. "I made this" and a posted CA is very different from "lol" on someone's post, which is very different from an account liking a tweet.
+4. Compare the CA in the source's post to the token you are looking at, character by character (at least the first and last 6–8 characters, ideally all) (→ 21.25).
+5. Check timing: was the acknowledgement made *before* or *after* the token pumped? Post-pump acknowledgements are sometimes paid or negotiated.
+6. Check what the source received: tokens sent to them, creator fees, donations. Many sources accept tokens they were sent without endorsing anything.
+7. Check for later reversals: sources sometimes distance themselves after a crash or public backlash.
+8. If the source *denies* or objects, decide whether liquidity lock-in is strong enough to outlast it. Sometimes it is (CHILLGUY); often a denial is the end.
+
+**Why it's good**
+- It is the clearest possible coordination signal: one party everyone recognises points at one contract.
+- It can bring in buyers from outside crypto, because the source's audience follows them, not CT (→ 21.14).
+- It reduces (though does not remove) the risk of buying an outright copy.
+- Real acknowledgements are checkable if you go directly to the source.
+
+**Why it's bad / risks / limitations**
+- Official does not mean safe. A source-launched token can have extreme insider concentration (TRUMP launched with roughly 80% held by affiliated entities on an unlock schedule) (→ 13.10, 4.13).
+- Celebrity-launched tokens have repeatedly collapsed soon after launch (HAWK in December 2024, LIBRA in February 2025) (→ 13.11, 13.14).
+- Sources can be hacked. Compromised verified accounts have been used to post scam CAs, and fake screenshots of posts circulate constantly (→ 9.10).
+- A source accepting tokens or donations from one community is often read as an endorsement when it is not.
+- Using someone's name or artwork without permission can draw copyright claims, delistings or account bans; profiting from a real animal's death or a real person's image raises ethical questions (→ 11.13).
+- Political and celebrity tokens bring regulatory and reputational risk, and UK promotion rules apply to anyone promoting them to UK users ⏳ (→ 21.31).
+
+**Expert notes**
+- Rank acknowledgements: *source-deployed with CA on official channels* > *source posts CA* > *source joins community / accepts fees publicly* > *source mentions name* > *source likes/replies*. Price reactions roughly followed that order.
+- Watch for **AI-agent sources**: in the GOAT case the "source" was an AI account whose posts were approved by its human operator. That pattern repeated with other AI-agent tokens in late 2024 (→ 7.3).
+- Owners of viral animals and meme creators have been approached by token communities offering a share of supply or donations. A visible, voluntary donation to the source is a modest positive; a vague "we will donate" is marketing.
+- An acknowledgement of *one* token by a source who has also mentioned several others is weak. Check their history of mentions.
+- Expect fake "official" tokens to appear **within minutes** of a real source launch, using the same name, logo and even a similar CA prefix (→ 21.25).
+- When a source launches a second related token (e.g. MELANIA two days after TRUMP), it can damage the first by splitting attention and trust (→ 21.26).
+- Denials are not always fatal: if the token's community, liquidity and listings are already locked in, the market may treat the denial as "free publicity" for a while — but legal and delisting risk rises.
+
+**Real examples**
+- **TRUMP (17 January 2025):** announced by Donald Trump on Truth Social and X and linked from the official site (gettrumpmemes.com). It instantly became canonical; it rose from under $10 to a reported high of roughly $74–75 around 19–20 January before falling sharply. Over 100 lookalike websites imitating the official site were reported (→ 13.10).
+- **GOAT (October 2024):** Truth Terminal did not create the token; an anonymous user launched it on pump.fun and tagged the account, which then endorsed it. That acknowledgement turned one of many possible "Goatse" tokens into the canonical one (→ 13.8).
+- **CHILLGUY (November 2024):** artist Phillip Banks posted on 21 November 2024 that the character was copyrighted and he would issue takedowns for for-profit use. The token reportedly dropped by around half, then rebounded — a *negative* acknowledgement that did not end the canonical token's run, though it added legal risk.
+- **Moo Deng (December 2024):** Vitalik Buterin donated roughly 10M Thai baht (about $293k) to Khao Kheow Open Zoo to "adopt" the hippo. That was a donation to the zoo, not an endorsement of any token by the zoo — a good example of why you read exactly what was said.
+- **Ivanka and Eric Trump:** family members publicly warned about fake tokens using their names or claiming to be official, an example of the source *denying* copies.
+
+**Related:** → 21.19 Signals of the winner · 21.25 Copycat traps · 7.11 Celebrity & political tokens · 9.10 Celebrity & impersonation scams · 13.8 GOAT · 13.10 TRUMP & MELANIA · 13.14 HAWK TUAH
+
+---

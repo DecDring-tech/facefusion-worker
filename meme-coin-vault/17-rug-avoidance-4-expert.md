@@ -590,3 +590,214 @@ REPORTED TO: ____ (ref ____)          TAX NOTE: ____
 
 ---
 
+## 17.32 — The master rug-avoidance protocol (full SOP)
+
+**Level:** 🔴 Expert (usable from 🟡 Intermediate once Parts 1–3 are understood)
+
+**What it is**
+- The **standard operating procedure (SOP)** that strings every topic in Section 17 into one sequence, from the moment you see a contract address (CA) to the moment the position is closed, recorded and reviewed.
+- It has **11 phases (0–10)**: setup → source → hard gates → forensics & score → decision & sizing → entry → post-entry verification → monitoring → management → exit → close-out & review.
+- Each phase has an **output** (a written line, a number, an armed alert) so you can see where you skipped something.
+- It is designed to be **fast when the answer is no** (most tokens die at Phase 1 or 2 in under a minute) and thorough only for tokens that survive early filters.
+- It defends against rugs; it does **not** pick winners. Opportunity screening lives in Section 18 (→ 18.32); run both, and let this SOP veto.
+
+**What it's used for**
+- A single checklist to run on **every** token, every time, so that discipline doesn't depend on mood, time of day or FOMO.
+- Training: new traders run it slowly and fully; experienced traders run Phases 1–3 in a few minutes using terminal panels.
+- Auditing: when you lose, the phase outputs show exactly where the process broke (→ 17.29).
+
+**Flow overview**
+
+```
+[0 SETUP] → [1 SOURCE: verify CA] ─fail→ STOP
+                  ↓
+           [2 HARD GATES: 60s] ─any fail→ STOP
+                  ↓
+           [3 FORENSICS & SCORE] → total + bands
+                  ↓
+           [4 DECIDE & SIZE] ─Extreme / EV<0→ STOP (log as "skipped")
+                  ↓
+           [5 ENTRY] → [6 VERIFY: sell path & holdings] ─fail→ EXIT
+                  ↓
+           [7 ARM MONITORING] → [8 MANAGE: re-score on triggers]
+                  ↓                         ↓ Tier 1/2 signal
+           [9 EXIT: planned TP/stop/time]  [9 EXIT: rug protocol]
+                  ↓
+           [10 CLOSE-OUT: revoke, sweep, journal, tax, post-mortem]
+```
+
+**Time budget** (typical; varies with tooling ⏳)
+
+| Phase | Purpose | Time | Output |
+|---|---|---|---|
+| 0 | Setup (once per session) | 5 min | Wallets funded, tools open, limits written |
+| 1 | Source & CA | 10–20 s | "CA verified from ___" |
+| 2 | Hard gates | 30–60 s | G1–G12 pass/fail |
+| 3 | Forensics & score | 3–6 min | F1–F11 + total + evidence |
+| 4 | Decision & sizing | 1 min | Band, EV sanity, size, exit plan |
+| 5–6 | Entry & verify | 1–2 min | Fill, holdings check, sell-path check |
+| 7 | Monitoring | 2–3 min | Watchlist + tiered alerts armed |
+| 8–9 | Manage & exit | ongoing | Re-scores, exits per plan/protocol |
+| 10 | Close-out & review | 5–60 min | Journal, tax record, post-mortem |
+
+**How to use it — the SOP**
+
+*Phase 0 — Session setup (before you look at any token)*
+1. **Check your state:** tired, tilted, drinking, chasing a loss? If yes, no new positions this session (→ 14.5, 14.8).
+2. **Confirm wallet architecture:** trading/burner wallet only, holding only the session's bankroll slice; vault wallet untouched (→ 2.8).
+3. **Fund gas:** enough SOL/ETH for entries plus several high-priority emergency sells (→ 5.9).
+4. **Open your toolkit:** a chart/pair tool (DexScreener/Birdeye/GeckoTerminal), a safety checker (RugCheck for Solana; Honeypot.is/GoPlus/Token Sniffer/De.Fi for EVM), an explorer (Solscan/Etherscan/Basescan), Bubblemaps, your terminal (GMGN/Photon/BullX/Axiom), and your wallet tracker ⏳.
+5. **Write the session limits:** max number of new positions, max total rug heat (→ 17.30), max loss for the session after which you stop.
+6. **Load your blacklists** (deployers, funders, KOLs, call groups) from past post-mortems (→ 17.29).
+
+*Phase 1 — Source & contract address (→ 17.4)*
+7. **Get the CA from the primary source**: the project's own X/website/launchpad page, cross-checked against at least one independent view (DexScreener/terminal search by CA, not by ticker).
+8. **Reject DM'd, reply-chain or "new CA/migration" addresses** outright (G1). Copycat tickers and address poisoning target exactly this moment (→ 2.12).
+9. **Confirm chain and pair:** right chain, right pool, not a lookalike pool with a tiny copy of the name.
+10. **Note where you found it** (feed, KOL, group): this is input for F9 and for post-mortems.
+
+*Phase 2 — Hard gates, ≤ 60 seconds (→ 16.2, 17.5–17.8)*
+11. **Authorities / privileges:** mint & freeze revoked (Solana); no owner mint, blacklist, adjustable tax or EOA-controlled proxy (EVM) (G2, G3, G7) (→ 17.6, 17.18).
+12. **Token standard:** on Solana, check whether it's Token-2022 and which extensions are enabled; permanent delegate, unknown transfer hook or adjustable fee = fail (G4) (→ 17.19).
+13. **Sellability:** honeypot/sell simulation passes, sell tax ≤ 10% and not modifiable, and real wallets have sold successfully on the explorer (G5) (→ 17.8).
+14. **Liquidity control:** LP burned, platform-controlled or reputably locked for long enough; locker contract genuine (G6) (→ 17.7, 17.25).
+15. **Concentration:** no single non-pool wallet > 10%; top-10 ex-pool/burn/CEX ≤ 30% (G8, G9) (→ 17.9).
+16. **Insider supply & dev:** bundles/snipers still holding ≤ 15%; dev-linked ≤ 5%; deployer/funder not on your blacklist (G10–G12) (→ 17.10–17.12).
+17. **Any fail → STOP.** Log it as "rejected at gates" in one line (useful later for false-positive review).
+
+*Phase 3 — Forensics & scoring (→ 17.26)*
+18. **Contract residuals (F1):** metadata mutability, small fixed taxes, unusual functions (EVM: read verified code or use a checker's function list) (→ 17.18).
+19. **Liquidity structure (F2):** liquidity as % of mcap, number of pools, who added liquidity and how; for concentrated/DLMM pools, whether liquidity is one-sided or team-controlled (→ 10.5, 13.11).
+20. **Holders (F3):** top-10 and top-20 after correct exclusions; watch for many similar-sized mid wallets (→ 17.9).
+21. **Bundles/snipers (F4):** flagged supply still held **plus** tokens those wallets transferred to fresh wallets — follow the outgoing transfers (→ 17.10, 17.11, 17.29 lesson).
+22. **Dev forensics (F5):** funding trace 2–4 hops, prior launches and their fates, dev sells so far (→ 17.12).
+23. **Clusters (F6):** Bubblemaps plus funding-time correlation (wallets funded in the same window, same CEX withdrawal patterns) (→ 17.13, 17.31).
+24. **Volume (F7):** unique makers vs transactions, size distribution, vol/liquidity with flat price (→ 17.14).
+25. **Socials (F8):** account age and handle history, follower quality, Telegram/Discord behaviour, website (→ 17.15, 17.16).
+26. **Promotion (F9):** who's promoting, timing synchronisation, whether promoters' wallets hold and sell (→ 17.22, 17.23).
+27. **Order flow (F10):** staircases with no sells, absorbed dumps, liquidity drips, consolidation transfers (→ 17.24).
+28. **Context (F11):** age, launchpad, chain, current rug waves ⏳; plus launchpad-specific patterns (→ 17.17) and CTO status (→ 17.21).
+29. **Compute total, apply the "unknown = 2" and "two-3s" rules, write one evidence line per factor.**
+
+*Phase 4 — Decision & sizing (→ 17.30)*
+30. **Band → multiplier:** 🟢 1.0×, 🟡 0.5×, 🟠 0.25× scalp-only, 🔴 no trade.
+31. **Opportunity check:** run your Section 18 opportunity screen (→ 18.25); low opportunity + any risk = skip, however clean.
+32. **EV sanity check:** rough P(rug), P(fade), P(win) and realistic exit multiples; if EV ≤ 0 after costs, skip.
+33. **Portfolio check:** total rug heat within limit; not correlated with existing positions (same deployer network, KOL wave or cohort).
+34. **Write the exit plan** before buying (→ 16.4): TP ladder, invalidation price, time stop, and the **rug tier table** for this position (→ 17.28).
+35. **Write the "if it rugs" sentence:** "a total loss costs me £__ = __% of bankroll, and I'm fine with that."
+
+*Phase 5 — Entry execution*
+36. **Use sensible slippage** for entry (tight enough not to be sandwiched, wide enough to fill) and MEV protection where available (→ 5.8, 5.10).
+37. **Split large entries** if price impact > 2–3% (→ 5.11); don't chase green candles beyond your planned entry zone.
+38. **Never sign anything unexpected**: a swap should be a swap; approvals on EVM should be limited where possible (→ 2.9).
+
+*Phase 6 — Post-entry verification (first 1–5 minutes)*
+39. **Confirm the fill on the explorer**, not just in the terminal: correct token, correct amount, correct CA.
+40. **Verify sellability with your own wallet** where practical (e.g. a quote for a full sell routes normally; some traders do a tiny test sell on unfamiliar EVM contracts, accepting the fee cost) (→ 17.8).
+41. **Re-check that nothing changed** between your gate check and your buy (authorities, tax, LP status) — fast-moving rugs sometimes flip settings right after launch interest builds.
+42. **If anything fails, exit immediately** under Tier 1 (→ 17.28).
+
+*Phase 7 — Arm monitoring (→ 17.27)*
+43. **Build the position watchlist:** dev, dev-linked wallets, bundle/sniper clusters, top holders, KOL wallets, pool address.
+44. **Arm tiered alerts:** liquidity (quote side), dev/insider sells and transfers, consolidation, privilege changes, socials, price.
+45. **Pre-arm the emergency sell** preset with Tier 1 settings and confirm gas is available.
+46. **Decide your availability:** if you won't be able to respond (sleep, work), reduce size now to what you'd accept losing unattended.
+
+*Phase 8 — Manage the position*
+47. **Re-score on triggers:** graduation/migration, any 🟠/🔴 alert, a 3x move either way, every 24 hours held (→ 17.26).
+48. **Resize to the current band:** if the re-score moves up a band, cut to the size you'd take *now* (→ 17.30).
+49. **Execute the TP ladder** as written (→ 16.4, 8.5); taking initials out early converts rug risk on your principal into rug risk on profits only (→ 8.6).
+50. **Ignore social reassurance**: "dev is cooking", "just a shakeout", "LP is safe trust me" are not evidence; on-chain behaviour is.
+
+*Phase 9 — Exit*
+51. **Planned exits:** TP levels, invalidation, time stop — executed without renegotiation.
+52. **Rug-protocol exits:** classify the signal (Tier 1/2/3) within 10 seconds and execute the pre-written action (→ 17.28).
+53. **Failed sell handling:** raise priority, re-route, then check whether anyone can sell; if not, stop paying fees and move to documentation.
+54. **Sign nothing new** after a rug: "migration", "claim", "unlock" and "recovery" offers are drainers or recovery scams (→ 2.10, 9.12).
+
+*Phase 10 — Close-out & review*
+55. **Confirm the position is fully closed** on the explorer (dust is fine); on EVM, revoke approvals you no longer need (Revoke.cash); on Solana, optionally close empty token accounts to reclaim rent ⏳ (→ 2.9).
+56. **Sweep profits** from the trading wallet to the vault wallet or fiat per your bankroll rules (→ 14.9, 5.15).
+57. **Record for tax** (UK): date, asset, amounts, GBP values and fees for every disposal; flag dead tokens for a possible negligible value claim (→ 12.2, 12.5).
+58. **Journal** the trade with the phase outputs: score card, size, exit tier/reason, slippage (→ 16.5).
+59. **Post-mortem** if it rugged, nearly rugged, or you broke a rule (→ 17.29); short form for small losses, full form for significant ones.
+60. **Feed the system:** update blacklists, scorecard weights or gates, alert thresholds, and your tactics changelog (→ 17.31).
+61. **Report** genuine fraud where appropriate (Chainabuse; Action Fraud/Report Fraud in the UK ⏳; the platform used) (→ 16.8).
+
+**Why it's good**
+- One procedure covers the full lifecycle; most losses happen in the gaps between "research" and "trading", which this closes.
+- Fast rejection: the cheapest checks come first, so 80–90% of tokens are discarded in under a minute and your deep time goes to the few that deserve it.
+- It's **auditable**: written outputs at each phase make post-mortems precise and stop you lying to yourself.
+- It makes rugs a **bounded, expected cost** of trading rather than a catastrophe.
+- It is modular: when tools or tactics change, you swap a step, not the whole method.
+
+**Why it's bad / risks / limitations**
+- **It will not catch everything.** Undetectable rugs (insiders with clean, well-hidden wallets who decide to dump later) exist; sizing is the only defence.
+- **It costs speed:** on the hottest launches, the window may close while you score. Accept missing some runners; that's the price of avoiding most rugs (→ 18.1).
+- **Process fatigue:** after 50 tokens a day, people start skipping phases. Fewer, better-checked trades beat many half-checked ones.
+- **Tool dependency:** many steps rely on third-party flags and labels that can be wrong, gamed or offline ⏳; verify key claims on the explorer.
+- **False comfort:** a token that passes the SOP is *less likely* to rug, not *safe* (→ 17.30).
+
+**Expert notes**
+- **Phase order is deliberate:** cheapest and most decisive checks first (source, gates), expensive forensics later, sizing after forensics, monitoring before you need it. Don't reorder because a token "looks good".
+- **The SOP's biggest wins come from Phases 0, 4 and 10**, not the forensic phases: not trading tilted, sizing for rugs, and learning from every loss.
+- **Compress, don't skip:** with experience, Phases 2–3 compress into a few minutes using terminal panels, but every phase still produces its output, even if it's one line.
+- **Write rules as "if X then Y"** ("if bundle wallets transfer to fresh wallets after a KOL wave, then sell 100%"), never as "be careful about X".
+- **Different launch types, same skeleton:** bonding-curve buys emphasise Phases 2–3 insider checks and fast monitoring; manual EVM deploys emphasise contract gates; celebrity/political launches emphasise insider allocation and liquidity structure (→ 17.17, 17.18, 17.23).
+- **The "skip log" is gold:** recording rejected tokens and what happened to them tells you your false-positive rate and keeps the system honest (→ 17.29).
+- **Re-run the full SOP after big platform changes** (new launchpad version, new token standard features, new AMM design) before trading at full size ⏳.
+- **Pair with a trading buddy** for accountability: sharing your score card and "if it rugs" sentence before entry sharply reduces impulsive exceptions.
+- **Know when to stop entirely:** if post-mortems keep showing category (a) skipped checks or category (d) late exits, the fix is fewer trades or a break, not more tools (→ 14.8).
+
+**Worked example — end to end (hypothetical)**
+- **Phase 0:** 19:00, calm, bankroll £2,000, trading wallet holds £300 + 0.3 SOL for gas; limits: max 3 new positions, max rug heat 3% (£60), stop session at −£80.
+- **Phase 1:** you see **$TUMBL** (hypothetical) trending. CA copied from the project's X bio, matches the launchpad page and DexScreener's Solana pair. Found via a mid-size KOL post (noted for F9).
+- **Phase 2 (45 s):** mint/freeze revoked ✅, standard SPL ✅, sells succeeding on the explorer ✅, graduated with platform-controlled LP ✅ ⏳, largest wallet 3.8% ✅, top-10 19% ✅, bundles holding 4% ✅, dev 0.6% ✅, deployer not blacklisted ✅.
+- **Phase 3 (5 min):** F1 0, F2 0 (liquidity 12% of mcap), F3 1 (19%), F4 1 (4%, outgoing transfers followed: none to fresh wallets), F5 1 (fresh wallet, clean CEX-funded 2 days before, no prior launches), F6 1 (one 2% cluster), F7 1, F8 1 (new X account but organic replies), F9 1 (one KOL, disclosed), F10 0, F11 2 (14 hours old). Points: 0 + 0 + 4.0 + 5.0 + 4.0 + 3.3 + 2.7 + 2.3 + 2.0 + 0 + 2.0 = **25.3 → 🟡 Moderate**.
+- **Phase 4:** 2% risk budget = £40 × 0.5 = **£20 position**. Opportunity screen: decent meme, early in a rising meta. EV rough check positive at your realistic exit multiples. Rug heat: £20 × ~25% = £5, within limit. Exit plan: TP1 2x sell 50%, TP2 4x sell 20%, invalidation −50%, time stop 6 hours if < +20%. Rug tiers: Tier 1 = dev or the 2% cluster selling > 25% of holdings, or any authority/LP change; Tier 2 = the KOL's wallet exiting or X handle renamed. "If it rugs, I lose £20 = 1% of bankroll — fine."
+- **Phase 5–6:** bought at $900k mcap with 10% slippage and MEV protection; fill confirmed on Solscan; a full-sell quote routes normally; authorities unchanged.
+- **Phase 7:** watchlist: dev, 2% cluster (3 wallets), top 10, KOL wallet, pool; alerts armed; emergency sell preset ready; you'll be at the desk for 3 hours, then reduce if still open.
+- **Phase 8:** at $1.8M (2x) TP1 sells 50% → initials recovered. Re-score at 2x: unchanged (25).
+- **Phase 9:** at $2.6M, 🟠 alert: KOL wallet sells its full position (Tier 2). Protocol: sell 50–100%; you sell all remaining 50% at ~2.7x on that half.
+- **Phase 10:** position closed; profit ~£17 before costs (50% × £20 × 1 at 2x = £10 profit + 50% × £20 × 1.7 = £17 profit... **blended: £10 + £17 = ~£27 proceeds above £20 cost? see breakdown**: half sold for £20 (2x on £10), half sold for ~£27 (2.7x on £10) → proceeds ~£47, profit ~£27 before fees). Profit swept to vault; disposals recorded for CGT; journal entry written; no post-mortem needed, but the KOL's exit timing is added to your KOL notes.
+- **What happened next (hypothetical):** $TUMBL fell 70% over the following day. You didn't predict that; the protocol simply took you out when a pre-defined risk signal fired.
+
+**Related**
+→ 6.15 Full research checklist · → 9.15 Master red-flag checklist · → 16.1 Pre-buy checklist · → 16.2 60-second rug check · → 16.4 Exit plan template · → 16.9 Quick decision flowchart · → 17.1–17.31 (all of Section 17) · → 18.32 Master early-discovery protocol
+
+---
+
+## Part summary — key takeaways
+
+- Turn rug knowledge into a **system**: hard gates (any fail = no) plus a weighted 0–100 score, written down with evidence every time (→ 17.26).
+- **Unknown = risky.** Unverifiable factors score 2, not 0; two factors at 3 = no trade regardless of total.
+- The score is a **risk** measure, not a quality measure; opportunity is judged separately (→ 18.25).
+- Prefer checks that are **expensive to fake** (funding provenance, timing correlation, money-out destinations) over cheap ones (holder counts, follower counts, checker badges) (→ 17.31).
+- **Monitoring caps losses on slow rugs; it cannot beat one-transaction hard rugs** — sizing handles those (→ 17.27).
+- Watch the **quote-asset side of the pool, dev/insider token accounts, consolidation transfers and privilege changes**, with tiered alerts and pre-decided actions.
+- **Exit by protocol, not by chart:** Tier 1 = sell everything now with speed-first settings; Tier 2 = cut most and re-score; Tier 3 = trim and tighten (→ 17.28).
+- In staged rugs, the **first −20% is the cheapest exit**; waiting for confirmation usually means selling after the second insider tranche.
+- After a rug, **sign nothing new** — migration, claim and recovery offers are drainers or recovery scams.
+- **Every rug, near miss and false positive gets a post-mortem** with a failure category (skipped, misread, model gap, execution, undetectable) and one concrete change (→ 17.29).
+- **No coin is safe:** checks shift probabilities; size so that loss-given-rug = 100% still fits your risk budget (→ 17.30).
+- Over a series of trades, at least one rug is close to certain; **portfolio rug heat** and correlated positions matter as much as any single token.
+- Small changes in rug probability or exit discipline **flip expected value from positive to negative**; assume your estimates are wrong and size accordingly.
+- Scam tactics **co-evolve with defences** (Goodhart's law); run a monthly red-team review of your rules against recent rugs (→ 17.31).
+- The **master SOP** (→ 17.32) runs Phase 0 (state & setup) through Phase 10 (close-out, tax record, post-mortem); its biggest wins are not trading tilted, sizing for rugs, and learning from losses.
+- **Not financial advice.** Most meme coins fail even without a rug; the aim of Section 17 is to make rugs rare and survivable, not to make meme trading safe.
+
+## Quick-reference card
+
+| Step | Do this | Instant NO / action |
+|---|---|---|
+| 0 Setup | Calm? Burner wallet funded + gas; tools open; session limits & blacklists loaded | Tilted/tired → no new trades |
+| 1 Source | CA from official source, cross-checked by CA not ticker | DM'd/reply CA, "new CA" claims |
+| 2 Gates (60 s) | Mint/freeze/owner; Token-2022 extensions; sell sim & tax; LP control; single wallet ≤ 10%; top-10 ≤ 30%; bundles ≤ 15%; dev ≤ 5%; blacklist | Any fail → STOP |
+| 3 Score | F1–F11 (weights 10/12/12/15/12/10/8/7/6/5/3), unknown = 2, follow outgoing transfers | Two 3s or > 50 → no trade |
+| 4 Size | 🟢 0–20 → 1×; 🟡 21–35 → 0.5×; 🟠 36–50 → 0.25× scalp; rug heat ≤ limit; EV > 0 after costs | Write the "if it rugs I lose £__" line |
+| 5–6 Enter & verify | MEV-protected entry; confirm fill on explorer; sell route works; settings unchanged | Any failure → Tier 1 exit |
+| 7 Monitor | Watch dev, clusters, top holders, KOLs, pool quote side, authorities, socials; tiered alerts; emergency sell pre-armed | Can't watch → reduce size |
+| 8 Manage | Re-score on graduation, alerts, 3x moves, every 24 h; resize to current band; take initials | Score up a band → cut to new size |
+| 9 Exit | 🔴 Tier 1 → sell 100% now (speed > price) · 🟠 Tier 2 → sell 50–100%, re-score · 🔵 Tier 3 → trim 25–50% | Sells fail → re-route, then stop paying fees |
+| 10 Close-out | Revoke approvals; sweep profits; tax record (UK CGT); journal; post-mortem; update rules; report fraud | Sign nothing new after a rug |

@@ -387,3 +387,150 @@
 **Related:** → 6.14 Smart-money & wallet-tracking tools · → 7.9 Whales & insiders · → 8.12 Copy trading & wallet tracking · → 10.9 On-chain analytics · → 18.17 Smart-money tracking for early discovery · → 18.18 Building a wallet watchlist · → 18.19 KOL dynamics · → 20.19 Double-edged signals
 
 ---
+## 20.15 — Social-velocity & organic-community moon signals
+
+**Level:** 🔵 Beginner → 🟠 Advanced
+
+**What it is:**
+- **Social velocity** is how fast attention is growing: mentions, posts, new followers, new group members, search interest. It's about the *rate of change*, not the size.
+- **Organic community** means people talking about, making content for and defending a token because they want to, not because they're paid or are bots.
+- Meme coins *are* attention markets (→ 7.1), so this is arguably the most important category for runs. It is also the most heavily manufactured, through raids, bot farms, paid KOLs and engagement pods (→ 9.9, 11.6).
+- This topic mirrors rug topic 20.8. The core skill is telling **paid or bot attention** from **earned attention**.
+
+**What it's used for:**
+- Spotting attention building *before* price fully reflects it.
+- Judging whether a community can survive the first dump, since organic communities can and paid ones can't.
+- Finding where the next buyers come from: platforms and audiences beyond crypto X.
+
+**How to use it:**
+1. **Measure unique authors, not post count.** Search the ticker and contract address on X. How many *different* accounts are posting, and how old and varied are they?
+2. **Read replies, not just posts.** Real communities have arguments, jokes and questions. Bot replies are generic ("LFG", "next 100x", rocket emojis) and repeat across tokens.
+3. **Audit the Telegram/Discord.** Track message-to-member ratio and the number of distinct speakers per hour. Are questions about the wallets answered or deleted (→ 17.16)?
+4. **Look for non-team content.** Fan art, edits, songs, videos and stickers made by accounts not tied to the team.
+5. **Check other platforms.** TikTok, Reddit, 4chan /biz/, YouTube, and non-English groups (→ 18.20). Spread across platforms is harder to buy than X impressions.
+6. **Check timing patterns.** Many KOL posts within the same hour suggests a paid campaign. Independent mentions spread over days are more organic.
+7. **Check search and trending sources critically.** Use Google Trends and DexScreener or terminal trending lists, but remember that DexScreener boosts and ads affect visibility (→ 11.10) ⏳.
+8. **Re-check after a dump.** Do people stay and keep posting? This is the most informative social check.
+
+**Why it's good:**
+- Attention is the fuel for meme coins. Rising *organic* attention is the closest thing to a direct moon cause.
+- Organic communities produce free marketing, absorb FUD and bring in new buyers continuously.
+- Many checks are fast and free, and they can be done without any on-chain tooling.
+- Cross-platform and non-crypto attention is one of the few 💎 signals that is genuinely hard to buy.
+
+**Why it's bad / risks / limitations:**
+- Bot farms, raid groups and engagement pods can fake nearly every surface metric cheaply (→ 11.6).
+- Paid KOL posts are often undisclosed. In the UK, the FCA's financial-promotion rules apply to cryptoasset promotions aimed at UK consumers ⏳ (→ 12), but most posts come from accounts outside UK reach.
+- Velocity peaks often coincide with *price* peaks, so maximum noise is frequently the local top.
+- AI-generated content makes "organic memes" and "real replies" cheaper to fake than ever ⏳.
+- Your own feed is a filter bubble. You see what the algorithm and the accounts you follow show you (→ 14.7).
+
+**Expert notes:**
+- **The best social signal is attention from people who don't know what the token is yet.** A meme spreading on TikTok with no contract address in sight is upstream of the buyers who'll arrive later.
+- **Account-age and history sampling** is the fastest bot check. Open 20 random accounts posting the ticker. Count how many have years of unrelated history versus recent creation, a handle change, or posting dozens of tickers a day (→ 17.15).
+- **Message quality beats member count.** A 2,000-member Telegram with 200 active humans is healthier than a 40,000-member group where 30 accounts say "wen moon".
+- **Watch FUD-handling.** Organic communities engage with criticism and share bubble maps. Manufactured ones ban questions and flood the chat.
+- **Staggered paid campaigns exist.** Sophisticated campaigns spread KOL posts over days to look organic. Look for identical phrasing, identical images, or posts clustered right after large wallet buys.
+- **Mid-tier independent voices matter more than one mega-KOL.** A mega-KOL post is often the top. Many smaller, unconnected accounts posting over a week suggests real interest.
+- **Organic CTOs are a strong social signal,** when a dead or abandoned coin gets revived by a transparent group with known members. CTO *traps*, though, use exactly this story (→ 17.21, 18.24).
+
+**Worked example (hypothetical):**
+- A token's X search shows 1,200 posts in 6 hours. Sampling 20 accounts, 14 were created within the last two months, 11 have a paid DexScreener-style "shill template" in their bio history, and replies are all "LFG". That points to raid/bot activity, so the social score is low.
+- A second token has only 180 posts, but from 160 different accounts. Most are years old with non-crypto histories, three TikTok videos about the meme have hundreds of thousands of views without mentioning the token, and the Telegram has 90 distinct speakers per hour discussing a holder bubble map.
+- The second token wins on M-53, M-54, M-57 and M-60 even though its raw numbers are smaller. You still check that the supply is clean (Part 1) before acting.
+
+### Signal table — social velocity & organic community
+
+| ID | Signal | What you see & where to check | Strength | False alarm when… |
+|---|---|---|---|---|
+| M-53 | Unique authors growing, not just posts | X search for ticker/CA: many distinct, aged accounts posting over time | 🟢 | Bot farms with aged/purchased accounts; raid groups paid per post |
+| M-54 | Organic memes and fan art by non-team accounts | Edits, art, songs, videos by accounts unrelated to the team | 🟢 | Team or content farm runs the "fan" accounts; AI-generated art spam ⏳ |
+| M-55 | Active, diverse chat in TG/Discord | High message-to-member ratio, many distinct speakers, real questions answered | 🟡 | Chat bots and paid "community managers" simulate conversation; questions are scripted |
+| M-56 | X followers growing with real engagement | Followers and replies up; replies are specific and varied | 🟡 | Bought followers plus engagement pods; follower spike with no change in reply quality |
+| M-57 | Unpaid mentions by non-crypto creators | Mainstream creators/accounts talking about the meme or token without disclosure markers or a promo pattern | 💎 | Undisclosed paid promo; creator holds insider allocation; impersonator or hacked account posting |
+| M-58 | Search and trending interest rising | Google Trends up for the meme/token name; appears on trending lists organically | 🟡 | DexScreener/terminal trending gamed by boosts, ads and volume bots ⏳ (→ 11.10); search spike driven by scam warnings |
+| M-59 | Community self-organises | Holders arrange spaces, raids, events, translations without the team prompting | 🟢 | Team-run "community" accounts organise everything; paid raid services |
+| M-60 | Community handles FUD with evidence | Critics answered with bubble maps, wallet data; questions welcomed | 🟡 | Coordinated "rebuttal" accounts; evidence shared is cherry-picked |
+| M-61 | Spread across platforms | Threads on Reddit/4chan /biz/, TikTok videos, YouTube, not only X (→ 18.20) | 🟡 | Cross-posting by the same promoter; paid TikTok promos |
+| M-62 | Non-English communities appear | Independent groups and posts in other languages | 🟡 | Paid regional KOL packages; machine-translated bot posts |
+| M-63 | Mid-tier KOLs mention it independently over days | Different, unconnected accounts post at different times with different angles | 🟡 | Staggered paid campaign; KOLs share an agency; identical images or phrasing give it away |
+| M-64 | Organic CTO with transparent leaders | Known community members take over an abandoned token, publish wallets, keep shipping | 🟢 | CTO trap: insiders posing as community to dump retained supply (→ 17.21) |
+| M-65 | Sentiment survives a −50% dip | Content creation and chat continue after a big drawdown; holders still posting | 🟢 | Only bots and team remain; "diamond hands" posts are scripted |
+
+**Related:** → 6.12 Social analysis · → 7.1 The attention economy · → 7.8 KOLs & influencers · → 9.9 Fake socials, bots & paid shills · → 11.1 Why community is everything · → 11.6 Raids & engagement farming · → 17.15 Social due diligence · → 18.13 Social velocity · → 18.14 Genuine vs bot community · → 20.8 Social & community rug signals
+
+---
+
+## 20.16 — Dev & team moon signals
+
+**Level:** 🔵 Beginner → 🟠 Advanced
+
+**What it is:**
+- These signals cover the people who launched or now steward the token: how they hold, sell, communicate and build.
+- In meme coins, "team" may mean an anonymous launcher, a doxxed creator, a group running a CTO, or nobody at all (a fully community-owned token).
+- Many "dev" signals are really **absence of bad behaviour**, such as no hidden mint, no dumping and no lies. They are necessary but not sufficient. A perfectly clean dev doesn't make a coin run.
+- This topic mirrors rug topics 20.2 and 20.5. Most good dev signals here are rated ⚪ or 🟡 on purpose, because hygiene isn't momentum.
+
+**What it's used for:**
+- Separating tokens where the launcher is likely to stick around and build from tokens built for a quick exit.
+- Lowering the chance that the main holder or the authority keys become the reason your position goes to zero.
+- Spotting builders who add real value (content, tools, partnerships) that keeps attention going after the launch spike.
+
+**How to use it:**
+1. **Verify authorities and liquidity first** (→ 17.6, 17.7). Check mint/freeze authority revoked (Solana), ownership and functions (EVM), and LP burned or locked. These are entry tickets, not moon signals.
+2. **Find the dev wallet and its history.** Use the launchpad creator field or the explorer's deployer (→ 6.8, 17.12). What else did it launch, and how did those end?
+3. **Track the dev's position.** Size, whether they've sold, how much and when, and whether tokens moved to other wallets.
+4. **Check identity claims.** Is the team doxxed or a known pseudonymous identity with a reputation to lose? Verify claims on their own long-standing accounts, not new ones.
+5. **Review communication.** Do they make price promises, set hype countdowns or post "partnership" teases without substance? Calm, specific, honest communication is a better sign.
+6. **Watch shipping.** Website, art, merch, tools and community events, delivered after launch rather than all pre-made.
+7. **Check treasury and fee use.** If there are creator fees or a community wallet, are flows public and do they match what was claimed (→ 19.17 for launchpad fee mechanics)?
+8. **See what happens after the first dump.** Do they stay and keep working, or go quiet?
+
+**Why it's good:**
+- Removing the main rug vectors (keys, LP, dev dump) makes it possible for any other moon signal to count.
+- Committed teams and CTOs can keep attention alive through the slow periods that kill most coins.
+- Dev-wallet history is on-chain and checkable, which makes it one of the more objective signals in this Part.
+- A team with a real reputation at stake faces costs for misbehaving that an anonymous throwaway wallet does not.
+
+**Why it's bad / risks / limitations:**
+- Clean hygiene is common among losers too. Most fully renounced, LP-burned tokens still die.
+- Fresh dev wallets have "clean" histories by definition, so serial ruggers simply use new wallets (→ 17.12).
+- Doxxed teams have still rugged or extracted value. Real identity lowers but does not remove risk (→ 13.11, 17.23).
+- Devs can hold supply in many wallets, so "the dev wallet hasn't sold" can be technically true and meaningless.
+- Some of the biggest runners had absent or departed devs, and communities carried them, so a missing dev is not automatically bearish (→ 13.5, 18.24).
+
+**Expert notes:**
+- **Dev selling is not automatically a rug signal and holding isn't automatically a moon signal.** Small, transparent, pre-announced sales can be healthier than a dev sitting on 8% of supply that everyone fears.
+- **Look for skin in the game you can verify,** for example tokens in a public vesting or lock contract where you've checked the token, the amount and the unlock date yourself (→ 17.25 fake locks).
+- **Shipping after launch is the tell.** Scam teams front-load everything (site, art, roadmap) because they don't plan to be around. Real builders keep adding things in response to the community.
+- **Fee transparency.** Where launchpads pay creator fees ⏳, a dev who publicly routes fees into buybacks, burns or community bounties, with on-chain proof, is signalling a longer horizon. "Buyback" claims without visible transactions mean nothing.
+- **Under-promising is a positive signal.** Devs who refuse to give price targets and push back on "100x" hype are rarer than they should be.
+- **The best teams make themselves less necessary.** Renounced control plus a self-sustaining community is more robust than a token that depends on one dev's mood.
+- **Experienced community figures joining publicly** (artists, known community builders) adds reputational collateral. Check whether they got an allocation, since paid joiners are marketing.
+
+**Worked example (hypothetical):**
+- A token has mint and freeze authority revoked and LP burned, which is hygiene and scores ⚪. The deployer wallet launched two earlier tokens. One died quietly and the other is still alive with an active community, and neither shows a dev dump.
+- The dev holds 1.5% of supply, has sold none, and posted a public wallet address. Over 10 days they shipped a sticker pack, a meme generator site and weekly spaces. After a −60% dip they kept posting and didn't make price promises.
+- That's M-66, M-67, M-69, M-71, M-73 and M-77. It's a solid team read, but on its own it says nothing about demand, so you pair it with holder, social and order-flow signals.
+
+### Signal table — dev & team
+
+| ID | Signal | What you see & where to check | Strength | False alarm when… |
+|---|---|---|---|---|
+| M-66 | Authorities revoked / ownership renounced cleanly | RugCheck/explorer: mint & freeze authority null (Solana); owner renounced and no hidden roles (EVM) | ⚪ | Hygiene only; most clean tokens die. "Renounced" EVM contracts can keep power via other roles, proxies or external contracts (→ 17.18, 17.25) |
+| M-67 | LP burned or locked long-term (verified) | LP tokens sent to burn address or verified locker with distant unlock (→ 17.7) | ⚪ | Hygiene only; fake/short locks; burn of a *secondary* pool while main pool is unlocked |
+| M-68 | Small, transparent dev allocation, not sold early | Dev wallet holds a modest % and hasn't sold; publicly disclosed | 🟡 | Dev holds more in other wallets; "not sold yet" can precede a large single dump |
+| M-69 | Clean deployer history | Prior launches from the wallet didn't rug or dump (→ 6.8, 17.12) | 🟡 | Fresh wallet with no history; clean history built deliberately for credibility |
+| M-70 | Team identifiable with reputation at stake | Doxxed or long-standing pseudonymous identity verifiable on old accounts | 🟡 | Impersonated or borrowed identities; doxxed people have still extracted value from launches |
+| M-71 | Team ships after launch | New art, sites, tools, events delivered over days/weeks | 🟡 | Pre-made content drip-fed to look like shipping; shipping funded by quiet dev sells |
+| M-72 | Transparent fee/treasury use | Public wallet; on-chain buybacks/burns/bounties matching announcements | 🟡 | "Buyback theatre": small, visible buys while larger sells happen elsewhere |
+| M-73 | Calm, honest communication | No price targets, no fake partnership teases, specific updates | ⚪ | Cheap to imitate; sophisticated scammers sound humble |
+| M-74 | Team answers hard questions publicly | Addresses bubble maps and wallet questions with data | ⚪ | Answers are plausible but unverifiable; selective transparency |
+| M-75 | No first-hour paid KOL blitz; promotion disclosed | Marketing is gradual, disclosed, not a coordinated wave at launch | 🟡 | Paid promotion is simply hidden better or delayed; absence of promo can also mean nobody cares |
+| M-76 | Dev locks or vests own tokens verifiably | Vesting/lock contract for the dev's allocation, verified on-chain | 🟡 | Lock is on a fraction of holdings, wrong token, short duration, or the locker contract is controllable (→ 17.25) |
+| M-77 | Team stays active after the first big dump | Same people keep posting, building and answering after a −50%+ drop | 🟢 | Activity continues while the team quietly sells; check wallets alongside posts |
+| M-78 | Respected builders join publicly, unpaid | Known artists or community leaders join without an allocation | 🟡 | Joiners were given supply (paid marketing); claims of involvement are fabricated |
+
+**Related:** → 4.x Creation & launch (→ 04) · → 6.8 Dev wallet & deployer history · → 10.14 Launching a token responsibly · → 11.8 Running a CTO · → 11.13 Ethics & disclosure · → 17.6 Authorities verified yourself · → 17.12 Dev wallet forensics · → 18.15 Dev & team behaviour signals · → 20.2 Contract & authority rug signals · → 20.5 Dev & insider-wallet rug signals
+
+---
