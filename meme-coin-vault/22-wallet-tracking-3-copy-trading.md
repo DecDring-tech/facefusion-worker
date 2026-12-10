@@ -471,3 +471,190 @@ Token `$PONDX` (hypothetical, graduated, Solana). Passed safety gate. First scor
 → 9.5 Pump & dumps · → 9.6 Bundled launches · → 12.8 Market manipulation law · → 17.12 Dev wallet forensics · → 17.13 Cluster analysis · → 21.13 KOL tiers · → 22.12 Detecting fake smart money · → 22.13 KOL wallets · → 22.15 Wallet clustering · → 22.20 Exits · → 22.29 Wallet decay
 
 ---
+## 22.23 — Risk controls for copy trading
+
+**Level:** 🟠 Advanced
+
+**What it is**
+- Risk controls are the limits and safeguards that cap how much a copy-trading setup can lose — from bad trades, bad wallets, bad settings, *and* from hacks, bugs and your own impulses.
+- Copy trading needs **more** controls than manual trading, because it runs unattended, fires many trades quickly, and inherits the risk choices of someone who doesn't know you exist.
+- There are four layers: **custody/security** (where funds sit and who can move them), **position limits** (per trade, per token, per wallet, per day), **system controls** (pauses, kill switches, filters) and **personal controls** (time, mood, gambling-harm checks).
+- Copied positions are **correlated**: several wallets you follow may be in the same cluster, the same meta, or reacting to the same post, so five "different" copies can be one bet.
+- In meme coins the realistic worst case for any single copied position is −100% (rug, honeypot, liquidity pull), so limits must assume that, not a neat stop-loss.
+
+**What it's used for**
+- Making sure a losing streak, a farming wallet, or a compromised bot costs you a known, survivable amount.
+- Stopping automated systems from compounding a mistake overnight.
+- Keeping copy trading a small, contained experiment within a wider bankroll plan (→ 14.9).
+
+**How to use it**
+1. **Ring-fence the bankroll:** decide the maximum you will ever have in copy-trading wallets in total, as a small share of your crypto bankroll, and never top it up after losses within the same month.
+2. **Separate wallets by role:** vault (cold, never connected to bots) → trading wallet → bot/copy wallet(s) with a small float (→ 2.8).
+3. **Sweep profits out** of bot wallets on a schedule (e.g. weekly) to a wallet the bot cannot access; profits left in a hot bot are still at custody risk.
+4. **Keep only the working float in the bot**: if you size 0.05 SOL per copy and allow 5 open positions, the bot does not need 20 SOL sitting in it.
+5. **Per-trade cap:** fixed small size (→ 22.18); hard maximum even for proportional modes.
+6. **Per-token cap:** one copy per token, no auto-adds, no manual "averaging down" on copied bags.
+7. **Per-wallet cap:** maximum open exposure to any one copied wallet, and an automatic pause after N consecutive losses or a set drawdown on that wallet.
+8. **Correlation cap:** if two or more copied wallets buy the same token, count it as one position for limits; don't let confluence (→ 22.21) bypass sizing.
+9. **Daily and weekly loss limits:** when hit, pause all copying until a scheduled review — not until you "feel better".
+10. **Kill switch:** know exactly how to stop every copy rule and withdraw funds within a minute, from your phone; practise it once.
+11. **Token filters as a floor:** mint/freeze authority, honeypot simulation, transfer-tax, liquidity and holder-concentration filters where your tool supports them ⏳ (→ 16.2, 17.19).
+12. **Security hygiene:** official links only, withdrawal PIN/2FA, Telegram two-step verification, no DMs from "support", separate device or browser profile for trading (→ 2.14, 2.15, 9.12).
+13. **Change control:** change one setting at a time, date it in your journal, and leave it for a meaningful number of trades before judging.
+14. **Scheduled review:** weekly per-wallet scorecard (→ 22.24); monthly decision to keep, pause or drop each wallet.
+15. **Personal limits:** set a maximum time per day watching bots and charts; if you notice chasing losses, hiding losses, or borrowing to fund the bot, stop and read 14.8.
+
+**Why it's good**
+- Converts unknown tail risk into a known maximum loss — the most important property for any automated strategy.
+- Protects you from the scenario that wipes out most copy traders: one bad week on autopilot.
+- Makes it emotionally easier to follow rules, because the worst case was decided calmly in advance.
+- Custody limits mean a bot exploit is an annoyance, not a disaster.
+
+**Why it's bad / risks / limitations**
+- Stops and filters reduce but don't remove loss: tokens can go to zero between blocks, honeypot checks can be evaded, and liquidity can vanish (→ 9.4, 9.13).
+- Tight limits mean you will miss some big winners; that is the price of survival and should be accepted up front.
+- Loss limits are easy to override manually; a limit you can switch off in two taps needs a personal rule *about* switching it off.
+- Correlation is hard to see in real time — wallet clusters and shared information sources are often only visible in hindsight.
+- Tool-side controls may be buggy or behave differently from their description ⏳; test them with tiny sizes before relying on them.
+- No control protects against the operator of a custodial bot losing or misusing your funds — only keeping balances small does.
+
+**Expert notes**
+- **Custody reminder:** every trading bot or terminal that can trade for you without a prompt can, in principle, move your funds without one too — through compromise, insider abuse or a bug. Size the float to that risk, not just to market risk.
+- **Think in "risk of ruin":** with a 1% per-copy size and a realistic win rate, even a long losing streak leaves most of the float intact; at 10% per copy, a normal streak can end the experiment (→ 8.15).
+- **Track "uncopied exposure"**: positions where the target has exited invisibly (transfers, alt wallets) are risk you don't know you have — review open positions against the target's current balance daily.
+- **Separate experiments:** run new wallets on a "probation" bot wallet with even smaller size, and only promote them after enough measured trades.
+- **Plan for tool failure:** keep the exported private key of every bot wallet so you can exit through another wallet app if the bot goes down mid-crash.
+- **UK tax reality ⏳:** each swap is generally a disposal for UK Capital Gains Tax purposes — including spending SOL/ETH to buy a token — so a busy copy bot can generate hundreds of disposals a month. Share-pooling plus the same-day and 30-day matching rules apply, records are your responsibility, and crypto tax software becomes essential (→ 12.2, 12.5, 12.6). General information only; check current HMRC guidance or a professional.
+- **Regulatory reality ⏳:** many copy-trading bots are offshore and unregulated; UK consumer protections are unlikely to apply if one fails, and the FCA has warned generally that people investing in cryptoassets should be prepared to lose all their money (→ 12.7).
+
+**Worked example (hypothetical)**
+- Crypto bankroll: 50 SOL. Copy-trading cap: 3 SOL total (6%), split across a 2 SOL main copy wallet and a 1 SOL probation wallet.
+- Main wallet: 0.03 SOL per copy (1.5% of its float), max 5 open, max 8 copies/day, daily loss limit 0.15 SOL, pause any copied wallet after 5 consecutive losses.
+- Probation wallet: 0.01 SOL per copy, new wallets only, promoted after 30 measured trades with a capture ratio ≥ 0.5 (→ 22.24).
+- Profits swept to the trading wallet every Sunday; the vault is never connected to any bot.
+- One Tuesday the bot hits the daily loss limit by 11:00 and pauses — all three losses came from wallets that bought the same token within two minutes, which your correlation cap would have treated as one position. You add a "same token = one position" rule and resume on Wednesday.
+
+**Related**
+→ 2.8 Wallet architecture · → 2.14 Account security · → 8.2 Position sizing · → 8.3 Risk management rules · → 8.15 Expected value & win-rate maths · → 9.14 Platform & counterparty risk · → 12.2 UK tax · → 12.5 Record-keeping · → 14.8 Gambling warning signs · → 14.9 Bankroll management · → 16.3 Wallet security checklist · → 22.18 Copy settings
+
+---
+
+## 22.24 — Measuring your results against the wallet you copy
+
+**Level:** 🟠 Advanced
+
+**What it is**
+- Copy trading has a built-in benchmark: the wallet you copy. The question is not "did I make money?" but "**how much of the wallet's edge did I actually capture, after latency and fees?**"
+- **Entry gap:** `your average entry price ÷ the wallet's average entry price − 1` — your latency tax in one number (→ 22.19).
+- **Exit gap:** `the wallet's average exit price ÷ your average exit price − 1` — how much worse you sold (positive = you sold lower).
+- **Return gap:** wallet's % return minus your % return on the same trade, in percentage points.
+- **Capture ratio:** the sum of your % returns divided by the sum of the wallet's % returns on the same set of trades (equal-weighted); 1.0 means you matched them, 0.5 means you kept half, below 0 means they made money while you lost.
+- **Copy rate / miss rate:** of the wallet's qualifying trades, how many your bot actually copied, how many failed, and whether misses were disproportionately winners or losers.
+- **Fee drag:** total bot, venue, priority and tip fees as a % of capital deployed — reported separately so you can see whether fees or latency are the bigger leak.
+- **Expectancy:** your average SOL profit or loss per copied trade (→ 8.15), which is what ultimately decides whether to continue.
+
+**What it's used for**
+- Deciding objectively whether to keep, resize, pause or drop each copied wallet.
+- Separating three different failure modes: a bad wallet, a bad copy setup (latency/fees/settings), or bad luck in a small sample.
+- Detecting wallet decay and follower farming (→ 22.22, 22.29) — both show up as a widening gap between the wallet's results and yours.
+- Keeping honest, complete records that also serve tax purposes (→ 12.5).
+
+**How to use it**
+1. **Log every copy, including failures and skips**: date/time, slot, token address, wallet copied, wallet's buy size and average price, your size and average price, fees paid, exit times/prices for both, and the reason for any skip.
+2. **Pull the wallet's actual fills from the chain** (explorer or API), not from a terminal's PnL summary, which may count unrealised gains or mishandle transfers (→ 22.11).
+3. **Compute per-trade metrics**: entry gap, exit gap, wallet %, your %, return gap, fees in SOL.
+4. **Aggregate per wallet** weekly: average entry gap, capture ratio, your win rate vs theirs, expectancy in SOL, max drawdown, copy rate.
+5. **Wait for a minimum sample** before big decisions — e.g. 30+ copied trades per wallet — because meme-coin returns are dominated by a few outliers.
+6. **Check outlier dependence**: recompute capture ratio without the single best trade; if the result flips from positive to negative, your "edge" is one lucky copy.
+7. **Compare with simple benchmarks**: just holding SOL/ETH over the same period, and "do nothing"; if copying underperforms both after fees, stop.
+8. **Measure in SOL (or the chain's base asset) and in GBP**: SOL terms show trading skill net of the base asset's moves; GBP terms are what matter for your life and your tax.
+9. **Set decision rules in advance**, e.g. pause a wallet if capture ratio < 0.5 or expectancy < 0 after 30 trades; drop it if still below after a further 20 trades at reduced size.
+10. **Diagnose before you tweak**: large entry gap → latency/venue problem; large exit gap → exit approach problem (→ 22.20); high fee drag → size too small for fees; fine gaps but negative results → the wallet itself isn't good.
+
+**Worked example — a per-wallet scorecard (hypothetical, 10 trades, 0.1 SOL fixed size, fees included)**
+
+| # | Token (hyp.) | Wallet return | Your return | Entry gap | Note |
+|---|---|---|---|---|---|
+| 1 | `$AAA` | +120% | +70% | +14% | Mirrored exit landed after its sell |
+| 2 | `$BBB` | −40% | −48% | +9% | |
+| 3 | `$CCC` | +15% | −5% | +16% | Wallet's small win became your loss |
+| 4 | `$DDD` | −60% | −72% | +11% | |
+| 5 | `$EEE` | +300% | +160% | +35% | Heavy copier wave |
+| 6 | `$FFF` | −25% | −35% | +8% | |
+| 7 | `$GGG` | +8% | −12% | +12% | Scalp — uncopyable |
+| 8 | `$HHH` | −90% | −95% | +5% | Rug; your sell landed after liquidity drained |
+| 9 | `$III` | +45% | +20% | +10% | |
+| 10 | `$JJJ` | −10% | −22% | +7% | |
+
+- **Wallet:** sum of returns +263 points → average **+26.3%** per trade; win rate 5/10.
+- **You:** sum of returns −39 points → average **−3.9%** per trade; win rate 3/10; at 0.1 SOL per trade that is **−0.039 SOL on 1 SOL deployed**.
+- **Average entry gap:** +12.7%. **Capture ratio:** −39 ÷ 263 ≈ **−0.15** — the wallet made money; copying it lost money.
+- **Without trade #5 (the outlier):** the wallet still averages ≈ −4.1% (−37 ÷ 9), you ≈ −22.1% (−199 ÷ 9) — even the wallet's edge depended on one trade.
+- **Diagnosis:** small wins (#3, #7) turned into losses → latency and fees eat anything under ~+20%; the wallet's results are outlier-driven; sample still small.
+- **Decision under the pre-set rules:** keep at probation size for 20 more trades with a stricter price-drift filter, or drop; do not increase size hoping for the next #5.
+
+**Why it's good**
+- It answers the real question honestly, using the copied wallet as a ready-made benchmark.
+- It separates "the wallet is bad" from "my setup is bad", which tells you whether to change wallets or change settings.
+- It catches decay and farming early, often before your bankroll notices.
+- The same records double as tax records — a huge saving with high-volume copy bots (→ 12.5, 12.6).
+
+**Why it's bad / risks / limitations**
+- It takes real effort; many people skip it and rely on the bot's dashboard, which usually shows *your* PnL but not the comparison.
+- Small samples mislead in both directions; a few trades can make a bad wallet look great or a good one look terrible.
+- Wallet-side data is messy: transfers, multiple wallets, partial fills and fees in different places make exact "wallet return" hard to compute.
+- Equal-weighted capture ratios ignore that the wallet may size trades very differently; supplement with SOL-weighted figures where you can.
+- Measuring obsessively in real time can itself become a compulsion; review on a schedule, not every alert (→ 14.10).
+
+**Expert notes**
+- **The entry gap is the leading indicator**: if a wallet's typical winning trade is +40% and your median entry gap is +20%, the maths is almost lost before exits are even considered.
+- **Bucket by venue and hold time**: capture ratios often differ hugely between bonding-curve copies and graduated-token copies of the *same* wallet — you may keep one and drop the other.
+- **Track missed-trade quality**: if your bot's failed copies are disproportionately the wallet's big winners (because those are the trades with the biggest copier rushes), your real capture is worse than the copied-trade sample suggests.
+- **Watch the trend, not just the level**: a capture ratio drifting down over months often means the wallet has more followers or changed style (→ 22.29).
+- **Compare with a paper "no-latency" copy**: record what you'd have got at the wallet's exact prices with your fees; the difference between that and your actual result is pure latency/exit cost.
+- **Store raw data**, not just summaries — a simple spreadsheet or CSV per wallet that later feeds a scoring model (→ 22.25, 22.26).
+
+**Related**
+→ 8.15 Expected value & win-rate maths · → 8.16 Trade journaling · → 12.5 Record-keeping · → 12.6 Crypto tax software · → 16.5 Trade journal template · → 22.11 Vetting a wallet · → 22.19 Latency · → 22.25 Wallet-scoring model · → 22.29 Wallet decay
+
+---
+
+## Part summary — key takeaways
+
+- Copy trading is **structurally disadvantaged**: you buy after the wallet's own price impact and after faster copiers, and you sell after its exit has already moved the price.
+- Automatic copying means something signs for you unattended; with most bots that means the operator holds or can use your keys — keep floats small and sweep profits out.
+- Pick tools by chain support, detection speed, sell-copying and filters, not by brand or influencer recommendation; tool features change constantly ⏳.
+- Start in **alert-only/paper mode**, then copy one wallet at a time with fixed, small sizes.
+- Fixed size beats proportional sizing for beginners; any proportional mode needs a hard cap.
+- Filters on **minimum target buy size** and **maximum price drift** attack the two biggest leaks: bait/test buys and late entries.
+- On constant-product pools and curves, price scales with the **square** of the quote reserve, so a few SOL of copier inflow can add 20–60% to your entry on a thin curve.
+- Fees compound: the token must rise `1/(1−f)² − 1` just to break even — ~13% at 6% all-in per side.
+- Plan exits in advance; a hybrid (initials out at a multiple, mirror the rest, hard and time stops) avoids relying on seeing the target's exit.
+- Watch token **transfers** as well as swaps — many exits are invisible to copy bots.
+- Confluence only counts when wallets are **independent**; collapse linked wallets, weight by quality and conviction, and penalise drift and sells.
+- Follower-farming wallets profit from their copiers; the tell is profit correlated with copier flow, linked wallets pre-loading, and sells inside the copier wave.
+- Detect patterns to protect yourself, not to accuse people; deliberately farming followers can be market abuse or fraud.
+- Use layered risk controls: ring-fenced bankroll, per-trade/token/wallet/day caps, correlation caps, kill switch, security hygiene.
+- Measure every copied wallet with **entry gap, exit gap, capture ratio, fee drag and expectancy**; decide with 30+ trades and pre-set rules.
+- Check whether your results depend on one outlier; if removing the best trade flips the result, there is no reliable edge.
+- UK: each swap is generally a CGT disposal — high-volume bots create heavy record-keeping; use software and keep raw data ⏳.
+- If copy trading starts to feel compulsive, or you are chasing losses, stop and read 14.8.
+
+## Quick-reference card
+
+| Step | Check | Rule of thumb (example, not advice) |
+|---|---|---|
+| Before copying | Wallet vetted? (22.11–22.15) | Realised PnL, 30+ trades, no farming pattern |
+| Tool | Official link, own copy wallet, key exported, 2FA/PIN on | Float = money you could lose to a hack |
+| Size | Fixed, small | ~0.5–1% of copy float per trade; 1 copy per token |
+| Filters | Min target buy, max drift, safety gates | Skip test buys; skip if price > ~1.5–2× their entry |
+| Slippage | Curve vs graduated | ~10–15% curve; ~3–8% deep pool; sells higher |
+| Fees | All-in per side `f` | Break-even = `1/(1−f)² − 1`; keep tips ≤ ~1% of size |
+| Latency maths | `(X_you / X_target)² − 1` | Thin curve: each extra ~1 SOL ahead of you ≈ +4–5% entry |
+| Exit | Hybrid plan set in advance | Initials at ~2×, mirror rest, hard stop, time stop, transfer alerts |
+| Confluence | Gate → collapse links → weight → drift → sells | Count entities, not wallets |
+| Farming red flags | Copier wave, sells inside wave, pre-loaded linked wallets | Remove wallet; use as contra-indicator |
+| Risk caps | Per trade / token / wallet / day / correlation | Daily loss limit → pause; practise the kill switch |
+| Measure | Entry gap, exit gap, capture ratio, fee drag, expectancy | Pause if capture < 0.5 or expectancy < 0 after 30 trades |
+| Security | Bot = hot, custodial-in-practice | Sweep profits weekly; vault never touches a bot |
+| UK tax ⏳ | Each swap generally a disposal | Keep raw logs; use crypto tax software |

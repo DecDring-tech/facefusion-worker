@@ -877,3 +877,203 @@ print("implementation:", slot_addr(TOKEN, IMPL), "admin:", slot_addr(TOKEN, ADMI
 **Related:** → 9.13 Malicious contracts & hidden functions · → 10.8 Contract red flags · → 17.18 Upgradeable proxies · → 19.15 Ownership & authorities · → 19.22 Verified source code
 
 ---
+
+## 19.22 — Verified source code & how to read it
+
+**Level:** 🟠 Advanced → 🔴 Expert
+
+**What it is**
+- On EVM chains, only **bytecode** is stored on-chain. "Verified source" means someone uploaded Solidity/Vyper source plus the exact compiler version and settings, the explorer recompiled it, and the output matched the deployed bytecode.
+- Verification services: Etherscan-family explorers (Etherscan, Basescan, BscScan…), **Sourcify** (decentralised; "full/exact match" when even the metadata hash matches, "partial match" otherwise), and Blockscout ⏳.
+- The match compares runtime bytecode (and creation code with ABI-encoded constructor arguments appended), largely ignoring the trailing CBOR metadata hash, which encodes the compiler version and source hash.
+- Etherscan's **"Similar Match Source Code"** labels contracts whose bytecode matches *another* verified contract; it is a hint, not verification of this exact contract.
+- On Solana, a classic SPL meme coin has no source to verify — the token logic is the shared SPL Token program. What can be verified are *programs* (launchpads, AMMs, transfer hooks) via **verifiable builds** (e.g. `solana-verify` and the OtterSec verification API, shown as "verified" on some explorers ⏳) and published Anchor IDLs.
+- Reading source is a skill of knowing where risk hides: state variables, constructor/initialiser, transfer path overrides, privileged functions, and external calls.
+
+**What it's used for**
+- Confirming a token is a plain, audited template (e.g. unmodified OpenZeppelin `ERC20`) or spotting what was changed.
+- Finding owner powers that scanners miss: uncapped setters, blacklists, hidden mints, external call hooks, proxy admin rights.
+- Calling read functions safely (Read Contract tab) and understanding exactly what Write functions would do before using them.
+- Comparing a token to known scam templates — many rugs are copy-pasted with tiny edits.
+
+**How to use it**
+1. Check the **Contract** tab for the green tick and "Contract Source Code Verified (Exact Match)". Unverified → treat as unreadable and assume worst case.
+2. Note compiler version, optimisation and license; very old compilers (<0.8) mean unchecked arithmetic unless SafeMath is used.
+3. Read **state variables** first: owner/admin addresses, fee variables, mappings like `_isExcluded`, `isBot`, `blacklist`, `_maxTx`, and any address variable pointing to an external contract.
+4. Read the **constructor/initializer**: who gets the supply, who is excluded from fees, what addresses are hard-coded.
+5. Read the **transfer path**: `_update` (OZ v5) or `_transfer` (custom/v4). Every `require`, `if`, fee calculation and external call here affects whether you can sell.
+6. List every function with a privilege check (`onlyOwner`, custom modifiers, `msg.sender ==` checks) and ask: can this mint, freeze, tax, block, pause, upgrade or move others' tokens?
+7. Search the file for red-flag keywords: `mint`, `_mint` outside the constructor, `blacklist`, `isBot`, `setFee`, `setTax`, `maxTx`, `tradingOpen`, `tx.origin`, `delegatecall`, `call(`, `assembly`, `selfdestruct`, `approve(` inside transfer logic, and direct writes to `_balances`.
+8. If it imports libraries, confirm they are the real OpenZeppelin files and versions (path and content), not modified copies with the same names.
+9. Cross-check with a scanner (→ 6.5) and with a simulated buy/sell; if your reading and the simulator disagree, find out why before trading.
+
+**Why it's good**
+- Verified source turns a black box into something you can audit line by line; most EVM rugs are visible in the code to anyone who looks.
+- Bytecode matching is cryptographically strong: you are reading exactly what runs (for that address, at the current implementation).
+- Read Contract lets you query live state with no tools beyond a browser.
+
+**Why it's bad / risks / limitations**
+- Verification proves the source *matches*, not that it is *safe*. Scammers verify contracts on purpose to look legitimate.
+- For proxies, the verified proxy is boilerplate; the risk lives in the implementation — and can change (→ 19.21).
+- Obfuscation tricks survive verification: misleading comments, innocuous names (`_checkTransfer` that actually blocks sells), long bloated files, Unicode look-alike identifiers, and logic split across inherited contracts.
+- External contract calls (e.g. a "router helper" or "anti-bot" contract whose address the owner can set) move logic off-page; you must read that contract too, and it may be unverified.
+- Unverified contracts can be decompiled (e.g. Dedaub, heimdall-rs ⏳), but output is hard to read and lossy.
+- Reading code takes time; in the first minutes of a launch most traders don't, which is exactly what scammers count on.
+
+**Expert notes**
+- Library substitution scam: the file imports something named `SafeMath` or `Context` but its body is altered (e.g. `_msgSender()` returns a hard-coded address in certain conditions). Diff imported code against the official release.
+- Fake `balanceOf`/`allowance` patterns: a token whose `transferFrom` ignores allowance for a privileged address, or whose `balanceOf` returns a value from an external contract, lets an insider move or fake balances.
+- Look for `approve` calls inside the transfer path or constructor that pre-approve the router or dev wallet to spend the *contract's* or users' tokens.
+- Watch for `if (from != owner && block.timestamp > someTime) revert` style time bombs, and `require` conditions using variables that only the owner can change — classic delayed honeypots.
+- Assembly blocks in a meme token are rarely justified; they're a common way to write storage directly (e.g. set someone's balance) without any visible Solidity assignment.
+- Verified ≠ deployed by whom you think: verify the *address* from an official source (→ 17.4), then read its code; scammers deploy perfectly honest-looking copies at different addresses.
+- Constructor arguments are visible at the bottom of the Contract tab, decoded; they often reveal tax wallets, router addresses and initial fees not visible as constants.
+- For Solana programs, also check whether the on-chain program matches the claimed repo commit (verifiable build hash) and whether the IDL account is up to date; an outdated IDL makes explorers mis-decode instructions ⏳.
+- Diffing against a known template (e.g. a popular "SafeMoon fork" or the OpenZeppelin wizard output) is the fastest expert technique: only read the lines that differ.
+
+**Worked example**
+- *Hypothetical ETH token, verified, 600 lines, "OpenZeppelin-based".*
+- Constructor: mints 1B to deployer, sets `_marketing = 0x9f…` and `_isExcluded[_marketing] = true`. Constant `MAX_FEE` is declared but never used.
+- `_update` override: `if (to == pair && !_isExcluded[from]) { require(_canSell[from] || block.timestamp < launchTime + 10 minutes); }` — after ten minutes, only whitelisted wallets can sell.
+- `setCanSell(address, bool)` is guarded by `onlyMarketing`, not `onlyOwner`; ownership was renounced but `_marketing` keeps the power.
+- Simulators run in the first ten minutes would have shown "not a honeypot". Reading the transfer path showed a timed honeypot.
+
+**Related:** → 6.4 Block explorers · → 6.5 Safety checkers · → 9.13 Hidden functions · → 10.8 Contract red flags · → 17.18 EVM red flags · → 19.13 ERC-20 · → 19.20 Tax mechanics · → 19.21 Proxies
+
+---
+
+## 19.23 — Events, logs & how explorers decode them
+
+**Level:** 🔴 Expert
+
+**What it is**
+- **EVM logs** are records a contract emits during execution with `emit`. Each log has: the emitting contract `address`, up to four `topics` (32 bytes each), and `data` (ABI-encoded bytes). They are stored in transaction receipts, not in contract storage.
+- `topics[0]` is normally the **event signature hash**: `keccak256("Transfer(address,address,uint256)")` = `0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef`. `indexed` parameters go in `topics[1..3]`; non-indexed parameters are ABI-encoded in `data`.
+- Other topic0 hashes you will see constantly: ERC-20 `Approval` `0x8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b925`, Uniswap V2 `Swap` `0xd78ad95fa46c994b6551d0da85fc275fe613ce37657fb8d5e3d130840159d822`, V2 `Sync` `0x1c411e9a96e071241c2f21f7726b17ae89e3cab4c78be50e062b03a9fffbbad1`, V3 `Swap` `0xc42079f94a6350d7e6235f29174924f928cc2ac818eb64fed8004e115fbcca67`, `OwnershipTransferred` `0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0`. Recompute any of them yourself with `cast keccak "Swap(address,uint256,uint256,uint256,uint256,address)"` ⏳.
+- **Solana** has no EVM-style log objects. Programs write text logs (`Program log: …` via `msg!`) and binary data logs (`Program data: <base64>` via `sol_log_data`, which Anchor's `emit!` uses). Log output per transaction is capped (about 10 KB) and truncated beyond that ⏳.
+- Because logs can be truncated, Anchor programs increasingly use **`emit_cpi!`**: the program calls itself with the event as instruction data, so the event lives in the transaction's **inner instructions**, which are never truncated.
+- Explorers decode by matching: EVM topic0 → event ABI (from verified source or signature databases like 4byte/openchain ⏳); Solana instruction discriminators → program IDL; plus pre/post balance diffs.
+
+```python
+# Decode ERC-20 Transfer events from a transaction receipt (read-only, web3.py ⏳)
+TRANSFER = bytes.fromhex("ddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef")
+
+receipt = w3.eth.get_transaction_receipt(TX_HASH)
+for log in receipt["logs"]:
+    t = log["topics"]
+    # ERC-721 Transfer shares topic0 but has 4 topics (tokenId indexed) — keep only ERC-20 shape
+    if len(t) == 3 and bytes(t[0]) == TRANSFER:
+        token = log["address"]                                   # which contract emitted it
+        frm = Web3.to_checksum_address(bytes(t[1])[-20:])        # indexed address = last 20 bytes of topic
+        to = Web3.to_checksum_address(bytes(t[2])[-20:])
+        value_raw = int.from_bytes(bytes(log["data"]), "big")    # non-indexed uint256 in data
+        kind = "MINT" if int(frm, 16) == 0 else "BURN" if int(to, 16) == 0 else "TRANSFER"
+        print(kind, token, frm, "→", to, value_raw)              # divide by 10**decimals for UI units
+```
+
+**What it's used for**
+- Every holder list, transfer history, candle chart, PnL tracker and tax report is ultimately built from decoded events (EVM) or decoded instructions/balance diffs (Solana) (→ 19.12).
+- Real-time feeds: terminals subscribe to `eth_subscribe("logs")` or Solana `logsSubscribe`/Geyser streams to show new pairs, trades and graduations within seconds.
+- Forensics: filtering `eth_getLogs` by topic (e.g. all `Transfer` events where `topics[1]` = dev wallet) is the fastest way to reconstruct a dev's selling.
+
+**How to use it**
+1. On Etherscan/Basescan, open the transaction's **Logs** tab: each entry shows address, topics (with the decoded event name if the ABI is known) and data.
+2. Check the **emitting address** of every event. A `Transfer` event emitted by a contract that is not the token is meaningless for that token.
+3. For bulk analysis, use `eth_getLogs` with `address` = token and `topics = [TRANSFER]`, chunked by block range (providers cap range and result size ⏳).
+4. On Solana, open the transaction's **Logs/Program logs** section and the **inner instructions**; Solscan/SolanaFM decode Anchor events and instructions when the IDL is known.
+5. When an explorer cannot decode something, decode it yourself: EVM via the event ABI; Solana by taking the base64 data, checking the 8-byte discriminator (`sha256("event:<EventName>")[:8]` for Anchor events) and unpacking the fields per the IDL.
+6. Always confirm events against **state**: compare an event-derived balance with `balanceOf` (EVM) or the token account `amount` (Solana).
+
+**Why it's good**
+- Logs are cheap to emit and cheap to query (indexed topics and per-block bloom filters), which makes large-scale indexing possible.
+- Standard event signatures mean one decoder works across thousands of tokens and pools.
+- Solana's pre/post token balances give a state-based truth that doesn't depend on programs emitting honest logs.
+
+**Why it's bad / risks / limitations**
+- **Events are not state.** A contract can emit any event it likes. Scam contracts emit fake `Transfer` events (e.g. "from" a famous wallet) to make tokens appear in explorers' histories — a tactic behind fake airdrops and address poisoning (→ 2.12, → 2.13).
+- Reflection and rebasing tokens change balances without events, so event-replayed holder lists are wrong for them.
+- Solana log truncation, program upgrades and stale IDLs cause mis-decoded or missing trades on explorers and data sites.
+- Reorgs (EVM) and dropped/forked slots (Solana) can briefly show events that later disappear; finality matters for automated systems (→ 19.8).
+- Log queries over long ranges are expensive and rate-limited on public RPCs; indexers fill this gap but add their own errors and delays.
+
+**Expert notes**
+- EVM log cost: 375 gas base + 375 per topic + 8 gas per data byte (plus memory) — which is why addresses are indexed (searchable) and big values go in data.
+- Each block header contains a 2048-bit **logs bloom** filter; nodes use it to skip blocks that certainly don't contain your address/topic, making `eth_getLogs` feasible.
+- `anonymous` events have no signature topic, allowing four indexed parameters — and making them invisible to signature-based decoders; rare in tokens, suspicious if present.
+- ERC-20 and ERC-721 `Transfer` share topic0; distinguish them by topic count (3 vs 4), as in the code above.
+- Uniswap V2 `Swap` amounts are in raw units and must be paired with `token0`/`token1` and decimals; a common indexer bug is inverting buys and sells by misreading which side is the meme coin.
+- On Solana, the most robust trade reconstruction uses `preTokenBalances`/`postTokenBalances` keyed by account index plus owner, rather than logs; pump.fun-style `TradeEvent`s are convenient but program-specific ⏳.
+- Geyser plugins (e.g. Yellowstone gRPC ⏳) stream account and transaction updates directly from validators; most fast terminals use them rather than polling RPC.
+- Spoofed-event detection: check `log.address` equals the real token, check `to`/`from` balances actually changed, and be wary of tokens whose `transfer` emits events for third parties.
+- Data sites build candles by grouping decoded `Swap` events per time bucket; a single mis-decoded event (e.g. a decimals error) produces the "impossible wick" spikes sometimes seen on new tokens.
+
+**Worked example**
+- *Hypothetical:* your wallet history shows "Received 10,000 USDC from Binance Hot Wallet" from a token contract you've never heard of.
+- Logs tab: the `Transfer` event's emitting address is `0xF4k3…`, not the real USDC contract; topic1 is the Binance address, topic2 is you.
+- `balanceOf(you)` on real USDC is unchanged. The event was emitted by a scam contract to make the explorer show a fake inbound transfer (often part of address poisoning or a "claim your tokens" lure).
+- Decoding with the script above shows `kind = TRANSFER, token = 0xF4k3…` — your filter on `log["address"]` would have discarded it.
+- Solana equivalent: check post-token balances for your account on the real mint; display names in explorers are metadata, and a token named "USDC" with a different mint address is not USDC.
+
+**Related:** → 2.12 Address poisoning · → 2.13 Malicious airdrops · → 6.4 Block explorers · → 10.1 Reading raw transactions · → 10.9 On-chain analytics · → 10.10 Data APIs · → 19.12 Where numbers come from · → 19.19 Swap anatomy
+
+---
+
+## 19.24 — Cross-chain & wrapped versions of a token
+
+**Level:** 🟠 Advanced
+
+**What it is**
+- A token exists on exactly one chain. "The same coin on another chain" is always a *different* token contract/mint that represents it, created by a **bridge** or a **native multi-chain deployment**.
+- **Lock-and-mint bridges** lock the original on the home chain and mint a wrapped representation on the destination (e.g. Wormhole Portal–wrapped tokens). The wrapped token's value depends on the bridge's custody of the locked originals.
+- **Burn-and-mint frameworks** (e.g. LayerZero OFT, Wormhole Native Token Transfers, Chainlink CCIP token pools ⏳) let the issuer deploy official versions on several chains; tokens are burned on one side and minted on the other, keeping total supply constant across chains.
+- **Wrapped native assets** (WETH, WSOL, WBNB) are a different concept: an ERC-20/SPL version of the chain's own gas coin on the *same* chain, used because pools need token-standard assets (→ 19.14 for WSOL).
+- On the destination chain, the bridge contract or program is the **mint authority/minter** of the wrapped token — so "mint authority present" is expected there, and the risk is the bridge, not a dev.
+- Explorers and wallets identify bridged versions by contract address only; names and symbols are just metadata and can be copied by anyone.
+
+**What it's used for**
+- Letting a Solana meme coin trade on EVM DEXs (or vice versa), reaching new buyers and CEXs that support a different chain.
+- Moving holdings to cheaper or more liquid venues, arbitraging price differences between chain versions.
+- Listings on perp/derivative venues and CEXs that require a specific chain's deposit address (→ 10.15).
+
+**How to use it**
+1. Get the official list of addresses per chain from the project's verified site/socials *and* cross-check with the bridge's own token registry or explorer ⏳.
+2. On the destination chain, confirm the token's minter is the bridge contract/program (e.g. Wormhole's token bridge on that chain), not an EOA.
+3. Compare supply: wrapped supply on chain B should not exceed what's locked (lock-and-mint) or what was burned on chain A (burn-and-mint). Bridges' dashboards and explorers show these ⏳.
+4. Check liquidity per chain separately; a coin can have $5M liquidity on Solana and $20k on its bridged EVM pool.
+5. When depositing to a CEX, match chain *and* contract exactly; sending a bridged version the exchange doesn't support can lose funds.
+6. Before bridging, check the bridge's status, fees and finality wait; meme coin bridges are often low-volume and slow.
+
+**Why it's good**
+- Bridging gives a meme coin more venues, more liquidity sources and access to different user bases.
+- Burn-and-mint frameworks with the issuer's own contracts avoid wrapped-token fragmentation (one canonical token per chain).
+- Arbitrageurs keep chain versions' prices aligned, so users on each chain get similar prices if liquidity is decent.
+
+**Why it's bad / risks / limitations**
+- **Bridge risk:** wrapped tokens are IOUs. Major bridge exploits include Wormhole (Feb 2022, ~120k wETH minted without collateral), Ronin (Mar 2022, ~$600M+) and Nomad (Aug 2022, ~$190M). If the bridge fails, wrapped tokens can become unbacked.
+- **Fake bridged tokens:** anyone can deploy "PEPE" on Solana or "BONK" on Base. Only the bridge registry and official docs prove a version is real.
+- Liquidity fragments across chains; thin bridged pools are easy to manipulate and expensive to exit.
+- Data sites may double-count supply across chains or show the wrong chain's market cap and holders.
+- Scanners may flag a legitimate bridged token as risky ("mint authority enabled") or miss risks in the bridge itself.
+- Deterministic deploys can put contracts at the *same address* on many EVM chains; same address does not mean same code or same owner on each chain.
+
+**Expert notes**
+- Wormhole-wrapped tokens on Solana are minted by a Wormhole token-bridge PDA; on EVM they are deployed by the token bridge contract. Metadata often includes a "(Wormhole)" suffix in the name ⏳ — useful, but forgeable on a copycat.
+- OFT (LayerZero) has two modes: native OFT (token itself burns/mints) and OFT Adapter (locks an existing token on the home chain). Adapter mode reintroduces lock-and-mint custody risk ⏳.
+- Burn-and-mint frameworks rely on rate limits and verifier/DVN configurations; who can change those settings (an admin key, a multisig) is part of the token's real trust model ⏳.
+- Cross-chain prices diverge during congestion or bridge delays; the "discount" on a bridged version can reflect real exit difficulty, not opportunity.
+- A coin's "total supply" across chains = home supply (minus locked, for lock-and-mint) + all wrapped supplies; check the methodology before trusting a site's FDV.
+- Solana and EVM addresses are different formats (base58 32-byte vs hex 20-byte); any site showing "the same address" on both is wrong or showing a mapping.
+- Hyperliquid spot and perps on meme coins are separate instruments; perp prices come from oracles/marks and don't require the token to be bridged at all ⏳ (→ 10.15).
+- Bridging a token with transfer taxes or Token-2022 extensions can fail or mis-account, because bridge contracts assume amounts in = amounts locked.
+- Copycat tokens often launch on a second chain right after a coin trends, riding the ticker; check whether the project acknowledges any official cross-chain version at all.
+
+**Worked example**
+- *Hypothetical:* a Solana coin `$CAT` trends; a Base token named "CAT (Wormhole)" appears with $40k liquidity.
+- On Basescan you find its deployer is an EOA that funded itself from a CEX an hour ago — not the Wormhole token bridge. It's a copycat, not a bridged version.
+- The real bridged version, listed in the bridge's registry, has its minter set to the bridge contract and supply ≈ the amount locked on Solana.
+- Its pool, however, has only $15k liquidity: selling $5k of it would move price heavily, so "being on Base" adds little real exit capacity.
+- Lesson: verify address → minter → supply → liquidity, in that order, every time a coin appears on a second chain.
+
+**Related:** → 3.10 Bridging between chains · → 10.15 Cross-chain & perps · → 17.4 Verify the contract address · → 19.11 Supply maths · → 19.14 WSOL · → 19.15 Authorities
+
+---

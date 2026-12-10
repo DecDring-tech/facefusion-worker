@@ -309,3 +309,134 @@
 **Related:** → 3.9 Gas & fees · 5.9 Priority fees & tips · 5.10 MEV & sandwiches · 10.6 MEV in depth · 10.12 RPC infrastructure · 19.25 Transaction ordering & MEV · 23.22 Measuring fill quality · 23.26 Solana execution technically
 
 ---
+
+## 23.21 — Multi-wallet management & position tracking
+
+**Level:** 🟠 Advanced
+
+**What it is**
+- Most terminals and Telegram bots let you create or import **several wallets** under one account and choose which wallet(s) each trade uses ⏳.
+- **Multi-wallet buy** sends the same buy from several wallets at once, often with randomised amounts; **multi-wallet sell** sells a token from all selected wallets ⏳.
+- **Position tracking** is the tool's view of what you hold: token, size, average entry, unrealised and realised PnL, fees paid, and sometimes a trade history export.
+- Wallet roles commonly used by organised traders: **vault** (cold, never connected to bots), **funding/hub** wallet, **manual trading** wallet, **snipe** wallet, **copy-trade** wallet, and **burner** wallets for risky interactions (→ 2.8).
+- Position data comes from the tool's own records plus on-chain reads. It often excludes trades made outside the tool, transfers in, airdrops, and fees paid elsewhere.
+
+**What it's used for**
+- Separating strategies so you can measure each one honestly (snipes vs copies vs manual trades).
+- Limiting blast radius: a compromised or drained wallet only exposes its own balance.
+- Running tighter risk limits per wallet (each wallet's balance is its own hard cap).
+- Keeping clean records for tax: one wallet per purpose makes the trail easier to follow (→ 12.5).
+- Privacy: not linking every trade to one public address that others can track and copy or front-run (→ 22.2).
+
+**How to use it**
+1. Draw your wallet map on paper first: which wallet holds what, which ones bots can sign for, and how money flows between them. Keep the vault *outside* every bot.
+2. Fund trading wallets from a single hub, and sweep profits back to the hub or vault on a schedule (e.g. daily or after any trade that more than doubles).
+3. Name wallets clearly in the tool ("SNIPE-01", "COPY-A") and record their addresses in a private, offline note.
+4. **Export and back up the private key of every wallet** the tool generates, stored like a seed phrase, so you are not dependent on the tool being online (→ 23.6).
+5. Set per-wallet balance caps and stick to them; a strategy that needs more money than its cap should be reviewed, not topped up.
+6. Use multi-wallet buys only for your own legitimate reasons (spreading entries, separating strategies) and never to fake demand, disguise ownership of a token you are promoting, or simulate many holders.
+7. Reconcile weekly: compare the tool's PnL with on-chain reality using a portfolio tracker or explorer, including fees and rent (→ 23.22).
+8. Export trade history regularly to your own spreadsheet or tax tool; tools can shut down or change data retention without notice ⏳ (→ 12.5).
+9. Close empty token accounts on Solana periodically to recover rent, using a reputable tool or the bot's own function ⏳.
+10. Retire wallets that have been exposed: if a key may have leaked or a wallet interacted with something suspicious, sweep and stop using it.
+
+**Why it's good**
+- Clean separation lets you see which strategies actually make money; mixed wallets hide losing strategies inside winning ones.
+- Smaller balances per wallet reduce the cost of any single compromise, bug or mistake.
+- Multiple wallets make you harder to track and copy, which matters if you trade size in thin tokens.
+- Regular sweeps make profits real and protect them from the most exposed part of your set-up.
+
+**Why it's bad / risks / limitations**
+- **More wallets = more keys to protect.** If they all live inside one bot account, they all share one point of failure: the account and the bot's key management (→ 23.4).
+- **Tool PnL is often wrong.** Average entries can be skewed by transfers, partial fills, airdrops and dust; fees and rent may be excluded; realised vs unrealised can be mislabelled.
+- **Linkability:** funding all wallets from one hub links them on-chain. Anyone running a clustering tool can see they are related (→ 22.15). Separation is organisational, not anonymity.
+- **Multi-wallet buying looks like bundling.** If you buy one token from many linked wallets, analysts and filters may flag you as an insider or bundler, and the same behaviour by a token's own team is a classic manipulation pattern (→ 9.6, 17.10).
+- **Ethics and law:** using multiple wallets to inflate holder counts, create fake volume or hide your share of a token you promote is market manipulation (→ 10.13, 23.31).
+- **Tax complexity:** transfers between your own wallets are not disposals, but tools may mislabel them as sales or purchases; keep your own records (→ 12).
+- **Operational errors:** selling from the wrong wallet, forgetting a wallet holds a position, or leaving funds in a wallet you later lose access to.
+
+**Expert notes**
+- Give each wallet a **purpose, a cap, a sweep rule and an end date**. Wallets without an end date accumulate risk and junk.
+- Keep one wallet that is *never* used for automated features; use it for manual exits if the bot misbehaves.
+- For important positions, check the holdings directly on an explorer, not only in the tool. If the tool shows a position the chain does not, believe the chain.
+- When reconciling, compute **net SOL in vs net SOL out per wallet** over the period. It is the simplest PnL that cannot be distorted by token pricing errors.
+- Some tools offer "wallet groups" for multi-wallet sells; test with tiny amounts first, because a misconfigured group sell can dump positions you meant to keep ⏳.
+- If you ever need to prove ownership of funds (exchange source-of-funds checks are common in the UK), a clean wallet map and exported histories save weeks of back-and-forth (→ 5.15, 12).
+
+**Worked example (hypothetical)**
+- Set-up: vault (hardware wallet, never connected), hub (software wallet), and three bot wallets: MANUAL (cap 3 SOL), SNIPE (cap 1 SOL), COPY (cap 1.5 SOL).
+- Each Sunday the trader sweeps anything above the cap back to the hub, exports each wallet's history, and records net SOL in/out.
+- After a month: MANUAL is +1.2 SOL net, COPY is −0.4 SOL, SNIPE is −0.7 SOL. The tool's PnL screen had shown SNIPE as roughly break-even because it valued dead tokens at stale prices and ignored fees.
+- The trader pauses SNIPE, halves COPY's cap, and keeps MANUAL as is. Without separate wallets, the combined result (+0.1 SOL) would have hidden two losing strategies.
+
+**Related:** → 2.8 Wallet architecture · 12.5 Record keeping · 22.15 Wallet clustering · 23.4 Custody risk · 23.6 Setting up safely · 23.28 Key management for self-built bots
+
+---
+
+## 23.22 — Speed: latency, RPC quality & measuring fill quality
+
+**Level:** 🟠 Advanced
+
+**What it is**
+- **Latency** is the time between a decision (your click or a bot's trigger) and your transaction being included in a block. It has several parts: data delay (how stale the price you saw was), build time, send time, and the wait for a leader to include it.
+- Solana produces a slot roughly every 400 milliseconds ⏳; **slot delta** (landed slot minus the slot when you clicked or when the trigger fired) is a simple, objective latency measure.
+- **RPC quality** covers how fresh the RPC's view of the chain is, how fast it forwards transactions, whether it uses staked connections, and how often it rate-limits or drops requests (→ 10.12).
+- **Fill quality** is how good your execution was relative to what you expected. Core measures:
+  - **Quoted price:** what the tool showed (or the aggregator quote) when you clicked.
+  - **Effective price:** SOL actually spent divided by tokens actually received (or the reverse for sells).
+  - **Execution slippage:** (effective − quoted) ÷ quoted, in percent or basis points.
+  - **All-in cost:** execution slippage plus bot fee, priority fee, tip and rent as a percentage of the trade.
+  - **Markout:** how price moved after your fill (e.g. 10 s, 60 s, 5 min). Consistently negative short-term markouts on buys mean you are buying local tops.
+- Your **expected** price should already include predictable price impact for your size; the *unexpected* part (movement during latency, sandwiching, competing fills) is what speed and routing can improve.
+
+**What it's used for**
+- Checking whether a tool's "fast" claims are true for *your* trades.
+- Comparing tools, settings and routes with real data rather than marketing.
+- Spotting sandwiching and bad routing.
+- Deciding whether paying more fees actually improves results (→ 23.20).
+
+**How to measure it**
+1. Record at click time: token, side, size, the quoted output (or the displayed market cap/price), time, and the current slot if your tool shows it (or use the time and check the slot on an explorer).
+2. After the trade, open the transaction on an explorer (Solscan, SolanaFM, Etherscan, Basescan ⏳). Record the **slot/block**, **block time**, tokens received or SOL received, and all fees paid.
+3. Compute effective price = SOL in ÷ tokens out (buys) or SOL out ÷ tokens in (sells), using raw amounts adjusted for decimals (→ 19.4).
+4. Compute execution slippage vs the quote and all-in cost including fees.
+5. Compute slot delta: landed slot − click slot. Track the median and the worst 10% over many trades, not individual results.
+6. Check the transactions immediately before and after yours in the same slot on that pool. The same signer buying just before and selling just after you indicates a sandwich (→ 5.10, 10.6).
+7. Record markouts: note price 60 seconds and 5 minutes after the fill. A tool can have great execution and still have you consistently buying spikes; markouts reveal that.
+8. Track **landing and success rates**: sent vs landed vs succeeded, per tool and per fee preset.
+9. Compare tools fairly: same token type, similar size, similar time of day; ideally alternate tools trade by trade rather than week by week.
+10. Every so often, compare a terminal fill with an aggregator quote (e.g. Jupiter on Solana ⏳) taken at the same moment, to check routing quality.
+
+**Why it's good**
+- Turns vague feelings ("this bot feels slow") into numbers you can act on.
+- Shows the real cost of fees and latency, which are otherwise invisible in a PnL total.
+- Detects sandwiching and bad routing, which can cost more than fees.
+- Helps you decide when speed matters to your strategy and when it does not.
+
+**Why it's bad / risks / limitations**
+- Small samples lie. A handful of trades says little; you need dozens per setting before differences mean anything.
+- Quotes on memecoins move constantly; "quoted price" depends on exactly when the tool snapshotted it, which you may not know.
+- Block time on explorers is approximate; slot numbers are more reliable for latency comparisons.
+- Tool-reported "execution time" may measure only part of the pipeline (e.g. until the RPC accepted the transaction, not until it landed).
+- Optimising for speed can push you into the most competitive, most insider-dominated trades, where being fast still means being last (→ 23.17).
+- Running your own RPC or paid infrastructure costs money; for most retail traders it does not pay for itself.
+
+**Expert notes**
+- **Where latency comes from, in rough order for retail users:** the price feed you are looking at (often a second or more stale), your own reaction time, the tool's backend, the send path, then the fee.
+- Retail traders who measure often find that their *decision* latency (hesitation, double-checking) dwarfs the tool's network latency; presets and pre-written plans fix more than infrastructure does.
+- If your slot delta is low but execution slippage is high, the problem is price movement or competition at that moment, not speed. If slot delta is high, look at send path and fees.
+- Execution slippage that clusters near your slippage limit is a red flag for sandwiching; organic slippage is spread out (→ 5.10).
+- Websocket price streams can silently disconnect; a tool showing a frozen price looks "fast" but is quoting stale data. Watch for prices that stop moving during active trading.
+- Commitment level matters: a fill shown at "processed" can, rarely, be rolled back; for accounting, use confirmed or finalized data (→ 10.12).
+- Keep a simple fill log permanently; when a tool changes its infrastructure or fees, your log shows the effect within days ⏳.
+
+**Worked example (hypothetical)**
+- Click: buy 0.5 SOL; terminal quote 1,000,000 tokens (including predicted impact of about 2%); click slot S.
+- Landed: slot S+3 (about 1.2 seconds at ~400 ms per slot). Tokens received: 940,000. Fees: 1% bot fee (0.005 SOL), 0.001 SOL priority fee, 0.001 SOL tip.
+- Effective price is 0.5 ÷ 940,000 SOL per token, versus quoted 0.5 ÷ 1,000,000: about 6.4% worse than quote. Adding fees (0.007 SOL ≈ 1.4% of the trade) gives an all-in cost of about 7.8% versus the quote.
+- The explorer shows one wallet buying in the same slot just before you and selling just after: a probable sandwich. Next time: lower slippage from 15% to 8% and turn on MEV protection, then compare a further 30 trades.
+- After the change, median execution slippage drops and slot delta is unchanged. The cause was MEV exposure, not speed.
+
+**Related:** → 3.13 RPCs & explorers · 5.10 MEV & sandwiches · 8.16 Trade journaling · 10.6 MEV in depth · 10.12 RPC infrastructure · 19.8 Slots & finality · 23.20 Priority fees & tips · 23.30 Monitoring & logging
+
+---

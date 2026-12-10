@@ -297,3 +297,140 @@ These numbers are starting points for a manual trader on Solana memes. Adjust th
 **Related:** → 22.6 Reading a wallet profile · → 22.12 Fake smart money · → 22.25 Wallet-scoring model · → 22.29 Wallet decay · → 8.15 Expected value & win-rate math · → 18.18 Watchlists · → 10.4 Price impact
 
 ---
+
+## 22.12 — Detecting fake smart money: insiders, dev alts, bundles, bait wallets & cooked PnL
+
+**Level:** 🟡 Intermediate → 🟠 Advanced
+
+**What it is**
+- "Fake smart money" is any wallet whose impressive record comes from something **other than repeatable, copyable trading skill**. 18.18 lists the main families. This topic is the full catalogue: *how* each fake is produced, what it inflates, and a concrete test to catch it.
+- Fakes fall into five groups:
+  - **Privileged entries**: the profit is real, but it came from access you will never have.
+  - **Accounting artefacts**: the profit isn't really there. The numbers are wrong because of how tools measure them.
+  - **Manufactured trades**: the trades happened, but they were staged between wallets the same person controls.
+  - **Selection and presentation**: the record is real but cherry-picked, cropped, impersonated or invented.
+  - **Follower farming**: the record may once have been genuine, but the wallet now earns money *from the people copying it*.
+- The incentive is simple. Wallet PnL is public and tracked by thousands of copy bots, so a convincing record **is an asset**. It brings followers, and followers are exit liquidity, paid-group subscribers or marks for paid promotions.
+- The core defensive question from 18.18 still applies to every trade in a record: **"Could I have got this trade, at this price, at this time, with information that was public?"** If not, it doesn't count as skill.
+- A fake is rarely a single trick. Real fakes usually stack several: a bundle-made headline win, hidden losers, a farmed win rate and a promotional screenshot.
+
+**What it's used for**
+- Rejecting candidates before they reach your list, and catching listed wallets that turn bad (→ 22.16, 22.29).
+- Building a blacklist of operators, whose appearance in a new token is a fast reject (→ 18.8).
+- Understanding *who profits* when a "smart wallet" buys, so you can avoid being the one who pays (→ 22.22).
+- Judging whether a commercial "smart money" tag or a public leaderboard can be trusted, by testing a sample of tagged wallets yourself.
+
+**How to use it — the detection workflow**
+1. **Get the full address.** If a promoter won't give it, or only shares a screenshot, stop. That is already the answer.
+2. **Ignore the profile card. Rebuild the record from raw trades** for its 5 most profitable tokens and 5 random tokens (→ 22.11 step 2).
+3. **For each top token, establish four facts**: how it was acquired (swap or transfer), how many slots after creation it bought, whether it bought before or after the first *public* catalyst, and how its funding relates to the deployer.
+4. **Recalculate net realised PnL in SOL/ETH** after fees, with dead bags marked to zero and unrealised value capped at what the pool could actually absorb.
+5. **List every token transfer *out*** that had no matching sell. Where did those tokens go, and were they losers?
+6. **Map its siblings** (→ 22.15): which other wallets did its funder create, and what do *their* records look like?
+7. **Check the counterparties of its best sells**: who bought the tokens it sold? Linked wallets mean self-dealing. Many brand-new small wallets mean it sold to followers.
+8. **Run the follower-impact test** on its last 10–20 buys (detail below).
+9. **Read the timeline**: dormant gaps, changes in funding source, changes in size or style, and the date it first appeared on public lists.
+10. **Give a verdict**: *genuine & copyable*, *genuine but uncopyable* (insider/bot), *distorted* (accounting artefacts), *fake* (manufactured or presented) or *bait* (farming followers). Whitelist, reference-list or blacklist accordingly.
+11. **Blacklist the cluster, not just the wallet.** Add the funder and the linked sibling wallets too.
+12. **Re-run the checks whenever behaviour changes.** A wallet that passed six months ago can be sold, compromised or turned into bait (→ 22.29).
+
+**The follower-impact test (detail)**
+- For each recent buy by the tracked wallet, compare the 10 minutes *before* its buy with the 10 minutes *after*: count new unique buyers, their typical size, and the price move.
+- Then check who sold in the 5–30 minutes after that, and at what price. Pay particular attention to wallets that bought *before* the tracked wallet.
+- A genuine, lightly followed wallet shows little change in buyers right after its buy. A crowded wallet shows a burst of small buyers (copiers). A **bait** wallet shows that burst *plus* earlier, linked wallets selling into it.
+- Repeat over 10–20 buys. One coincidence proves nothing, but a pattern repeated in most buys is very strong evidence.
+
+**The fakery catalogue — how each fake is made, its tell, and the test**
+
+*A. Privileged entries (real profit, uncopyable)*
+- **Dev alt wallets.** The deployer funds sibling wallets that "buy early" in its own token and sell to the public. *Tell:* wins concentrated in tokens from one deployer or funding cluster. *Test:* trace first funding to the deployer within days of launch, and look for SOL or tokens flowing back to the deployer afterwards (→ 17.12).
+- **Bundle wallets.** Wallets bought in the same transaction or Jito bundle as token creation, at near-zero cost basis, so every sale looks like 100×+. *Tell:* creation-slot entries with identical or patterned sizes. *Test:* open the creation transaction and its slot, and look for shared signers, tip transfers and a common funder (→ 10.7, 17.10).
+- **Launch-group ("cabal") wallets.** A group coordinates launches across many deployers and buys into each other's tokens early. Every wallet looks skilled because the group decides which tokens get pushed. *Tell:* the same handful of wallets co-occur early across many tokens with different deployers. *Test:* build a co-occurrence count (→ 22.27) and check whether those tokens share funding sources, launch tooling or promotion channels.
+- **Tip-off snipers.** Wallets of people told the contract address before it was public. They buy within seconds of creation without a bot's footprint. *Tell:* early entries in many tokens from one deployer, before any public post existed. *Test:* compare buy time with the first public appearance of the address (launchpad feed, X, Telegram).
+- **Catalyst insiders.** Wallets that buy minutes before a KOL call, listing announcement or news event (→ 22.13). *Tell:* a tight, repeated lead before public catalysts. *Test:* tabulate buy time minus catalyst time across all its wins. A consistent negative lag is not skill you can copy, and it may raise market-abuse questions in some jurisdictions ⏳ (→ 12.8).
+- **Allocation recipients.** KOLs, "marketing" wallets and team members receive tokens free or cheap, then sell. *Tell:* acquisition by transfer, with no SOL/ETH leaving at entry. *Test:* filter acquisitions by type. Profit from transfers is not a trade record (→ 18.18).
+- **Presale, whitelist and claim wallets (mostly EVM).** Tokens obtained by claiming from a contract or a private sale at a set price. *Tell:* a "claim" or mint call instead of a swap. *Test:* read the acquisition transaction's method on the explorer (→ 6.4).
+
+*B. Accounting artefacts (the numbers are wrong)*
+- **Zero-cost-basis transfers.** Tools that can't see a purchase price treat transferred tokens as free, so selling them looks like pure profit. *Test:* rebuild cost basis by tracing where the tokens came from and what was paid upstream.
+- **Hidden losers (never sold).** If a tool counts only *closed* positions, a wallet that never sells its losers shows a near-perfect realised win rate. *Tell:* a long list of held tokens worth almost nothing. *Test:* mark every dead bag to zero and recalculate (→ 22.11 step 4).
+- **Losers moved to a burner.** Losing bags are *transferred* to another wallet instead of sold, so the position disappears from some PnL views. *Tell:* token transfers out with no sell, often in tokens that later died. *Test:* follow the transfers; if the destination is linked, count the loss.
+- **Profitable dust sells.** The wallet sells a tiny slice of a position at a small profit early, then rides the rest to zero. Depending on the tool, this can register as a "win" ⏳. *Test:* calculate win/loss per token across the whole position, not per sell.
+- **Window cherry-picking.** The promoter shows the 7-day view after a hot week, or the 30-day view that starts just after a disaster. *Test:* insist on 30-day, 90-day and all-time views, and look at the weekly breakdown.
+- **USD drift.** If SOL or ETH rose strongly, a wallet's USD PnL rises even if its meme trades lost money in SOL terms. *Test:* recalculate in the base asset.
+- **Unrealised value in illiquid tokens.** A huge bag of a token with a tiny pool is marked at the last trade price. *Tell:* the bag is worth more than the whole pool's liquidity. *Test:* estimate what selling would actually return using price-impact maths (→ 10.4). The real value is often a fraction of the displayed figure.
+- **Fees ignored.** Gross PnL excludes priority fees, Jito tips, terminal/bot fees and account rent. High-frequency wallets can be gross-positive and net-negative. *Test:* sum all SOL/ETH spent on fees over the period.
+- **Pricing glitches.** New tokens, odd decimals, fake pools or one manipulated trade can give a tool a wildly wrong price, producing absurd PnL. *Test:* check the SOL/ETH actually received in the sell transaction.
+- **Split books.** Losses are kept in other wallets, while wins are concentrated in the showcase wallet. *Tell:* the showcase wallet is young and topped up repeatedly by a main wallet. *Test:* review the siblings (→ 22.15).
+
+*C. Manufactured trades (staged between the same person's wallets)*
+- **Self-dealing round trips.** The operator launches or dominates a token, buys cheap in the showcase wallet, then has sibling wallets buy higher so the showcase wallet "realises" profit. Across the cluster, the money has just moved from one pocket to another, minus fees. *Tell:* few outside buyers, and linked wallets on the other side of the winning sells. *Test:* check counterparties and funding for the buyers of its winning sells.
+- **Thin-pool painting.** A tiny pool is created or dominated, a few trades set a high price, and the bag is marked to that price. *Test:* unique trader count, pool liquidity and the price-impact check (→ 17.14).
+- **Wash trading for rank.** Balanced buying and selling between linked wallets inflates volume and trade count, sometimes to climb "top trader" lists. *Tell:* near-zero net position change and break-even trades. *Test:* net flow per wallet and funding links (→ 10.13).
+- **Win-rate farming.** Many tiny, quick trades in liquid tokens that capture small gains pad out trade count and win rate, while the real bets are few and large. *Tell:* a bimodal size distribution of hundreds of micro-trades plus a few big ones. *Test:* calculate stats separately for each size band.
+
+*D. Selection and presentation (the record is curated, cropped or invented)*
+- **Wallet farms (survivorship by design).** Run 100 wallets with random small bets, then promote the few that got lucky. This is the most underrated fake because every trade in the promoted wallet is real. *Tell:* young wallet, few tokens, a funder with many similar children. *Test:* look at the siblings' records. If most lost, the "star" is just the lottery winner.
+- **Screenshot PnL cards.** Terminal PnL cards can be cropped to one trade, chosen from thousands, or edited, and tools that generate fake cards circulate. *Test:* demand the full address and rebuild the trade. Never treat an image as evidence.
+- **"My last 10 calls" threads.** Lists of hand-picked winners with no losers. *Test:* the full on-chain history, which can't be curated.
+- **Fake or cloned tracker sites and bots.** Sites and Telegram bots that display invented "smart money" stats, sometimes as a front for wallet drainers. *Test:* use only tools you have verified, and never connect a wallet or sign anything just to view data (→ 2.10).
+- **Look-alike vanity addresses.** Addresses generated to match the first and last characters of a famous wallet, posted as "the real one". *Test:* compare every character of the address, or copy it from a source you already trust.
+- **Bought, aged or re-purposed wallets.** Wallets with long clean histories can change hands, be repurposed by the same owner for a new purpose, or be compromised. *Tell:* dormancy followed by a new funding source and a new style. *Test:* timeline review (step 9).
+- **Gamed or mistaken labels.** Crowd-sourced or self-submitted labels and opaque "smart" tags can be wrong or targeted by operators ⏳. *Test:* treat any label as a claim and vet the wallet as if it were unlabelled.
+
+*E. Follower farming (the wallet profits from you)*
+- **Bait wallets.** A wallet with a strong public record makes small, visible buys in tokens where linked wallets already hold larger, cheaper positions. Copiers buy, and the hidden wallets sell into them. *Tell:* buys smaller than its usual size, in tokens with earlier linked holders. *Test:* the follower-impact test, and checking whether earlier buyers share its funding.
+- **Copy-bot traps.** Because auto-copiers mirror buys instantly, an operator can have a followed wallet buy a minutes-old token from a related deployer, triggering a wave of copy-bot buys that the cluster sells into. On EVM chains the token can even be a honeypot or carry a high sell tax, so copiers can't sell at all (→ 9.4). *Test:* flag buys of very new tokens, check the deployer's links, and run contract safety checks before any copy (→ 6.5).
+- **Lead-and-exit split.** The famous lead wallet keeps holding (looking like conviction) while sibling wallets bought at the same time sell into the followers. *Tell:* the lead's position looks static while the token's top holders shrink. *Test:* track the **cluster's net flow**, not the lead wallet alone.
+- **Self-front-running.** The wallet buys, waits for its own copy wave, and sells within minutes. Its PnL is genuine, but the profit is coming from its followers. *Tell:* hold times shrank after it became popular, and profits cluster in the minutes after its own buys. *Test:* compare hold times and profit timing before and after it appeared on public lists.
+- **Paid "smart money" placements.** A wallet that is paid (in tokens or cash) to buy a token visibly, so that trackers flag "smart money buying". *Tell:* acquisition by transfer or a deposit from the token's team shortly before the buy. *Test:* trace funding in the hours before the buy (→ 22.13).
+- **Strategy drift after fame.** A once-genuine trader shifts to monetising followers through calls, paid groups or sponsored buys. *Test:* compare pre-fame and post-fame records separately, and only trust the pre-fame period as evidence of skill.
+
+| Fake method | What it inflates | Fastest tell | Confirming test |
+|---|---|---|---|
+| Dev alts / bundles | Huge multiples | Creation-slot entries, patterned sizes | Funding trace to deployer; creation-slot review |
+| Cabal / tip-off / catalyst insiders | Hit rate on runners | Early in one group's tokens; buys before public info | Co-occurrence; buy time vs first public mention |
+| Allocations / claims | Realised PnL | Transfer-in or claim, no SOL/ETH out | Acquisition-type filter |
+| Hidden or moved losers | Win rate | Many dead bags; transfers out without sells | Mark to zero; follow transfers |
+| USD drift, fees, illiquid marks | Total PnL | Base asset rallied; many trades; giant bag vs tiny pool | Recalculate in SOL net of fees; price impact |
+| Self-dealing / wash / painting | Realised PnL, volume rank | Few outside counterparties | Counterparty and funding check |
+| Win-rate farming | Win rate, trade count | Bimodal trade sizes | Stats per size band |
+| Wallet farms / screenshots / curated threads | Apparent skill | Young wallet, no full address, no losers shown | Sibling review; full rebuild |
+| Bait / copy-bot traps / lead-and-exit / self-front-running | Profit taken from followers | Small visible buys; copy-wave then linked selling | Follower-impact test; cluster net flow |
+
+**Why it's good**
+- Most fakes collapse under a handful of cheap checks (acquisition type, creation slot, dead bags, concentration, siblings), so a disciplined process catches the majority without expensive tools.
+- Understanding how fakes are built changes how you read *every* PnL claim on X and Telegram. You stop asking "how much?" and start asking "how?".
+- Catching one operator often exposes a whole cluster and its future launches, which turns a rejection into a long-lived blacklist entry.
+- The follower-impact test measures *intent* from behaviour, which is the only reliable way to catch a wallet whose historical record is genuine.
+
+**Why it's bad / risks / limitations**
+- Sophisticated operators defeat single checks on purpose: aged wallets, CEX-funded siblings, varied sizes and delays between launch and buy (→ 22.15). You often end up with probabilities, not proof.
+- **False positives are real.** Independent snipers share slots with bundles. Busy CEX hot wallets fund thousands of unrelated users. Genuinely good traders are sometimes early because they are fast. Don't blacklist on one weak link.
+- Some fakes, especially wallet farms and bait behaviour, can only be seen over weeks of observation. A one-off vet will miss them.
+- Tool accounting differences mean you sometimes can't tell a fake from a tool artefact without rebuilding trades by hand, which takes time.
+- Calling a specific person a scammer in public based on your analysis carries legal risk (for example defamation in the UK) and ethical risk if you're wrong. Keep conclusions private, or stick to verifiable on-chain facts (→ 22.31).
+- Operators read the same guides. Any widely publicised tell eventually gets engineered around, so treat this catalogue as a living list ⏳.
+
+**Expert notes**
+- **Fakes stack. So should your tests.** A record that fails one test is "suspicious". A record that fails three independent tests (say, creation-slot wins, transfer-in profit and linked siblings) is effectively proven fake.
+- **The best single fake-detector is the follower-impact test**, because it catches the one case vetting cannot: a wallet with a genuine past that is now farming its audience.
+- **Net out the cluster.** For suspected self-dealing, add up realised PnL across all linked wallets. If the cluster nets roughly zero (or a loss after fees) while the showcase wallet shows big profits, you've found staging.
+- **Ask what the record is *for*.** Genuine skilled traders often avoid attention, rotate wallets and never post PnL. A wallet whose record is heavily promoted has a reason to be promoted. Find it.
+- **Measure "profit from strangers".** For a wallet's winning sells, estimate what share of the buyers were small, fresh wallets that bought within minutes of the wallet's own buy alert. A high share means its edge *is* its followers.
+- **Date the fame.** Find when the wallet first appeared on public boards or tags ⏳, then compare before and after. Many genuine wallets turn into follower farms within weeks of becoming popular.
+- **Look at what the operator does with losses.** Honest traders take losses visibly. Fakers manage them: holding forever, transferring out, or keeping them in siblings. Visible, controlled losses are one of the strongest signs of authenticity.
+- **Beware "verification" theatre.** A promoter "proving" a wallet is theirs by signing a message only proves control of the wallet. It says nothing about whether the record was earned honestly.
+- **Keep a private "how it was faked" log** for each rejected wallet. Over a few months it becomes a map of current operator tactics, and those tactics move with the meta ⏳.
+
+**Worked example (hypothetical)**
+- A Telegram channel promotes wallet `4hTa…Zq9R` as "90-day +4,100 SOL, 91% win rate" and sells access to its live alerts.
+- **Rebuild:** 46 tokens. The top 4 wins (63% of profit) were creation-slot buys in tokens from two deployers. Both deployers were funded from wallet `Fm2c…8KpD`, which also funded `4hTa…Zq9R` itself three weeks before the first launch. That makes them **dev alts and bundles**.
+- **Losers:** 29 tokens held at near-zero value, plus 7 tokens transferred out unsold to `Gw8n…3xVb`, a sibling of the same funder. After marking these as losses, the win rate is 37%, and the realised PnL from trades that were possible for an outsider is −60 SOL.
+- **Siblings:** the funder created 38 similar wallets. Thirty-one of them have negative records. The promoted wallet is the **lottery winner** of a wallet farm.
+- **Follower impact:** in 12 of its last 15 buys, small-buyer counts jumped 5–10× in the 3 minutes after its buy, and wallets funded by the same funder that had bought 2–20 minutes earlier sold into that spike. That is **bait**.
+- **Verdict:** fake (privileged, distorted, farmed and baiting all at once). The wallet, the funder and all 38 siblings go on the blacklist. Any new token where they appear early becomes a fast reject.
+
+**Related:** → 18.18 Fake "smart" wallets · → 22.13 KOL wallets · → 22.15 Clustering · → 22.22 Copy-trade traps · → 10.7 Bundle forensics · → 17.12 Dev wallet forensics · → 17.14 Fake volume · → 9.6 Bundled launches · → 12.8 Market abuse law
+
+---

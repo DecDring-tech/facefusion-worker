@@ -125,3 +125,254 @@
 
 ---
 
+## 22.26 — Building your own tracker with APIs & webhooks ⏳
+
+**Level:** 🔴 Expert
+
+**What it is**
+- A small program of your own that watches a list of wallets and tells you, within seconds, when one of them **buys a token**. It enriches each alert with the facts you need to triage it, and logs everything to a database.
+- It is the wallet-centric sibling of the discovery pipeline in → 18.26 and the alert bots in → 10.11. Those watch *tokens*; this watches *wallets*.
+- There are two ways to get the data. **Polling:** every N seconds, ask an API for each wallet's recent transactions. **Webhooks:** register the wallets once with a provider, which then pushes each new transaction to a URL you run.
+- On Solana, providers such as Helius offer parsed ("enhanced") transaction history and address webhooks ⏳; Birdeye, Shyft, QuickNode, Moralis and others offer comparable wallet data ⏳. On EVM chains, Etherscan-family APIs, Alchemy/QuickNode webhooks and Moralis streams play the same role ⏳. Check which features exist on each provider's current plan; do not assume.
+- It should be **read-only**: it reads public data and sends you alerts, never signs, and never holds a private key. Copy execution, if any, stays in a separate, capped tool or a manual click (→ 22.17, 23.x).
+
+**What it's used for**
+- Getting alerts you control, filtered by *your* wallet tiers (→ 22.25) rather than a hosted tool's idea of "smart money".
+- Showing at a glance the number that matters for copiers: **how far the price has already moved since the wallet's fill**, which is the latency tax (→ 22.19).
+- Counting confluence by **cohort** rather than by wallet, so one entity running five wallets counts once (→ 22.21, 22.27).
+- Logging every watched-wallet buy, including the ones you ignored, so you can later measure decay (→ 22.29) and compare copied trades with the wallet's own (→ 22.24).
+- Keeping your watchlist private. Hosted trackers know exactly which wallets you follow, while a self-hosted tracker doesn't tell anyone (→ 22.30).
+
+**How to use it**
+1. **Choose the provider and mode.** Start with polling (simplest, nothing to expose to the internet). Move to webhooks only once the logic works and you need lower latency or have more than a few dozen wallets.
+2. **Create an API key and keep it in an environment variable** (`HELIUS_API_KEY` in the sketch). Never paste it into code, notebooks, screenshots or a repo; rotate it if it ever leaks.
+3. **Write the watchlist as a local file** (`watchlist.json`) holding each address with its label, score and cohort ID. Keep that file out of version control.
+4. **Detect buys from net balance changes, not labels.** A buy is "the wallet's balance of a non-quote token went up while its SOL went down". Provider "type" labels such as `SWAP` help to filter but can be wrong or missing for new launchpads ⏳.
+5. **Enrich each buy** with current price, liquidity and market cap from a market API such as DexScreener (→ 10.10), then compute the gap between the wallet's fill price and now.
+6. **Deduplicate** on (signature, wallet, mint), because webhooks can be delivered more than once and polling windows overlap.
+7. **Log first, then filter.** Store every buy from every watched wallet; only *alert* on wallets at or above your tier threshold.
+8. **Alert with triage facts and an explicit "research lead, not a buy signal"** label, then run the token gate yourself (→ 17.32, 18.25).
+9. **Run in shadow mode for 2–4 weeks.** Compare its alerts with the hosted tools you trust, and fix misses (unusual swap routes, USDC-funded buys, new launchpad programs) before relying on it.
+
+**Illustrative tracker sketch (Python, read-only).** The endpoint paths, parameters and payload fields follow Helius's documented enhanced-transaction format **as we understand it in December 2026. Check the current docs before running it ⏳.** It is a teaching skeleton, not a product.
+
+```python
+"""
+wallet_tracker.py: ILLUSTRATIVE, READ-ONLY wallet-buy alert sketch (Solana).
+Mode "poll":    every N seconds, fetch each watched wallet's recent parsed transactions.
+Mode "webhook": run a small HTTP server that receives transactions pushed by the provider.
+Never signs, never trades, never holds a private key. Endpoints/fields change: check docs ⏳
+"""
+import os, json, time, sqlite3, hmac, threading
+from http.server import BaseHTTPRequestHandler, HTTPServer
+import requests
+
+# ---------- config: secrets come from environment variables, never from code ----------
+HELIUS_KEY   = os.environ["HELIUS_API_KEY"]               # ⏳ auth method/plan limits may change
+TG_TOKEN     = os.environ.get("TG_BOT_TOKEN")             # optional Telegram alerts (→ 10.11)
+TG_CHAT      = os.environ.get("TG_CHAT_ID")
+WEBHOOK_AUTH = os.environ.get("WEBHOOK_AUTH_SECRET", "")  # shared secret set when creating the webhook
+MIN_SCORE    = float(os.environ.get("MIN_WALLET_SCORE", "65"))   # alert threshold = Tier 2+ (22.25)
+CONFLUENCE_S = 30 * 60                                     # count distinct cohorts buying within 30 min
+
+HELIUS = "https://api.helius.xyz/v0"                       # ⏳
+DS     = "https://api.dexscreener.com"                     # ⏳ public, rate-limited
+UA     = {"User-Agent": "personal-research-script"}        # generic client name, no personal info
+
+# Public token-mint addresses (contracts, not anyone's wallet). Verify against official docs ⏳
+WSOL = "So11111111111111111111111111111111111111112"       # wrapped SOL
+USDC = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"      # USDC (buys paid in USDC are NOT handled below)
+QUOTE_MINTS = {WSOL, USDC}
+
+# watchlist.json, kept OUT of version control, e.g.
+# {"<wallet address>": {"label": "W-Alpha", "score": 72, "cohort": "C3"}, ...}
+WATCH = json.load(open(os.environ.get("WATCHLIST_PATH", "watchlist.json")))
+
+db = sqlite3.connect("tracker.db", check_same_thread=False)
+lock = threading.Lock()
+db.execute("""CREATE TABLE IF NOT EXISTS buys(
+    sig TEXT, wallet TEXT, mint TEXT, ts INTEGER, seen INTEGER,
+    tokens REAL, sol_spent REAL, wallet_px REAL, now_px REAL, gap_pct REAL,
+    liq REAL, mcap REAL, cohort TEXT, score REAL,
+    PRIMARY KEY (sig, wallet, mint))""")
+
+# ---------- parsing: net balance changes, not the provider's "type" label ----------
+def net_changes(tx, wallet):
+    """Net SOL change and per-mint token change for one wallet in one enhanced transaction."""
+    sol, toks = 0.0, {}
+    for acc in tx.get("accountData", []):                  # ⏳ field names per provider docs
+        if acc.get("account") == wallet:
+            sol += (acc.get("nativeBalanceChange") or 0) / 1e9          # lamports -> SOL
+        for c in acc.get("tokenBalanceChanges", []):
+            if c.get("userAccount") != wallet:
+                continue
+            raw = c.get("rawTokenAmount") or {}
+            amt = int(raw.get("tokenAmount", 0)) / 10 ** int(raw.get("decimals", 0))
+            toks[c["mint"]] = toks.get(c["mint"], 0) + amt
+    return sol, toks
+
+def extract_buys(tx):
+    buys = []
+    for w in WATCH:
+        sol, toks = net_changes(tx, w)
+        spent = -(sol + toks.get(WSOL, 0))     # SOL that left; approx: includes fees, tips, account rent
+        if spent < 0.01:                       # nothing paid = transfer/airdrop, not a buy (→ 22.12)
+            continue
+        for mint, amt in toks.items():
+            if mint not in QUOTE_MINTS and amt > 0:
+                buys.append((w, mint, amt, spent))
+    return buys
+
+# ---------- enrichment ----------
+def market(mint):
+    r = requests.get(f"{DS}/latest/dex/tokens/{mint}", headers=UA, timeout=10)
+    if r.status_code != 200:
+        return {}
+    pairs = [p for p in (r.json().get("pairs") or [])
+             if (p.get("quoteToken") or {}).get("address") == WSOL]
+    if not pairs:
+        return {}
+    p = max(pairs, key=lambda x: (x.get("liquidity") or {}).get("usd", 0))
+    return {"sym": p["baseToken"]["symbol"], "px": float(p.get("priceNative") or 0),
+            "liq": (p.get("liquidity") or {}).get("usd", 0),
+            "mcap": p.get("marketCap") or p.get("fdv") or 0}
+
+def alert(text):
+    if not TG_TOKEN:
+        print("ALERT:", text); return
+    requests.post(f"https://api.telegram.org/bot{TG_TOKEN}/sendMessage",
+                  json={"chat_id": TG_CHAT, "text": text, "disable_web_page_preview": True}, timeout=10)
+
+# ---------- core handler: log EVERY buy, alert only on tiered wallets ----------
+def handle_tx(tx):
+    sig, ts = tx.get("signature"), int(tx.get("timestamp") or time.time())
+    for w, mint, amt, spent in extract_buys(tx):
+        meta = WATCH[w]
+        with lock:
+            if db.execute("SELECT 1 FROM buys WHERE sig=? AND wallet=? AND mint=?",
+                          (sig, w, mint)).fetchone():
+                continue                                    # duplicate delivery
+        m = market(mint)
+        wallet_px = spent / amt
+        gap = (m["px"] / wallet_px - 1) * 100 if m.get("px") else None   # latency tax so far (→ 22.19)
+        with lock:
+            db.execute("INSERT OR IGNORE INTO buys VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                       (sig, w, mint, ts, int(time.time()), amt, spent, wallet_px, m.get("px"),
+                        gap, m.get("liq"), m.get("mcap"), meta.get("cohort"), meta.get("score")))
+            db.commit()
+            cohorts = {r[0] for r in db.execute(
+                "SELECT DISTINCT cohort FROM buys WHERE mint=? AND ts>=? AND score>=?",
+                (mint, ts - CONFLUENCE_S, MIN_SCORE))}
+        if meta.get("score", 0) < MIN_SCORE:
+            continue                                        # logged for analysis, no ping
+        gap_txt = f"{gap:+.0f}%" if gap is not None else "n/a"
+        alert(f"{meta['label']} (score {meta['score']}, cohort {meta.get('cohort')}) bought "
+              f"{m.get('sym', mint[:6])}\n~{spent:.2f} SOL | price now {gap_txt} vs their fill | "
+              f"lag {int(time.time()) - ts}s\nliq ${m.get('liq', 0):,.0f} | mcap ${m.get('mcap', 0):,.0f} | "
+              f"distinct cohorts buying in 30m: {len(cohorts)}\n"
+              f"RESEARCH LEAD, NOT A BUY SIGNAL: run the token gate first (17.32 / 18.25)\n"
+              f"https://dexscreener.com/solana/{mint}")
+
+# ---------- mode 1: polling ----------
+def poll_loop(interval=20):
+    last = {}                                               # wallet -> newest signature seen
+    while True:
+        for w in WATCH:
+            params = {"api-key": HELIUS_KEY}                # ⏳ the key sits in the URL: never log full URLs
+            if w in last:
+                params["until"] = last[w]                   # ⏳ stop at the last signature already handled
+            try:
+                r = requests.get(f"{HELIUS}/addresses/{w}/transactions", params=params, timeout=15)
+                if r.status_code == 429:
+                    time.sleep(10); continue                # rate-limited: back off
+                r.raise_for_status()
+                txs = r.json()
+            except Exception as e:
+                print("poll error", w[:4], type(e).__name__); continue
+            if txs:
+                if w in last:                               # skip the historical backlog on first run
+                    for tx in reversed(txs):                # oldest first
+                        try: handle_tx(tx)
+                        except Exception as e: print("handle error", type(e).__name__)
+                last[w] = txs[0]["signature"]
+            time.sleep(0.3)                                 # stay well under plan limits
+        time.sleep(interval)
+
+# ---------- mode 2: webhook receiver ----------
+def register_webhook(public_https_url):
+    """One-off: ask the provider to push transactions for all watched wallets ⏳."""
+    body = {"webhookURL": public_https_url, "transactionTypes": ["Any"],
+            "accountAddresses": list(WATCH), "webhookType": "enhanced", "authHeader": WEBHOOK_AUTH}
+    r = requests.post(f"{HELIUS}/webhooks", params={"api-key": HELIUS_KEY}, json=body, timeout=15)
+    r.raise_for_status()
+    return r.json().get("webhookID")
+
+class Hook(BaseHTTPRequestHandler):
+    def do_POST(self):
+        if not WEBHOOK_AUTH or not hmac.compare_digest(self.headers.get("Authorization", ""), WEBHOOK_AUTH):
+            self.send_response(401); self.end_headers(); return   # reject anything without your secret
+        n = int(self.headers.get("Content-Length", 0))
+        if n > 5_000_000:
+            self.send_response(413); self.end_headers(); return
+        try:
+            payload = json.loads(self.rfile.read(n) or b"[]")
+        except ValueError:
+            self.send_response(400); self.end_headers(); return
+        self.send_response(200); self.end_headers()        # ack fast; slow acks can trigger retries ⏳
+        txs = payload if isinstance(payload, list) else [payload]
+        threading.Thread(target=lambda: [handle_tx(t) for t in txs], daemon=True).start()
+    def log_message(self, *args):
+        pass                                                # don't print request lines/headers
+
+if __name__ == "__main__":
+    if os.environ.get("MODE", "poll") == "webhook":
+        # Expose only behind HTTPS (reverse proxy or tunnel); the provider needs a public URL.
+        HTTPServer(("0.0.0.0", int(os.environ.get("PORT", "8080"))), Hook).serve_forever()
+    else:
+        poll_loop()
+```
+
+**What the sketch deliberately leaves out:** buys paid in USDC or routed through other quote tokens, **sell alerts** (the mirror image: a non-quote balance going *down*, often more useful defensively → 22.28), token safety checks, cohort assignment (→ 22.27), retries for failed handler runs, and a health check that warns you when no events have arrived for an hour.
+
+**Why it's good**
+- You decide what counts as a buy, which wallets matter and how alerts are ranked. A hosted tool's black-box "smart money" tag doesn't decide for you.
+- The fill-versus-now gap turns the abstract latency tax into a number on every alert, which kills many bad copies before you click.
+- Logging every buy, including ignored and low-tier ones, gives you the raw data for decay checks, cohort analysis and capture-ratio reviews.
+- Webhooks typically get you the event within seconds of confirmation, competitive with many hosted trackers ⏳ and much faster than checking by hand.
+- It is cheap: for a few dozen wallets, many providers' free or entry tiers may be enough ⏳ (check current plan limits).
+- Your watchlist stays private, so you are not adding your followed wallets to a vendor's dataset of who is being copied.
+
+**Why it's bad / risks / limitations**
+- **It cannot beat the structural latency of copying.** By the time a transaction is confirmed, parsed, pushed to you and read, bots and faster copiers have already moved the price. A self-built tracker narrows the gap; it never closes it (→ 22.19).
+- **Parsing is the hard part.** New launchpads, aggregator routes, Token-2022 tokens and multi-hop swaps all produce balance changes that naive code mis-reads as buys, sells or nothing.
+- **Provider risk:** schemas, endpoints, plan limits and pricing change without notice ⏳. A silent schema change can make the tracker report nothing for days while looking healthy.
+- **Security:** a leaked API key can be abused against your quota, a webhook endpoint without authentication can be fed fake transactions, and a tracker that later grows a "just auto-buy" feature becomes a hot-key risk (→ 10.11, 23.4).
+- **Hostile input:** token names, symbols and metadata are attacker-controlled. Never auto-open their links, and treat them as untrusted strings in alerts.
+- The USD and SOL values are approximate: the SOL spent includes fees, tips and account rent, so small buys look more expensive than they were.
+- Running a public webhook server means running an internet-facing service. Patch it, put it behind HTTPS, and expose nothing else on that machine.
+- Building it can become procrastination. A well-coded tracker following bad wallets is still a bad system, so the scorecard (→ 22.25) matters more than the code.
+
+**Expert notes**
+- **Latency ladder, roughly fastest to slowest:** streaming gRPC/Geyser feeds ⏳ < websocket `logsSubscribe` / `accountSubscribe` on an RPC < provider webhooks < polling. For human-executed copying, webhooks or 10–20 second polling are usually enough; the human is the bottleneck.
+- **Measure your own pipeline lag.** Log the on-chain block time, the time the event reached you and the time the alert was sent. If median lag is over ~10 seconds on webhooks, something is wrong.
+- **Detect sells too, and route them separately.** A Tier 1 wallet selling a coin *you hold* is the most actionable alert the tracker can send (→ 22.20, 22.28).
+- **Track the wallet's funding hops as well.** Large outbound SOL transfers to fresh addresses can mean the owner is rotating to a new wallet (→ 22.29) or splitting an exit (→ 22.28).
+- **Size-normalise alerts:** a 0.2 SOL buy from a wallet that normally trades 20 SOL is often a test or bait buy. Compare each buy with the wallet's median size and say so in the alert.
+- **Rate-limit and deduplicate alerts per token**, for example by collapsing all buys of one mint within 10 minutes into a single, updated confluence message. Otherwise one hot coin floods your phone.
+- **Keep the provider swappable.** Put parsing behind one function, so moving from one provider to another (or to raw RPC) is a single change rather than a rewrite.
+- **Back-fill on restart.** After downtime, poll the history for the gap so the log stays complete. Gaps in the log quietly bias every later analysis.
+- **Webhook address limits and edit endpoints exist on most providers ⏳.** Script watchlist changes (add, demote, drop) so the webhook always matches `watchlist.json`.
+- **Never let the tracker share a machine or a process with keys.** If you ever automate execution, that code runs elsewhere, with its own capped wallet and a kill switch (→ 10.11).
+
+**Worked example (hypothetical run)**
+- *Setup:* 24 watched wallets (4 Tier 1, 9 Tier 2, 11 Tier 3), webhook mode behind a cheap VPS with a reverse proxy, alerts to a private Telegram chat.
+- *Event:* Tier 2 wallet `7xKX…AbCd` buys 4,100,000 $PLONK for about 6.2 SOL. The alert arrives 7 seconds after block time and shows "price now +31% vs their fill", liquidity $48k, market cap $310k, one cohort buying in 30 minutes.
+- *Triage:* a 31% gap in 7 seconds means the wallet's own buy plus fast bots already moved a thin pool. At your size you would be buying well above their fill, so the alert is logged and **not copied**.
+- *Twelve minutes later:* a second alert shows a Tier 1 wallet from a *different* cohort buying after a pullback, with the gap to its fill only +4% and two distinct cohorts now in. This is a genuine confluence lead, so you run the token gate (→ 17.32), which passes, and you take a Tier-capped position (→ 22.32).
+- *Review:* over the month the log shows 410 watched-wallet buys, 96 alerts and 11 copies. The 85 alerts not taken had a median fill gap of +27%, which is strong evidence that "don't copy big gaps" is saving money (→ 22.24).
+
+**Related**
+→ 10.10 APIs for data · → 10.11 Alerts & bots · → 10.12 RPC infrastructure · → 18.26 Discovery pipelines · → 22.7 First watchlist & alerts · → 22.19 Latency · → 22.21 Confluence · → 22.27 Cohort analysis
+
+---
+
