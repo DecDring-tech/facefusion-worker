@@ -284,3 +284,161 @@
 **Related:** → 14.7 Confirmation bias & echo chambers · 24.19 Group biases · 24.25 Measuring crowd sentiment · 24.28 Reading the crowd in real time · 9.11 Telegram & Discord scams · 6.12 Social analysis
 
 ---
+
+## 24.21 — Persuasion techniques shillers use — and how to resist them
+
+**Level:** 🟠 Advanced
+
+**What it is**
+- Persuasion techniques exploit mental shortcuts that normally serve us well. Robert Cialdini called the automatic response "click, whirr": the right trigger produces a "yes" before careful thought starts.
+- Cialdini's *Influence* (1984) set out six principles: **reciprocity, commitment and consistency, social proof, authority, liking** and **scarcity**. *Pre-Suasion* (2016) added a seventh, **unity** (shared identity).
+- Cialdini built much of the framework by studying "compliance professionals" (salespeople, fundraisers, recruiters), partly by going undercover in their training. A shiller is a compliance professional working for a ticker.
+- Other well-documented techniques show up just as often: **anchoring** (Tversky & Kahneman, 1974), **loss framing** from prospect theory, **foot-in-the-door** (Freedman & Fraser, 1966), **door-in-the-face** (Cialdini et al., 1975), **repetition** (the illusory truth effect and Zajonc's mere-exposure effect, 1968) and **love bombing** (the flood of affection used by high-control groups to recruit).
+- A **shill** is promotion by someone with an interest they don't disclose (holding, paid, allocated). The techniques themselves are not illegal; misleading claims and undisclosed paid promotion can be (→ 21.31, 12.11).
+
+| Technique | Shill pattern in meme coins | Typical line | Resistance technique |
+|---|---|---|---|
+| **Reciprocity** | Free "alpha", airdrops, giveaways, a helpful DM, so you feel you owe a buy, a hold or a retweet | "I gave you this call for free, least you can do is hold" | A gift creates no obligation. Ask what the giver gains if you act on it |
+| **Commitment & consistency** | Small public commitments that make later, bigger ones feel consistent: "drop your wallet", "say GM", change your PFP, pledge to "never sell" | "Real ones changed their PFP. Are you in or not?" | Make no public pledges. Keep your plan private and written (→ 14.10) |
+| **Social proof** | Holder counts, bot replies, raid floods, gain screenshots, "500 holders in 10 minutes" | "Everyone's buying, look at the chart" | Verify on-chain: unique buyers, clusters, bundles (→ 6.6, 6.7, 6.10) |
+| **Authority** | "Big KOL is in", "smart money bought", "dev is ex-Google", "audited", fake verified badges | "Even [famous trader] is accumulating" | Authority isn't alignment. Check their wallet and whether they're paid (→ 24.23) |
+| **Liking** | Funny memes, friendly mods, relatable "just a regular guy" devs, attractive avatars, inside jokes | "We're just a bunch of frens having fun" | Separate the person from the trade: "I like them" is not "the token is good" |
+| **Scarcity** | Countdown timers, "only X% of supply left", "last chance before CEX", whitelist slots | "Once it's on Binance you'll never get this price again" | A token anyone can mint in seconds isn't scarce; apply a cooling-off rule |
+| **Unity** | "Family", "army", "we", shared enemies (VCs, banks, jeets, rival chains) | "We're not a coin, we're a movement" | Notice the pronouns; ask whether "we" are sharing the risk equally (→ 24.17) |
+| **Anchoring** | Comparing a tiny coin's market cap with DOGE, SHIB or PEPE; quoting the ATH | "PEPE hit $10B. We're at $2M. Do the maths" | Anchor on base rates (most coins die → 7.13), not on outliers |
+| **Loss framing / FOMO** | Framing *not* buying as the loss | "You'll regret this forever", "Don't be the guy who sold SHIB" | Reframe as a gain decision: "Would I buy this if nobody told me I'd miss out?" (→ 14.2) |
+| **Foot-in-the-door** | A tiny first ask that leads to bigger ones | "Just put in 0.1 SOL for fun" → later "add more on the dip" | Treat every add as a new, written decision |
+| **Door-in-the-face** | A big ask refused, then a "reasonable" smaller one accepted | "Not saying go all in... but at least a 1 SOL bag" | Judge the second ask on its own merits, not against the first |
+| **Repetition** | Raids, copy-paste replies and multiple alt accounts repeating the same claims | "LP burned, dev doxxed, CEX soon" seen 50 times | Count verified sources, not repetitions; check claims yourself |
+| **Love bombing** | Instant warmth for newcomers: welcomes, tags, "you're one of us now" | "Welcome fam! You're early!" | Notice how fast trust is offered; real trust takes time |
+| **Exclusivity / secret alpha** | "VIP" or token-gated groups, "only for real holders", "leaked" info | "Don't share this, it's only for the inner circle" | If it's truly inside information, trading on it may be illegal; if it's not, it's marketing (→ 12.8) |
+| **Inoculating you against critics** | Warning you in advance that critics will appear, so you discount them | "FUDders will say it's bundled. Ignore them, they missed it" | Treat pre-dismissed criticism as the first thing to check |
+| **Gain-porn screenshots** | PnL cards and "turned $100 into $50k" posts, losers never shown | "This could be you" | Survivorship: ask for the full record, and what wallet made the PnL |
+| **Cause / charity appeal** | A percentage "to dog shelters" or "for kids" makes buying feel virtuous | "Every buy helps a good cause" | Check whether donations are verifiable on-chain; give to charity directly instead |
+| **Transparency theatre** | Brief "dox" video calls, livestreams, "the dev is in VC" | "Dev is fully transparent, he did a live call" | Ask what is *enforceable*: locks, renounced authorities, vesting (→ 17) |
+| **Disclaimers as cover** | "NFA, DYOR" stapled onto a hard sell | "Not financial advice but this is going 100x" | A disclaimer changes nothing about incentives or legality (→ 21.31) |
+| **Humour & irony** | Jokes and memes that make scepticism feel uncool or "boomer" | "Imagine doing research on a dog coin lol" | Laugh, then run the checks anyway |
+
+**What it's used for**
+- Recognising the trigger before the "click, whirr" fires, so you can slow down.
+- Classifying a shill post in seconds: "scarcity plus social proof plus authority" is a different risk from a plain opinion.
+- Spotting when a whole campaign is coordinated: several principles used at once, by many accounts, in a short window (→ 21.11).
+- Auditing your own posts if you share calls, so you don't drift into manipulative habits (→ 21.31).
+
+**How to spot & resist it**
+1. **Name the technique out loud.** "That's scarcity." Labelling a tactic engages slower, more deliberate thinking and weakens its pull.
+2. **Ask "who benefits if I believe this?"** Check whether the poster holds, was paid or received an allocation (→ 6.14, 7.8).
+3. **Use a cooling-off rule.** Even regulated UK crypto firms must give first-time investors a 24-hour cooling-off period (→ 21.31). Give yourself at least an hour, ideally overnight, for anything you heard about from a promoter.
+4. **Reverse the frame.** Turn "you'll miss out" into "would I buy this at this price if I'd found it myself and nobody was pushing?"
+5. **Apply SIFT** (Mike Caulfield's fact-checking routine): **S**top; **I**nvestigate the source; **F**ind better coverage; **T**race claims back to the original (the actual contract, the actual post, the actual wallet).
+6. **Consider the opposite.** Lord, Lepper & Preston (1984) found that asking people to consider the opposite conclusion reduced biased judgement. Write down the best reason the shill could be wrong.
+7. **Pre-commit (a "Ulysses contract").** Written rules made calmly (maximum position size, no buys from promotions without checks) beat in-the-moment willpower (→ 14.10).
+8. **Never act inside the chat.** Leave the Telegram, X thread or Space, then decide. Persuasion works best in the room where it's applied.
+9. **Use prebunking on yourself.** Inoculation theory (William McGuire, 1961) and later "prebunking" research (e.g. Roozenbeek & van der Linden's *Bad News* game, 2019) suggest that learning a manipulation technique in advance makes people better at spotting it. This table is your prebunk.
+
+**Why it's good**
+- These principles are well studied and predictable, so learning them gives a large defensive payoff for little effort.
+- Once you can name the tactic, shills become *information*: a heavy scarcity-and-authority push tells you someone needs buyers now (→ 24.11).
+- The same principles explain honest communities too. Liking and unity aren't evil; they're how any group forms. Knowing them helps you enjoy communities without being used by them.
+- Resistance techniques transfer to every other scam category: phishing, romance scams and fake support all use the same levers (→ 9.11, 9.12).
+
+**Why it's bad / risks / limitations**
+- Knowing the tactics doesn't make you immune. Stress, tiredness, losses and fast markets all weaken resistance, which is when shills hit hardest.
+- Modern campaigns blend tactics and spread them across many accounts, so no single post looks manipulative.
+- AI tools make personalised, high-volume persuasion cheap: tailored replies, fake personas and convincing "lore" at scale (→ 21.30) ⏳.
+- Some research findings behind these principles vary in strength across studies and cultures; use them as patterns, not exact laws.
+- Over-suspicion has a cost: dismissing everything as a shill can mean ignoring real information and real early trends.
+
+**Expert notes**
+- **Stacking is the tell.** A single principle is normal marketing. Three or more in one message (scarcity + social proof + authority + unity) is a hard sell, and hard sells usually come from people who need exit liquidity.
+- **Commitment is the most underrated lever in crypto.** Public bags, PFPs and "never selling" posts turn a trade into a promise, and people go to great lengths to keep promises they made in public.
+- **Anchoring on outliers is everywhere.** "SHIB did millions of x" is true and irrelevant: you are being anchored to the single most extreme outcome in the history of the asset class.
+- **Reciprocity drives KOL call groups.** Free calls build a sense of debt; later, paid or allocated calls are posted to an audience primed to repay it (→ 11.7, 18.19).
+- **Inoculation against critics is a strong red flag.** Teams that warn you about "FUD" before any FUD exists are pre-empting a specific criticism. Find out which one.
+- **Watch the timing, not just the words.** Persuasion peaks tend to line up with insider sell windows: unlocks, graduation, listings (→ 24.14).
+- **Charity framing deserves special scepticism.** The KIDS token (2021) promised to help children through its trading fees; it crashed rapidly after influencer promotion.
+- **Your own posts matter too.** If you share calls, check yourself against this table. Using these tactics with an undisclosed position can move you from opinion into unlawful promotion or manipulation in the UK (→ 21.31).
+
+**Real examples**
+- **Save the Kids (KIDS), June–July 2021:** promoted by FaZe Clan members and other influencers with a charity angle (1% of a 3% trade fee for children's causes); it crashed quickly. FaZe Clan removed one member (Kay) and suspended three others (Jarvis, Nikan, Teeqo) in July 2021 (as reported).
+- **TRUMP holder dinner (April–May 2025):** a dinner with the President for the top 220 holders combined scarcity (220 seats), authority and commitment (buy more to stay in the ranking), and was widely criticised as selling access (→ 13.10).
+- **BOME presale mania (March 2024):** after BOME's run, social proof ("presales are printing") drove people to send SOL to anonymous addresses; many presales never delivered (→ 13.7).
+- **John McAfee:** used his public profile (authority) to tout tokens. US prosecutors charged him in 2021 over a scheme to tout tokens he had bought and sell into the rise; he died before trial (→ 21.31).
+
+**Related:** → 9.9 Fake socials, bots & paid shills · 11.7 KOL marketing · 21.11 Organic vs manufactured hype · 21.31 Ethics & law of promotion · 24.17 Tribalism · 24.23 Authority effects · 14.2 FOMO
+
+---
+
+## 24.22 — Pump groups: how they recruit and dump on their own members
+
+**Level:** 🟠 Advanced
+
+> **Defensive only.** This topic describes documented research and enforcement so you can recognise pump groups and stay out of them. It is not a guide to running or joining one. Organising or knowingly taking part in a coordinated pump-and-dump can be fraud or market manipulation (see "Why it's bad" below and → 12.8).
+
+**What it is**
+- A **pump group** is an organised channel (usually Telegram or Discord) where admins pick a coin, tell members to buy at the same moment, and promise a fast rise. The organisers make money by holding the coin before the signal and selling into members and outsiders.
+- The best-documented era is **2017–2021 on centralised exchanges** (Binance, Yobit, Cryptopia and others), studied in several academic papers. The modern meme coin era runs the same psychology through "call" channels, KOL groups and bundled launches.
+- **Xu & Livshits (USENIX Security 2019)** studied **412 pump-and-dump events** organised in Telegram channels between June 2018 and February 2019, describing roughly a hundred active groups.
+- **Hamrick et al. ("An examination of the cryptocurrency pump-and-dump ecosystem", 2021)** joined Telegram and Discord groups over six months of 2018 and counted thousands of pump signals (figures differ between versions of the paper: one reports 2,469 pumps on Telegram and 952 on Discord). They found pump profitability declined over time.
+- **La Morgia, Mei, Sassi & Stefa** ("Pump and Dumps in the Bitcoin Era", 2020; "The Doge of Wall Street", *ACM Transactions on Internet Technology*, 2023) followed more than 100 groups from July 2017 to January 2021 and reported around 900 individual events.
+- **Dhawan & Putniņš** ("A New Wolf in Town?", *Review of Finance*, 2023) analysed pumps on Binance and Yobit with chat histories from 72 Telegram pump channels, and asked why people join schemes that lose most of them money, pointing to overconfidence and gambling-like motives.
+- **Kamps & Kleinberg** ("To the moon", *Crime Science*, 2018) proposed a working definition of crypto pump-and-dumps and a method for detecting them from price and volume anomalies.
+
+**What it's used for**
+- Organisers use pump groups to turn members' greed and FOMO into exit liquidity. Members believe they are *in* the scheme; structurally, most of them are its *targets*.
+- For you, knowing the structure means you can recognise one in minutes, including modern versions that never use the word "pump".
+- Understanding the structure also explains price action you'll see in thin coins: a vertical candle within seconds, then a collapse within minutes (→ 24.10, 24.13).
+
+**How the structure works (as documented by researchers)**
+1. **Admins only.** La Morgia et al. found that admins alone make decisions; signal channels are read-only, and the target coin was never put to a member vote.
+2. **Announcements build anticipation.** Days or hours ahead, admins announce the exchange and exact time, and repeat the announcement more often as the time approaches. The coin is withheld.
+3. **Tiers decide who gets the signal first.** Most groups La Morgia et al. studied ran a **ranked hierarchy**: higher-ranked members receive the coin name earlier, typically **0.5–1 second ahead of the next level**, with the maximum advantage between **1 and 10 seconds**. In a fast pump, those seconds decide who buys low and who buys the top.
+4. **Rank is bought or recruited.** In some groups you become "VIP" by paying a fee, reported at **0.01–0.1 BTC**. In most, you climb by **bringing in new members** through invite links, an affiliate system that turns members into recruiters. This is multi-level-marketing logic: each new recruit is someone further down the queue.
+5. **"Free for all" is not equal either.** Even when everyone gets the message at once ("FFA"), bots and people with faster connections get in first. The coin name was often posted as an obfuscated image specifically to slow down bots that read text automatically.
+6. **Members are told to promote.** Seconds after the start, admins asked members to spread "news" about the rising price on forums and social media to pull in outsiders. Members become unpaid shills for the organisers' exit.
+7. **Insiders buy before the signal.** Xu & Livshits detected abnormal returns *before* the coin announcement, strongest about an hour prior. On one exchange, in many pumps, the price rise in the hour before the announcement even exceeded the rise during the pump, consistent with organisers buying on their own inside knowledge.
+8. **Insiders sell into the first wave.** In one case study, La Morgia et al. saw almost 10 BTC of sell volume hit the market at the very first buying peak, about 19 seconds in, while members were still buying and before outsiders could react. They attributed it to bots and admins, and judged one single sell of over 4 BTC, placed about 41% above the starting price, most likely to be an insider's.
+9. **The group "wins" on paper.** Afterwards, admins post the peak gain measured from the pre-pump price, which only the earliest insiders could have captured, and announce that the next pump will be bigger.
+
+**How to recognise and avoid them**
+1. **Names and keywords:** "pump", "signals", "whales", "VIP", "moon", "100x club". Researchers who catalogued channels searched for exactly these words.
+2. **Countdowns to a secret coin.** "Pump at 17:00 UTC on [exchange], coin revealed at start." That's the core pattern; nothing honest needs to hide which asset you'll buy.
+3. **Rules about holding and spreading:** "Hold for the target", "Don't sell early", "Shill it everywhere after the signal." Those rules exist so your buying and your posts become the organisers' exit.
+4. **Paid tiers and referral leaderboards.** If your position in the queue depends on paying or recruiting, you are being sold a place in line in front of other victims, with the organisers always at the front.
+5. **Results posts measured from the bottom.** "+300% pump!" counted from a price nobody but insiders paid.
+6. **Locked chats during the event.** Members can't warn each other while the dump happens (→ 24.20).
+7. **The modern meme coin version:** paid "alpha" or call groups with tiered access, KOLs who buy before posting, and launches where many "community" wallets are funded from the same source. Check who held before the call and whether they are selling into it (→ 6.7, 6.14, 9.5).
+8. **Your rule:** if you learn about a coin from a coordinated signal, assume you're downstream of people who bought before you and will sell to you. The safe action is not to take part.
+
+**Why it's good**
+- For participants: nothing. Studies estimate organisers capture the profits while members, on average, fund them.
+- For defence, the research gives you rare inside detail: these groups operated in the open, so academics could join and document the mechanics precisely.
+- Recognising the structure also helps you read genuine charts: a sudden vertical candle on a thin, obscure coin with no news should make you think "coordinated" first.
+
+**Why it's bad / risks / limitations**
+- **It's built so most members lose.** Xu & Livshits estimated that admins made a net profit of about **199.5 BTC (roughly $1.1 million at the time) across 348 events**, with an average insider return of about **18%**; because trading is zero-sum, members and outsiders collectively bore the other side.
+- **Speed tiers guarantee the order of losses.** When the advantage is measured in seconds, a member who arrives a few seconds late buys from the people who arrived first.
+- **Recruiting makes you complicit.** Bringing friends in to climb the ranking means placing them behind you in the queue.
+- **UK law:** the current UK market abuse regime (UK MAR) largely doesn't cover unregulated cryptoassets, but **fraud (Fraud Act 2006)**, **conspiracy to defraud**, **money-laundering offences (Proceeds of Crime Act 2002)** and the **financial promotion restriction** (FSMA s21, which covers qualifying cryptoassets since October 2023) can all apply. A crypto-specific market abuse regime is planned with the FCA's new regime from **25 October 2027** ⏳ (→ 12.8, 21.31). This is general information, not legal advice.
+- **US and EU:** the CFTC warned consumers about crypto pump-and-dumps in February 2018; US prosecutors use wire fraud and manipulation charges, and the FBI's "Operation Token Mirrors" (October 2024) charged market-making firms and individuals over fake volume schemes (→ 12.8). In the EU, MiCA prohibits market manipulation for crypto-assets admitted to trading.
+- **Exchanges can be part of the problem:** Xu & Livshits note that one exchange (Yobit) openly organised pumps itself.
+- **Limitations of the evidence:** the detailed studies cover mostly 2017–2021 centralised-exchange pumps. Modern DEX-based meme coin manipulation is documented more by on-chain investigators and journalists than by peer-reviewed research, so treat specific modern claims with care ⏳.
+
+**Expert notes**
+- **The member is the product.** Every structural feature (secrecy, tiers, recruiting, "hold" rules, "spread the news" tasks) moves risk from the organisers onto members and outsiders.
+- **Pre-signal price drift is a detection clue.** The research finding that coins often rise *before* the announcement is the same pattern you look for in meme coins: wallets accumulating ahead of a coordinated push (→ 6.14, 20.5).
+- **Profitability decays and groups adapt.** Hamrick et al. found pump profitability fell over time. Groups responded by moving exchanges, picking thinner coins and, later, migrating to DEX meme coins where launches are cheap and anonymous.
+- **"Crowd pumps" behave differently but end similarly.** In the February 2021 XRP crowd pump, members front-ran their own group, pushing the price up about 56% before the set time, so there was nothing left to pump when the moment came (La Morgia et al., 2023).
+- **Modern call channels mirror the old tiers.** Paid tiers that get calls "earlier", KOLs whose own wallets buy before the post, and second-wave channels that repost to bigger audiences recreate the same queue.
+- **Detection research works.** La Morgia et al. built a model that flagged pumps within about 25 seconds of the start. Exchanges and analytics firms now run similar surveillance, which is another reason participants get caught.
+- **Psychologically, pump groups sell a feeling of being an insider.** Dhawan & Putniņš point to overconfidence and gambling-like motives: members tend to believe *they* will be early enough. If that feels familiar, see 14.8.
+
+**Real examples**
+- **Big Pump Signal (2017–2021 era):** one of the groups documented by La Morgia et al., used as the example of an affiliate ranking system in which members climbed tiers by recruiting.
+- **XRP "Buy & Hold FEB 1st" (February 2021):** a crowd-pump Telegram group that grew to Telegram's 200,000-member limit within about a day; the price ran early and the coordinated push failed at the set time.
+- **Academic datasets (2018–2021):** 412 Telegram-organised events (Xu & Livshits), thousands of 2018 signals (Hamrick et al.), around 900 events over three-plus years (La Morgia et al.). The organisers in these studies systematically profited at members' expense.
+- **Operation Token Mirrors (October 2024):** the FBI created its own token to expose market-making firms offering fake volume services, leading to charges and guilty pleas (→ 12.8).
+
+**Related:** → 9.5 Pump & dumps · 9.11 Telegram & Discord scams · 12.8 Market manipulation law · 21.31 Promotion law · 24.9 Organic vs engineered pumps · 24.11 Who's on the other side · 24.31 Ethics & law · 14.8 Gambling warning signs
+
+---
