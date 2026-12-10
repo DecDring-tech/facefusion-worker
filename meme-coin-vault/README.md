@@ -27,6 +27,7 @@ A zero-to-expert knowledge base on meme coins. Start at **[00-ROADMAP.md](00-ROA
 | 21 | 📣 Hype, Social & Virality — [Part 1](21-hype-virality-1-foundations.md) · [Part 2](21-hype-virality-2-measuring.md) · [Part 3: Which version wins](21-hype-virality-3-which-version.md) · [Part 4](21-hype-virality-4-expert.md) | 🟢–🔴 |
 | 22 | 🐋 Wallet Tracking & Copy Trading — [Part 1](22-wallet-tracking-1-foundations.md) · [Part 2: Vetting](22-wallet-tracking-2-vetting.md) · [Part 3: Copy trading](22-wallet-tracking-3-copy-trading.md) · [Part 4](22-wallet-tracking-4-expert.md) | 🟢–🔴 |
 | 23 | 🤖 Trading Bots & Terminals — [Part 1](23-bots-terminals-1-foundations.md) · [Part 2: Tools](23-bots-terminals-2-tools.md) · [Part 3: Advanced](23-bots-terminals-3-advanced.md) · [Part 4: Build your own](23-bots-terminals-4-expert.md) | 🟢–🔴 |
+| 24 | 🧠 Crowd Psychology & Pumps — [Part 1](24-crowd-psychology-1-foundations.md) · [Part 2: Pump anatomy](24-crowd-psychology-2-pump-anatomy.md) · [Part 3: Tribes & manipulation](24-crowd-psychology-3-tribes-manipulation.md) · [Part 4](24-crowd-psychology-4-expert.md) | 🟢–🔴 |
 
 > Not financial advice. Meme coins are extremely high-risk; most go to zero.
 > ⏳ marks time-sensitive facts: verify before relying on them.

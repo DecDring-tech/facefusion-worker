@@ -27,11 +27,12 @@ launchpads, on-chain analysis, or crypto tax/regulation, you MUST:**
 | "Which of the many copies of this coin is the real one / will win?" | 21-hype-virality-3-which-version |
 | Smart money, wallet tracking, copy trading | 22 (all parts), 6.14, 8.12 |
 | Trading bots, terminals (Photon, Axiom, GMGN, Trojan…), building a bot | 23 (all parts) |
+| Crowd psychology, pumps, FOMO/panic at crowd level, pump groups, cults | 24 (all parts), 14, 07 |
 | Strategy, sizing, exits | 08, 14, 18.27–18.29 |
 | Contracts, code, on-chain maths | 10, 19 |
 | Tax, law, UK FCA/HMRC | 12, 21.31, 22.31, 23.31 |
 | Past coins & scandals | 13 |
-| Step-by-step routines | 16, and the SOPs 17.32, 18.32, 21.32, 22.32, 23.32 |
+| Step-by-step routines | 16, and the SOPs 17.32, 18.32, 21.32, 22.32, 23.32, 24.32 |
 4. Base your answer on the vault, citing the topic numbers you used (e.g. "see 6.7 Bubblemaps").
 5. If the vault is missing something, wrong, or out of date (items marked ⏳ are time-sensitive),
    say so, answer from your best knowledge, and offer to update the vault.

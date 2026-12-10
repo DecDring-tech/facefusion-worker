@@ -12,7 +12,7 @@
 ## How the vault is organised
 
 ```
-Vault → Sections (23) → Topics (numbered X.Y) → Notes inside each topic
+Vault → Sections (24) → Topics (numbered X.Y) → Notes inside each topic
 ```
 
 Every topic uses the same note template:
@@ -40,6 +40,7 @@ Every topic uses the same note template:
 6d. 📣 **Hype track:** Section 21 (Hype, Social Media & Virality) — how coins go viral and how the market picks one winner out of 1,000 copies
 6e. 🐋 **Smart-money track:** Section 22 (Wallet Tracking & Copy Trading) — finding, vetting and copying wallets without becoming exit liquidity
 6f. 🤖 **Tools track:** Section 23 (Trading Bots & Terminals) — every bot and terminal, their features, risks, and building your own
+6g. 🧠 **Crowd track:** Section 24 (Crowd Psychology & Pumps) — how crowds think, how pumps unfold stage by stage, and how not to be the exit liquidity
 6c. 🚩🚀 **Signal library:** Section 20 (Rug Signals vs Moon Signals) — the quick lookup for "is this rugging or about to run?"
 7. 📖 **Always:** Section 15 (Glossary) as reference
 
@@ -357,3 +358,34 @@ Every term, slang word and acronym (ape, ATH, bags, bonding curve, CTO, dev, FDV
 23.27 EVM execution technically: routers, private RPCs & nonces ⏳ · 23.28 Key management & security for self-built bots ·
 23.29 Backtesting & paper trading · 23.30 Monitoring, logging & kill switches ·
 23.31 Legal & ethical lines: what bots must never do · 23.32 The master bot & terminal protocol (full SOP)
+
+## 🧠 Crowd Track — Section 24: The Psychology of Crowds & Pumps (Zero → Expert)
+
+> Why meme coins are pure crowd assets: herding, cascades, reflexivity, FOMO and panic at crowd scale,
+> the stage-by-stage anatomy of a pump, who is on the other side at each stage, tribal and cult dynamics,
+> the persuasion tricks behind shills and pump groups, and how to read the crowd without becoming its exit
+> liquidity. Every topic holds **30+ individual notes**. Section 14 covers *your own* mindset; this section covers *the crowd's*.
+
+### [24 — Part 1: 🟢🔵 How Crowds Think](24-crowd-psychology-1-foundations.md)
+24.1 What crowd psychology is — and why meme coins are pure crowd assets · 24.2 Herd behaviour & social proof ·
+24.3 Information cascades: why people copy instead of think · 24.4 Reflexivity: price drives story drives price ·
+24.5 Greater-fool theory & musical chairs · 24.6 The Keynesian beauty contest: guessing what others will guess ·
+24.7 FOMO at crowd scale: scarcity, urgency & envy · 24.8 Fear, panic & capitulation at crowd scale
+
+### [24 — Part 2: 🟡 The Anatomy of a Pump](24-crowd-psychology-2-pump-anatomy.md)
+24.9 What a pump is: organic run vs engineered pump · 24.10 The stages of a pump, from accumulation to bagholder denial ·
+24.11 Who is on the other side at each stage · 24.12 The emotional cycle applied to meme coins ·
+24.13 Price, volume & sentiment at each stage · 24.14 Pump catalysts: what lights the fuse ·
+24.15 Why pumps end: exhaustion, supply & attention decay · 24.16 Second pumps, dead-cat bounces & revival psychology
+
+### [24 — Part 3: 🟠 Tribes, Belief & Manipulation](24-crowd-psychology-3-tribes-manipulation.md)
+24.17 Tribalism & identity: why communities defend their bags · 24.18 Narrative & storytelling as crowd control ·
+24.19 Group-level cognitive biases · 24.20 Echo chambers, groupthink & Telegram bubbles ·
+24.21 Persuasion techniques shillers use — and how to resist them · 24.22 Pump groups: how they recruit and dump on their own members ·
+24.23 Celebrity & authority effects on crowds · 24.24 Copium, hopium & bagholder psychology at crowd scale
+
+### [24 — Part 4: 🔴 Reading & Surviving the Crowd](24-crowd-psychology-4-expert.md)
+24.25 Measuring crowd sentiment: on-chain & social gauges · 24.26 Contrarian thinking: when to fade the crowd — and when not to ·
+24.27 Timing exits against crowd euphoria · 24.28 Reading crowd behaviour in real time on X, Telegram & the chart ·
+24.29 Manias through history: tulips to meme seasons · 24.30 Protecting yourself from the crowd ·
+24.31 Ethics & law: reading crowds vs manipulating them ⏳ · 24.32 The master crowd-psychology protocol (full SOP)
