@@ -243,3 +243,376 @@
 **Related:** → 13.17 Lessons across case studies · 7.14 What separates long-lasting meme coins · 6.13 Narrative & meme strength · 18.4 The meme itself · 18.11 Holder growth signals
 
 ---
+
+## 18.4 — The meme itself: what makes a meme spread
+
+**Level:** 🔵 Beginner
+
+**What it is**
+- A **meme** is a unit of culture — an image, character, phrase or joke — that spreads because people choose to copy and share it. A meme coin is a token attached to that unit of attention.
+- **Meme strength** is how easily the idea spreads from person to person *without* paid promotion. It is the cheapest marketing a coin can have and the only kind that scales for free.
+- The main spread drivers: **recognisability** (people already know it), **simplicity** (gets it in ~3 seconds), **emotion** (funny, cute, absurd, outrageous, nostalgic), **remixability** (easy to put in new contexts), **identity** (holders want to "be" it), a **face or character**, and a **good name/ticker**.
+- **Evergreen memes** (Doge, Pepe, cats) have years of built-up recognition and survive cycles. **Event memes** (a viral zoo animal, a news story) arrive with a burst of attention that usually decays within days or weeks (→ 13.15).
+- **Mainstream memes** can attract buyers from outside crypto; **crypto-native in-jokes** mostly reach people who are already trading — a smaller, more fickle buyer pool.
+- This topic goes deeper than 6.13 (narrative & meme strength) by turning those ideas into a repeatable scoring routine for brand-new coins.
+
+**What it's used for**
+- Estimating whether a coin can attract buyers who have never looked at its chart — the fuel for any move beyond the first few hours.
+- Choosing between several tickers that all claim the same meme ("which one is the OG?").
+- Estimating how long attention might last, which shapes how long you're willing to hold.
+- Rejecting the majority of launches whose only "meme" is the hope that the price goes up.
+
+**How to use it**
+1. **3-second test:** look only at the logo and ticker. Would a non-crypto friend understand the joke or reference immediately? If it needs explaining, it will struggle to spread.
+2. **Outside-crypto footprint:** search the meme on Know Your Meme, Google Trends, TikTok, Instagram, YouTube and Reddit. Note whether interest is **rising, peaking or fading**.
+3. **Find the source:** who or what created the meme (an artist, a zoo, a streamer, an AI account)? Is that source still producing fresh content, or was it a one-off?
+4. **Name the dominant emotion:** one clear feeling (cute, absurd, funny) beats a confusing mix. Outrage spreads fast but burns out and attracts platform moderation.
+5. **Remixability test:** search for fan edits, stickers and variations. If people are already remixing it unprompted, that's strong evidence of spread potential.
+6. **Ticker test:** short, pronounceable, memorable and searchable. Check how many other coins already use the same ticker (copycats split attention).
+7. **Thumbnail test:** is the logo legible and distinctive at icon size on DexScreener and terminal feeds, where it competes with hundreds of others?
+8. **OG test:** find the earliest credible deployment for the meme, and which contract address the meme's source or large organic accounts reference (→ 6.13).
+9. **Ethics/IP test:** does it use a real person, a real animal's death, a brand or a copyrighted character? Expect objections, takedowns or reputational backlash (→ 11.13).
+10. **Score and record:** rate recognisability, simplicity, emotion, remixability, outside reach, OG status and longevity from 1–5. Store the score in your journal so you can later check whether high-scoring memes actually did better (→ 18.30).
+
+**Why it's good**
+- A strong meme is free distribution: every share, edit and joke is marketing that costs the community nothing.
+- Mainstream memes widen the buyer pool beyond the on-chain "trenches", which is what large market caps require (→ 18.2).
+- Strong memes tend to recover after dumps because people still want exposure to the idea; weak ones rarely come back (→ 7.14).
+- A disciplined rubric quickly filters out the flood of low-effort clones.
+
+**Why it's bad / risks / limitations**
+- It's subjective. Your sense of humour is not the market's, and confirmation bias makes your favourite meme look stronger than it is (→ 14.7).
+- A great meme can still be rugged, bundled or dumped by insiders; meme strength says nothing about safety (→ Section 17).
+- Mainstream virality can **peak before the coin even launches**. By the time a coin exists, the clip may already be fading.
+- Real owners and creators sometimes publicly object or say they get nothing (as happened with several animal and character tokens), which can kill momentum (→ 13.15).
+- IP and trademark problems can remove logos, websites or social accounts overnight.
+- Offensive or tasteless memes may be restricted by platforms, limiting reach and making the coin unappealing to mainstream buyers.
+
+**Expert notes**
+- The best meme coins are **wrappers on attention that already exists**. Coins trying to manufacture a new meme from scratch usually need paid promotion — a red flag in itself.
+- **Low cost of participation** drives spread: if anyone can make a funny edit in 30 seconds, the meme multiplies itself.
+- **Absurdity is underrated.** Fartcoin showed that a self-aware, pointless joke can be a strength: nothing promised, nothing to disappoint (→ 13.9).
+- Faces and characters (a dog, a frog, a hippo) beat abstract ideas — people bond with characters and they make better profile pictures, which turns holders into billboards.
+- A coin's own story can become a meme: chaotic launches, dev mistakes or community stunts have occasionally turned into lore that drove buying (e.g. the SLERF "burned LP" saga, → 13.7). This is rare and not something to rely on.
+- For event memes, check **where you are on the attention curve**. A coin launched on day four of a news story is late unless the story has a credible second act (a sequel, a court case, a celebrity response).
+- Measure **unique creators**, not just impressions: 300 different accounts posting original edits is far stronger evidence than 30,000 bot reposts.
+- Some memes are language- or region-specific. They can run hard inside one community (for example, Chinese-language memes on BNB Chain) but have a lower ceiling outside it ⏳.
+
+**Worked example** *(hypothetical)*
+- A video of a capybara sitting calmly in a bucket while chaos happens around it hits 40M views across TikTok and X in two days. Google Trends for "bucket capybara" is still rising.
+- Within an hour, 60+ tokens launch using the name. You score the top three by holders:
+- **$BUCKET** — clean logo of the actual capybara frame, short ticker, earliest credible launch, already being used in fan edits. Scores: recognisability 5, simplicity 5, emotion 4 (calm absurdity), remixability 5, outside reach 4, OG 5, longevity 2 (event meme). **Total 30/35.**
+- **$CAPYBUCKETINU** — long, awkward ticker, AI-generated logo that doesn't look like the original. **Total 14/35.** Reject.
+- **$CALM** — nice concept but ambiguous ticker shared by many older coins; unsearchable. **Total 19/35.** Low priority.
+- Decision: only $BUCKET moves to the five-minute filter (→ 18.8). Even then, its "longevity 2" score means a short holding plan and an aggressive take-profit ladder — event memes rarely hold their peak.
+
+**Related:** → 6.13 Narrative & meme strength · 11.2 Meme culture & lore · 13.15 Animal news tokens · 13.9 Fartcoin · 18.13 Social velocity · 18.16 Catalyst hunting
+
+---
+
+## 18.5 — Narrative fit: riding the current meta
+
+**Level:** 🔵 Beginner
+
+**What it is**
+- A **narrative** is the story the market tells about why something matters; a **meta** is the category of coins currently being rewarded (dogs, cats, AI agents, political tokens, animal news, a particular launchpad's coins) (→ 7.2).
+- **Narrative fit** is how well a specific new coin matches what the market is paying for *right now*. Good fit means you benefit from a "category bid" — people buying anything in the theme.
+- Within a meta, coins play different roles: the **leader** (usually the OG and highest market cap), early **beta plays** (smaller coins that move with the leader, often harder), and **late copies** (launched after the theme is obvious — usually exit liquidity).
+- Metas have stages: **early** (a few coins running, lots of scepticism), **mania** (every launch in the theme pumps, endless copies), **exhaustion** (new launches fail, the leader makes lower highs).
+- Metas come in several flavours: **theme** metas (dogs → cats, → 7.3); **technology** metas (AI agents in late 2024–Jan 2025, → 13.8); **event** metas (elections, viral news); **platform/chain** metas, such as LetsBonk.fun briefly overtaking pump.fun in mid-2025 or a BNB Chain/Four.meme surge in late 2025 ⏳; and **format** metas, such as creator and content coins on Zora/Base during 2025 ⏳.
+
+**What it's used for**
+- Prioritising which new coins deserve attention: a strong meme *with* meta fit beats a strong meme fighting the tide.
+- Timing entries: early in a meta, betas have room; late in a meta, even the leader is risky.
+- Choosing between leader and beta exposure, which have different risk/reward profiles.
+- Knowing when to exit: metas often end abruptly, and the whole category falls together.
+
+**How to use it**
+1. **Build a daily meta map.** Look at top gainers and trending lists on DexScreener, Birdeye and your terminal across 1h, 6h and 24h windows, and group the coins by theme.
+2. **Count unrelated runners per theme.** Three or more independent coins in the same theme pumping within a day or two is the classic sign of a meta forming.
+3. **Identify the leader:** usually the earliest credible coin with the highest mcap, most holders and deepest liquidity.
+4. **Classify the stage** using signs: Are new launches in the theme still graduating and holding? Are KOLs just discovering it (early) or posting "top 10 [theme] coins" lists (mania)? Is the leader making lower highs (exhaustion)?
+5. **Place the candidate:** is it the leader, an early beta, or a late copy? Late copies get the smallest size or a skip.
+6. **Check relative value:** if the leader is at $50M and your beta is at $40M, there's little "catch-up" room. Betas usually trade at a fraction of the leader.
+7. **Use the leader as a health gauge:** if the leader breaks down hard, reduce exposure across the whole theme — betas usually fall harder and faster.
+8. **Watch platform and chain flows:** launchpad launch counts and volume shares (public Dune dashboards, ⏳ availability varies) show where attention is moving (→ 18.21).
+9. **Give every meta thesis an expiry date.** Write "I'll reassess this theme in 7 days" and actually do it.
+
+**Why it's good**
+- It puts a tailwind behind your bet: when a theme is hot, buyers actively search for exposure to it.
+- It explains why identical-looking coins have wildly different outcomes depending on *when* they launch.
+- It gives you a clear exit signal (meta exhaustion) that is easier to read than a single coin's chart.
+- It helps you avoid the classic loss pattern of buying the 50th copy at the top of a mania.
+
+**Why it's bad / risks / limitations**
+- Metas can last weeks or just days; by the time a meta is obvious to you, early holders may already be distributing.
+- "Meta" talk on X is often generated by people already holding the coins they are naming (→ 7.8).
+- Scammers mass-launch coins that fit the meta precisely because blind buyers will ape them (→ 9.6).
+- Coins in a meta are **highly correlated**: diversifying across five cat coins is not diversification.
+- It's easy to see metas that aren't there — three coins pumping can be coincidence or one coordinated group.
+- A new mega-event can drain liquidity from every existing meta at once; the TRUMP launch in January 2025 pulled money out of other memes (→ 13.10).
+
+**Expert notes**
+- Metas usually start from a **genuine novelty**: an AI bot with a wallet, a viral zoo animal, a new launch format. Ask "what's new here, and can it produce more of itself?" If not, the meta will be short (→ 7.2).
+- **The first coin isn't always the final leader.** GOAT kicked off the AI-agent meta, but later tokens tied to agent frameworks (e.g. ai16z/ElizaOS, Virtuals) grew larger around January 2025 (→ 13.8). Watch for leadership changing hands.
+- Betas tend to run **after** the leader breaks out and dump **before** the leader tops. If betas are weakening while the leader rises, the meta may be ageing.
+- Sometimes the edge is **counter-meta**: when everyone is crowded into one theme, a strong meme outside it faces less competition for attention — but it lacks the category bid.
+- Meta fit doesn't override macro conditions. In a risk-off market (falling BTC/SOL) even hot metas fail (→ 7.5).
+- Many traders observe that meta lifespans have shortened as launch tools got faster and more people learned to rotate. Treat this as a reason to be quicker with exits, not as a measured fact ⏳.
+- Platform metas (a launchpad offering new fee shares or incentives) can create a temporary flood of launches whose quality is *lower* than average — more coins, not better coins (→ 4.7).
+
+**Worked example** *(hypothetical)*
+- **Day 1:** three unrelated "AI pet" coins (a robot dog, a virtual hamster, an AI cat that posts on X) each go from under $100k to $2–5M. Trending lists show them side by side. Early stage.
+- **Day 2:** the robot dog coin hits $20M with the broadest holder base — it's the leader. Twenty new "AI pet" coins launch; a few reach $500k.
+- **Day 3:** you find a new candidate, an AI parrot coin at $300k. It passes the meme score (→ 18.4) and fits the meta as an early beta with 60x of room before it would match the leader. You note it for the filter (→ 18.8).
+- **Day 5:** "Top 10 AI pet coins" threads appear from paid accounts; 200+ copies launch daily; new launches no longer graduate. Mania → exhaustion.
+- **Day 6:** the leader makes a lower high and drops 40%. Your rule says "leader breaks down → cut theme exposure." You sell your remaining parrot position at 3x your entry, having already taken your initial stake out at 2x.
+- **Day 10:** most AI pet coins are down 80–95%. Your gain came from being early in the meta *and* treating its decline as a hard exit signal.
+
+**Related:** → 7.2 Narratives & metas · 7.3 History of metas · 7.6 Liquidity rotation · 8.13 Narrative / meta rotation · 18.21 Chain & launchpad rotation
+
+---
+
+## 18.6 — Where new coins appear: launchpad feeds, new pairs, trending lists
+
+**Level:** 🔵 Beginner
+
+**What it is**
+- New coins surface through a chain of sources, roughly from earliest to latest — the **discovery ladder**. Each source shows coins at a different stage, risk level and typical market cap.
+- **Launchpad "new" feeds:** pump.fun and LetsBonk on Solana, Four.meme on BNB Chain, Zora and Clanker on Base ⏳. Every new token appears here first — tens of thousands per day at busy times on Solana alone ⏳ (→ 4.4, 4.7).
+- **Terminal columns:** Axiom, GMGN, Photon, BullX and similar terminals aggregate launches into live columns such as "new", "about to graduate / final stretch" and "migrated" ⏳ (column names vary by tool) (→ 5.6).
+- **DEX new-pair lists:** DexScreener "new pairs", GeckoTerminal "new pools", Birdeye and DEXTools listings show every new liquidity pool, including non-launchpad launches on Uniswap, Raydium, Meteora and PumpSwap.
+- **Trending and gainer lists:** DexScreener trending, Birdeye and GMGN trending, DEXTools hot pairs; later, CoinGecko and CoinMarketCap trending and "recently added".
+- **Social sources:** contract addresses posted on X, KOL calls, Telegram call channels, Discord alpha groups and bots that post every new pair.
+- **Off-chain triggers:** viral news, TikTok trends and celebrity posts — the *event* appears first, then coins are launched to capture it (→ 18.16).
+- **Late-stage sources:** CEX listing announcements and exchanges' early-access/"alpha" sections ⏳ — typically arriving at large market caps.
+- **Wallet-tracker alerts** from tools like Cielo or GMGN — covered properly in Part 3 (→ 18.17).
+
+**What it's used for**
+- Knowing *where* in the ladder you are seeing a coin, and therefore how many buyers are likely to come after you.
+- Matching discovery sources to your chosen stage (→ 18.1): curve hunters live in launchpad feeds; traction hunters live in trending and gainer lists.
+- Recognising each source's bias (paid placement, bot-driven volume, insider channels) so you can discount it.
+- Measuring over time which sources actually produced your best candidates.
+
+**How to use it**
+1. **Choose your rung first.** Bonding-curve hunting, just-graduated coins, or traction-stage coins ($500k–$10M) need different sources and different speed.
+2. **For curve-stage hunting:** use one terminal's new/final-stretch columns with strict filters (→ 18.7). Expect more than 99% of what you see to be noise or traps.
+3. **For just-graduated coins:** watch "migrated"/new-pair lists filtered by minimum liquidity, holders and age; look for coins that hold their level after the graduation dump (→ 4.6).
+4. **For traction-stage coins:** scan 1h and 6h gainers and volume ranks, then work *backwards* through the coin's history (holders, dev, early buyers) before acting.
+5. **Start from events, not just feeds:** when something goes viral outside crypto, search the name on DexScreener and identify the OG contract rather than the most-promoted one.
+6. **Always copy the contract address from a verified source** — the launchpad page, the explorer, or the meme source's own post — never from replies or DMs, which are full of fake CAs (→ 17.4).
+7. **Tag every discovery with its source** in your journal (e.g. "terminal final-stretch", "DexScreener 6h gainers", "KOL post").
+8. **Review monthly:** which sources produced candidates that passed your filters, and which produced winners? Drop sources that only produce noise.
+
+**Why it's good**
+- Understanding the ladder tells you your **information lag**: if you found it on a CEX listing, you're very late; if you found it in a terminal feed, you're early but swimming with bots.
+- Using several sources reduces blind spots — some winners never trended early on one site but appeared on another.
+- Event-first discovery can put you ahead of pure chart-watchers, because you know *why* a coin should attract attention.
+- Source tagging turns gut feel into data you can review.
+
+**Why it's bad / risks / limitations**
+- **Trending isn't organic.** DexScreener trending is influenced by paid boosts, and many trending algorithms reward volume and transaction counts that bots can fake (→ 6.2, 6.10).
+- Telegram call channels and "alpha" groups are frequently run by insiders who buy first and post second — you become their exit liquidity (→ 18.19, 9.9).
+- Fake contract addresses and copycat tickers appear within minutes of any successful coin.
+- Information overload: watching every feed leads to impulsive buys and burnout.
+- **UK access:** pump.fun has blocked UK users since December 2024 ⏳, and other platforms may restrict access too. Viewing public data is different from trading; don't use VPNs or other workarounds to trade on platforms that exclude the UK — you risk frozen funds and losing any recourse.
+- Each source has its own latency and data quirks (delayed indexing, missing pools, wrong supply figures).
+
+**Expert notes**
+- Rule of thumb: **the more mainstream the source, the later you are.** CoinGecko/CMC trending and CEX announcements usually mean you're buying from earlier holders.
+- Trending rankings are black boxes that change without notice ⏳. Treat them as "where attention is being directed", not "where quality is".
+- Your best long-term sources are usually **personal**: your own watchlists, niche communities you've been part of for months, and wallets you've vetted yourself (→ 18.18).
+- "Final stretch" columns are crowded with bots and coins being pushed over graduation by a few wallets. Graduation with broad organic holders looks very different from graduation by bundle (→ 18.10).
+- Many of the biggest runners were found by traders who understood the *meme source* first (AI Twitter, zoo TikTok, news) rather than by chart scanners.
+- Non-English communities and different platforms (TikTok, Reddit, 4chan /biz/) sometimes lead crypto Twitter — covered in Part 3 (→ 18.20).
+- For each source, learn its typical **entry mcap** — then ask whether that tier fits your risk budget (→ 18.2).
+
+**Worked example** *(hypothetical timeline of one coin across sources)*
+- **T+0 min:** deployed on a Solana launchpad; appears in the "new" feed at about $5k mcap among thousands of others.
+- **T+20 min:** reaches the terminal "final stretch" column at about $50k; sniper and bundle stats already visible.
+- **T+35 min:** graduates; listed in DexScreener new pairs at about $90k ⏳ (graduation level varies with SOL price).
+- **T+2 h:** enters DexScreener 1h trending at about $1.2M, helped partly by a paid boost.
+- **T+5 h:** two mid-sized KOLs post it at about $6M; Telegram call channels follow.
+- **T+1 day:** listed on CoinGecko at about $20M; "recently added" lists pick it up.
+- **T+9 days:** small CEX listings at about $150M; heavy profit-taking follows and the coin drops 70% over the next fortnight.
+- Lesson: the same coin was "early" for curve traders at $5k, for trend traders at $1.2M and for KOL followers at $6M — and late for CEX buyers at $150M. Most coins that appear at T+0 never reach T+2h at all.
+
+**Related:** → 4.4 Launchpads overview · 5.6 Trading terminals · 6.2 DexScreener · 6.3 Birdeye, DEXTools, GeckoTerminal · 18.7 Discovery setup · 18.20 Cross-platform signals
+
+---
+
+## 18.7 — Your discovery setup: tools, wallets & screens
+
+**Level:** 🔵 Beginner
+
+**What it is**
+- Your **discovery setup** is the fixed workspace you use every session: a small set of tools, a safe wallet structure, saved screens (filters) and alerts, plus a journal.
+- **Core tools** ⏳: one trading terminal (Axiom, GMGN, Photon or BullX), DexScreener (web + app), a safety checker (RugCheck for Solana; GoPlus, Honeypot.is, Token Sniffer or De.Fi scanner for EVM chains), Bubblemaps for clusters, a block explorer (Solscan, Etherscan, Basescan), and a wallet tracker such as Cielo or GMGN.
+- **Social tools:** curated X lists, a separate Telegram folder for channels you only read, and Google Trends for outside-crypto interest.
+- **Wallet structure:** a **vault** wallet (ideally hardware; never connects to trading sites), a **trading** wallet holding only your gem budget, and **burner** wallets for unknown sites (→ 2.8).
+- **Screens** are saved filters (market cap, age, liquidity, holders, concentration, dev holdings, bundles/snipers, socials) that cut thousands of launches down to a manageable list.
+- **Alerts** are notifications (price, mcap, wallet activity) that let you step away from the screen without missing pre-defined events.
+
+**What it's used for**
+- Doing the same disciplined process every session instead of chasing whatever happens to be on screen.
+- Reducing security risk by separating money you trade from money you keep.
+- Saving time: good screens remove most junk before your eyes see it.
+- Creating consistent data for your journal so you can improve the process (→ 18.30).
+
+**How to use it**
+1. **Set up wallets first.** Hardware vault for savings; a separate trading wallet funded with your gem budget only; burners for testing unknown sites (→ 2.7, 2.8).
+2. **Pick one chain to start.** Solana has been the main meme venue since 2024, but conditions change ⏳ — mastering one chain beats skimming four.
+3. **Pick one terminal.** Bookmark the official URL, never click ads or DMs for it, enable 2FA, and understand who controls the embedded wallet's key (→ 5.6).
+4. **Bookmark your safety stack:** explorer, RugCheck (Solana) or GoPlus/Honeypot.is/Token Sniffer (EVM), Bubblemaps. Open each from bookmarks only (→ 2.11).
+5. **Install the DexScreener app** with a watchlist for candidates and price/mcap alerts.
+6. **Build screens** in your terminal. *Illustrative* starting values for traction-stage hunting (tune them to your results; they are not standards): mcap $100k–$5M; pair age 15 min–48 h; liquidity at least ~$20k; holders at least ~300; top-10 holders (excluding pool) under ~25–30%; dev holding under ~5%; bundle/sniper share low; at least one working social link.
+7. **Set up a wallet tracker** (Cielo or GMGN) for a handful of wallets you'll vet later in Part 3 (→ 18.18). Don't blindly follow "smart money" lists yet.
+8. **Curate X lists** (meme accounts, news accounts, on-chain sleuths) and read the list, not your main feed. Mute anyone who only posts CAs and rocket emojis.
+9. **Create a journal template:** date, CA, source, entry mcap, meme score, filter notes, size, exit plan, result (→ 16.5).
+10. **Time-box sessions** (e.g. two 45-minute sessions a day) and set a daily loss limit that ends the session (→ 14.10).
+11. **Maintain hygiene weekly:** revoke unneeded approvals on EVM wallets with Revoke.cash, sweep profits from the trading wallet to the vault, and check you're on official domains (→ 2.9).
+12. **Plan the off-ramp:** know which FCA-registered exchange you'd use to cash out to GBP and keep records for HMRC from day one (→ 5.15, 12.5).
+
+**Why it's good**
+- Wallet separation means a drainer, bad approval or compromised terminal can only take your gem budget, not your savings.
+- Screens turn an overwhelming feed into a short list, reducing impulsive buys.
+- A fixed toolset builds familiarity: you notice anomalies faster when the layout is always the same.
+- Alerts and time-boxing protect your time and mental health.
+
+**Why it's bad / risks / limitations**
+- Terminal metrics such as "bundle %", "sniper %" and "insider %" are heuristics that can be wrong or gamed (→ 17.10).
+- Embedded terminal wallets mean trusting the provider's key management; compromised-account incidents have happened ⏳.
+- Fees add up: terminal fees of ~0.5–1% per trade ⏳ plus priority fees can exceed your profits if you trade often.
+- Screens bake in assumptions. Too strict and you miss early winners; too loose and you drown in junk.
+- Tool features, names and pricing change frequently ⏳ — re-check what your tools actually do every few months.
+- Fake versions of every popular tool exist: lookalike domains, fake apps and malicious browser extensions (→ 2.11, 2.15).
+
+**Expert notes**
+- Fewer tools used deeply beat many tools used shallowly. Most of the edge is in the **process**, not the software.
+- Calibrate screens with your journal: if most of your best candidates came from coins with 500+ holders, raise the minimum; if winners often had higher top-10 concentration than your limit allowed, investigate why before loosening it.
+- Treat screens as a **first pass only**. Every candidate that passes still needs the five-minute filter (→ 18.8) and deeper checks (→ 6.15).
+- Keep a **"near-miss" list**: coins you rejected that later ran. Reviewing them shows whether your filters are too strict or whether you simply got lucky avoiding others.
+- Use separate trading wallets per strategy (e.g. curve snipes vs traction entries) so your journal and tax records stay clean.
+- Referral programmes and points make influencers promote particular terminals; weigh endorsements accordingly (→ 5.6).
+- Advanced users later automate screens with APIs and alerts (→ 10.10, 10.11, 18.26) — but only after the manual process has been proven profitable.
+
+**Worked example** *(hypothetical starter setup, UK reader)*
+- Budget: £500 gem budget, sent from an FCA-registered UK exchange to a fresh Solana trading wallet. Savings stay on a hardware wallet that never connects to trading sites.
+- Tools: one terminal (fee ~1% per trade ⏳), DexScreener app, RugCheck, Bubblemaps and Solscan bookmarks, Cielo free tier watching 5 wallets, and an X list of 40 accounts.
+- Screen: mcap $150k–$3M, age 30 min–24 h, liquidity ≥ $25k, holders ≥ 400, top-10 ≤ 25%, dev ≤ 3%, socials present.
+- Routine: 07:30 and 19:00, 45 minutes each; maximum 3 new positions a day at £10–£20 each; stop for the day after −£40.
+- Cost check: 3 round trips a day × £15 × ~2–3% total costs ≈ £1 a day — about £30 a month, which is 6% of the budget. That's the hurdle the strategy must beat before it makes any profit.
+- Records: every trade logged in a spreadsheet with GBP values for HMRC; the wallet's transaction export is downloaded monthly.
+
+**Related:** → 2.8 Wallet architecture · 5.6 Trading terminals · 6.14 Smart-money tools · 16.6 Daily routine · 18.26 Screeners & automated pipelines
+
+---
+
+## 18.8 — The first-five-minutes filter: fast rejection rules
+
+**Level:** 🔵 Beginner
+
+**What it is**
+- A short, ordered list of **fast rejection rules** that eliminates most candidates in under a minute each, so your limited research time goes only to the few that survive.
+- The goal is **rejection, not selection**. Passing this filter does not mean "buy" — it means "worth deeper research" (Part 2 and → 6.15).
+- Checks are ordered **cheapest first**: identity and safety (seconds), then distribution, then meme and narrative, then chart and liquidity, then your own sizing.
+- It overlaps with the 60-second rug check (→ 16.2) but adds opportunity filters (meme, meta, stage) so you also reject safe-but-pointless coins.
+- Numbers below are **illustrative starting thresholds**, not industry standards; tune them with your journal.
+
+**What it's used for**
+- Avoiding the most common ways early buyers lose everything: honeypots, active mint/freeze authority, unlocked liquidity, bundled supply and serial-rugger devs.
+- Protecting your attention: hundreds of coins a day can't each get 20 minutes of research.
+- Making rejection a habit so that FOMO doesn't override safety when a chart is moving fast.
+- Creating consistent rejection reasons you can later analyse ("which rule cost me winners?").
+
+**How to use it** — reject if any of these are true
+1. **You can't verify the contract address** from an official source (launchpad page, explorer, the meme source's own post). Fake CAs are everywhere (→ 17.4).
+2. **It's a copycat ticker** of an existing coin and not clearly the OG (→ 18.4).
+3. **Mint authority or freeze authority is active** on a Solana token, or an EVM contract has an owner with dangerous functions (mint, blacklist, adjustable tax, pause) that isn't renounced (→ 17.6, 4.11).
+4. **Honeypot or high tax:** sell simulation fails, or the buy/sell tax is above a few percent (→ 17.8).
+5. **Liquidity is not burned or locked** on a non-launchpad pool, or the lock expires soon (→ 17.7).
+6. **Dev holds more than ~5%** of supply, or has already sold a large chunk early.
+7. **Top 10 holders (excluding pool/curve and known exchange wallets) hold more than ~25–30%.**
+8. **Bundled or clustered launch:** many wallets bought in the same block or were funded from the same source; Bubblemaps shows connected clusters holding a large share (→ 6.7, 17.10).
+9. **Sniper share is high and they haven't sold:** a large overhang of tokens bought at near-zero cost waiting to be dumped on you.
+10. **Dev wallet history is bad:** the deployer has launched many coins that died or were rugged (→ 6.8, 17.12).
+11. **Meme fails the 3-second test** or scores low on your meme rubric (→ 18.4).
+12. **No meta fit and no outside catalyst:** nothing explains why new buyers would arrive (→ 18.5).
+13. **Volume is suspicious:** high volume with few unique makers, repetitive identical trade sizes, or buys and sells in lockstep (→ 6.10).
+14. **Socials are fake or recycled:** X account created today with bought followers, a renamed old account, or a Telegram full of bots (→ 17.15).
+15. **The chart is a single vertical candle** that has already 20x'd in minutes with no consolidation — you would be the exit liquidity.
+16. **Liquidity is too thin for your size:** your planned buy would be more than ~1–2% of the pool's quote side, or your exit at target would be impossible (→ 18.2).
+17. **You can't write an exit plan in one line** (take-profit levels and an invalidation point). No plan, no trade (→ 16.4).
+
+**Why it's good**
+- It removes the large majority of rugs and dumps before you've spent money or significant time.
+- Ordering checks by cost means the cheapest checks reject the most coins.
+- Written rules beat in-the-moment judgement when charts are moving and FOMO is high (→ 14.2).
+- Every rejection has a reason you can log and review.
+
+**Why it's bad / risks / limitations**
+- **You will reject some future winners.** Several big coins had ugly early holder distributions or chaotic launches. That's the price of avoiding far more rugs.
+- **Passing is not safety.** Sophisticated scams are designed to pass standard checks: supply spread across fresh wallets, fake renounces, honeypots that whitelist checker simulations (→ 17.25, 4.12).
+- Checker data can be wrong, delayed or missing for new tokens; verify key points on the explorer where possible.
+- Thresholds that suit one launchpad or chain may be wrong on another (e.g. launchpad tokens have no mint authority by design, while EVM contracts vary widely).
+- Speed pressure makes it tempting to skip steps "just this once" — which is exactly when rugs get you.
+
+**Expert notes**
+- Separate **hard rejects** (unverifiable CA, active mint/freeze, honeypot, unlocked liquidity, clear bundle) from **soft flags** (concentration, weak socials, a vertical chart). Hard rejects are never overridden; soft flags reduce size.
+- Exclude the bonding-curve account, the liquidity pool and known exchange/locker wallets before calculating top-10 concentration, or the number is meaningless (→ 6.6).
+- A clean dev with a 0% holding who sold everything at launch isn't automatically good — check whether the dev's sale was large relative to the curve, and whether linked wallets still hold.
+- Some "red flags" are context-dependent: high early concentration in a CTO revival may simply be the new community's core buyers (→ 18.24). Learn the context before loosening rules.
+- Track a **reason code** for every reject (e.g. R3 = mint active, R8 = bundle). After a few hundred, you'll see which rules do the most work and which cost you winners.
+- If a coin is rejected only on soft flags and later runs, review it — but don't change rules based on one example. Look for repeated patterns across many near-misses.
+- The best filter users are fast because they're *boring*: same order, same tools, same thresholds, every time.
+
+**Worked example** *(hypothetical, five coins in five minutes)*
+- **Coin 1 — $RIBBIT:** CA came from a Telegram reply, not the launchpad. **Reject (R1)** — 10 seconds.
+- **Coin 2 — $DOGWIFSCARF:** copycat of a well-known ticker; dev has launched 23 coins this month, all dead. **Reject (R2, R10)** — 40 seconds.
+- **Coin 3 — $BLOOP:** Solana token not from a launchpad; freeze authority still active. **Reject (R3)** — 15 seconds.
+- **Coin 4 — $HIPPO2:** safety checks pass, but Bubblemaps shows one cluster of 30 wallets funded from the same source holding 38%. **Reject (R7, R8)** — 60 seconds.
+- **Coin 5 — $BUCKET (from 18.4):** CA verified from the launchpad page; launchpad token so no mint/freeze; dev holds 1.5%; top-10 at 19%; no visible bundle clusters; 650 holders and rising; meme score 30/35; fits an animal-news moment; pool quote side ~$60k so a £15 buy is far below 1%; exit plan written ("take initial out at 2.5x, sell 25% at each doubling, exit fully if it loses the graduation level"). **Passes** — 90 seconds.
+- Result: four coins rejected in about two minutes; one moves to deeper research (holder growth, volume quality, social velocity — Part 2). Even $BUCKET remains more likely to fail than to win; passing only earned it a closer look and, at most, a small, pre-sized position.
+
+**Related:** → 16.2 60-second rug check · 16.1 Pre-buy checklist · 6.15 Full research checklist · 9.15 Master red-flag checklist · 17.5 Reading safety-checker reports · 18.9 Reading the bonding-curve stage
+
+---
+
+## Part summary — key takeaways
+
+- Almost every coin you can buy "early" goes to zero; treat each early buy as a lottery-sized bet, not a plan.
+- Survivorship bias is everywhere: you see the WIFs and PEPEs, not the hundreds of thousands of failed clones.
+- "Early" is relative to the buyer pool still to come, not to the first block — and the first seconds belong to bots and insiders.
+- Think in market cap, never price: multiple = exit mcap ÷ entry mcap. A 100x from $5M needs a $500M coin — a top-few-dozen outcome for a whole cycle.
+- Mcap is a paper number. What you can actually take out is limited by pool liquidity; selling a bag worth a fraction *f* of the pool's tokens realises roughly 1 ÷ (1 + *f*) of its paper value.
+- In a constant-product pool, a 100x in price needs only a 10x in quote reserves, which is why paper wealth appears quickly and exits stay narrow.
+- Fees, slippage and UK CGT (18%/24%, £3,000 exempt amount ⏳) materially reduce what a "win" is worth.
+- Documented winners shared traits: borrowed existing attention, instant simplicity, clean or broad distribution, good cycle timing, meta leadership, an external attention engine, and survival through early crashes.
+- Those traits are necessary-ish, not sufficient; thousands of coins with the same traits failed.
+- Big multiples were usually available well after launch day — every $1B coin passed through $10M.
+- Score memes on recognisability, simplicity, emotion, remixability, outside reach, OG status and longevity; event memes decay fast.
+- Narrative fit gives you a category bid; know the leader, your coin's role (leader, beta, late copy) and the meta's stage, and exit when the leader breaks down.
+- Know where you sit on the discovery ladder: the more mainstream the source, the later you are. Trending lists can be bought or botted.
+- Use a separated wallet setup, one chain, one terminal, saved screens, alerts and a journal; time-box sessions.
+- The five-minute filter exists to reject, not to select. Hard rejects are never overridden; passing only earns deeper research.
+- Many small, pre-sized bets with written exit plans — reviewed honestly over 50–100 trades — is the only sane way to play this game.
+
+## Quick-reference card
+
+| Question | Quick rule |
+|---|---|
+| What are the odds? | Assume every early buy → zero. Graduation ~1% or less ⏳; $100M+ outcomes are a tiny sliver of launches |
+| Is "early" the first block? | No — early = before the next big buyer pool arrives. First seconds = bots/insiders |
+| Target mcap? | Entry mcap × multiple. $100k → 100x = $10M; $5M → 100x = **$500M** |
+| Price vs mcap (1B supply) | $0.0001 = $100k · $0.001 = $1M · $0.01 = $10M · $0.1 = $100M |
+| Can I exit? | Realised ≈ 1 ÷ (1 + bag ÷ pool tokens). Keep buys under ~1–2% of pool quote side |
+| FDV trap? | If circulating ≪ total supply, use FDV (TRUMP: ~20% circulating → FDV ~5x mcap) |
+| Winner traits | Known meme · 3-second simplicity · clean distribution · cycle timing · meta leader · attention engine · survived first crash |
+| Meme score (1–5 each) | Recognisable · simple · emotion · remixable · outside reach · OG · longevity |
+| Meta role | Leader > early beta > late copy (skip). Leader breaks down → cut the whole theme |
+| Discovery ladder | Launchpad feed → terminal columns → new pairs → trending → KOLs → CoinGecko/CMC → CEX |
+| Setup | Hardware vault · gem-budget trading wallet · burners · one chain · one terminal · screens · journal |
+| Hard rejects | Unverified CA · mint/freeze active · honeypot/high tax · unlocked LP · bundle/cluster · serial-rugger dev |
+| Soft flags (cut size) | Top-10 > ~25–30% · dev > ~5% · weak socials · bot-like volume · vertical candle · no meta fit |
+| Before buying | One-line exit plan written · size = lottery ticket · logged with source and reason codes |
+| UK | pump.fun blocks UK users ⏳ — don't bypass with VPNs · every swap is a CGT disposal · keep GBP records |

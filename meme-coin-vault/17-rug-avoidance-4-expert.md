@@ -760,7 +760,7 @@ REPORTED TO: ____ (ref ____)          TAX NOTE: ____
 - **Phase 7:** watchlist: dev, 2% cluster (3 wallets), top 10, KOL wallet, pool; alerts armed; emergency sell preset ready; you'll be at the desk for 3 hours, then reduce if still open.
 - **Phase 8:** at $1.8M (2x) TP1 sells 50% → initials recovered. Re-score at 2x: unchanged (25).
 - **Phase 9:** at $2.6M, 🟠 alert: KOL wallet sells its full position (Tier 2). Protocol: sell 50–100%; you sell all remaining 50% at ~2.7x on that half.
-- **Phase 10:** position closed; profit ~£17 before costs (50% × £20 × 1 at 2x = £10 profit + 50% × £20 × 1.7 = £17 profit... **blended: £10 + £17 = ~£27 proceeds above £20 cost? see breakdown**: half sold for £20 (2x on £10), half sold for ~£27 (2.7x on £10) → proceeds ~£47, profit ~£27 before fees). Profit swept to vault; disposals recorded for CGT; journal entry written; no post-mortem needed, but the KOL's exit timing is added to your KOL notes.
+- **Phase 10:** position closed. First half (cost £10) sold for £20 at 2x; second half (cost £10) sold for ~£27 at ~2.7x → proceeds ~£47 on £20 cost, **profit ~£27 before fees**. Profit swept to vault; disposals recorded for CGT; journal entry written; no post-mortem needed, but the KOL's exit timing is added to your KOL notes.
 - **What happened next (hypothetical):** $TUMBL fell 70% over the following day. You didn't predict that; the protocol simply took you out when a pre-defined risk signal fired.
 
 **Related**

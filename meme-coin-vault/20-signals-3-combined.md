@@ -284,3 +284,192 @@
 **Related:** → 7.14 What separates long-lasting memes · → 13.17 Lessons across case studies · → 18.3 What past winners had in common · → 18.25 Scoring early candidates · → 18.31 Traps disguised as gems · → 20.23 Decision matrix
 
 ---
+
+## 20.22 — Side-by-side table: rug vs moon, category by category
+
+**Level:** 🔵 Beginner → 🟠 Advanced
+
+**What it is**
+- One large comparison table that lines up, for every category of evidence, what the rug side typically looks like, what the moon side typically looks like, and the grey zone in between.
+- It covers ten categories: contract, liquidity, holders, dev, chart/order flow, volume, social, timing/context, meme/narrative and smart money.
+- It condenses Parts 1 and 2 into a single lookup and adds the double-edged "grey zone" from 20.19, so you see all three readings of the same aspect at once.
+- Each row is one *aspect* (e.g. "who holds the top-10"), not one signal, so the same aspect can be read in either direction depending on what you find.
+- Where to check is listed per row; tool names are examples and features change ⏳.
+
+**What it's used for**
+- A one-page review of a token across every category so you don't overweight the one category that's loudest right now.
+- Teaching beginners what "good" and "bad" look like side by side, which is easier to learn than two separate lists.
+- Spotting **category imbalance**: a coin that is all moon-side on social and volume but grey or rug-side on holders and dev is a classic trap profile.
+- Feeding the combined score (→ 20.23), one category at a time.
+- Re-reviewing an open position — re-read each row and see whether anything has moved columns since you bought.
+
+**How to use it**
+1. Work through the categories in order — contract and liquidity first, because they can veto everything else.
+2. For each row, decide which column the token currently fits: 🚩 rug side, 🚀 moon side, or ⚖️ grey zone.
+3. For any ⚖️ row, look up the matching D-signal in 20.19 and try to resolve it before moving on.
+4. Mark each category with an overall reading: mostly 🚩, mostly 🚀, mixed, or unknown.
+5. Check the pattern across categories — the shape of the profile matters more than the total count.
+6. Note which categories you *couldn't* assess (missing data, too early); those are uncertainty, not neutral.
+7. Pass the category readings into the decision matrix in 20.23.
+
+**Why it's good**
+- Forces breadth: most bad trades come from evaluating one or two categories and assuming the rest.
+- Makes contradictions visible — a clean contract next to a rug-side holder map is a contradiction you have to explain.
+- The grey-zone column keeps you honest about how much of your read is still unresolved.
+- Works at any level: beginners can use the left two columns; experts will spend most of their time in the grey zone.
+
+**Why it's bad / risks / limitations**
+- A table flattens nuance — some rows matter far more than others, and a row count is not a score.
+- Typical descriptions can't cover every launchpad and chain; EVM and Solana differ, especially on contract rows (→ Section 19).
+- Thresholds that appear are heuristics from common practice, not measured cut-offs, and they drift as market structure changes ⏳.
+- Filling it in takes time; for fast launches you'll use the 60-second subset (→ 16.2) and come back to the rest.
+- Scammers know these tables too; a token built to look moon-side on every visible row is still possible.
+
+**Expert notes**
+- The categories are not independent: dev, holders and volume are often all produced by the same wallets, so check for one cause behind several columns before adding them up.
+- **Contract and liquidity are gates, not scores.** A rug-side reading in either ends the analysis; a moon-side reading only removes a reason not to trade.
+- The categories most often faked are volume, social and "smart money"; the hardest to fake cheaply are long-term holder retention and off-platform cultural spread.
+- A profile that is moon-side on *hard-to-fake* categories and grey on *easy-to-fake* ones is usually healthier than the reverse.
+- "Unknown" is a category result in its own right; brand-new tokens will have several, which is why early entries must be smaller.
+- Timing/context rows change the meaning of other rows — the same holder surge reads differently in a hot meme season than in a dead market (→ 7.4).
+- On launchpad bonding curves, several liquidity and holder rows are partly standardised by the platform's design ⏳, which shifts the risk towards dev, holder clustering and order-flow rows.
+- Run the table again at each market-cap milestone (→ 18.22): rows like "LP depth vs your size" and "top-10 share" change meaning as the coin grows.
+
+**Worked example (hypothetical)**
+- $KELP (Base, $1.2M market cap): contract 🚀 (verified, owner renounced to the zero address, no proxy, 0% tax); liquidity 🚀 (LP burned).
+- Holders 🚩 (top-10 non-pool wallets 38%, four of them funded by the same wallet); dev ⚖️ (deployer holds 3%, no sells yet).
+- Volume ⚖️ (high, makers only moderate); social 🚀-looking but unverified; meme/narrative 🚀 (fits a current meta); smart money unknown.
+- Shape: clean gates, but a rug-side holder profile under a moon-looking social and narrative layer — a classic "clean code, dirty market" profile. Resolution of the holder cluster decides it; until then it scores as high-risk (→ 20.23).
+
+### The side-by-side table
+
+| Category | Aspect | 🚩 Rug side looks like | 🚀 Moon side looks like | ⚖️ Grey zone (resolve first) | Where to check ⏳ |
+|---|---|---|---|---|---|
+| Contract | Mint / supply control | Mint authority active (SOL) or hidden/owner-only mint function (EVM) | Mint authority null; fixed supply with no mint path | "Renounced" claim not yet verified (D-06) | RugCheck; Etherscan Read/Write contract (→ 17.6) |
+| Contract | Transfer control | Freeze authority, blacklist, permanent delegate, transfer hook | None of these; standard SPL/ERC-20 behaviour | Token-2022 extension present but explained (→ 17.19) | RugCheck extensions; verified source |
+| Contract | Tax & sellability | Modifiable or high tax; sell simulation fails | 0% or low fixed tax; sells succeed from many wallets | Fixed tax with renounced owner (D-22) | Honeypot.is, GoPlus (→ 17.8) |
+| Contract | Upgradeability | Proxy with live admin; unverified source | No proxy, verified source | Proxy admin is a timelock/multisig | Etherscan "Read as Proxy" (→ 19.21) |
+| Liquidity | LP control | LP unlocked or held by dev wallet | LP burned (or still on bonding curve) | LP locked — check locker & expiry (D-17) | RugCheck, DexScreener, locker site (→ 17.7) |
+| Liquidity | Depth vs market cap | Tiny LP vs large mcap; your exit would crush price | LP deepening as mcap grows | Early stage, low LP is normal (D-30) | DexScreener liquidity; impact calc (→ 10.4) |
+| Liquidity | LP behaviour over time | LP removed in chunks; pool moved | LP stable or growing | New pools on other DEXs (check who seeded them) | DexScreener pairs list; explorer LP events |
+| Holders | Who holds the top-10 | Linked to deployer/launch block; fresh wallets | Pool, curve, burn, CEX or independent open-market buyers | High concentration, not yet labelled (D-03) | Holders tab, Bubblemaps (→ 6.6, 6.7) |
+| Holders | Holder growth | Arrives by transfer; equal balances; one funder | Arrives by swaps from diverse sources; retained through dips | Fast growth, unsampled (D-02, D-31) | Solscan/Etherscan sampling |
+| Holders | Concentration trend | Top-10 % falls only via dispersal transfers | Top-10 % falls as mcap rises via market buying | Top-10 flat | Holder snapshots over time |
+| Holders | Bundles & snipers | Large share still held by launch-block/sniper wallets | Bundles/snipers small or already sold out | Snipers sold but bundles unclear | GMGN/terminal flags; launch block (→ 17.10, 17.11) |
+| Dev | Deployer history | Funding linked to serial launches and dead tokens | Long history, past launches survived or none | Fresh wallet, no history (D-15) | Deployer funding trace (→ 6.8, 17.12) |
+| Dev | Dev holdings & sells | Large hidden holdings; split to new wallets; drip-selling | Small, disclosed, unchanged or locked | Dev sold a small initial buy (D-05) | Deployer token transfers |
+| Dev | Dev conduct | Deletes criticism, promises returns, pushes "migration/claim" | Transparent, builds, doesn't promise price | Silent dev on a community-run coin | TG/X history |
+| Chart / order flow | Early candles | Vertical launch then immediate stair-step sells from same wallets | Choppy but rising, many buyers, dips bought | Straight-line candles (D-13) | DexScreener trades tab; GMGN top traders |
+| Chart / order flow | Drawdowns | LP or insider sells cause the dump; bids vanish | Shakeouts with insiders unchanged; levels reclaimed | Big drawdown, sellers unidentified (D-11) | Who sold in the dump candles |
+| Chart / order flow | Ranges | Flat range with falling holders (distribution) | Range with rising holders (accumulation) | Range, holder trend unclear (D-12) | Holder snapshots + flows |
+| Chart / order flow | Buy/sell balance | Many tiny buys, fewer big sells | Buy USD volume exceeds sell USD volume across many wallets | Count vs volume disagree (D-23) | DexScreener buys/sells & volume |
+| Volume | Authenticity | Txns ≫ makers; repeated sizes; wash between linked wallets | Makers grow with volume; sizes varied | Big spike, unchecked (D-01) | DexScreener txns/makers (→ 6.10, 17.14) |
+| Volume | Persistence | Collapses when boosts or bots stop | Sustained over hours/days | First-hour volume only | Volume by timeframe |
+| Volume | Volume vs liquidity | Volume many times liquidity with flat holders | High turnover with growing holders | High turnover early (normal on new pairs) | DexScreener ratios |
+| Social | Account quality | New, renamed or bought-follower accounts; bot replies | Aged accounts, real engagement, organic posts | Loud community, unverified (D-14) | Account age/history tools ⏳ (→ 17.15) |
+| Social | Paid attention | Many paid posts at once; spend outruns holders | Mentions spread without payment | Single KOL post (D-07) | KOL wallets vs post timing (→ 18.19) |
+| Social | Channels | Locked chats, deleted questions, DM "support" | Open discussion, FUD answered, admins never DM first | Few channels yet (D-32) | Join with a burner account (→ 17.16) |
+| Timing / context | Launch timing | Opportunistic launch seconds after news by unknown deployer | Canonical coin for a real catalyst; first credible launch | One of many copies (D-27, D-28) | Launch time, earliest CA, community adoption |
+| Timing / context | Market regime | Meta peaked; liquidity rotating out (→ 7.6) | Meme season, meta rising, majors stable | Choppy market | Sector volume trends ⏳ |
+| Timing / context | Scheduled events | Lock expiry, unlocks or "migration" date approaching | Listings, ecosystem events, holidays/culture moments ahead | Listing announced (D-25) | Locker expiry; official channels |
+| Meme / narrative | Originality | Copy of a trending ticker; low-effort art | Original, instantly understandable, remixable meme (→ 18.4) | Variant of a hot meme | Search the ticker; compare launch times |
+| Meme / narrative | Narrative fit | Narrative unrelated to anything people care about | Fits a rising meta or real cultural moment (→ 18.5) | Fits a meta that may be peaking | CT, TikTok, trend tools ⏳ |
+| Meme / narrative | Lore & UGC | Only team-made content; same images reposted | Users create memes and lore unprompted | Early, no UGC yet | X/TG media, Reddit, TikTok |
+| Smart money | Who's buying | "Smart" wallets linked to insiders or bot-built PnL | Independent aged wallets with long real track records | "Smart" label from one tool only (D-19) | GMGN/Cielo/Arkham ⏳ + manual check (→ 18.18) |
+| Smart money | Timing of smart buys | Bought before public launch or in launch block | Bought at public prices, added on dips | Bought then sold quickly | Wallet tx history |
+| Smart money | Whale behaviour | Whale funded by deployer; recycles profits | Whale accumulates and holds through dips | Single big buy (D-18) | Funding source, history |
+
+**Related:** → 6.15 The full research checklist · → 9.15 Master red-flag checklist · → 16.1 Pre-buy checklist · → 17.26 Rug-risk scoring · → 18.25 Early-candidate scoring · → 20.19 Double-edged signals
+
+---
+
+## 20.23 — Decision matrix & combined score
+
+**Level:** 🟠 Advanced → 🔴 Expert
+
+**What it is**
+- A way to turn everything in Section 20 into one decision: a **hard gate**, a **rug score (R)**, a **moon score (M)**, an **uncertainty score (U)**, and a 3×3 **decision matrix** that maps R and M to an action and a size.
+- It deliberately keeps rug and moon scores separate rather than netting them into one number, because "very risky but very hot" and "safe but dead" would otherwise both look like zero.
+- Every threshold and weight below is a **heuristic** for structuring your judgment, not a measured or back-tested model; calibrate it against your own journal (→ 18.30).
+- It builds on the per-category checks of 20.22, the resolution states of 20.19 and the combinations of 20.20–20.21.
+- It complements, not replaces, the personal rug model in 17.26 and the candidate scoring in 18.25.
+
+**What it's used for**
+- Making the same kind of decision the same way every time, which is the only way to learn from your results.
+- Sizing: the matrix outputs a size multiplier, not just yes/no.
+- Making uncertainty explicit so a token you don't understand gets less money than one you do.
+- Fast comparison between several candidates competing for the same bankroll.
+- Creating a written record of *why* you traded that you can review later (→ 16.5).
+
+**How to use it**
+1. **Gate (pass/fail):** any 🔴 deal-breaker rug signal or any *confirmed* rug combination from 20.20 = **no trade**, stop scoring (active mint/freeze, failed sell simulation, modifiable tax, unlocked LP post-migration, confirmed bundled pump, etc.).
+2. **Resolve:** go through every double-edged signal you've noticed (→ 20.19); resolved ones move into R or M, unresolved ones go into U.
+3. **Rug score R:** add resolved rug signals — ⚪ Weak = 1, 🟡 Moderate = 2, 🟠 Strong = 4 (🔴 never reaches this step).
+4. **Moon score M:** add resolved moon signals — ⚪ Weak = 1, 🟡 Moderate = 2, 🟢 Strong = 4, 💎 Rare = 6 — capped at 6 points per category so one loud category can't dominate.
+5. **De-duplicate:** signals caused by the same event or the same wallets count once, at the strength of the strongest member (a confirmed partial combination counts as one 🟠 or 🟢).
+6. **Uncertainty U:** +2 for each unresolved high-swing D-signal, +1 for each unresolved medium-swing one, +1 for each of the ten categories you couldn't assess.
+7. **Look up the matrix** below using R and M bands to get an action and a base size multiplier.
+8. **Apply the uncertainty modifier:** U ≥ 4 → halve the multiplier; U ≥ 8 → don't trade until you've resolved enough to bring U down.
+9. **Size:** final size = your standard per-trade size (e.g. ≤1–2% of bankroll for meme coins, → 8.2, 14.9) × the final multiplier. Never scale *above* your standard size because of a high M.
+10. **Write the exit plan and the "thesis-broken" triggers** before buying: the specific signals that would move R up or M down enough to change the matrix cell (→ 16.4, 17.28).
+11. **Re-score** at fixed times and milestones; the score of a held position decays, and a rising R on a held position is an exit signal even if price is rising.
+
+**Why it's good**
+- Separating R and M exposes the most dangerous profile — high R *and* high M — which a single net score would hide.
+- The gate stops clever scoring from talking you into code-level or liquidity-level risk.
+- The uncertainty term rewards research: resolving signals is literally how you earn a bigger size.
+- The capped, de-duplicated moon score blunts the effect of hype, which is usually concentrated in one or two categories.
+- It is simple enough to do on paper or in a spreadsheet in a couple of minutes once practised.
+
+**Why it's bad / risks / limitations**
+- The weights and thresholds are judgment calls; anyone presenting a scoring model like this as statistically validated is overselling it.
+- Garbage in, garbage out — a mis-resolved double-edged signal flows straight into the score.
+- Scores can create false precision: an R of 5 vs 6 is not a meaningful difference.
+- Speed: on a launch moving in seconds, full scoring is impossible, so you must accept either smaller early sizes or later entries.
+- Any fixed scoring scheme that becomes widely known can be gamed by launches engineered to score well.
+
+**Expert notes**
+- Calibrate with your journal: after 50–100 scored trades, check whether high-M/low-R trades actually outperformed — if not, your resolution tests or weights need work.
+- Weight **hard-to-fake** evidence more in practice; holder retention through a dip and off-platform spread deserve the top of the moon scale more often than volume or KOL posts.
+- Keep a separate **"time-to-live"** on each signal: launch-time resolutions should be re-done within hours on a fast-moving coin.
+- High R with high M is the bundled-pump profile; it often *does* go up first, which is exactly why it traps people — the matrix says avoid, and if you break that rule, it's a gamble, sized like one.
+- Low R with low M — "safe but dead" — is where many careful beginners lose money slowly: there's no rug, just no buyers. No edge means no trade (→ 8.1).
+- Treat a *change* in R as more important than its level on open positions; R going from 2 to 6 in an hour is a stronger exit trigger than a steady R of 6.
+- Use the matrix for **comparison** too: if two tokens both qualify, prefer the one with lower U, not the one with higher M.
+- Don't let M override the gate even once; most catastrophic losses come from "the exception".
+
+### Decision matrix (heuristic bands)
+
+| | **M low (0–5)** | **M medium (6–11)** | **M high (12+)** |
+|---|---|---|---|
+| **R low (0–3)** | 😴 *Safe but sleepy* — skip, no edge (×0) | 👀 *Watchlist / starter* — small starter, add only on confirmation (×0.5) | ✅ *Candidate* — standard size with full exit plan (×1.0) |
+| **R medium (4–7)** | 🚫 *Avoid* — risk with no upside (×0) | 🎲 *Coin flip with fees* — skip unless you have a specific edge (×0–0.25) | 🔥 *Hot but dirty* — tiny size, early take-profits, tight monitoring (×0.25) |
+| **R high (8+)** | 🚫 *Avoid* (×0) | 🚫 *Avoid* (×0) | ☠️ *Trap profile* — avoid; this is how most bundled pumps look (×0) |
+
+**Uncertainty modifier:** U 0–3 → no change · U 4–7 → halve the multiplier · U 8+ → no trade until resolved.
+
+```
+SCORE SHEET (copy into your journal)
+Token / chain / CA:            Time:            Mcap:
+GATE  (any 🔴 or confirmed RC-x?)          PASS / FAIL
+R  = Σ resolved rug  (⚪1 🟡2 🟠4)           = __
+M  = Σ resolved moon (⚪1 🟡2 🟢4 💎6, ≤6/category) = __
+U  = 2×(high-swing ❓) + 1×(medium-swing ❓) + 1×(unassessed categories) = __
+Matrix cell: ________   base ×__   U-modifier ×__   FINAL ×__
+Size = standard size × FINAL = __
+Thesis-broken triggers: 1) ______ 2) ______ 3) ______
+Re-score at: ______
+```
+
+**Worked example (hypothetical)**
+- $PLNK, Solana, 3 hours after graduation, $2.4M market cap. Gate: mint and freeze null, no extensions, LP burned, sells succeed — **PASS**.
+- Rug side resolved: top-10 non-pool at 24% with one two-wallet link (🟡 = 2); dev sold half of a small initial buy (D-05 resolved rug-side, ⚪ = 1); a single paid KOL post whose wallet bought 20 minutes early (D-07 ↘️, 🟡 = 2). **R = 5 (medium).**
+- Moon side resolved: makers and holders rising with volume (D-01 ↗️, 🟢 = 4); holders retained through a 45% shakeout (🟢 = 4, holder category); meme fits a rising meta (🟡 = 2); off-platform clips spreading (🟡 = 2). Volume and holder signals overlap in the *holders/volume* evidence but come from different tests, so both count. **M = 12 (high).**
+- Uncertainty: "smart wallets" flagged by one tool but unchecked (high-swing ❓ = 2); social account quality not checked (+1 for the category). **U = 3.**
+- Matrix: R medium × M high = 🔥 *Hot but dirty*, ×0.25; U = 3, no modifier. Final size = 0.25 × standard size.
+- Thesis-broken triggers written: the linked top-10 pair starts selling; holder count falls while price holds; the KOL wallet exits and price fails to reclaim the post-dump low.
+- Next step: checking the two "smart" wallets would either lift M (if independent) or raise R (if linked to the launch) — that single check is the most valuable five minutes left.
+
+**Related:** → 8.2 Position sizing · → 8.15 Expected value · → 16.1 Scoring sheet · → 17.26 Personal rug-risk model · → 17.30 Probabilistic thinking · → 18.25 Scoring early candidates · → 18.27 Sizing a gem portfolio
+
+---
