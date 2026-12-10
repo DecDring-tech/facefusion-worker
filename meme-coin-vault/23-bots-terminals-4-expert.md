@@ -865,7 +865,7 @@ class Breaker:
 42. **Stop:** kill switch or stop all automations; pause entries everywhere.
 43. **Secure:** move remaining funds from affected wallets to a **fresh** wallet created on a clean device; revoke EVM approvals (→ 2.16).
 44. **Rotate:** bot keys, API keys, Telegram/terminal sessions, passwords and 2FA where compromised.
-45. **Record and report:** document everything with timestamps and transaction hashes. In the UK, report fraud through the national reporting service (Action Fraud at the time of writing ⏳), and beware "recovery" scammers who follow (→ 9.12).
+45. **Record and report:** document everything with timestamps and transaction hashes. In England, Wales and Northern Ireland, report to **Report Fraud**, the City of London Police service that replaced Action Fraud from December 2025 (in Scotland, Police Scotland on 101) ⏳, and beware "recovery" scammers who follow (→ 9.12).
 46. **Post-mortem:** root cause, fix and SOP update before resuming (→ 17.29).
 
 **Why it's good**
