@@ -494,3 +494,212 @@
 → 2.8 Wallet architecture · → 2.14 2FA & SIM swaps · → 2.15 Device hygiene · → 2.16 If you're hacked · → 9.11 Telegram scams · → 14.9 Bankroll · → 16.3 Wallet security checklist · → 16.8 Emergency checklist · → 23.24 Bot scams
 
 ---
+
+## 23.7 — Core features explained: buy/sell presets, slippage, MEV protection & auto-sell
+
+**Level:** 🔵 Beginner
+
+**What it is**
+- Almost every bot and terminal shares the same core control panel. Names differ between tools ⏳, but the functions are the same, and understanding them is most of what "learning a bot" means.
+- **Buy presets.** Buttons with fixed amounts (for example 0.1 / 0.5 / 1 SOL) so one tap buys that size. Many tools also have a custom-amount box.
+- **Sell presets.** Buttons for percentages of your position (25% / 50% / 100%), sometimes plus "sell initials" (sell enough to recover your original stake and keep the rest).
+- **Slippage tolerance.** The worst price you will accept relative to the quote, as a percentage. If the price moves further before your trade lands, it fails instead of filling badly (→ 5.8).
+- **Auto slippage.** The tool picks slippage for you based on recent volatility and liquidity ⏳. Convenient, but you need to know the range it can choose.
+- **Priority fee and tip presets.** Speed settings such as "normal / fast / turbo", or custom amounts (→ 23.5, 23.20).
+- **MEV protection ("anti-MEV").** A sending mode that routes your transaction privately or as a protected bundle instead of broadcasting it openly, to reduce the chance of being sandwiched (→ 5.10). On Solana this usually means sending via a block engine such as Jito with a tip; on EVM it means a private relay or RPC ⏳.
+- **Buy/sell confirmation.** An optional "are you sure?" step before a trade is sent.
+- **Auto-buy on paste.** Pasting a contract address into the bot instantly buys with your default amount. Very fast and very dangerous.
+- **Auto-sell / take-profit (TP) and stop-loss (SL).** Rules such as "sell 50% at +100%" or "sell 100% at −40%", watched and executed by the provider's servers (→ 23.18).
+- **Limit orders.** Buy or sell when the price or market cap reaches a level you set. Also run by the provider's servers rather than on-chain, in most tools ⏳.
+- **Trailing stop.** A stop-loss that follows the price up and sells after a set drop from the high.
+- **Position and PnL view.** Your holdings, entry price, current value and profit or loss, often with shareable "PnL cards".
+- **Wallet tracking and copy-trading.** Alerts or automatic trades based on another wallet's activity (→ 22.17, 22.18).
+- **Sniping and migration settings.** Automatic buys on new launches or on graduation to a DEX, filtered by rules (→ 23.17).
+
+**What it's used for**
+- **Presets:** removing typing and decision time at the moment of execution, and enforcing a standard position size.
+- **Slippage:** balancing "trade lands" against "trade doesn't fill at a terrible price".
+- **Priority fee and tips:** landing quickly when it matters, cheaply when it doesn't.
+- **MEV protection:** keeping sandwich bots from inflating your buy price.
+- **TP/SL and trailing stops:** carrying out an exit plan you made when calm (→ 16.4).
+- **Confirmations:** catching mis-taps and mistakes in the wrong chat or token.
+- **PnL view:** knowing your real exposure at a glance instead of guessing.
+
+**How to use it (a sensible starting configuration)**
+1. **Set buy presets that match your bankroll rules,** not your hopes. If your maximum position is 1–2% of bankroll (→ 14.9), make your largest button that size.
+2. **Keep a small "test" preset** for first buys in a token you're unsure about.
+3. **Set sell presets to 25% / 50% / 100%,** and learn where "sell initials" is if the tool offers it.
+4. **Start with moderate slippage** for established pools (low single digits) and wider for bonding-curve launches, then adjust from experience. Avoid leaving very high slippage as the default (→ 5.8).
+5. **Choose a standard priority preset for normal use** and a faster one for emergency sells, rather than "turbo" for everything.
+6. **Turn MEV protection on** for buys unless you understand why you would turn it off, and check what tip it requires ⏳.
+7. **Leave confirmations on** for your first weeks.
+8. **Keep auto-buy on paste off.** Turn it on only if you never paste addresses you haven't checked, and accept that one wrong paste is an instant buy.
+9. **Set a stop-loss and at least one take-profit level** as soon as you enter a position, based on your plan rather than in the heat of the moment (→ 16.4).
+10. **After each session, review fills:** compare entry prices with the chart at that moment to see how much slippage and MEV you paid (→ 23.22).
+
+**Why it's good**
+- Presets standardise position sizes, which is one of the most effective ways to avoid blowing up.
+- Slippage limits protect you from the worst fills in thin pools.
+- MEV protection reduces a cost many beginners don't even know they are paying.
+- Automated exits carry out your plan while you sleep or when you would otherwise freeze.
+- Sell-initials turns a winning trade into a "free" position, which takes a lot of emotional pressure off.
+
+**Why it's bad / risks / limitations**
+- **High slippage settings invite sandwiching.** A 30–50% tolerance tells MEV bots exactly how much they can move the price against you (→ 5.10).
+- **Low slippage causes failed transactions** in fast markets. You pay fees and miss the trade, and a failed *sell* during a crash can be costly.
+- **Stop-losses are not guarantees.** They trigger a market sell when the price passes your level; in a fast dump or thin pool the actual fill can be far below the stop price.
+- **Server-side orders depend on the provider.** If the provider's monitoring lags, its servers go down or your wallet lacks SOL for fees, orders may not fire (→ 23.23).
+- **Price feeds can be manipulated.** A brief spike or wick in a thin pool can trigger TP/SL rules at the wrong moment.
+- **"MEV protection" isn't absolute.** It reduces some attack routes but can be slower or cost more in tips, and its effectiveness depends on the provider's routing ⏳.
+- **Auto-buy features spend money with no human check,** which is how many users end up in bundled scams or honeypots (→ 17.8).
+
+**Expert notes**
+- Slippage and MEV are linked: the slippage you allow is the maximum a sandwich attacker can extract. Keep it as tight as the token's volatility allows.
+- On bonding curves, each buy moves the price along a formula (→ 10.3), so a large order has predictable price impact. Check impact before blaming the bot for a bad fill.
+- **Sell presets as percentages of a fluctuating position** can surprise you after partial sells. "Sell 50%" twice leaves 25%, not 0%.
+- **Stop-loss by market cap rather than price** is common in meme tools. Make sure you know which unit the tool uses ⏳.
+- Keep a small reserve of SOL/ETH/BNB in the bot wallet for fees. Many failed exits happen because the wallet holds only tokens and can't pay the network fee.
+- Some tools let you choose different presets for buys and sells. Use stronger priority settings for sells, because missing an exit usually costs more than missing an entry.
+- Token taxes on EVM chains require higher slippage to sell. If a token needs very high slippage to sell, treat it as a honeypot warning rather than a settings problem (→ 17.8).
+- Before relying on a TP/SL feature, test it with a tiny position to confirm it fires as you expect.
+
+**Worked example (hypothetical)**
+- Jordan has a 10 SOL meme bankroll and caps positions at 2% (0.2 SOL).
+- **Buy presets:** 0.05 SOL (test) and 0.2 SOL (full). **Sell presets:** 25%, 50%, 100% and sell-initials.
+- **Slippage:** moderate for DEX pools, wider for curve launches. **Priority:** normal for buys, fast for sells. **MEV protection:** on. **Confirmations:** on. **Auto-buy:** off.
+- He buys 0.2 SOL of a token. He immediately sets TP1: sell initials at +100%, TP2: sell 50% of the rest at +300%, and SL: sell all at −40%.
+- The token does 2.3× and TP1 fires, recovering his 0.2 SOL. It then crashes 70% in one candle. His remaining "free" tokens are worth less, but he has lost nothing from his bankroll.
+- On review he sees the SL would have filled at −55% rather than −40% because the dump was faster than the stop. He notes that stops limit losses but don't fix their size exactly.
+
+**Related**
+→ 5.8 Slippage · → 5.10 MEV & sandwich attacks · → 5.12 Limit orders & automated orders · → 5.13 How to sell properly · → 16.4 Exit plan · → 23.17 Sniping features · → 23.18 TP/SL & trailing stops · → 23.20 MEV protection & landing
+
+---
+
+## 23.8 — The landscape map: which tools exist on which chains ⏳
+
+**Level:** 🔵 Beginner
+
+**What it is**
+- A **map of the main bot and terminal families by chain**, as of December 2026, so you know what exists before you go looking and can recognise names that come up in chats.
+- **This is the most time-sensitive topic in the section.** Tools launch, rebrand, get acquired, pause or close within months. Every row below is marked ⏳ and must be checked before use.
+- Inclusion here is **not a recommendation** and says nothing about safety. Some rows are listed specifically because of a reported incident or shutdown.
+- Status notes are summarised from public reporting. Where reports conflicted or couldn't be confirmed, the note says so.
+
+| Tool ⏳ | Type ⏳ | Main chains (reported) ⏳ | Status / notes, Dec 2026 ⏳ |
+|---|---|---|---|
+| Axiom ⏳ | Web terminal | Solana | Reported in 2026 as the largest Solana terminal by fees; Feb 2026 insider-trading allegations against staff (unproven) ⏳ |
+| GMGN ⏳ | Web terminal + Telegram bot + data site | Solana, BNB Chain, Base, Ethereum and others | Also widely used for wallet tracking; often ranked second on Solana fee leaderboards in 2026 ⏳ |
+| Photon ⏳ | Web terminal | Solana (EVM versions existed) | Was a leading terminal in 2024; reported share fell sharply during 2026 ⏳ |
+| Padre / "Terminal" ⏳ | Web terminal | Solana, Ethereum, BNB Chain, Base (reported) | Acquired by pump.fun (announced Oct 2025); reported to operate under pump.fun as "Terminal" ⏳ |
+| BullX / BullX NEO ⏳ | Web terminal + Telegram | Solana and EVM chains | Trading in app paused since 1 Jun 2026; withdrawals reportedly still open; no confirmed restart ⏳ |
+| Vector.fun ⏳ | Social trading app | Solana | Coinbase agreed to acquire it (Nov 2025) and said it would shut the apps ⏳ |
+| Nova and other Solana terminals ⏳ | Terminals / bots | Solana | Many smaller tools come and go; check age, track record and incidents individually ⏳ |
+| Trojan ⏳ | Telegram bot (web terminal reported 2026) | Solana | Long-running Solana bot (reported to have started as Unibot's Solana product); handles quoted inconsistently online, so verify via official site ⏳ |
+| BONKbot ⏳ | Telegram bot | Solana | Long-running, simple interface; feature set narrower than some rivals ⏳ |
+| Bloom ⏳ | Telegram bot (+ other interfaces) | Solana (+ EVM reported) | ~9,400 SOL drained from users' wallets Oct 2026 (reported); team pledged full repayment ⏳ |
+| DEXX ⏳ | Web terminal | Solana | Nov 2024 key-leak hack (~$17M–$30M reported); check current status before trusting ⏳ |
+| Solareum ⏳ | Telegram bot | Solana | Closed in 2024 after ~$520k exploit; any "Solareum" bot today is suspect ⏳ |
+| Maestro ⏳ | Telegram bot | Ethereum, BNB Chain, Base and other chains incl. Solana | Oct 2023 router exploit; reported full refund ⏳ |
+| Banana Gun ⏳ | Telegram bot (+ web) | Ethereum, Solana, Base, BNB Chain (vendor-stated) | Sept 2024 exploit (~$3M, 11 users); refunded from treasury; reported as a top Telegram bot by volume in 2026 ⏳ |
+| Sigma ⏳ | Telegram bot | Base and other EVM chains, plus Solana (reported) | Frequently listed in Base bot roundups; verify current chains ⏳ |
+| Unibot ⏳ | Telegram bot | Ethereum | Oct 2023 router exploit; far less prominent since ⏳ |
+| pump.fun app/site ⏳ | Launchpad interface (built-in) | Solana | Trade on its own curves and pools from your own wallet; also owns Padre/"Terminal" ⏳ |
+| Jupiter ⏳ | Aggregator with pro/limit/DCA interfaces | Solana | Self-custody trading through your own wallet; its API is the usual base for self-built Solana bots ⏳ |
+| Phantom and other wallets ⏳ | Wallet with built-in swaps | Solana, Ethereum, Base and more | Slower but you keep the key; features vary by wallet ⏳ |
+| DexScreener / Birdeye trading ⏳ | Data sites with trading features | Multi-chain | Trading integrations change often; check who executes and who holds the key ⏳ |
+| Four.meme interface ⏳ | Launchpad interface | BNB Chain | Main BNB meme launchpad in 2025; bot support varies ⏳ |
+| Binance Wallet ⏳ | Wallet with built-in on-chain trading | BNB Chain and others | Exchange-linked wallet with meme-trading features; check custody model and UK availability ⏳ |
+| Zora / Base App ⏳ | Social / creator-coin trading | Base | Built-in trading of creator and content coins ⏳ |
+| TON wallets & DEX interfaces ⏳ | Telegram-native wallets, DEX front-ends | TON | Fewer dedicated meme terminals; many "TON bots" in Telegram are scams ⏳ |
+| Tron launchpad/DEX interfaces ⏳ | Launchpad and DEX front-ends | Tron | Smaller meme market; fewer reputable bots ⏳ |
+| Hyperliquid native interface ⏳ | Exchange front-end | Hyperliquid | Spot and perps on its own chain; third-party bots exist, verify carefully ⏳ |
+| Self-built (aggregator APIs) ⏳ | Your own code | Solana (e.g. Jupiter API), EVM (aggregator/router APIs) | You hold the key; see Part 4 ⏳ |
+
+**What it's used for**
+- **Recognising names** in chats and videos, and knowing whether a tool is a bot, terminal, launchpad or wallet.
+- **Matching tool to chain.** A Solana-only terminal is useless for a BNB Chain launch, and vice versa.
+- **Spotting red flags.** A "new version" of a closed or hacked tool, or a bot claiming to support a chain its official site doesn't mention, is suspicious.
+- **Planning for change.** Knowing that leaders shift every year stops you building your whole routine around one tool.
+
+**How to use it (checking any row before you rely on it)**
+1. **Confirm the tool still operates.** Check its official X account and website for recent activity and any pause, shutdown or migration notice.
+2. **Search for incidents:** "[tool] hack", "[tool] exploit", "[tool] drained", "[tool] shutdown" on reputable crypto news sites.
+3. **Confirm the chains** it supports today from its own docs, not from a third-party list (including this one).
+4. **Check ownership changes.** Acquisitions (Padre by pump.fun, Vector by Coinbase) can change fees, features, data policies and whether the product continues at all.
+5. **Check UK availability and terms.** Some services restrict certain regions or require identity checks ⏳.
+6. **Check the custody model** using the questions in 23.3 and 23.4.
+7. **Cross-check every link** using the procedure in 23.6 before opening anything.
+8. **Write the date** next to anything you note down about a tool, so you know how stale it is.
+
+**Why it's good**
+- A map saves time and stops you falling for tools that don't exist or have long since closed.
+- Seeing the whole field shows how concentrated the market is, which reminds you how much depends on a few companies.
+- It highlights low-custody options (built-in and self-built) that beginners often overlook.
+
+**Why it's bad / risks / limitations**
+- **It goes stale fast.** Some of this table will be out of date within months of December 2026.
+- **Popularity is not safety.** The most-used tools are also the most attractive targets for attackers and phishers.
+- **Rankings are noisy.** Industry "market share" figures depend on whether they measure fees, volume or users, and many roundups are affiliate-funded.
+- **Names get reused.** Scammers launch bots and sites using the names of closed or hacked tools to catch users who remember the brand.
+- **Feature lists hide differences.** Two tools that both list "copy-trading" can behave very differently on fees, speed and safety (→ 23.16).
+
+**Expert notes**
+- Solana dominates the meme-bot market by usage in the reporting available for 2025–2026, so most innovation (and most incidents) happen there first ⏳.
+- EVM bots grew up around Ethereum mainnet in 2023, when router contracts and approvals were the main risk. Solana tools grew around server-side signing, where key storage is the main risk. Know which risk model your chain brings.
+- Launchpad owners are moving into terminals (pump.fun buying Padre) and exchanges are moving into on-chain trading (Coinbase buying Vector, Binance Wallet's on-chain features) ⏳. Expect more consolidation, plus the conflicts of interest that come with a venue owning the trading tool.
+- Terminal "market share" swings are often driven by points programmes and airdrop hopes. When those end, users move on quickly.
+- A tool's **incident response** tells you more than its feature list: did it switch off quickly, publish a post-mortem, refund users, and fix the root cause?
+- For chains with few reputable tools (TON, Tron), the safest route is usually a well-known wallet plus the chain's main DEX interface, accepting slower trading.
+- Treat any tool that appears only in replies, DMs or sponsored ads, with no track record, as a likely scam (→ 23.24).
+
+**Worked example (hypothetical)**
+- Kai trades on Solana with a terminal and wants to try a BNB Chain launch he heard about.
+- His Solana terminal's docs don't list BNB Chain, so he checks the map: GMGN, Maestro, Banana Gun and the Four.meme interface are candidates ⏳.
+- He checks each on its official site and in news searches. One tool shows a past exploit with a full refund; another has strong recent activity. He also notices a Telegram bot called "Solareum BSC" promoted in a reply, which is a reused name from a tool that closed in 2024, so he avoids it.
+- He decides to use his own wallet through the launchpad interface for this one trade rather than set up a new bot, accepting slower execution in exchange for keeping custody.
+- He writes "checked 10 Dec 2026" next to his notes.
+
+**Related**
+→ 3.12 Choosing a chain · → 4.7 Other launchpads · → 5.4 DEX aggregators · → 5.6 Terminals · → 5.7 Telegram bots · → 23.9–23.15 Individual tools · → 23.16 Comparison matrix · → 23.24 Bot scams
+
+---
+
+## Part summary — key takeaways
+
+- Bots and terminals are **fast remote controls for a hot wallet**. They don't give you better liquidity; they remove the slow human steps.
+- The four families are **Telegram bots, web terminals, extensions and self-built bots**, plus built-in trading in wallets, launchpads and aggregators. The real dividing line is **who can sign**.
+- Under the hood, every tool **holds or reaches a key, watches the market, builds, signs and sends** a transaction. Landing speed comes from RPCs, priority fees and tips.
+- **Most bots are custodial in practice.** "Non-custodial" claims mean little; DEXX's reported plaintext keys are the cautionary tale.
+- Reported incidents from 2023–2026 (Maestro, Unibot, Solareum, Banana Gun, DEXX, Bloom) show **seven doors to loss**: key compromise, contract bugs, infrastructure flaws, insiders, user-side compromise, impostors and business failure.
+- **Reimbursement is discretionary.** Some teams refunded in full; Solareum couldn't. Never size positions assuming you'll be made whole.
+- **Cap the bot balance, export the key, sweep profits** to a vault that never touches any tool.
+- **Total cost** includes platform fee, network fee, priority fee, tip, venue fee, price impact, token tax and account rent. Work out your round-trip cost on-chain.
+- **Small trades get eaten by fixed costs.** Size up or trade less.
+- **Referral schemes and points** shape most tool recommendations and encourage overtrading.
+- The safe setup is a procedure: **prepare, verify the genuine tool, generate a new wallet, back up the key, lock down security, test a withdrawal, then fund to a cap**.
+- **Secure Telegram before any Telegram bot:** two-step verification, passcode, session review, SIM-swap protection.
+- **Keep auto-buy, sniping and copy-trading off** until you understand them.
+- **Slippage is the maximum a sandwich attacker can take.** Keep it as tight as conditions allow, and turn MEV protection on.
+- **Stop-losses limit but don't fix losses,** and server-side orders depend on the provider staying up.
+- The **landscape changes yearly**: BullX paused, Padre was bought by pump.fun, Vector was bought by Coinbase and its apps closed. Check every tool's status before use ⏳.
+
+## Quick-reference card
+
+| Question | Short answer |
+|---|---|
+| Do I need a bot? | Only for short-term, minute-by-minute trading. Holders should use their own wallet + aggregator. |
+| Who holds my key? | In most bots and embedded-wallet terminals, the provider can sign. Assume custodial. |
+| How much to keep in a bot? | Only what you'd accept losing tomorrow. Sweep profits to a vault on a schedule. |
+| First thing after creating a bot wallet? | Export the private key, store it offline/password manager, test it imports. |
+| Telegram security minimum? | Two-step verification password, passcode lock, review sessions, port-out PIN with your mobile network. |
+| How do I find the real bot? | Official X → official website → link to bot. Check the username character by character. Never via search ads or DMs. |
+| Default settings for a beginner? | Small presets, moderate slippage, standard priority, MEV protection on, confirmations on, auto-buy/snipe/copy off. |
+| Before trading? | Test a small withdrawal and one tiny round trip in a liquid token; check costs on an explorer. |
+| Real cost per trade? | Platform % + network + priority + tip + venue fee + price impact (+ token tax, + rent). Measure round trip. |
+| EVM-specific risk? | Router approvals. Review and revoke them (→ 2.9). |
+| A bot is reported hacked — what now? | Move any remaining funds to a brand-new wallet the tool never saw. Ignore "refund/migrate" links in replies or DMs. |
+| A "support" account DMs me? | Scam. Real bots and teams never DM first or ask for keys, seed phrases or commands. |
+| Is the tool still alive? | Check official channels, news for hacks/shutdowns, and docs for chains — every time ⏳. |
+
+*Not financial advice. Tool facts marked ⏳ were checked against public reporting in December 2026 and will change.*

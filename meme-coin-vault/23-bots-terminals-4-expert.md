@@ -713,3 +713,77 @@ class Breaker:
 → 2.16 If you're hacked · → 10.11 Alerts & bots · → 12.5 Record-keeping · → 17.27 Real-time monitoring on open positions · → 17.29 Post-mortems · → 23.22 Fill quality · → 23.23 Failure modes · → 23.25 Architecture
 
 ---
+
+## 23.31 — Legal & ethical lines: what bots must never do
+
+**Level:** 🔴 Expert
+
+**What it is**
+- Automation amplifies intent. The same pipeline that enforces your stop-losses can, with different code, **manipulate markets or exploit other traders**. This topic sets out the lines a self-built bot must not cross, and why.
+- **This vault gives no code, configuration or step-by-step help for any of the prohibited behaviours below.** They are described only so you can recognise them, avoid building them by accident, and understand why they hurt people.
+- The core test: **does the bot profit by trading on its own view of the market (legitimate), or by deceiving other participants or extracting value from their orders (not legitimate)?**
+- Legality varies by jurisdiction and is changing fast ⏳. "Meme coins aren't securities" does **not** mean anything goes: fraud, money-laundering and computer-misuse laws apply regardless, and crypto-specific market-abuse regimes are arriving (→ 12.8).
+
+**The lines: what bots must never do**
+- **Sandwiching / front-running other users:** inserting trades before and after a victim's pending swap so they fill at a worse price (→ 5.10, 10.6). It takes value directly from another person's trade. It's widely regarded as abusive, validators taking part have reportedly been removed from Solana Foundation delegation ⏳, and it is plausibly market manipulation or fraud depending on jurisdiction ⏳.
+- **Front-running your own followers or clients:** a call group, signal channel or copy-trade service whose operator (or bot) buys before posting the call and sells into followers' buying. Undisclosed, it's a classic pump-and-dump structure (→ 9.5, 11.13).
+- **Wash trading and volume bots:** trading between wallets you control to create fake volume, fake "makers" or trending ranks (→ 9.8, 10.13). There's no genuine change of ownership; the only purpose is to mislead. This was the conduct at the centre of the US "Operation Token Mirrors" charges announced in October 2024 (→ 12.8).
+- **Spoofing and layering:** placing orders you intend to cancel to create a false impression of supply or demand. On meme coins this mainly arises on order-book venues (CEXs, on-chain order books, perp DEXs) ⏳. It's an established manipulation offence in traditional markets, and crypto regimes are adopting the same concepts.
+- **Pump-and-dump coordination:** bots that coordinate buys across many wallets or groups to inflate price for an exit, or that automate shilling with undisclosed holdings (→ 9.5, 9.9, 11.13).
+- **Deceptive launch practices:** bundling or sniping your own launch through many wallets while advertising a "fair launch", or using bots to hide insider supply (→ 9.6, 10.7, 10.14).
+- **Exploiting bugs or other people's systems:** draining a buggy contract, abusing an oracle, or attacking a bot's infrastructure. "The code allowed it" is not a reliable defence. Exploits have been prosecuted as fraud or manipulation, although the law is still developing (for example, the 2025 vacating of the Mango Markets convictions ⏳).
+- **Spam and denial of service:** flooding the network, RPCs or APIs with transactions or requests to crowd others out, or evading rate limits with many accounts. At minimum it breaks providers' terms; at worst it may engage computer-misuse laws ⏳.
+- **Laundering or obfuscating flows:** using bots to hop funds through many wallets to hide their origin, especially proceeds of any of the above (→ 12.9).
+
+**What it's used for**
+- Keeping your own bot clearly on the right side: trading your own capital, on your own signals, at prices other people freely set.
+- Recognising manipulation in the market so you aren't its victim (→ 9.8, 10.13).
+- Avoiding legal exposure from "harmless" features, such as a copy-trade or call bot that front-runs its users.
+- Knowing what to refuse when someone offers you a "volume package", "sniper bundle service" or "MEV bot that prints".
+
+**How to use it (a compliance checklist for your own bot)**
+1. **State the bot's edge in one sentence.** If the honest sentence includes "other traders' pending orders", "make it look like", "fake" or "before my followers", stop.
+2. **Trade only your own capital** from wallets you own, and don't trade with yourself. Add a risk-layer gate that rejects any trade where the counterparty could be one of your own wallets.
+3. **Don't read pending transactions to trade against them.** Using the public mempool or private order flow to position ahead of specific users' trades is the front-running line.
+4. **If you publish calls or run a group,** disclose your holdings and intended selling clearly, and never have automation trade ahead of what you publish (→ 11.13, 12.11).
+5. **Respect providers' terms of service:** rate limits, API key sharing rules, scraping restrictions and data licences.
+6. **Don't offer your bot to others as a service** (custody of their funds, trading on their behalf, selling signals) without legal advice. In the UK, that can stray into regulated activity and financial-promotion rules ⏳.
+7. **Keep records** of every trade and decision (→ 23.30, 12.5). Good logs are how you show your trading was genuine.
+8. **When in doubt, don't automate it.** If a feature would embarrass you when explained to an FCA investigator or a journalist, it doesn't go in the bot.
+
+**UK context ⏳**
+- **Now (December 2026):** UK MAR largely doesn't cover unregulated tokens, but the **Fraud Act 2006** (fraud by false representation, for example fake "fair launches" or fake volume used to sell), the **Proceeds of Crime Act 2002** (handling proceeds of crime) and the **Computer Misuse Act 1990** (unauthorised access to systems) can apply to bot-driven abuse ⏳. See → 12.8 for detail.
+- **Coming:** the FCA has published final rules for its cryptoasset regime, including a **Market Abuse Regime for Cryptoassets (MARC)** prohibiting insider dealing, unlawful disclosure and market manipulation in qualifying cryptoassets. Final policy statements were published in mid-2026, the authorisation window was set to open in late September 2026, and the regime is scheduled to go live on **25 October 2027** ⏳. Check the FCA's current pages for scope, especially how it applies to tokens traded only on DEXs.
+- **Financial promotions:** since October 2023, promoting cryptoassets to UK consumers has been subject to the FCA's financial-promotion rules ⏳. Advertising a bot's returns, selling signals or paid shilling can fall within them (→ 12.7, 12.11).
+- **Tax:** a bot trading at high frequency raises the question of whether HMRC sees the activity as a *trade* (income tax) rather than investment (CGT). For most individuals it is CGT, but bots push towards the "badges of trade" ⏳ (→ 12.2). Keep complete records either way.
+- **Cross-border:** a UK resident running a bot that trades on global venues can still be subject to other countries' laws (US wire fraud and CEA, EU MiCA Title VI) if the conduct touches those markets or victims ⏳.
+
+**Why it's good (staying on the right side)**
+- Legitimate strategies compound reputation and capital; manipulative ones end in bans, seizures, prosecutions or all three.
+- Exchanges, aggregators and RPC providers increasingly monitor for abusive patterns and cut off accounts. Clean bots keep their infrastructure.
+- Ethical constraints are also good risk management: they remove whole categories of "edge" that are really legal liability in disguise.
+- You can explain your bot's logs to anyone, including HMRC, your bank's compliance team and a court.
+
+**Why it's bad / risks / limitations (of the grey areas)**
+- **The law is unsettled.** Some conduct (aggressive sniping, MEV back-running, copy-trading public wallets) is legal in most places today but could be caught by new regimes or creative prosecutions ⏳.
+- **On-chain is permanent and public.** Conduct that seems anonymous today can be attributed later through funding trails and exchange KYC (→ 12.9).
+- **Courts look at intent and effect,** not just technique. A "market-making" bot that in practice only ever pumps one token is likely to be judged on what it did.
+- **"Everyone does it" is not a defence**, and the meme space's culture normalises things (bundled launches, volume bots, undisclosed shilling) that may be unlawful.
+
+**Expert notes**
+- **MEV is a spectrum.** Arbitrage between pools and back-running (trading *after* a public trade to rebalance prices) are generally treated as legitimate market functions. Sandwiching, which deliberately worsens a specific victim's execution, is not. Don't build anything that targets identifiable users' pending orders.
+- **Copy-trading public wallets** (→ 23.19) is generally lawful because the data is public, but a service that *sells* copy-trades while its operator front-runs subscribers is not.
+- **Sniping** your own launch or a launch you have inside information about is a different act from sniping a public launch on public information. The former can be insider dealing (under MARC-type regimes) or fraud if concealed ⏳.
+- **"Market making" is legitimate only with real two-sided risk**, disclosed arrangements and no wash trades. If someone sells you "market making" that is defined by volume targets, it's a volume bot (→ 10.13).
+- **Disclose automation where relevant.** If your bot posts publicly (alerts, calls), say it's a bot and say whether you hold the token.
+- **Get legal advice before any commercial use:** running bots for other people, selling access or managing pooled funds are the fastest ways to fall into regulated activity.
+
+**Worked example (hypothetical)**
+- A developer is offered £2,000 to add a "volume mode" to their bot for a new token team: rotating wallets that buy and sell to keep the token trending.
+- Checklist step 1 fails immediately ("make it look like there's demand"). It's wash trading, it deceives buyers, and it's the exact conduct targeted in Operation Token Mirrors. They decline.
+- The same developer's own bot, which copies a public whale's buys with a delay, passes the checklist; the developer still adds a public note to their alert channel that it's automated and that they hold the tokens it alerts on.
+
+**Related**
+→ 9.5 Pump & dumps · → 9.6 Bundled launches · → 9.8 Fake volume · → 10.6 MEV in depth · → 10.13 Market making & volume bots · → 11.13 Ethics & disclosure · → 12.7 Regulators' view · → 12.8 Market manipulation law · → 12.11 Legal risk for promoters
+
+---

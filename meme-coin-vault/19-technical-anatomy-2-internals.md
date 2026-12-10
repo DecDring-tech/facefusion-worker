@@ -1077,3 +1077,211 @@ for log in receipt["logs"]:
 **Related:** → 3.10 Bridging between chains · → 10.15 Cross-chain & perps · → 17.4 Verify the contract address · → 19.11 Supply maths · → 19.14 WSOL · → 19.15 Authorities
 
 ---
+
+## 19.25 — Transaction ordering & MEV at protocol level
+
+**Level:** 🔴 Expert
+
+**What it is**
+- **MEV (maximal extractable value)** is profit available to whoever decides the *order* of transactions in a block: frontrunning, backrunning, sandwiching, arbitrage, liquidations and sniping all come from ordering power (→ 5.10, → 10.6).
+- **Ethereum L1:** users broadcast to a public mempool; specialised **searchers** build bundles; **builders** assemble full blocks to maximise fees + MEV; **relays** pass blocks to the **proposer** (the validator chosen for that 12-second slot) via MEV-Boost (proposer–builder separation). Within a block, order is whatever the winning builder chose.
+- **Base and other OP-stack L2s:** a single **sequencer** orders transactions; there is no public mempool, and ordering is largely by priority fee with fast block times (2s blocks, with sub-second "Flashblocks" pre-confirmations on Base ⏳). Sandwiching is harder without a mempool, but spam-based backrunning and sniping are common.
+- **BNB Chain:** a public mempool and a validator/builder MEV marketplace, with block times reduced to sub-second in 2025 upgrades ⏳; sandwiching of PancakeSwap trades has historically been widespread.
+- **Solana:** no global mempool. A known **leader schedule** assigns each validator consecutive slots (4 slots of ~400ms); transactions are forwarded directly to the current/upcoming leaders over QUIC. The scheduler favours higher priority fee per compute unit, but ordering is not a strict auction.
+- **Jito** (a widely run Solana validator client ⏳) adds a block engine where searchers submit **bundles**: up to 5 transactions executed sequentially and atomically, with a tip to Jito tip accounts. Bundles are how devs launch-and-buy atomically and how many bots land trades.
+- Jito shut down its public mempool stream in March 2024 to curb sandwiching, but sandwiching on Solana continued through other private channels and validator-level behaviour; the Solana Foundation has removed validators from its delegation programme over sandwiching ⏳.
+- Fees: Ethereum EIP-1559 burns the base fee and pays the priority tip to the proposer; Solana charges 5,000 lamports per signature (half burned) plus a priority fee that, since SIMD-0096 (2025), goes fully to the validator ⏳.
+
+**What it's used for**
+- Understanding why your buy got a worse price than quoted (sandwich), why your launch was sniped in block 0, and why priority fees/tips spike during hype.
+- Recognising atomic bundles in forensics: many wallets buying in the creation transaction's slot/block is an ordering artefact, not organic demand (→ 17.10).
+- Choosing execution settings and routes that reduce MEV exposure.
+
+**How to use it**
+1. To check for a sandwich on EVM, open the block containing your swap and look at the transactions immediately before and after it on the same pool: a buy right before and a sell right after by the same address (or contract) = sandwich.
+2. On Solana, open your transaction's slot on an explorer and scan for the same pool being traded by one wallet immediately before and after you within the slot; also look for bundle tip transfers.
+3. Quantify it: your actual fill vs. the quote; the attacker's profit ≈ their sell proceeds − buy cost − fees.
+4. Reduce exposure: tight slippage (but not so tight that you fail constantly), smaller orders, private/MEV-protected RPCs on Ethereum (e.g. Flashbots Protect, MEV Blocker ⏳), and on Solana, wallets/terminals offering MEV protection or sending via bundles ⏳.
+5. For launch forensics, list all buys in the creation block/slot and in the next few; check whether they were in the same bundle (Jito tip in the same bundle, identical fee patterns, shared funding).
+6. On Solana, set compute-unit limit close to what you need: priority fee is charged on the *requested* limit × price, so overstating the limit wastes SOL.
+
+**Why it's good**
+- Arbitrage MEV keeps prices consistent across pools and chains; without it, every new pool would drift from the market.
+- Bundles give honest users atomicity (e.g. "buy only if my other transaction lands") and inclusion guarantees.
+- Transparent fee markets let you pay for priority when it matters instead of relying on luck.
+- MEV-protected routes can return some value to users (backrun rebates on some Ethereum services ⏳).
+
+**Why it's bad / risks / limitations**
+- Sandwiches are a hidden tax on every swap with loose slippage; meme coins (thin pools, high slippage settings) are prime targets.
+- Atomic bundles let insiders acquire large supply at the very first price while looking like many independent buyers.
+- Fee and tip wars during hype make small trades uneconomic and transactions unreliable.
+- Ordering power concentrates in a few builders (Ethereum) or in validators running particular clients (Solana), creating trust and censorship concerns.
+- MEV "protection" services are themselves trusted intermediaries whose policies and coverage change ⏳.
+
+**Expert notes**
+- Sandwich maths: the attacker's maximum extraction is bounded by your slippage tolerance; with constant-product pools, they choose a frontrun size that pushes price to just inside your `amountOutMin`.
+- On Ethereum, transactions with identical priority fee have no protocol-defined order; builders' ordering is private logic — "first in mempool" means nothing once a builder is involved.
+- Uniswap V3 **JIT liquidity**: searcher mints a concentrated position immediately before a large swap and burns it after, capturing most of that swap's fees; it is visible as Mint → Swap → Burn on the same pool in one block.
+- Solana's leader rotation means a transaction sent to the wrong leader or arriving late misses its window; stake-weighted QoS gives staked RPC connections more bandwidth, which is why paid "staked" RPCs land trades more reliably ⏳.
+- Solana write locks: all buys of one hot pump.fun coin write to the same bonding-curve account, so they serialise; in a busy slot, only the highest-paying subset gets in.
+- Jito bundles are all-or-nothing and execute in the order given; a create + dev buy + 4 sniper wallets in one bundle is the classic "bundled launch" fingerprint ⏳.
+- Jito has introduced newer block-building designs (e.g. BAM, the Block Assembly Marketplace, announced 2025) that may change ordering and MEV visibility on Solana ⏳.
+- Backrunning a big buy (arbitrage between PumpSwap and a Meteora pool, for example) is benign MEV; it appears as a bot trading both pools right after the big trade.
+- On L2s, MEV shifts toward latency and spam: bots send many cheap transactions to be first after a liquidity add, which is why `enableTrading` blocks on Base are crowded.
+
+**Worked example**
+- *Hypothetical Solana sandwich:* pool has 200 SOL / 100M tokens. You buy with 5 SOL at 10% slippage.
+- A bot front-runs with 8 SOL (getting ~3.85M tokens, fees ignored), pushing price up; your 5 SOL now buys ~2.26M tokens instead of the ~2.44M you were quoted — about 7.5% fewer, still inside your 10% slippage, so your transaction succeeds.
+- The bot then sells its ~3.85M tokens back into the pool (now 213 SOL / ~93.9M tokens) right after you and receives ~8.38 SOL: ~0.38 SOL profit before fees and tip, taken from your fill.
+- On the explorer, you'd see bot buy → your buy → bot sell on the same pool in one slot, often with a tip transfer.
+- With 1% slippage, the front-run would have pushed you past `min_out`, your transaction would have failed, and the bot's attack would not have been profitable.
+
+**Related:** → 5.9 Priority fees & tips · → 5.10 MEV & sandwich protection · → 9.6 Bundled launches · → 10.6 MEV in depth · → 10.7 Bundle forensics · → 17.10 Bundle detection · → 19.8 Transactions & finality · → 19.19 Swap anatomy
+
+---
+
+## 19.26 — The life of a meme coin at protocol level, start to finish
+
+**Level:** 🔴 Expert
+
+**What it is**
+- This topic stitches Part 1 and Part 2 together: every stage of a meme coin's life as the actual accounts, instructions, contracts and events involved — first for a Solana pump.fun-style coin, then for an EVM (Uniswap V2-style and launcher-style) coin.
+- Exact instructions, account names and fees vary between launchpad versions; treat the sequences below as the documented typical flow ⏳ and confirm against the specific coin's transactions.
+
+**Lifecycle A — Solana, pump.fun-style**
+1. **Off-chain preparation:** the creator uploads an image and a metadata JSON (name, symbol, description, image link, socials) to storage such as IPFS; the resulting URI will go into the on-chain metadata. The creator wallet is funded — its funding source is the first forensic clue (→ 17.12).
+2. **Mint keypair:** a fresh keypair is generated for the mint address; pump.fun mints usually end in `…pump` because the platform grinds vanity addresses ⏳. The mint keypair must co-sign the creation transaction.
+3. **Create transaction:** one transaction calls the launchpad's `create` instruction, which via CPIs creates the 82-byte mint account (System `CreateAccount` + `InitializeMint2`, 6 decimals, mint authority = program PDA, no freeze authority), creates the bonding-curve PDA and its ATA, and creates the Metaplex metadata account with the name, symbol and URI ⏳.
+4. **Supply and revoke, same transaction:** the program `MintTo`s the full 1,000,000,000 tokens (raw 10¹⁵) into the bonding-curve ATA, then `SetAuthority(MintTokens → None)`. From this moment supply is fixed forever. A `CreateEvent` is emitted.
+5. **Optional dev buy / bundle:** the creator can append a `buy` in the same transaction, or submit a Jito bundle of create + several buys from other wallets that execute atomically in the creation slot (→ 19.25, → 17.10).
+6. **Curve trading:** each `buy` moves SOL from the buyer to the bonding-curve account and fee accounts (System transfers) and moves tokens from the curve's ATA to the buyer's ATA (Token transfer signed by the curve PDA). First-time buyers also create their ATA (~0.002 SOL rent). Each trade updates the virtual/real reserves and emits a `TradeEvent`.
+7. **Sells on the curve** run in reverse: tokens go back into the curve's ATA, SOL leaves the curve account to the seller minus fees. Price falls along the same `x·y=k` curve (→ 10.3).
+8. **Creator fees:** under 2025+ fee models, a share of trading fees accrues to a creator vault that the creator can claim — visible as claim transactions from the dev wallet ⏳.
+9. **Completion:** the buy that takes `real_token_reserves` to zero sets `complete = true` and emits a `CompleteEvent` (historically at ~85 real SOL with original parameters ⏳). Further curve trades fail.
+10. **Migration:** a migration transaction withdraws the curve's SOL and the reserved tokens (~206.9M under the historical parameters) and creates a **PumpSwap** pool: pool state account, LP mint, base and quote vaults owned by the pool authority PDA. Tokens and wrapped SOL are deposited; the LP tokens are burned or otherwise made non-withdrawable ⏳. (Before March 2025 this step created a Raydium AMM v4 pool with a migration fee and LP burn.)
+11. **AMM phase:** trading now runs through the PumpSwap program; aggregators (e.g. Jupiter) route through it; anyone can create additional pools (Meteora DLMM, Raydium CPMM…) for the same mint, and arbitrage bots keep them aligned (→ 19.18).
+12. **Visibility layer (off-chain):** data sites index the pool; teams or communities may pay for DexScreener profiles/boosts (→ 11.10). None of this changes on-chain state.
+13. **Maturity events:** large transfers to CEX deposit addresses signal listings (→ 7.10); bridged or NTT versions may appear on other chains (→ 19.24); perps may list on derivatives venues (→ 10.15).
+14. **Decay or revival:** volume fades; holders sell, `Burn` dust and `CloseAccount` to reclaim rent; the mint account, its fixed supply and the pool persist forever on-chain. A CTO (→ 4.14) can revive social activity, but the protocol objects never change.
+
+**Lifecycle B — EVM, classic Uniswap V2-style (Ethereum/Base/BNB)**
+1. **Write/copy and compile** an ERC-20 (often OpenZeppelin-based, sometimes a tax template). Deployer wallet funded — again the first forensic clue.
+2. **Deploy:** a contract-creation transaction (no `to` address) runs the constructor; the contract address is derived from deployer + nonce (`CREATE`) or from a salt (`CREATE2` via a factory). The constructor typically `_mint`s the whole supply to the deployer, emitting `Transfer(0x0 → deployer, totalSupply)`; many templates also call `factory.createPair(token, WETH)` here, emitting `PairCreated`.
+3. **Verify source** on the explorer (→ 19.22). Not doing so is itself a signal.
+4. **Approve and add liquidity:** deployer calls `approve(router, amount)` then `router.addLiquidityETH(token, amount, minToken, minETH, to, deadline)` with ETH attached. The router transfers tokens and WETH into the pair; `pair.mint` issues LP tokens to `to` and 1000 raw LP to `address(0)`; `Mint` and `Sync` events fire.
+5. **Open trading:** tax/limit templates gate trading behind `openTrading()`/`enableTrading()`; often the same owner call adds liquidity and opens trading. The first block after this is where snipers (via private builder bundles or L2 priority fees) buy.
+6. **LP handling:** the LP tokens are either sent to `0x…dEaD`/`0x0` (permanent burn) or deposited into a locker with an unlock date (→ 19.16). Kept in the deployer wallet = rug-able.
+7. **Renounce:** `renounceOwnership()` emits `OwnershipTransferred(deployer → 0x0)`; templates often call `removeLimits()` and lower taxes first (→ 19.15).
+8. **Trading phase:** swaps emit `Transfer` + `Sync` + `Swap`; tax tokens add fee-leg transfers and periodic swapbacks (→ 19.20).
+9. **Growth/maturity:** aggregators route, additional V3/V4 pools may be created, bridges or OFT deployments add chains, CEX deposits appear.
+10. **Decay or rug:** either the coin fades with fixed supply and a permanent pool, or — if LP or privileges remain — the deployer calls `removeLiquidityETH`, mints, raises taxes or upgrades a proxy (→ 9.2).
+
+**Lifecycle B′ — EVM launcher variants**
+1. **Bonding-curve launchers (e.g. Four.meme on BNB):** a manager contract deploys the token, holds supply and sells along a curve; at its target it adds liquidity on PancakeSwap and burns/locks the LP ⏳. Pre-graduation transfers may be restricted.
+2. **Concentrated-liquidity launchers (e.g. Clanker on Base):** a factory deploys the token (often via `CREATE2`), mints the supply straight into a single-sided Uniswap V3/V4 position above the starting price, and locks the position NFT in a locker that pays LP fees to creator/protocol ⏳. There is no curve phase: buys immediately move price through the range.
+3. **Hook-based launchers (e.g. Zora coins on Uniswap V4):** pools use V4 hooks to route fees and enforce launch rules ⏳; the hook contract is part of what you must read.
+
+| Stage | Solana pump.fun-style — what to check | EVM V2-style — what to check |
+|---|---|---|
+| Creation | Create tx: launchpad program ID, `SetAuthority → None`, bundle in same slot? | Deploy tx: constructor mints, verified source, owner powers |
+| Liquidity | Bonding-curve PDA state, real SOL, progress | `addLiquidityETH` tx, LP recipient, pair reserves |
+| Safety lock | Mint/freeze `None`; no Token-2022 traps | LP burned/locked; `renounceOwnership`; no proxy |
+| Graduation | `complete = true`, migration tx, PumpSwap pool + LP mint | N/A (or launcher's graduation to PancakeSwap/Uniswap) |
+| Trading | `TradeEvent`s / pool vault balances | `Swap`/`Sync`, tax legs, swapbacks |
+| Late life | ATAs closed, volume decay, CEX/bridge flows | Same; plus residual owner/LP risk |
+
+**What it's used for**
+- Placing any coin you're looking at on this timeline instantly tells you which risks are live: curve-phase risks (bundles, dev dumps), migration risks (graduation dumps), and pool-phase risks (LP control, taxes, upgrades).
+- Building forensic narratives: "who funded the creator → who bought in the creation slot → who sold at graduation" is a lifecycle trace (→ 17.29).
+- Designing alerts that fire on protocol events: `CompleteEvent`, `PairCreated`, LP transfers, `OwnershipTransferred`, `Upgraded`, large CEX deposits (→ 10.11).
+
+**How to use it**
+1. Find the **creation transaction** (Solscan "Mint" history / earliest transaction on the mint; Etherscan "Contract Creator" link) and read it fully.
+2. List all trades in the creation slot/block and the next few; flag atomic bundles and shared funders.
+3. Determine the coin's current **phase**: curve (Solana bonding-curve PDA not complete / EVM launcher pre-launch), just graduated, or mature pool.
+4. For graduated/pooled coins, find the canonical pool, its LP control (burned, locked, held) and its reserves.
+5. Check every authority layer: mint/freeze/extension authorities or owner/roles/proxy admin; metadata mutability.
+6. Trace dev and top-holder flows across stages: did they sell into graduation, move to CEXs, bridge out?
+7. Re-check at each new stage; a coin's risk profile changes at migration, at renounce, and at any upgrade or authority change.
+
+**Why it's good**
+- Every stage leaves immutable, public evidence; with this map you can verify a coin's history in minutes instead of trusting narratives.
+- Standardised launchpad lifecycles (fixed supply, revoked authorities, automated graduation, burned LP) remove several classic rug mechanisms by design.
+- Knowing what *should* happen at each step makes anomalies (an extra authority, an LP transfer, an upgrade) stand out.
+
+**Why it's bad / risks / limitations**
+- The protocol-level lifecycle says nothing about people: bundled supply, coordinated KOL dumps and wash trading all run *on top* of a perfectly standard lifecycle.
+- Launchpad mechanics, fee splits and migration destinations change frequently; a trace interpreted with last year's assumptions can mislead ⏳.
+- Some stages are off-chain (metadata hosting, DexScreener profiles, CEX listings) and can disappear or be altered independently of the chain.
+- Multi-pool and multi-chain coins have several parallel lifecycles that data sites may merge incorrectly.
+
+**Expert notes**
+- On Solana, the creation transaction is the single most informative transaction: program, mint, authorities, dev buy, and (for bundles) the identities of the first buyers are all in it or its slot.
+- On EVM, the deployer's nonce history shows previous tokens deployed from the same wallet — a quick serial-rugger check (→ 17.12).
+- Metadata URIs pointing to mutable hosting (a normal web server rather than content-addressed storage) mean the image/description can change even when on-chain metadata is immutable.
+- Graduation transactions are public and predictable; bots watch curve progress and position for the migration, which is why price often spikes then dumps around it (→ 18.10).
+- After migration on Solana, the bonding-curve account still exists with `complete = true`; old tools that read it will show a stale "price" — always read the pool.
+- EVM tokens whose pair was created in the constructor may be "pre-traded" by bots calling the pair directly the moment liquidity lands; trading gates in the token are the only defence, and they are also the honeypot mechanism — the dual-use problem.
+- A coin's *protocol* life never ends: the mint/contract and pool persist forever, so "dead" coins can be revived, airdropped to, or used for spoofing and dust attacks years later.
+- When reconstructing a full lifecycle at scale, combine: creation transaction, event streams (→ 19.23), pool reserves over time, authority/owner changes, and funding-graph analysis (→ 17.13).
+- Base launchers' locked LP positions still earn fees; the creator's fee claims become a revenue stream visible on-chain, which changes dev incentives versus a burned-LP pump.fun coin (→ 4.15).
+
+**Worked example**
+- *Hypothetical Solana coin `$MOSS`:* Slot S: creation tx by wallet C (funded 20 minutes earlier from a CEX). Same slot: Jito bundle with 4 buys from wallets W1–W4, each funded by C an hour earlier → ~18% of supply bundled.
+- Slots S+1…S+9,000 (~1 hour): 1,400 `TradeEvent`s; curve completes at slot S+9,050 with ~85 SOL raised; `complete = true`.
+- Migration tx at S+9,051 creates a PumpSwap pool; LP mint supply goes to zero via burn; reserves ≈ the reserved tokens and the migrated SOL ⏳.
+- Within 30 slots, W1–W4 sell 15% of supply into the new pool; price falls 55% — a graduation dump visible as four large sells on PumpSwap.
+- *Hypothetical EVM coin `$OAK` on Base:* deploy (constructor `createPair`) → `addLiquidityETH` (3 ETH + 80% supply) in block B → `openTrading()` in block B+1 with 7 buys in that block → LP sent to `0x…dEaD` in B+40 → `renounceOwnership()` in B+60. Renounced and LP-burned — but 7 block-one buyers hold 22% of supply, so the remaining risk is a coordinated dump, not a contract rug.
+
+**Related:** → 1.13 Meme coin lifecycle · → 4.5 pump.fun · → 4.6 Graduation · → 4.9 Pools & seeding · → 4.10 LP burning · → 17.3 Anatomy of a rug timeline · → 17.29 Forensic post-mortems · → 18.10 Graduation dynamics · → 19.1 What exists on-chain · → 19.17 Launchpad internals · → 19.18 AMM pools
+
+---
+
+## Part summary — key takeaways
+
+- ERC-20 is only an interface: six functions and two events. Everything dangerous in an EVM meme coin lives in what the contract does *besides* that interface, usually in `_update`/`_transfer`.
+- Classic SPL tokens share one audited program, so they cannot hide transfer logic; their risks are authorities, holders and liquidity. Token-2022 reintroduces programmable risk through extensions — always check the mint's owner program.
+- "Renounced" must be checked layer by layer: `Ownable` owner, roles, hard-coded privileged addresses, proxy admin, Solana mint/freeze/extension authorities, and metadata update authority.
+- True burns reduce supply (EVM `Transfer` to `0x0` via `_burn`, Solana `Burn`); dead-address parking does not. LP burned stops pool withdrawals, not dumps.
+- Launchpad curves are readable state: virtual/real reserves and a `complete` flag. Compute price, progress and fills yourself instead of trusting a progress bar.
+- Pools differ structurally: V2 LP tokens, V3/V4 position NFTs, V4 hooks, Solana pool PDAs and vaults. Who controls the LP position is a different question in each.
+- Every swap is a multi-step atomic transaction; your `amountOutMin`/`min_out` is the only protection you sign, and loose values invite sandwiches.
+- Tax tokens are custom transfer code on EVM (often uncapped and owner-adjustable) versus capped, delayed, protocol-enforced Token-2022 transfer fees on Solana.
+- Proxies make tokens upgradeable; read the EIP-1967 slots, the admin's owner and `Upgraded` history. An upgradeable meme coin is a trust-me token.
+- Verified source proves *what* runs, not that it is safe. Read state variables, constructor, transfer path, privileged functions and external calls; diff against known templates.
+- Events are claims, state is truth. Check emitting addresses and confirm against balances; fake `Transfer` events are a real attack.
+- A token on another chain is a different token. Verify address, minter (bridge vs EOA), supply and liquidity per chain.
+- Ordering power creates MEV: builders/relays on Ethereum, sequencers on L2s, leaders and Jito bundles on Solana. Bundles explain many "organic-looking" launch buys.
+- Every coin's life is a sequence of on-chain stages — creation, curve/liquidity, graduation, pool trading, decay — each with specific checks. Re-check risk at every stage change.
+- Anything marked ⏳ (program layouts, fees, platform mechanics, tool commands) changes; verify against live on-chain state before relying on it.
+
+## Quick-reference card
+
+| Need | EVM (Ethereum/Base/BNB) | Solana |
+|---|---|---|
+| Token code | Each token's own contract (read verified source) | Shared SPL Token (`Tokenkeg…`) or Token-2022 (`Tokenz…`) |
+| Supply | `totalSupply()` (`0x18160ddd`) | Mint `supply` (u64 at byte 36) |
+| Decimals | `decimals()` (`0x313ce567`) | Mint byte 44 |
+| Can mint more? | Search `_mint` outside constructor; owner/roles; proxy | `mint_authority` must be `None` |
+| Can freeze/block? | Blacklists, trading gates, `_update` reverts | `freeze_authority` `None`; no `DefaultAccountState` frozen; no `PermanentDelegate` |
+| Taxes | Custom code; simulate buy/sell | Token-2022 `TransferFeeConfig` (bps, max fee, epoch delay) |
+| Upgradeable? | EIP-1967 impl slot `0x3608…2bbc`, admin slot `0xb531…6103`, `Upgraded` events | Token: no (data only); check hook/launchpad program upgrade authority |
+| Renounced? | `owner()` = 0 **and** no roles/hard-coded admins/proxy admin | All authorities `None`; metadata `is_mutable = false` |
+| Burn proof | `totalSupply` falls; `Transfer(… → 0x0)` | `Burn`/`BurnChecked`; mint `supply` falls |
+| LP control | V2 LP token holders; V3/V4 position NFT `ownerOf` | Pool LP mint holders/burns; lock accounts |
+| Price | V2 `getReserves()`; V3 `slot0().sqrtPriceX96` | Pool vault balances; curve virtual reserves |
+| Transfer event | topic0 `0xddf252ad…b3ef`, 3 topics for ERC-20 | Pre/post token balances; program events/inner instructions |
+| Swap sanity | `amountOutMin`, deadline, log order Deposit→Transfer→Transfer→Sync→Swap | Compute budget → ATA/WSOL → swap (`min_out`) → close WSOL → tip |
+| MEV check | Same pool, attacker tx right before & after you in the block | Same pool, wallet before & after you in the slot; Jito tips |
+
+```text
+Key formulas
+V2 out      = (in·997·Rout) / (Rin·1000 + in·997)
+V3 price    = (sqrtPriceX96 / 2^96)^2 · 10^(dec0 − dec1)      (token1 per token0)
+Curve price = (virtual_sol / 1e9) / (virtual_tokens / 1e6)    (SOL per token, pump-style, 6 dp)
+Curve out   = vT − (vS·vT) / (vS + SOL_in_after_fee)
+Priority fee (Solana) = CU_limit × CU_price(µlamports) / 1e6 lamports  (+ 5,000 lamports per signature)
+ATA         = PDA(ATA_program, [wallet, token_program, mint])
+```
+
+**Not financial advice.** Protocol knowledge reduces *technical* risk; it does not make any meme coin safe.
