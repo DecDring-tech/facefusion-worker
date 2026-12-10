@@ -12,7 +12,7 @@
 ## How the vault is organised
 
 ```
-Vault → Sections (16) → Topics (numbered X.Y) → Notes inside each topic
+Vault → Sections (18) → Topics (numbered X.Y) → Notes inside each topic
 ```
 
 Every topic uses the same note template:
@@ -35,7 +35,8 @@ Every topic uses the same note template:
 3. 🟡 **Intermediate:** Sections 06 → 07 → 14
 4. 🟠 **Advanced:** Sections 08 → 11 → 12
 5. 🔴 **Expert:** Sections 10 → 13 → 16
-6. 📖 **Always:** Section 15 (Glossary) as reference
+6. 🛡️💎 **Mastery tracks:** Section 17 (Rug Avoidance) and Section 18 (Finding Early Winners) — each runs Zero → Expert in four parts
+7. 📖 **Always:** Section 15 (Glossary) as reference
 
 ---
 
@@ -147,3 +148,70 @@ Every term, slang word and acronym (ape, ATH, bags, bonding curve, CTO, dev, FDV
 16.1 Pre-buy checklist · 16.2 60-second rug check · 16.3 Wallet security checklist ·
 16.4 Exit plan template · 16.5 Trade journal template · 16.6 Daily routine · 16.7 Launch checklist (for creators) ·
 16.8 "I've been scammed" emergency checklist · 16.9 Quick decision flowchart
+
+---
+
+## 🛡️ Mastery Track A — Section 17: Rug Avoidance Mastery (Zero → Expert)
+
+> Every topic here holds **30+ individual notes**. Read alongside 06, 09 and 16.
+
+### [17 — Part 1: 🟢🔵 Foundations](17-rug-avoidance-1-foundations.md)
+17.1 What a rug actually is — the full map of rug types · 17.2 Why rugs happen: scammer incentives & economics ·
+17.3 Anatomy of a rug: the timeline from deploy to exit · 17.4 The first habit: verify the contract address every time ·
+17.5 Reading safety-checker reports line by line (RugCheck, Token Sniffer, GoPlus, Honeypot.is) ·
+17.6 Mint authority, freeze authority & ownership — verifying it yourself ·
+17.7 Liquidity: burned vs locked vs unlocked — verifying on-chain · 17.8 Honeypot detection: test sells & tax simulation
+
+### [17 — Part 2: 🟡 Intermediate Forensics](17-rug-avoidance-2-intermediate.md)
+17.9 Holder distribution red flags · 17.10 Bundle detection step by step · 17.11 Sniper & insider supply analysis ·
+17.12 Dev wallet forensics: funding source, history, serial ruggers · 17.13 Cluster & Bubblemaps analysis ·
+17.14 Fake volume, wash trading & bot-made charts · 17.15 Social due diligence: account age, follower quality, renamed accounts ·
+17.16 Website, Telegram & Discord red flags
+
+### [17 — Part 3: 🟠 Advanced Patterns](17-rug-avoidance-3-advanced.md)
+17.17 Launchpad-specific rug patterns (pump.fun, LetsBonk, Four.meme, Base launchers) ·
+17.18 EVM contract red flags: hidden mint, blacklists, tax modifiers, upgradeable proxies ·
+17.19 Solana-specific risks: Token-2022 extensions (transfer hooks, permanent delegate, transfer fees) ·
+17.20 Slow rugs, soft rugs & the dev who keeps selling · 17.21 CTO traps & fake community takeovers ·
+17.22 KOL-coordinated dumps & paid call groups · 17.23 Celebrity & political launches: insider allocation analysis ·
+17.24 Chart & order-flow patterns that precede rugs · 17.25 Fake renounces, fake locks & lock-expiry tricks
+
+### [17 — Part 4: 🔴 Expert Systems](17-rug-avoidance-4-expert.md)
+17.26 Building a personal rug-risk scoring model · 17.27 Real-time monitoring & alerts on open positions ·
+17.28 Exit protocols when rug signals appear mid-trade · 17.29 Forensic post-mortems: learning from every rug ·
+17.30 Probabilistic thinking: no coin is "safe" — sizing for rug risk · 17.31 Evolving scam tactics & staying current ⏳ ·
+17.32 The master rug-avoidance protocol (full SOP)
+
+## 💎 Mastery Track B — Section 18: Finding Early Winners (Zero → Expert)
+
+> How coins that reached $1M → $100M+ looked early, and how to find candidates before the crowd —
+> with honest odds. Every topic holds **30+ individual notes**. Read alongside 06, 07 and 08.
+
+### [18 — Part 1: 🟢🔵 Foundations](18-early-winners-1-foundations.md)
+18.1 Reality check: odds, survivorship bias & what "early" really means ·
+18.2 The maths of a 100x: entry market cap, target market cap & exit liquidity ·
+18.3 What past winners had in common (pattern study) · 18.4 The meme itself: what makes a meme spread ·
+18.5 Narrative fit: riding the current meta · 18.6 Where new coins appear: launchpad feeds, new pairs, trending lists ·
+18.7 Your discovery setup: tools, wallets & screens · 18.8 The first-five-minutes filter: fast rejection rules
+
+### [18 — Part 2: 🟡 Intermediate Signals](18-early-winners-2-intermediate.md)
+18.9 Reading the bonding-curve stage: what healthy early buying looks like ·
+18.10 Graduation & migration dynamics as a signal · 18.11 Holder growth & distribution as momentum signals ·
+18.12 Volume quality & buy/sell ratios early on · 18.13 Social velocity: organic vs paid attention ·
+18.14 Genuine community vs bot community · 18.15 Dev & team behaviour signals ·
+18.16 Catalyst hunting: news, viral moments & culture events
+
+### [18 — Part 3: 🟠 Advanced Edge](18-early-winners-3-advanced.md)
+18.17 Smart-money & wallet tracking for early discovery ·
+18.18 Building a wallet watchlist (and spotting fake "smart" wallets) ·
+18.19 KOL dynamics: being early vs being exit liquidity ·
+18.20 Cross-platform signals: TikTok, Reddit, 4chan /biz/, non-English CT ·
+18.21 Chain & launchpad rotation: following where attention moves ·
+18.22 Market-cap milestones ($10k, $100k, $1M, $10M, $100M): what changes at each ·
+18.23 Second-wave & dip entries on proven runners · 18.24 CTO revivals: dead coins that come back
+
+### [18 — Part 4: 🔴 Expert Systems](18-early-winners-4-expert.md)
+18.25 Building a scoring system for early candidates · 18.26 Screeners, alerts & automated discovery pipelines ·
+18.27 Sizing a gem portfolio: many small bets & power-law returns · 18.28 Exit planning for winners: scaling out & holding through volatility ·
+18.29 Liquidity reality: can you actually sell at that market cap? · 18.30 Journaling & backtesting your discovery process ·
+18.31 Traps disguised as gems · 18.32 The master early-discovery protocol (full SOP)
