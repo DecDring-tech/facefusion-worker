@@ -10,7 +10,7 @@
 > **Deeper versions:** Each mastery section ends with a full step-by-step SOP that expands these checklists:
 > 17.32 rug avoidance ([file](17-rug-avoidance-4-expert.md)) · 18.32 early discovery ([file](18-early-winners-4-expert.md)) ·
 > 21.32 hype trading ([file](21-hype-virality-4-expert.md)) · 22.32 wallet tracking & copy trading ([file](22-wallet-tracking-4-expert.md)) ·
-> 23.32 bots & terminals ([file](23-bots-terminals-4-expert.md)). Scorecards: 17.26 rug risk · 18.25 candidates · 21.29 virality · 22.25 wallets.
+> 23.32 bots & terminals ([file](23-bots-terminals-4-expert.md)) · 24.32 crowd psychology ([file](24-crowd-psychology-4-expert.md)). Scorecards: 17.26 rug risk · 18.25 candidates · 21.29 virality · 22.25 wallets.
 > Signal lookup: Section 20 (R-xx rug signals, M-xx moon signals, D-xx double-edged).
 
 **Topics:** [16.1 Pre-buy](#161--pre-buy-checklist) · [16.2 60-second rug check](#162--60-second-rug-check) ·

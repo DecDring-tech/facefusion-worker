@@ -27,6 +27,7 @@
 
 ## A
 
+- **Accumulation (phase)** — The quiet early stage of a pump when insiders and early buyers build positions before the crowd notices. Price moves little; holder count creeps up. → see 24.10
 - **Address** — A public identifier for a wallet or contract on a blockchain, like an account number. Safe to share; your private key/seed phrase is not. → see 2.2
 - **Address poisoning** — A scam where an attacker sends you a tiny or zero-value transfer from an address that looks like one you use (same first/last characters), hoping you copy it from your history. Always verify the full address. → see 2.12
 - **Aggregator** — A service (e.g. Jupiter, 1inch) that routes your swap across many DEXs/pools to get the best price. → see 5.4
@@ -35,6 +36,7 @@
 - **Allocation** — The share of supply given to a group (team, presale, treasury, community). Large undisclosed allocations are a red flag. → see 4.13
 - **Alpha** — Valuable, non-public or early information ("I've got alpha on a launch"). Paid "alpha groups" are frequently exit liquidity schemes. → see 9.11
 - **AMM (Automated Market Maker)** — A smart contract that prices trades using a formula (classically x·y=k) and a pool of two tokens instead of an order book. Almost all meme coin trading happens on AMMs. → see 5.3, 10.2
+- **Anchoring** — Fixing on a reference number (your entry, the all-time high, a 'target') and judging everything against it, even when it no longer matters. → see 24.19, 14.6
 - **Anon** — An anonymous person, usually a dev or trader who hasn't revealed their real identity. Not automatically bad (most meme devs are anon) but means no accountability. → see 1.14
 - **Anti-bot / anti-snipe** — Contract features or launch settings that try to stop bots buying in the first blocks (e.g. high initial tax, max wallet). Can also be abused to trap buyers. → see 4.12
 - **Ape / aped / aping** — To buy quickly and heavily, usually with little research ("I aped 5 SOL"). → see 14.2
@@ -53,8 +55,10 @@
 - **Bags** — Your holdings of a token ("my bags are heavy" = I'm holding a lot that's down). → see 14.6
 - **Bagholder** — Someone left holding a token after the price has collapsed, often because they bought late and didn't sell. → see 14.6
 - **Bait wallet** — A wallet deliberately made to look 'smart' (great PnL, early buys) so others copy it, after which its owner sells into the copiers. → see 22.12, 22.22, 18.18
+- **Bandwagon effect** — Joining in because many others already have. Feeds herding and late buying. → see 24.2, 24.19
 - **Base** — ⏳ Coinbase's Ethereum layer-2 chain, a major home for meme coins (Zora, Clanker launches etc.). → see 3.4
 - **Bear market** — A prolonged period of falling prices and low interest. Meme coins usually fall hardest. → see 7.4
+- **Beauty contest (Keynesian)** — Keynes's idea that markets reward guessing what others will think is popular, not what is good. Meme coins are an almost pure version. → see 24.6
 - **Beta play** — A spin-off token riding a bigger meme (its 'wife', 'son', 'dog'). Usually lower quality and dies when the main coin cools. → see 21.26
 - **Bid / ask** — On an order book, the bid is the highest price buyers offer; the ask is the lowest price sellers accept. The gap is the spread. → see 5.1
 - **Birdeye** — ⏳ A token analytics and charting platform, especially strong on Solana. → see 6.3
@@ -63,6 +67,7 @@
 - **Block** — A batch of transactions added to a blockchain. Solana produces a block (slot) roughly every 400ms; Ethereum roughly every 12s. → see 1.2
 - **Block explorer** — A website for looking up addresses, transactions and tokens on a chain (Solscan, Etherscan, Basescan). → see 3.13, 6.4
 - **Blockchain** — A shared, append-only public ledger maintained by many computers, recording who owns what. → see 1.2
+- **Blow-off top** — A final, near-vertical price spike on huge volume and euphoria, usually marking the peak before a sharp collapse. → see 24.10, 24.27
 - **Blue-chip meme** — A meme coin that has survived multiple cycles with deep liquidity and exchange listings (e.g. DOGE, SHIB, PEPE, BONK, WIF). Still highly volatile. → see 8.14
 - **Bonding curve** — A pricing formula where the token price rises automatically as more is bought and falls as it's sold, with no separate LP. pump.fun-style launchpads use one until the token "graduates" to a DEX. → see 4.5, 10.3
 - **Boost** — ⏳ A paid DexScreener feature that raises a token's visibility on trending lists. Boosts are bought, so they say nothing about quality. → see 11.10
@@ -92,11 +97,13 @@
 - **CEX (Centralised Exchange)** — A company-run exchange with accounts and KYC (Coinbase, Binance, Kraken, Bybit, OKX). Custodial. → see 5.1, 5.2
 - **Chad** — Slang for someone confident/successful; "chad dev" = a dev seen as trustworthy or bold.
 - **Chain** — Short for blockchain (Solana, Ethereum, Base, BNB Chain, etc.). → see 3.1
+- **Cialdini's principles** — Robert Cialdini's principles of persuasion — reciprocity, commitment/consistency, social proof, authority, liking, scarcity and unity — all heavily used in shilling. → see 24.21
 - **Cielo** — ⏳ A wallet-tracking tool that alerts you when chosen wallets trade. → see 6.14
 - **Circulating supply** — Tokens currently in the market (excluding locked, vesting or burned ones). Market cap uses this. → see 1.8
 - **Clanker** — ⏳ An AI-agent-driven token launcher on Base, often triggered from the Farcaster social network. → see 4.7
 - **Clipboard hijacker** — Malware that swaps a copied wallet or contract address for the attacker's. Always check the first and last characters after pasting. → see 17.4, 2.15
 - **Cluster** — A group of wallets that appear to be controlled by one person or group (funded from the same source, trading in sync). → see 6.7
+- **Cognitive dissonance** — The discomfort of holding beliefs that clash with evidence. Bagholder communities often resolve it by believing harder rather than selling (Festinger, 'When Prophecy Fails'). → see 24.24
 - **Cohort analysis** — Studying groups of wallets that tend to buy or sell the same tokens together, to tell independent 'smart money' from one person's alts, copy bots or a call group. → see 22.27
 - **Cold wallet** — A wallet whose keys never touch an internet-connected device (hardware wallet, air-gapped device). For long-term storage. → see 2.3
 - **Community** — The holders and fans around a token. For meme coins, community is effectively the product. → see 11.1
@@ -106,6 +113,7 @@
 - **Consolidation** — A period where price moves sideways in a range, often before a bigger move.
 - **Constant product (x·y=k)** — The pricing rule of basic AMM pools: token reserve × quote reserve stays constant, so every buy raises the price along a curve. → see 10.2, 19.18
 - **Contract** — See **Smart contract**.
+- **Contrarian** — Someone who deliberately acts against the crowd. Works at true extremes; gets you run over (or rugged) when done too early or on coins that never recover. → see 24.26
 - **Cook / cooking / "let him cook"** — Slang for something (or someone) building momentum; give them time.
 - **Copium** — Slang for comforting self-deception after losses ("it'll come back"). → see 14.6
 - **Copycat token** — A token copying the name, ticker or image of a trending meme. Hundreds can appear within minutes of a viral moment; almost all die. → see 21.17, 21.25
@@ -131,6 +139,8 @@
 - **DEXTools** — ⏳ A DEX charting/analytics platform, historically strongest on EVM chains. → see 6.3
 - **Diamond hands** — Holding through volatility without selling (💎🙌). Admired in memes, but holding a dying token is not a virtue. → see 14.6
 - **Dip** — A temporary price drop. "Buy the dip" assumes it recovers; in meme coins many dips are the start of a death spiral. → see 8.11
+- **Disposition effect** — The tendency to sell winners too early and hold losers too long. → see 24.24, 14.6
+- **Distribution (phase)** — The stage when insiders and early holders sell into the crowd's buying, often while the price still looks strong. → see 24.10, 24.11
 - **DLMM (Dynamic Liquidity Market Maker)** — ⏳ Meteora's bin-based concentrated liquidity design on Solana with dynamic fees. → see 10.5
 - **DM** — Direct message. Unsolicited DMs offering help, alpha or "support" are almost always scams. → see 9.11
 - **Double-edged signal** — A signal that can point to either a rug or a run depending on context (e.g. a big KOL call, a huge dev buy). Section 20 labels these D-xx. → see 20.19
@@ -145,11 +155,13 @@
 
 ## E
 
+- **Echo chamber** — A group (often a Telegram chat or X circle) where only agreeing views are heard, so confidence rises while information quality falls. → see 24.20
 - **EIP-1967** — The Ethereum standard defining fixed storage slots where an upgradeable proxy records its implementation and admin addresses. Reading those slots tells you who can change the code. → see 19.21, 17.18
 - **Engagement farming** — Posting bait to maximise likes/replies/views, often via raids or bots. Inflates apparent popularity. → see 11.6
 - **Entry** — The price/market cap at which you buy. → see 8.4
 - **ERC-20** — The standard token format on Ethereum and EVM chains. → see 4.1
 - **Etherscan** — The main Ethereum block explorer (Basescan, BscScan etc. are siblings). → see 6.4
+- **Euphoria** — The peak-emotion stage of a cycle: price targets everywhere, newcomers arriving, doubts mocked. Historically a warning sign, not a buy signal. → see 24.12, 24.25
 - **EV (Expected Value)** — The average outcome of a bet if repeated many times: (win% × average win) − (loss% × average loss). Positive EV is the only sustainable edge. → see 8.15
 - **EVM** — Ethereum Virtual Machine: the execution environment shared by Ethereum, Base, BNB Chain, Arbitrum and others, so addresses/tools are compatible. → see 3.1
 - **Exit liquidity** — The buyers someone sells into. "You are their exit liquidity" = insiders are selling to you. → see 9.5
@@ -159,6 +171,7 @@
 
 ## F
 
+- **Fade (the crowd)** — To bet against what the crowd is doing (e.g. selling into euphoria). → see 24.26
 - **Fair launch** — A launch where everyone can buy at the same time with no presale or team allocation. On launchpads, "fair" is often undermined by bundles and snipers. → see 4.8
 - **Fake renounce** — A contract that appears to give up ownership but keeps control another way (hidden owner variable, lock()/unlock() trick, admin role, proxy). → see 17.25
 - **Fat finger** — An accidental trade error (wrong amount, extra zeros, wrong token).
@@ -190,15 +203,18 @@
 - **GMGN** — ⏳ A multi-chain meme trading terminal and analytics platform with wallet tracking and token safety flags. → see 6.14
 - **GoPlus** — ⏳ A multi-chain token-security API/checker flagging honeypots, taxes, owner privileges and more. → see 6.5
 - **Graduation / migration** — ⏳ When a token on a bonding-curve launchpad hits its target and its liquidity moves to a DEX pool (e.g. pump.fun → PumpSwap). → see 4.6
+- **Greater fool theory** — Buying something not for its value but because you expect someone else to pay more. Works until the supply of buyers runs out. → see 24.5
 - **Grinding** — Trading many small positions repeatedly; also used for chasing small, steady profits.
 - **Green candle / red candle** — A candle closing higher (green) or lower (red) than it opened.
 - **Grift** — A scheme for extracting money from people dishonestly; a "grifter" profits from hype without delivering.
+- **Groupthink** — When a group's drive for agreement overrides critical thinking (Irving Janis). → see 24.20
 
 ## H
 
 - **Hard gate** — In a scorecard, a pass/fail check that rejects a token outright however well it scores elsewhere (e.g. live freeze authority, can't sell). → see 17.26, 18.25
 - **Hardware wallet** — A physical device (Ledger, Trezor, Keystone etc.) that stores keys offline and signs transactions. → see 2.7
 - **Hash (tx hash / signature)** — The unique ID of a transaction, used to look it up on an explorer. On Solana it's called a signature. → see 10.1
+- **Herding** — Following what others do instead of using your own information. The engine of meme-coin runs and crashes. → see 24.2
 - **HODL** — Holding long-term; originally a 2013 typo of "hold", later backronymed "Hold On for Dear Life". → see 8.14
 - **Holder count** — Number of wallets holding a token. Easily faked with many small wallets. → see 6.6
 - **Honeypot** — A token you can buy but can't sell (blacklist, 100% sell tax, frozen accounts). Check with a honeypot simulator before buying. → see 9.4
@@ -213,6 +229,7 @@
 - **IC3** — The FBI's Internet Crime Complaint Center, where US victims report crypto fraud (ic3.gov). → see 16.8
 - **Impermanent loss** — The loss an LP suffers vs simply holding, when the two tokens' prices diverge. Severe for meme coin pools. → see 10.2
 - **InfoFi** — 'Information finance': apps that paid users in points or tokens for posting about projects on X (e.g. Kaito Yaps). X cut off API access for such reward apps in January 2026. ⏳ → see 21.10
+- **Information cascade** — When people ignore their own judgement and copy earlier choices, so a few early actions decide what everyone does. Fragile: a small shock can reverse it. → see 24.3
 - **Initials (taking initials out)** — Selling enough to recover your initial investment so the rest rides "for free". → see 8.6
 - **Insider** — Someone with privileged information or supply (dev, team, friends, paid KOLs). Insider supply is the main source of dumps. → see 7.9
 - **IYKYK** — "If you know, you know": insider in-joke, often used to hype.
@@ -253,15 +270,19 @@
 - **Lock expiry** — When a liquidity lock ends and the LP tokens can be withdrawn — a common moment for a rug. → see 17.25, 4.10
 - **Lock (LP lock)** — Locking LP tokens in a time-lock contract so liquidity can't be withdrawn until a date. Weaker than a burn: it unlocks eventually. → see 4.10
 - **Lore** — The story, characters and in-jokes behind a meme coin. Strong lore helps long-term survival. → see 11.2
+- **Loss aversion** — Losses feel roughly twice as painful as equal gains feel good (Kahneman & Tversky). Drives bag-holding and panic. → see 24.24, 14.6
+- **Love bombing** — Overwhelming newcomers with friendliness and belonging so they commit and stop questioning — a community-recruitment tactic. → see 24.21, 24.17
 - **Low cap** — A token with a small market cap (often under ~$1M). Higher potential multiple, much higher rug risk. → see 7.7
 - **LP (Liquidity Provider / LP tokens)** — Someone who deposits tokens into a pool; also the receipt tokens representing that deposit. Whoever controls the LP tokens can withdraw the liquidity. → see 4.9
 
 ## M
 
+- **Mania** — A period when rising prices and stories feed each other until valuations detach from reality (e.g. South Sea 1720, dot-com, 2021). → see 24.29
 - **MARC** — Market Abuse Regime for Cryptoassets: the UK's planned crypto market-abuse rules under the FCA's new crypto regime, due to go live 25 October 2027. ⏳ → see 12.8, 23.31
 - **Market buy / market sell** — Executing immediately at the current available price, accepting slippage.
 - **Market cap (mcap, MC)** — Price × circulating supply. The standard way to compare meme coins (a $0.00001 price says nothing on its own). → see 1.8
 - **Market maker (MM)** — A firm or bot that provides buy/sell liquidity. In meme coins, "MM" sometimes means paid volume/price manipulation. → see 10.13
+- **Markup (phase)** — The stage of a pump where price rises steadily as momentum traders and the crowd join. → see 24.10
 - **Max supply / total supply** — The maximum number of tokens that can ever exist / currently exist. Launchpad memes are typically 1 billion. → see 4.3
 - **Max wallet / max tx** — Contract limits on how much one wallet can hold or trade. Anti-whale feature that can also be used to block sells. → see 4.12
 - **Mempool** — The waiting area for unconfirmed transactions on chains like Ethereum. Public mempools enable sandwich attacks. → see 10.6
@@ -322,15 +343,19 @@
 - **Position size** — How much of your bankroll you put into one trade. The single most important risk control. → see 8.2
 - **Post-mortem** — A structured review after a trade or a rug: what happened, which signals you missed, and what rule to change. → see 17.29, 16.5
 - **Power law** — A distribution where a tiny number of outcomes are huge and most are small or zero — how meme-coin returns behave. → see 18.27
+- **Prebunking** — Learning a manipulation tactic before you meet it, so it works less well on you. → see 24.21
+- **Pre-commitment** — Setting rules (exits, size limits, no-trade conditions) in advance, when calm, so the crowd's mood can't override them. → see 24.30, 14.10
 - **Presale** — Selling tokens before public trading. Prone to rugs and dumps on launch. → see 4.8
 - **Price impact** — How much your own trade moves the price, based on pool size. Different from slippage tolerance. → see 5.11, 10.4
 - **Priority fee** — An optional extra fee to get your transaction processed faster (Solana compute-unit price, EVM priority tip). → see 5.9
 - **Private key** — The secret number that controls a single address. Anyone with it controls the funds. → see 2.2
 - **Private RPC** — An RPC endpoint that sends your transaction privately or to block builders rather than the public mempool, to cut sandwich risk. ⏳ → see 23.27
+- **Prospect theory** — Kahneman & Tversky's model of how people really judge gains and losses: relative to a reference point, with losses weighted more. → see 24.24
 - **Proxy / upgradeable contract** — An EVM contract whose logic can be swapped by an admin. A meme token being upgradeable means rules can change after you buy. → see 10.8
 - **Pump** — A rapid price increase, organic or manufactured.
 - **Pump and dump** — Coordinated buying/hype to raise price, followed by insiders selling into the buyers. Illegal market manipulation in many jurisdictions. → see 9.5, 12.8
 - **pump.fun** — ⏳ The dominant Solana meme coin launchpad (bonding-curve launches) since 2024; it also runs PumpSwap and its own PUMP token. → see 4.5, 13.16
+- **Pump group** — A chat group (Telegram/Discord) that coordinates buying a coin at a set time. Organisers and paid 'VIP' tiers usually get in first and sell to ordinary members. Often illegal. → see 24.22, 9.5
 - **PumpSwap** — ⏳ pump.fun's own AMM DEX (launched March 2025), where graduated pump.fun tokens migrate. → see 4.6, 5.5
 
 ## Q
@@ -345,6 +370,7 @@
 - **Raydium** — ⏳ A major Solana AMM DEX; historically where pump.fun tokens migrated before PumpSwap; also runs the LaunchLab launchpad. → see 5.5
 - **Realised / unrealised** — See **PnL**.
 - **Recovery scam** — Scammers who promise to recover stolen crypto for an upfront fee, then steal again. Legit recovery firms are rare; never pay upfront to strangers. → see 9.12
+- **Reflexivity** — George Soros's idea that prices and beliefs shape each other: rising price creates a better story, which brings buyers, which raises price — until it reverses. → see 24.4
 - **Rekt** — "Wrecked": suffered heavy losses.
 - **Renounced** — Permanently giving up a privilege (mint authority, freeze authority, contract ownership) so it can never be used. Good sign — but check *all* privileges. → see 4.11
 - **Rent (Solana)** — A refundable SOL deposit needed to keep an account (like a token account) alive on Solana; closing empty token accounts returns it. → see 19.6
@@ -379,6 +405,7 @@
 - **Smart money** — Wallets with a track record of profitable trades. Labels on tools are imperfect and gameable. → see 6.14
 - **Snipe / sniper** — Buying in the first block(s) of a launch, usually with a bot. Snipers often dump on later buyers; high sniper % is a red flag. → see 8.8, 9.7
 - **Social engineering** — Manipulating people (rather than hacking systems) into revealing secrets or signing things. → see 2.14
+- **Social proof** — Using what others do as evidence of what's right ('everyone's buying'). Easy to fake with bots and paid posts. → see 24.2, 24.21
 - **Social velocity** — How fast mentions, engagement and followers are growing, rather than their total. → see 21.9, 18.13
 - **Soft rug** — When the dev abandons the project or slowly dumps their tokens without technically pulling liquidity. → see 9.3
 - **Solana (SOL)** — ⏳ A high-speed, low-fee L1 blockchain and the busiest meme coin chain since 2024. → see 3.2
@@ -390,6 +417,7 @@
 - **Stablecoin** — A token pegged to a fiat currency (USDC, USDT). Issuers can freeze specific addresses. → see 1.3
 - **Stealth launch** — Launching without prior announcement, so no one knows the CA in advance. → see 4.8
 - **Stop loss** — An order/rule to sell if price falls to a set level. In thin meme markets, stops can fill far below the trigger. → see 8.7
+- **Sunk cost fallacy** — Holding or adding to a position because of what you've already lost, not because of its future prospects. → see 24.24, 14.6
 - **Supply** — Number of tokens. See **Circulating supply**, **Max supply**.
 - **Support / resistance** — Price levels where buying (support) or selling (resistance) has repeatedly appeared. → see 6.11
 - **Survivorship bias** — Judging by the winners you can see while ignoring the thousands that died — the biggest trap in meme-coin 'patterns' and leaderboards. → see 18.1
@@ -415,6 +443,7 @@
 - **Trailing stop** — A stop that follows the price up and sells after a set drop from the highest point. Slips badly on thin liquidity. → see 23.18, 8.7
 - **Transfer hook** — A Solana Token-2022 extension that runs custom program code on every transfer — can be used to block sells. → see 9.13
 - **Trenches** — Slang for the chaotic world of brand-new, tiny-cap launches ("I'm in the trenches").
+- **Tribalism** — Strong group identity around a coin ('we' vs 'jeets/FUDders'), which makes holders defend bags and attack critics. → see 24.17
 - **TVL (Total Value Locked)** — Total assets deposited in a protocol or pool.
 - **Tx / txn** — Transaction.
 
@@ -433,6 +462,7 @@
 - **Vault wallet** — Your long-term, rarely-used (ideally hardware) wallet that never connects to risky sites. → see 2.8
 - **Verified contract** — An EVM contract whose source code is published and matched on the explorer. Unverified = you can't read what it does. → see 6.4
 - **Vesting** — Releasing team/investor tokens gradually over time instead of all at once. → see 4.13
+- **VIP tier (pump groups)** — Paid or recruited ranks in a pump group that get the coin name seconds earlier than ordinary members — who become their exit liquidity. → see 24.22
 - **Vol (volume)** — The total value traded over a period. High volume with few unique traders suggests wash trading. → see 1.10, 6.10
 - **Volume bot** — Software that buys and sells repeatedly to fake trading volume and push a token onto trending lists. Manipulative. → see 10.13
 
@@ -441,6 +471,7 @@
 - **WAGMI** — "We're all gonna make it." See **NGMI / WAGMI**.
 - **Wallet** — Software or hardware that holds your keys and lets you sign transactions. → see section 02
 - **Wallet tracker** — A tool that follows selected wallets' trades (Cielo, GMGN, Arkham, Nansen). → see 6.14
+- **Wall Street Cheat Sheet** — A popular chart of the emotional stages of a market cycle (hope → euphoria → denial → capitulation). A useful heuristic, not an academic model. → see 24.12
 - **Wash trading** — Trading with yourself (or colluding wallets) to fake volume. Illegal in regulated markets. → see 6.10, 9.8
 - **Webhook** — A URL that a data provider calls when an event happens (e.g. a watched wallet buys), instead of you polling. → see 22.26
 - **Wen** — "When" ("wen moon", "wen listing", "wen lambo"). Often impatient or ironic.
