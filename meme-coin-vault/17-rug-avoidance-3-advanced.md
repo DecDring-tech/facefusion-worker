@@ -428,3 +428,316 @@ function _authorizeUpgrade(address newImpl) internal override onlyOwner {}
 **Related:** → 4.14 Community takeovers · → 11.8 Running a CTO · → 11.10 DexScreener profiles · → 2.10 Wallet drainers · → 9.9 Paid shills · → 17.12 Dev wallet forensics · → 17.13 Cluster analysis · → 17.15 Social due diligence
 
 ---
+
+## 17.22 — KOL-coordinated dumps & paid call groups
+
+**Level:** 🟠 Advanced
+
+**What it is**
+- A **KOL-coordinated dump** is when influencers ("KOLs") hold a token they got cheaply or for free (a pre-launch allocation, tokens transferred by the team, or a buy placed before posting) and sell into the wave of followers their posts create.
+- A **paid call group** is a Telegram, Discord or X community where "callers" post contract addresses. Groups may charge members subscriptions, take payment from projects, or both. Callers and inner-circle members routinely buy before the call reaches the wider audience.
+- **Tiered calls** are the core mechanic: the team and insiders, then a "VIP" tier, then the public channel, then the reposting crowd. Each tier buys at a higher price and acts as exit liquidity for the tier above.
+- **Undisclosed paid promotion** is unlawful in many jurisdictions, and buying before a call and selling into followers can be fraud or market manipulation (→ 12.8, 12.11). In the UK, promoting crypto without meeting the financial promotions rules can be a criminal offence (FSMA s21) ⏳.
+- This topic explains these schemes so you can **recognise and avoid** them. Joining or running a coordinated pump is harmful, and can expose participants to legal liability as well as losses.
+
+**What it's used for**
+- Working out whether a call is information or an exit-liquidity request.
+- Judging a KOL by what their wallets do, not by what they post.
+- Avoiding the worst possible entry: the public tier of a coordinated call.
+
+**How to spot & avoid it**
+1. **Check the token's timeline before acting on any call.** If price and volume already rose sharply in the hour before the post, someone was earlier than you.
+2. **Find the KOL's wallets** using KOL-tracking leaderboards (Kolscan-style sites), GMGN KOL tags and Arkham labels ⏳. Treat a self-published wallet as possibly a decoy.
+3. **Check how the KOL acquired the token.** A *transfer in* (especially from the deployer or team cluster) means a free allocation. A *buy* tells you the price and timing.
+4. **Compare buy time with post time.** A buy minutes or hours before posting, followed by sells within minutes of the post, is the classic front-run.
+5. **Look for a pre-call cluster:** several fresh wallets buying minutes before the call often shows a VIP tier or a leak.
+6. **Spot coordinated waves:** several accounts posting the same CA within a short window, with similar wording ("aped a small bag, NFA"), or accounts that post many different coins every day.
+7. **Audit the track record:** take 10–20 past calls and check price 1 hour, 24 hours and 7 days later. Many KOLs show a sharp first-hour spike followed by near-total decline on most calls.
+8. **Check for disclosure** ("#ad", "paid partnership", "I was paid in tokens"). If a post is plainly promotional and undisclosed, assume it was paid.
+9. **Watch the KOL's wallet after the call.** Sells into the spike while the KOL posts "still holding" are decisive.
+10. **Follow the money to the group:** a call group charging subscriptions *and* taking project payments is paid twice, by members and by projects that need exit liquidity.
+11. **Set a personal rule,** such as never buying a public call after it has already risen by more than a fixed percentage, or never buying in the first minutes of a multi-KOL wave.
+
+**Why it's good**
+- KOL behaviour is unusually measurable: posts are timestamped and many wallets are labelled, so you can test claims against the chain.
+- Track-record audits quickly separate the rare KOL with real research from the many who are paid distribution.
+- Knowing the tier structure stops you from paying the highest price in someone else's distribution scheme.
+
+**Why it's bad / risks / limitations**
+- KOLs use many wallets, decoy wallets and CEX accounts, so sells can be hidden.
+- Payment is usually off-chain (stablecoins to another wallet, cash, tokens via intermediaries), so proving a promotion was paid is hard.
+- Community labels are sometimes wrong. Mislabelled wallets can lead to unfair accusations or false comfort.
+- Enforcement is patchy and cross-border, and many callers are anonymous or offshore.
+- Even honest KOL calls create a crowd of copy-trading bots, so a human acting on a call is structurally late.
+
+**Expert notes**
+- **The tier maths:** if insiders bought at a $200k market cap, the VIP tier at $500k and the public channel at $1.5M, then each public buyer pays 7.5× the insiders' entry. Insiders only need the public tier to stay a short while to exit.
+- **Copy-trading and Telegram bots** auto-buy calls from tracked channels and wallets within seconds ⏳. The first candle after a big call is mostly bots, and the first sellers are often those same bots and the caller.
+- **Free allocations change incentives completely.** A KOL with a zero cost basis profits from a 90% crash after their post. A disclosed, vesting allocation is less bad than undisclosed free tokens, but it's still a conflict.
+- **"Rug checks" and "alpha threads" can themselves be paid.** A thread that dissects a coin's safety may be marketing.
+- **Group pressure language** ("we hold together", "diamond hands", "VIP gets in first") is designed to keep followers buying and holding while callers sell.
+- **On-chain sleuths** (ZachXBT and others) have published investigations into undisclosed paid promotions and caller front-running, typically by linking KOL wallets to team allocations ⏳. Searching a KOL's name together with "wallet" or "exposed" is a cheap due-diligence step.
+- **Regulation is tightening:** the FCA has issued finfluencer guidance and brought criminal cases over unauthorised promotions, and US regulators have fined celebrities over undisclosed touting (→ 12.11) ⏳. That is a risk to *promoters*, not protection for buyers.
+- **Participants are not safe either.** Members of coordinated pump groups can face manipulation liability, and organisers routinely front-run their own members.
+- A KOL who buys meaningful size, holds through drawdowns and discloses every paid relationship is rare but does exist. The test is wallet behaviour over months, not followers.
+
+**Worked example** (hypothetical)
+- At 18:00, six KOL accounts post the same Base token within 22 minutes, all calling it "early" with similar wording.
+- The token's market cap went from $180k to $640k between 17:20 and 17:55. Eleven wallets bought in that window, and nine were funded from one address the day before.
+- Two of the six KOLs' labelled wallets received tokens by **transfer** from the deployer's cluster two days earlier. Neither post mentions payment.
+- By 18:30 the market cap peaks at $1.9M. Between 18:05 and 18:40, the eleven early wallets and both KOL wallets sell. At 19:30 the market cap is $350k.
+- Decision: a buyer at the public call price lost roughly 80% within 90 minutes. The pre-call cluster and the transfer-in allocations were both visible *before* the 18:00 posts.
+
+**Related:** → 7.8 KOLs & influencers · → 9.5 Pump & dumps · → 9.9 Paid shills · → 11.7 KOL marketing · → 12.8 Market manipulation law · → 12.11 Legal risk for promoters · → 6.14 Wallet tracking · → 17.11 Sniper & insider supply
+
+---
+
+## 17.23 — Celebrity & political launches: insider allocation analysis
+
+**Level:** 🟠 Advanced
+
+**What it is**
+- Tokens launched or promoted by celebrities, politicians, public figures or governments (→ 7.11, 9.10). After impersonation, the main risk is **information asymmetry**: insiders know the CA, timing, allocations and liquidity design before you do.
+- **Insider allocation analysis** asks four questions: who holds the supply, under what locks; where the liquidity sits and who controls it; who earns the trading fees; and who bought in the first seconds.
+- **Real, well-documented cases** show recurring structures ⏳ (details in Section 13):
+  - **TRUMP** (January 2025): about 20% circulating at launch, with about 80% held by affiliated entities under multi-year unlocks (→ 13.10).
+  - **MELANIA** (January 2025): fell around 90% within weeks, and on-chain analysts publicly alleged that team-linked wallets moved or sold tokens (→ 13.10).
+  - **LIBRA** (February 2025): one-sided liquidity, with insider-linked wallets reportedly extracting around $100M (→ 13.11).
+  - **HAWK** (December 2024): snipers and insider-linked wallets took much of the early supply (→ 13.14).
+- Later 2025 launches repeated the pattern. **YZY**, a Solana token tied to Kanye West (Ye) in August 2025, was reported to allocate around 70% of supply to a Ye-linked entity, and it fell sharply after an early spike ⏳ (verify the details before relying on them).
+- **"Official" only removes impersonation risk.** It says nothing about distribution, liquidity design or the promoter's obligations to buyers, which are usually none.
+- The public figure is often **not the operator**. Launch agencies, advisers and market makers design the tokenomics, and analysts have linked the same operators across several celebrity and political launches (→ 13.11).
+
+**What it's used for**
+- Deciding whether a famous-name token is a fair gamble on attention or a structure built to transfer money from late buyers to insiders.
+- Computing the real valuation (fully diluted, with an unlock calendar) behind a headline market cap.
+- Spotting single-sided or insider-controlled liquidity before you become the other side of it.
+
+**How to spot & avoid it**
+1. **Verify the token is genuine** through several independent official channels before anything else (→ 9.10, 17.4).
+2. **Read the published tokenomics:** allocation percentages, named entities, unlock schedule and any lock contract addresses. No published tokenomics is a red flag in itself.
+3. **Reconcile tokenomics with the chain.** Do the top holders match the stated allocations? Are team tokens in a verifiable lock contract (e.g. Jupiter Lock or Streamflow on Solana ⏳), or just in wallets described as "locked"?
+4. **For any lock, check whether it can be cancelled,** who the recipient is, and the exact schedule (→ 17.25).
+5. **Compute fully diluted value (FDV)** and the monthly unlock overhang. Ask what the unlocks mean for price if demand only stays flat.
+6. **Analyse the liquidity structure:** pool type (CPMM, CLMM or DLMM), who owns the LP positions, and whether the liquidity is **single-sided** (bins holding only the token, so buyers' SOL or USDC flows to the position owner) (→ 10.5, 6.9).
+7. **Find out who earns the fees.** On concentrated-liquidity pools, the position owner earns trading fees, which can make insiders a lot of money even while the price falls.
+8. **Examine the first seconds:** which wallets bought in the launch slot or before the public announcement? Were they funded shortly beforehand from a shared source?
+9. **Identify the operators:** launch agency, adviser or market maker, and research their previous launches and outcomes.
+10. **Decide on size and timing in advance.** Treat celebrity and political tokens as high-variance attention gambles. Many careful traders either avoid them or wait for the first insider wave to finish.
+
+**Why it's good**
+- Genuine celebrity attention can bring huge liquidity, and knowing the structure lets you judge whether there's any fair way to take part.
+- Allocations, locks, LP ownership and first-slot buyers are all checkable on-chain within minutes.
+- FDV and unlock maths gives you an objective valuation anchor in the most hype-driven corner of the market.
+
+**Why it's bad / risks / limitations**
+- The structural edge belongs to insiders: they hold the CA before you do, and the first minutes are theirs.
+- Concentrated-liquidity and single-sided structures are hard for beginners to read, and some sites display them poorly ⏳.
+- Legal outcomes are slow and uncertain. Lawsuits and investigations have followed several of these launches, but they rarely return money to retail buyers (→ 13.11).
+- Political tokens carry extra tail risks: regulatory action, exchange delistings, ethics controversy and sudden shifts in the promoter's circumstances.
+- Copycat tokens appear within seconds of any announcement, so the first CA you see may be fake.
+
+**Expert notes**
+- **Circulating market cap understates valuation** when most supply is locked. A token with 20% circulating looks five times "cheaper" on its market cap than on FDV.
+- **Unlock dates are public,** so markets often weaken *before* them. Put the unlock calendar next to your holding plan.
+- **Single-sided liquidity is a distribution mechanism.** If insiders deposit only tokens across a price range, every buy hands them the quote asset at increasing prices, and they can withdraw the position at any time if it isn't locked (→ 13.11).
+- **Fee income misaligns incentives:** if the creator's LP positions earn fees on every trade, volatility pays them whether price rises or falls.
+- **Pre-announcement buyers are the clearest insider signal.** Wallets that bought before the public post had information you didn't.
+- **"Locked" or "vested" in a tweet is not a lock.** Only a lock contract you can read, with cancellation rights and recipient checked, counts.
+- Government or state-linked tokens have also appeared. The Central African Republic's "CAR" token in February 2025 drew authenticity and distribution questions ⏳. Verification needs extra care when official channels are themselves the source.
+- **Ask who loses if it goes to zero.** If the answer is "only the public buyers", the structure tells you who it was built for.
+
+**Worked example** (real numbers, simplified; plus a hypothetical extension)
+- **Real (TRUMP, January 2025, → 13.10):** total supply was 1B, with about 200M (20%) circulating at launch. At roughly $70 per token, circulating market cap was about 200M × $70 ≈ **$14B**.
+- At the same price, FDV was 1B × $70 ≈ **$70B**, five times the headline number, with about 800M tokens due to unlock to affiliated entities over the following years.
+- A buyer at the peak was effectively paying for a $70B fully diluted asset whose largest holders had zero cost basis. The token fell more than 80% from its high by spring 2025.
+- **Hypothetical extension:** a celebrity token launches with 15% circulating and liquidity provided single-sided in a DLMM pool owned by the launch agency. Forty-one wallets bought in the launch slot, before the celebrity's post went live.
+- Decision: avoid, or at most a tiny lottery-sized position with a hard exit plan. The structure transfers value from post-announcement buyers to the agency and the pre-post wallets.
+
+**Related:** → 7.11 Celebrity & political tokens · → 9.10 Celebrity & impersonation scams · → 10.5 Concentrated liquidity & DLMM · → 13.10 TRUMP & MELANIA · → 13.11 LIBRA · → 13.14 HAWK TUAH · → 17.11 Insider supply · → 17.25 Fake locks
+
+---
+
+## 17.24 — Chart & order-flow patterns that precede rugs
+
+**Level:** 🟠 Advanced
+
+**What it is**
+- The rug itself usually happens in one transaction or block, too fast to react to. What you *can* see are the **pre-rug patterns**: changes in liquidity, trade flow, holder behaviour and owner actions in the minutes, hours or days before.
+- **Order flow** means the stream of individual buys and sells: who trades, how big, how often and in what order. It's visible in DexScreener's transactions tab, Birdeye, GMGN and explorers ⏳.
+- Pre-rug patterns fall into five families: **liquidity changes**, **tape anomalies** (one-sided or robotic trading), **insider movements**, **owner or authority actions**, and **"final pump" setups**.
+- No single pattern proves a rug. The value lies in **combinations**, and in acting on them before the decisive transaction.
+
+**What it's used for**
+- Early warning on coins you already hold, so you exit on evidence rather than after the candle.
+- Filtering new entries: avoiding charts whose structure suggests manufactured price or pending exit.
+- Calibrating alerts (→ 10.11, 17.27) on the metrics that actually move before rugs.
+
+**How to spot & avoid it**
+1. **Track pool reserves or LP supply, not USD liquidity.** In a constant-product pool, USD liquidity falls whenever price falls, but the product of reserves (k) and the LP-token supply only change when liquidity is added or removed (plus fee accrual). A drop in either means someone withdrew.
+2. **Watch the liquidity-to-market-cap ratio.** A shrinking ratio while price is flat or rising suggests liquidity is being removed or price is being propped up on a thinning base.
+3. **On EVM, watch for an LP-token `approve`** from the LP holder to a router. Removing liquidity through a router usually needs that approval first, so it's a short-notice warning ⏳.
+4. **Read the tape for one-sidedness:** almost no sells (honeypot or hook blocking, → 17.8, 17.19), or many small buys against a few large sells (distribution into retail).
+5. **Compare trade count with unique traders.** Thousands of transactions from a handful of makers is bot churn (→ 17.14).
+6. **Watch for robotic price paths:** a perfect staircase with no wicks, or a price pinned flat while sell volume rises. Either suggests a bot is absorbing sells or painting the chart.
+7. **Monitor top-holder and insider transfers:** movements to fresh wallets or CEX deposit addresses often happen just before sells.
+8. **Watch owner and authority actions** on the explorer: tax changes, blacklist updates, proxy upgrades, Token-2022 fee or hook changes, metadata updates, new pool creation.
+9. **Count failed transactions.** A rising share of failed sells on the explorer can mean a hook, blacklist or limit is biting.
+10. **Be wary of the "final pump":** a sharp green move after a quiet period, often with a KOL wave or trending placement, that gives insiders the buy volume to exit into.
+11. **Check for new or second pools.** A fresh pool at a different price, or liquidity moving between pools, can be the prelude to draining one of them.
+12. **Mark structural danger times** on your calendar: lock expiries, vesting unlocks, graduation, and the end of an anti-bot or "trading not open" window.
+
+**Why it's good**
+- Pre-rug signals give you minutes to days of warning, which is often the difference between a small loss and a total loss.
+- Most signals are public and can be automated with simple alerts on reserves, holder balances and owner transactions.
+- Reading order flow also improves ordinary trading, because the same tape skills reveal distribution and absorption in non-rug coins.
+
+**Why it's bad / risks / limitations**
+- False positives are frequent: whales take profit, market makers rebalance, and LP providers move positions for ordinary reasons.
+- The decisive transaction (LP pull, tax hike, mass dump) is often sent privately and executed in one block, so there may be no final warning.
+- On Solana there's no public mempool to watch, and on EVM private relays hide pending transactions ⏳.
+- Concentrated-liquidity and DLMM pools make liquidity harder to read, because liquidity sits in price ranges or bins rather than across the whole curve.
+
+**Expert notes**
+- **USD liquidity is a trap metric.** A coin down 50% in a constant-product pool shows roughly 30% less USD liquidity with zero withdrawals (the pool's value scales with the square root of price). Always check reserves or LP supply.
+- **In DLMM or CLMM pools, liquidity above the current price is an overhead sell wall.** Single-sided token liquidity stacked just above price caps rallies and turns every pump into insider distribution.
+- **Price pinned while sells rise** suggests a bot buying to defend a level, often to support an exit elsewhere. When the defence stops, price gaps down.
+- **Makers versus volume:** a 24-hour volume of $2M from 150 makers is a different market from $2M from 3,000. Volume without unique participants isn't demand.
+- **Insider exits often come in sequence:** the earliest snipers sell first, then bundle wallets, then the dev cluster. Seeing the first two groups leave is your signal before the third.
+- **Anti-rug bots** that try to sell when they detect a hostile pending transaction exist on EVM ⏳. They help against some public-mempool rugs and do nothing against private transactions or logic that's already active.
+- **Rugs cluster around liquidity events:** right after graduation, after a big KOL post, at lock expiry and after trending placements. These are the moments with the most buy volume to exit into.
+- A chart with **no red candles at all** in the first hours is not strength. It's the single most common honeypot signature.
+- Your exit should be **pre-planned and executable** (→ 17.28). Order-flow warnings are useless if your position is too large for the pool to absorb.
+
+**Worked example** (hypothetical)
+- An EVM token trades at $3.2M market cap. USD liquidity has fallen from $410k to $300k over six hours while price rose 8%.
+- Reserves show the LP-token total supply fell 25%: someone removed a quarter of the liquidity. That pairs with a rising price, which an insider bot pinning price would produce.
+- An `approve` of LP tokens to the router from the deployer appears on the explorer. Top-holder wallet #3 (linked to the deployer by funding) sends 2% of supply to a fresh wallet.
+- A KOL wave starts 20 minutes later and the price jumps 40%, which looks like a "final pump" setup.
+- Decision: exit into the KOL-driven buy volume. Four of five pre-rug signals are present, and the next owner transaction could remove the rest of the LP in one block.
+
+**Related:** → 6.9 Liquidity analysis · → 6.10 Volume authenticity · → 6.11 Chart reading · → 10.2 AMM maths · → 10.5 Concentrated liquidity & DLMM · → 10.11 Alerts & bots · → 17.14 Fake volume · → 17.27 Monitoring · → 17.28 Exit protocols
+
+---
+
+## 17.25 — Fake renounces, fake locks & lock-expiry tricks
+
+**Level:** 🟠 Advanced
+
+**What it is**
+- **"Renounced", "LP locked" and "LP burned"** are the three most-marketed safety claims, and therefore the three most-faked. This topic covers how each is faked, half-done or timed to expire.
+- A **fake renounce** gives up one visible power while keeping another: ownership goes to an address the dev controls, a second role survives, a proxy admin remains, ownership can be reclaimed, or Token-2022 extension authorities stay live.
+- A **fake lock** looks like a lock but isn't one: a screenshot, a lock of only part of the LP, a lock of the wrong pair, a custom "locker" with an escape hatch, or a cancellable vesting stream.
+- A **lock-expiry trick** uses a real lock that is short, or about to expire, while the marketing talks about "locked liquidity". The dev simply waits for the date and withdraws.
+- Even a genuine renounce and lock only remove **some** rug vectors. Dev and insider supply can still be sold into the pool (→ 17.20).
+
+**What it's used for**
+- Checking safety claims on-chain instead of trusting badges, screenshots or "SAFU" posts.
+- Mapping exactly which powers remain after a renounce, and exactly when a lock ends.
+- Planning around lock expiries and vesting unlocks rather than being surprised by them.
+
+**Red-flag patterns to recognise (EVM, simplified, illustrative)**
+
+```solidity
+// 🚩 "Lock" that is really a temporary renounce (seen in SafeMoon-era forks)
+function lock(uint256 time) public onlyOwner {
+    _previousOwner = _owner; _owner = address(0);            // owner() now reads 0x0 — looks renounced
+    _lockTime = block.timestamp + time;
+}
+function unlock() public {
+    require(msg.sender == _previousOwner && block.timestamp > _lockTime);
+    _owner = _previousOwner;                                  // ownership comes back
+}
+
+// 🚩 Shadow owner: owner() is zero, but a second variable keeps the power
+address private _dev;                                         // set in constructor
+modifier onlyDev() { require(msg.sender == _dev, "!dev"); _; }
+function setFees(uint256 s) external onlyDev { sellFee = s; }
+
+// 🚩 Home-made "locker" with an owner escape hatch
+function emergencyWithdraw(address lp) external onlyOwner {
+    IERC20(lp).transfer(owner(), IERC20(lp).balanceOf(address(this)));
+}
+```
+
+**How to spot & avoid it**
+1. **Verify an EVM renounce on-chain:** `owner()` returns `0x0000000000000000000000000000000000000000`, *and* there's an `OwnershipTransferred` event to that address in the contract's history.
+2. **Check the new "owner" if it isn't zero.** Ownership "renounced" to a lookalike or vanity address, or to a contract the dev deployed, isn't renounced. Only accept the zero address or a widely known burn address, and verify every character.
+3. **Search the code for surviving powers:** `_previousOwner`, `lock(`, `unlock(`, other roles (`operator`, `dev`, `marketing`, `authorized`), and functions gated by `msg.sender == someAddress` rather than `onlyOwner` (→ 17.18).
+4. **Check the proxy admin separately.** If the token is upgradeable, renouncing the token's owner doesn't renounce the ProxyAdmin or UUPS upgrade authority.
+5. **Check what state was frozen in by the renounce.** Read taxes, limits, exclusions and blacklist entries at the moment of renounce. A renounced contract with a 25% sell tax keeps that tax forever.
+6. **On Solana, verify every authority:** mint, freeze, every Token-2022 extension authority (fee config, withdraw-withheld, hook, permanent delegate, pause) and metadata update authority. Read the mint account rather than a badge (→ 17.6, 17.19).
+7. **Verify locks on-chain, from the LP side.** Find every pool for the token, then check who holds each pool's LP tokens or positions. Is it a well-known, verified locker (e.g. UNCX, Team Finance or PinkLock on EVM; Streamflow, Jupiter Lock or Raydium Burn & Earn on Solana ⏳)?
+8. **Check the lock details:** the percentage of total LP supply locked, the exact pool locked, the unlock date, who can withdraw, and whether the lock can be extended, split, migrated or unlocked early.
+9. **Verify burns:** LP tokens sent to the zero address or a recognised burn address, or burned outright (LP supply reduced). In concentrated-liquidity pools there may be no fungible LP token, so check who owns the position NFT or account instead.
+10. **Check for second pools.** A locked main pool means little if an unlocked second pool holds significant liquidity.
+11. **For locked or vested team tokens, check cancellation settings.** Vesting services can allow streams that the sender can cancel ⏳, and a cancellable "lock" is a promise, not a lock.
+12. **Put every unlock date in your calendar,** and decide in advance whether you'll hold through it. If a team claims to have "extended the lock", find the extension transaction.
+
+**Why it's good**
+- Every one of these claims can be checked on-chain in minutes, so verification turns marketing into facts.
+- Genuine burns and long locks on recognised lockers do remove the single fastest rug vector (pulling the pool).
+- Lock and vesting schedules are public, so you can plan for the dangerous dates instead of reacting to them.
+
+**Why it's bad / risks / limitations**
+- Badges on terminals and scanners can lag, misread custom contracts, or show partial locks as "locked" ⏳.
+- Lockers are contracts too, and they have had bugs: Team Finance lost roughly $15.8M in an October 2022 exploit of its migration function ⏳.
+- Concentrated-liquidity pools, multiple pools and cross-chain deployments make "the LP" ambiguous, which creates room for misleading claims.
+- A perfect renounce and permanent burn still leave dev and insider supply free to sell. Many of the biggest losses happen in "fully renounced, LP burned" coins.
+
+**Expert notes**
+- **Renounce timing is a tell.** Renouncing immediately after setting high taxes, populating a blacklist or excluding team wallets from limits locks in a hostile configuration permanently.
+- **Burn and lock aren't equal.** A burn is permanent but gives up fee income. A lock is temporary but may keep fees. Raydium Burn & Earn-style designs lock the principal while letting the owner claim fees ⏳. Know which one you're looking at.
+- **Short locks are marketing.** A 7- or 30-day lock on a coin you plan to hold for months doesn't protect you, and the price often weakens into expiry as holders anticipate a pull.
+- **"Locked" can mean "locked in my own contract".** An unverified or custom locker deployed by the dev is equivalent to no lock until you've read its withdrawal functions.
+- **Fake lock links:** screenshots and links to locker pages can be forged or point to a different token or pair. Navigate to the locker yourself and search by contract address.
+- **Partial locks:** "LP locked ✅" might mean 5% of LP. Always compute locked or burned LP as a share of total LP supply.
+- **On Solana, "renounced" is binary and readable for each authority.** The usual fake there is omission: the badge shows mint and freeze revoked and says nothing about Token-2022 extension authorities or LP positions.
+- **A permanent delegate defeats token locks:** on Token-2022 mints it can move tokens out of lock escrows too (→ 17.19).
+- **Ask what the lock protects.** A locked pool with 35% of supply in the dev cluster protects the pool's token side from removal, not the SOL side from being drained by sells.
+
+**Worked example** (hypothetical)
+- A BNB Chain token markets "Renounced ✅ LP locked 100% for 1 year ✅" with a screenshot.
+- On-chain, `owner()` is zero, but the code contains the `lock()`/`unlock()` pattern, with `_previousOwner` set to the deployer and `_lockTime` seven days away.
+- The main V2 pool's LP is 92% locked on a recognised locker until next year, but a second pool on another DEX holds about 40% of the token's total liquidity, and its LP sits in the deployer's wallet.
+- A "community wallet" holding 9% of supply is in a vesting stream marked cancellable by the sender.
+- Decision: avoid. Ownership comes back in seven days, a large share of liquidity can be pulled at any time, and the "locked" community tokens can be reclaimed. Every headline safety claim is technically true and practically misleading.
+
+**Related:** → 4.10 LP burning & locking · → 4.11 Renouncing · → 9.13 Malicious contracts · → 13.13 SafeMoon · → 17.6 Authorities · → 17.7 Liquidity verification · → 17.18 EVM contract red flags · → 17.19 Token-2022
+
+---
+
+## Part summary — key takeaways
+
+- On big launchpads the template is usually clean. The risk moves to **distribution, timing and provenance**, so check the creating program or factory, not the address suffix (17.17).
+- "Nobody owns the curve" is only as true as the platform's admin keys, and migration steps have been exploited before (17.17).
+- On EVM, hostile logic hides in `_update` / `_transfer` / `transferFrom`, in non-owner roles and in **current state**. Read the sell path and the live values, not just function names (17.18).
+- Hidden mints can bypass `_mint` and events entirely. Honeypot simulators can be dodged by time bombs and caller checks (17.18).
+- Proxies make any audit temporary, and the proxy admin is a separate owner from the token's `owner()` (17.18, 17.25).
+- On Solana, **Token-2022 isn't a red flag. Live extension authorities are.** Permanent delegate, transfer hook and transfer-fee authority are the big three (17.19).
+- Token-2022 transfer-fee changes take effect after two epochs, which is a built-in exit window if you monitor the mint (17.19).
+- Slow rugs pass every technical check. Measure the **insider set's net flow** and pre-commit exit rules (17.20).
+- "Dev sold" can be staged. Check the whole funding cluster before believing a CTO story (17.21).
+- Real CTOs rarely beg for money to a personal wallet, and "swap to V2" links are a top phishing route (17.21).
+- In paid call groups, each tier is exit liquidity for the tier above. Check KOL wallets for **transfer-in allocations** and pre-post buys (17.22).
+- Celebrity and political tokens: compute **FDV and unlocks**, inspect **liquidity structure and fee recipients**, and find the pre-announcement buyers (17.23).
+- Track **pool reserves or LP supply**, not USD liquidity. USD liquidity falls with price even when nobody withdraws (17.24).
+- Pre-rug signals come in combinations: shrinking liquidity, one-sided tape, insider transfers, owner actions and a "final pump" (17.24).
+- Renounced, locked and burned claims must be verified on-chain: zero-address owner plus event, no surviving roles, the right pool, the full LP share, a recognised locker, no cancellable streams and a known unlock date (17.25).
+- No safety badge removes **supply risk**. Every topic in this part comes back to who holds the tokens and when they can sell.
+
+## Quick-reference card
+
+| Area | Check | Hard "no" signals |
+|---|---|---|
+| Launchpad provenance (17.17) | Creation tx calls the official program/factory; same-slot buyers; dev cluster % | Off-platform "pump" lookalike; same-slot cluster >~20–30% of supply; unofficial curve site |
+| EVM code (17.18) | Verified exact match; proxy?; all privileged roles; sell path; live tax/limit values; owner tx history | Uncapped or movable tax; blacklist or whitelist-only sells; direct `_balances` writes; swappable external guard; EOA-controlled upgrades |
+| Token-2022 (17.19) | Owner program; every extension + authority (`spl-token display`); pending fee; hook program upgradeability; sell route exists | Live permanent delegate; hook with live authority or upgradeable unverified program; default-frozen accounts; fee authority live with no plan to exit |
+| Slow rug (17.20) | Insider set mapped at entry; net flow per day; CEX deposits; sells vs announcements | Transfer-then-sell chains; sells into every announcement; steady algorithmic drip |
+| CTO (17.21) | Dev cluster really exited; leaders bought on market; multisig treasury | Pre-announcement accumulation; leaders funded by dev; donations to personal wallets; "migrate to V2" links |
+| KOL/call groups (17.22) | Pre-call price/volume; KOL wallets; transfer-in allocations; track record | Allocations from deployer; buys minutes before posts; sells during the post; same-wording waves |
+| Celebrity/political (17.23) | Genuine source; tokenomics vs chain; FDV + unlock calendar; LP ownership; fee recipient; pre-post buyers | Single-sided insider liquidity; unverifiable "locks"; heavy pre-announcement buying |
+| Order flow (17.24) | Reserves/LP supply; liq/mcap ratio; makers vs txns; owner actions; failed sells | LP withdrawal + flat/rising price; LP `approve` to router; insider transfers to fresh wallets or CEX; no red candles |
+| Renounce/lock (17.25) | Zero-address owner + event; surviving roles; proxy admin; every pool's LP holder; % locked; unlock date; cancellable streams | `lock()/unlock()` pattern; shadow owner; dev-deployed locker; unlocked second pool; short or expiring lock |
+
+> **Rule of thumb:** two or more unexplained hard "no" signals = walk away. One = size as a likely zero with a pre-planned exit (→ 17.28, 17.30). None = you've removed *some* risks, not all of them. **Not financial advice.**

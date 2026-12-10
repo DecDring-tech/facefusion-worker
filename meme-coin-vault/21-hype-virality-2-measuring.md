@@ -349,3 +349,149 @@
 **Related:** → 21.8 Hype lifecycle · → 21.11 Organic vs manufactured · → 21.14 Mainstream crossover · → 6.12 Social analysis · → 14.7 Cognitive biases · → 21.20 Source acknowledgement
 
 ---
+
+## 21.13 — Influencer & KOL tiers and their real effect
+
+**Level:** 🟡 Intermediate
+
+**What it is:**
+- A **KOL** ("key opinion leader") is any account whose posts can move attention and money. In meme coins this includes crypto traders, Telegram "callers", YouTubers, TikTokers, meme artists, on-chain sleuths and, occasionally, mainstream celebrities and politicians.
+- KOLs are usually grouped by reach into **tiers**. Follower count is the rough proxy, but *engagement from real buyers* is what actually matters.
+- There are also **types**, which cut across tiers: **traders/callers** (post entries, sometimes with wallets visible), **culture accounts** (memes, art, commentary), **sleuths/researchers** (expose scams), **news accounts** (break stories fast), and **outsiders** (celebrities, founders, politicians whose posts move coins without them being "crypto" people).
+- Many KOLs are paid by projects in cash, tokens or cheap early allocations. Disclosure is inconsistent, and undisclosed paid promotion can break UK and US rules (→ 12.11, 21.31) ⏳.
+- The **real effect** of a KOL post is the net buying it causes after accounting for front-running (people who knew the post was coming), the KOL's own selling, and followers who buy late.
+
+| Tier (rough) | Typical reach | Typical effect on a small meme | Common pitfalls |
+|---|---|---|---|
+| Nano | Under ~5k followers | Small, local. Can matter on sub-$100k coins | Often part of paid "bundles" of many small accounts |
+| Micro | ~5k–50k | Noticeable on sub-$1M coins, especially callers with active TGs | Frequent undisclosed paid posts, buy-before-post |
+| Mid | ~50k–250k | Can start a wave on sub-$10M coins | Paid campaigns often synchronised across several mids |
+| Macro | ~250k–1M+ | Can move a mid-cap meme for hours | Followers are crowded. Late buyers often provide exit liquidity |
+| Mega / outsider | Millions, often non-crypto | Can create a market in minutes (DOGE, LIBRA, KEKIUS) | Effect fades fast. Fake/hacked accounts and impersonators |
+
+*Follower bands are rough conventions used in influencer marketing, not fixed definitions, and bought followers distort them.*
+
+**What it's used for:**
+- Understanding *why* a coin just moved. Often the answer is "a mid-tier caller posted it 10 minutes ago".
+- Separating KOL-driven spikes (short-lived unless organic demand follows) from broad organic growth (→ 21.9, 21.11).
+- Building a track record list. Over time you learn which accounts' early posts are worth investigating and which are a sign to stay away.
+- Spotting coordinated paid campaigns: many KOLs posting the same coin at the same time is a classic sign (→ 6.12).
+- Judging an exit. When macro and mega accounts are only *now* talking about a coin you bought early, the crowd they bring is often the last wave (→ 21.14).
+
+**How to use it:**
+1. **Note who posted first.** Use `"$TICKER" -filter:replies since:<launch date>` sorted by time. The first credible accounts tell you whether this started organically or as a campaign.
+2. **Check the KOL's own timing.** Look up the token's early buyers on a terminal or explorer and see whether wallets publicly linked to the KOL bought before the post (→ 6.14). Many KOLs' wallets are labelled on GMGN-style trackers or Arkham ⏳.
+3. **Check their track record.** Use `from:handle "$"` or `from:handle CA` to scroll their past calls. Count how many went to near zero within a month. Be honest about survivorship: they delete losers.
+4. **Read their replies** (→ 21.12). Repeated "you dumped on us" complaints are evidence.
+5. **Look for disclosure.** "#ad", "paid partnership", "I hold this" or "I was given tokens" is a minimum standard. No disclosure on an obvious campaign is a red flag about both the KOL and the project.
+6. **Measure the actual effect.** Note price, volume and holder count at the post time and 15 min, 1 h and 6 h after. Many KOL spikes fully round-trip within hours.
+7. **Never buy *because of* a single KOL post.** Treat it as a reason to research, then run your normal checks. If you're reading the post, the KOL's inner circle almost certainly saw it earlier.
+8. **Mute or list-sort.** Put repeat rug promoters in a private "warning" List. When they post a coin, that's a data point against it.
+
+**Why it's good:**
+- KOL activity is one of the most visible drivers of short-term meme price action, so understanding it explains a lot of chart moves.
+- Some KOLs genuinely add value: sleuths expose scams, culture accounts amplify real memes, and a few traders share honest reasoning with visible wallets.
+- Track-record lists are a cheap, durable research asset.
+- Knowing the tiers helps you size expectations. A nano-caller post shouldn't make you expect a 10x on a $5M coin.
+- Outsider posts (mega tier) are rare but powerful, and recognising them quickly is part of the news-to-coin pipeline (→ 21.6).
+
+**Why it's bad / risks / limitations:**
+- **Front-running is common.** On-chain investigations have repeatedly shown wallets buying shortly before promotional posts and selling into the followers who arrive afterwards (reported across many tokens).
+- **Undisclosed payment is common** and hard to prove from the outside. Projects pay in tokens with vesting or cheap allocations, which give the KOL an incentive to pump and dump.
+- **Track records are curated.** Deleted posts, multiple accounts and "I only said it was interesting" make honest evaluation difficult.
+- **Followers ≠ buyers.** Some large accounts have audiences of other bots or of people who never trade.
+- **Impersonation and hacked accounts.** Fake versions of big KOLs (and hacked real accounts) post scam CAs regularly (→ 9.10, 2.11).
+- **Herding.** Mid and macro KOLs often follow each other, so ten KOLs on one coin may be one idea repeated ten times, not ten independent opinions.
+- **Legal exposure** for the KOL and sometimes for projects (→ 12.11). Buyers who rely on illegal promotion have little recourse in practice.
+
+**Expert notes:**
+- The best KOL signal is often a **culture account or artist** organically engaging with a meme before any token exists, rather than a caller posting a CA.
+- **"Bundled" KOL campaigns** use many nano/micro accounts instead of one big one. It's cheaper and harder to spot. The tell is many small accounts posting within the same hour with similar framing.
+- **Caller Telegram channels** often move price before the same KOL's X post. If you only watch X you are usually second wave or later.
+- A KOL **saying they sold** is rare and valuable information. A KOL going quiet on a coin they used to post daily is a softer version of the same thing.
+- **Outsider effects decay fastest.** Mega-tier outsiders aren't trading the coin and don't defend it. The spike depends entirely on whether a real community forms afterwards (→ 21.18–21.21).
+- **Sleuths are KOLs too.** A credible investigator posting that a coin is linked to a known rugger can cause a crash. Watch them as part of your exit radar.
+- Treat any **"I'm not paid, I just love this project"** post from an account that posts a different coin each day with extra suspicion.
+- UK readers: the FCA financial-promotion rules for cryptoassets (in force since October 2023) apply to promotions communicated to UK consumers, including by influencers. The FCA has publicly warned finfluencers that unlawful promotion can be a criminal offence ⏳ (→ 12.7, 12.11, 21.31).
+
+**Real examples:**
+- **Elon Musk & DOGE:** Musk's posts about Dogecoin from 2019 to 2023 repeatedly coincided with sharp price moves, including a jump of roughly 20–30% in April 2023 when Twitter's logo was briefly changed to the Doge image (reported). This is the archetype of the mega/outsider effect (→ 13.1).
+- **Floki (2021):** Musk's 2021 posts about his Shiba Inu puppy, named Floki, coincided with spikes in tokens named after the dog (reported). Several copycats appeared within days.
+- **Kekius Maximus (Dec 2024–Jan 2025):** the "Kekius Maximus" X name change by Musk sent same-name tokens up sharply and they fell back once he changed his name again (reported). Most buyers of those tokens had no relationship with Musk at all.
+- **Ansem & WIF (late 2023–2024):** the trader Ansem (blknoiz06) was among the best-known public backers of dogwifhat during its early rise and was widely credited in crypto media with helping its momentum (reported) (→ 13.5).
+- **Murad & SPX6900 (2024):** Murad Mahmudov's "memecoin supercycle" talk at Token2049 in September 2024 and his public backing of SPX6900 and other memes were widely covered. He became one of the most-discussed meme KOLs of that cycle (reported).
+- **Kim Kardashian & EthereumMax (2022):** the SEC settlement for undisclosed paid promotion, roughly $1.26 million, remains the most-cited example of KOL legal risk (→ 21.11).
+- **LIBRA (Feb 2025):** a head of state acting as an "outsider KOL" created one of the most dramatic spikes and collapses of the period (reported) (→ 13.11).
+
+**Related:** → 7.8 KOLs & influencers · → 11.7 KOL marketing · → 12.11 Legal risk for promoters · → 21.5 The tweet effect · → 21.11 Paid raids · → 21.31 Ethics & law · → 6.14 Wallet tracking
+
+---
+
+## 21.14 — Mainstream crossover: when normies arrive
+
+**Level:** 🟡 Intermediate
+
+**What it is:**
+- **Mainstream crossover** is the point where a meme coin's attention spreads beyond the crypto-native crowd ("the trenches") to ordinary people who don't normally trade on-chain tokens, often called **normies** in crypto slang (→ 15).
+- It usually happens through one of three doors: the **meme itself** is already mainstream (a viral animal, a celebrity, a political figure), **mainstream media** covers the price action ("this joke coin made people millionaires"), or **easy access** arrives (a major exchange or retail app lists it).
+- Crossover brings the biggest new pool of buyers a meme coin can get. It also tends to bring the least experienced buyers, at the highest prices.
+- In lifecycle terms (→ 21.8), crossover is the fuel for **mania**. It can also be the last fuel before the **peak**.
+- The old market folklore of the "shoeshine boy giving stock tips" (a story told about 1929) captures the idea: when people who never discuss markets start giving tips, the pool of new buyers may be nearly exhausted.
+
+**What it's used for:**
+- Estimating how much new demand is left. A coin before crossover has a huge untapped buyer pool. A coin at peak crossover may have none left.
+- Planning exits. Many experienced traders scale out into crossover attention rather than buying it.
+- Understanding the "marginal buyer" question (→ 6.13): who is going to buy after you?
+- Recognising mania, including in your own social circle, so you don't mistake mass excitement for a reason to add.
+
+**How to use it:** watch the **normie-arrival dashboard**, a set of signals you check together.
+1. **Google Trends** for the meme name and for "how to buy [coin]" in the UK and worldwide (→ 21.10). A steep rise in "how to buy" searches is one of the clearest crossover signals.
+2. **App store rankings** for wallets and exchanges (Phantom, Coinbase, Moonshot-style apps, etc.) ⏳. Crypto apps jumping into overall top charts has coincided with retail waves.
+3. **Mainstream news coverage**: BBC, national papers, TV and big non-crypto YouTubers covering the *token* (not just the meme). Coverage of the price, the "millionaire" stories and the "how to buy" explainer are late signs.
+4. **TikTok/Instagram "how to buy" videos** from creators who don't normally post about crypto.
+5. **Beginner questions in replies and TG** ("what's a wallet?", "is Phantom safe?", "why can't I find it on Revolut?") rising as a share of replies (→ 21.12).
+6. **Retail-app listings** (large CEXs and broker apps) ⏳. Listings bring new buyers but also let early holders sell into deep liquidity (→ 7.10).
+7. **Your own circle**: friends, family or co-workers who never trade asking about a specific coin. Treat it as a data point, not a joke.
+8. **Combine the readings.** One signal is noise. Three or four at once, alongside price going vertical, is a strong sign of the crossover stage.
+9. **Decide in advance** what you'll do when crossover signals appear: e.g. sell a set fraction, move stops, stop adding (→ 8.5, 8.6).
+
+| Stage | Who is buying | What you typically see | Typical stance |
+|---|---|---|---|
+| Pre-crossover | Crypto natives, trench traders | CA posts, caller TGs, little outside coverage | Highest risk *and* highest upside |
+| Early crossover | Crypto-curious retail | Meme is mainstream, token is not yet | Narrow window. Research hard |
+| Full crossover | Mainstream retail | News on the *token*, "how to buy" trending, app charts | Plan exits. Don't size up |
+| Post-crossover | Few new buyers | Coverage turns to losses, regret, lawsuits | Decay. Don't buy hope |
+
+**Why it's good:**
+- It is the only route to the very largest meme valuations. Coins that never cross over usually stay small.
+- Crossover signals are relatively hard to fake. Google Trends, app rankings and mainstream coverage reflect real behaviour across millions of people.
+- Recognising crossover gives you a framework for taking profit, which is where many traders fail (→ 14.4).
+- Some crossover memes (DOGE is the clearest example) built durable mainstream recognition that outlasted individual pumps (→ 7.14).
+
+**Why it's bad / risks / limitations:**
+- Peak crossover has often coincided with local or cycle tops. The people arriving last pay the highest prices.
+- Timing is hard. Crossover can last hours (a political token's launch week) or months (DOGE in 2021).
+- Mainstream coverage lags. By the time a national paper writes about a coin, much of the move is often done.
+- Normie waves bring scams. Fake "official" tokens, phishing sites and impersonator accounts multiply as beginners arrive (→ 21.25, 9.10).
+- UK retail access differs. Many meme coins aren't on UK-accessible apps, and FCA rules add friction for first-time crypto investors (including risk warnings and a cooling-off period on some promotions) ⏳ (→ 12.7). US-centric crossover signals may overstate UK demand.
+- "Normie interest in the meme" isn't "normie buying of the token". Millions loved the hippo or the squirrel. Far fewer ever bought a token.
+
+**Expert notes:**
+- Separate **meme crossover** from **token crossover**. Moo Deng the hippo was mainstream before MOODENG the token was. The gap between them is where the opportunity sits, and it closes fast.
+- **"How to buy [coin]" searches** and **wallet-app download spikes** are better crossover gauges than news articles, because they measure intent to act.
+- **First-time-buyer friction** is a ceiling. On Solana memes, new users need a wallet, SOL and a DEX or app. Easy on-ramps (exchange listings, one-click apps) remove the ceiling, and that's often when the final leg happens.
+- Watch the **tone shift in mainstream coverage**: "fun story" → "people are getting rich" → "should you buy?" → "investors lose millions". The third stage is usually the dangerous one.
+- **Political and celebrity tokens** compress the whole crossover cycle into days because the audience is already mainstream on day one (→ 7.11).
+- Crossover tends to **lift the whole meta**: when one animal token goes mainstream, other animal tokens often get a sympathy bid (→ 21.26 beta plays), usually short-lived.
+- If you're UK-based, check whether UK newspapers and UK Google Trends show the same spike as US sources. A US-only crossover still matters for price, but tells you less about local demand.
+
+**Real examples:**
+- **DOGE (2021):** Dogecoin's rise through spring 2021 brought heavy mainstream coverage, retail-app trading and Elon Musk's appearance on *Saturday Night Live* on 8 May 2021. DOGE's all-time high (roughly $0.73) came around that time and the price fell sharply during and after the show (reported) (→ 13.1).
+- **Coinbase app ranking (2017):** the Coinbase app reached the top of the US App Store in December 2017, close to the bitcoin peak of that cycle (reported). It's often cited as a classic crossover/top indicator.
+- **TRUMP (Jan 2025):** the token launched on 17 January 2025, just before the inauguration, and reportedly reached a fully diluted valuation in the tens of billions within about two days. It drew huge mainstream coverage, and Solana wallet and trading apps reportedly jumped up the app-store charts. The price fell substantially in the following weeks and months (reported) (→ 13.10).
+- **MOODENG & PNUT (2024):** both memes were mainstream news stories (a Thai zoo hippo, a seized pet squirrel) before and during the token runs. PNUT's mainstream political angle and its Binance listing in November 2024 widened the buyer pool (reported) (→ 13.15).
+- **HAWK TUAH (Dec 2024):** the meme and the celebrity were already mainstream, but the token crashed within hours and attracted mainstream coverage mostly about losses and lawsuits (reported). Crossover attention isn't protection against bad token structure (→ 13.14).
+
+**Related:** → 21.8 Hype lifecycle · → 21.12 Reading replies · → 7.4 Market cycles · → 7.10 CEX listings · → 7.11 Celebrity & political tokens · → 8.5 Exit strategies · → 14.4 Greed & round-tripping
+
+---

@@ -186,3 +186,138 @@
 → 5.8 Slippage · → 5.9 Priority fees & tips · → 5.10 MEV & sandwiches · → 8.2 Position sizing · → 8.7 Stop losses · → 14.9 Bankroll management · → 16.2 60-second rug check · → 22.19 Latency · → 22.20 Exits · → 22.23 Risk controls
 
 ---
+## 22.19 — Latency: why copiers always buy higher
+
+**Level:** 🟠 Advanced
+
+**What it is**
+- **Latency** is the time between the target wallet's trade landing on chain and *your* copy trade landing on chain — and in meme coins, time is price.
+- A copy can never land *before* the trade it copies (unless someone is front-running, which is not copying), so in a rising market the copier structurally buys after the target's own price impact.
+- The lag is a chain of delays: target's transaction confirms → your tool **detects** it (RPC/websocket/stream/poll) → tool **decides** (filters, safety checks, honeypot simulation) → tool **builds and signs** your transaction → **sends** it (RPC, Jito, "fast sender" services) → it **lands** in a block, possibly after other transactions ⏳.
+- On Solana, blocks (slots) are produced roughly every 400 ms, so even a "fast" copy that lands a few slots later is already a second or more behind; a human reacting to a Telegram alert is typically tens of seconds behind.
+- You are not the only follower: a popular wallet may have dozens or hundreds of copiers and alert-watchers, and **their** buys land between the target's buy and yours, each pushing the price up.
+- Searchers and sniper bots also watch well-known wallets; some try to land immediately after a target's buy to capture the copier inflow that is about to follow.
+- On constant-product pools and bonding curves, spot price grows with the **square** of the quote-side reserve (`price = X²/k`), so a few extra SOL of inflow moves price a lot when the pool is small (→ 10.2, 10.3).
+- That is why latency hurts most on **thin bonding curves and fresh pools** and least on deep, established pools where copier inflow barely moves the price.
+- Latency also bites on the way **out**: you see the target's sell only after it has hit the pool, so you sell into a lower price and thinner liquidity (→ 22.20).
+
+**What it's used for**
+- Deciding *whether* a wallet is copyable at all: a wallet that wins with small, fast scalps on bonding curves may be uncopyable for anyone not running elite infrastructure.
+- Setting a realistic "price drift" filter (→ 22.18) — the maximum premium over the target's entry you will tolerate.
+- Calculating your real break-even and comparing it to the target's typical win size.
+- Choosing which venues to copy on (graduated pools with depth vs. early curves).
+
+**How to use it**
+1. **Measure your lag**: for each copied trade, record the target's slot/time and yours; compute the median gap in slots and seconds (→ 22.24).
+2. **Measure your entry premium**: `your average price ÷ target's average price − 1`; this is the single most important copy-trade statistic.
+3. **Estimate the copier inflow** for a wallet: look at total buy volume in the 5–30 seconds after the target's past buys; heavy, same-sized small buys suggest a crowd of copy bots.
+4. **Translate pool size into sensitivity**: on a constant-product pool, extra inflow `ΔX` after the target's buy raises spot by about `((X+ΔX)/X)² − 1`.
+5. **Compute break-even including fees**: `your BE price ≈ your avg entry ÷ (1 − f)²` where `f` is all-in fees per side.
+6. **Compare with the target's typical win**: if your entry premium plus fees is a large slice of the wallet's median winning trade, the wallet is not worth copying for you.
+7. **Prefer copying wallets whose edge plays out over hours or days** (swing entries on graduated tokens) rather than seconds — your lag is a smaller share of their move.
+8. **Use your price-drift filter** to skip copies when the premium is already too high, accepting that you will miss some winners.
+
+**Worked example — the latency tax on a thin bonding curve (hypothetical, maths only)**
+*Uses the historical pump.fun-style constant-product curve from 10.3 (virtual reserves: 30 SOL / 1,073,000,000 tokens, k = 32.19 billion). Real launchpads' current parameters and fees differ ⏳. Market caps below are in SOL (price × 1B supply). Curve fees are ignored in the curve maths, then a 2% per side all-in fee is applied for break-even.*
+- **Starting state:** the curve's virtual SOL reserve `X = 40` (≈10 real SOL in), spot ≈ 4.97 × 10⁻⁸ SOL/token, market cap ≈ **49.7 SOL**.
+- **Target wallet `5tGh…Wq2M` buys 2 SOL:** receives ≈ 38.32M tokens at an average ≈ **5.219 × 10⁻⁸**; spot after its buy ≈ 54.8 SOL market cap.
+- **Case 0 — you land immediately after (no other buyers in between), 0.5 SOL:** you get ≈ 9.02M tokens at average ≈ 5.545 × 10⁻⁸ → **+6.2% vs the target's entry** — the minimum tax, from the target's own price impact.
+- **Case A — ~2 seconds late (≈5 slots); 3 SOL of other copiers land first (X = 45):** market cap before you ≈ 62.9 SOL; your 0.5 SOL buys ≈ 7.86M tokens at ≈ 6.361 × 10⁻⁸ → **+21.9% vs the target**.
+- **Case B — ~10 seconds late; 10 SOL of copiers and momentum buyers land first (X = 52):** market cap before you ≈ 84.0 SOL; your 0.5 SOL buys ≈ 5.90M tokens at ≈ 8.481 × 10⁻⁸ → **+62.5% vs the target**, and 35% fewer tokens than in Case 0 for the same SOL.
+- **Your break-even with 2% all-in fees per side** (`entry ÷ 0.98²`): Case 0 ≈ 57.7 SOL mcap, Case A ≈ 66.2 SOL mcap, Case B ≈ 88.3 SOL mcap.
+- **What the target is up when you merely break even:** Case 0 ≈ +10.6%, Case A ≈ **+26.9%**, Case B ≈ **+69.2%** (before the target's own fees) — the target can take a healthy profit before you have made anything.
+- **Now the target dumps its whole 38.32M-token bag right after your buy:** in Case A the target receives ≈ 2.34 SOL (≈ **+16.9%** on 2 SOL); in Case B ≈ 3.09 SOL (≈ **+54.4%**). In both cases spot drops ~10–11% instantly.
+- **You sell straight after the target:** Case A returns ≈ 0.450 SOL (≈ −10.0%, ≈ **−13.5% after fees**); Case B ≈ 0.443 SOL (≈ −11.4%, ≈ **−14.9% after fees**). Same trade, same token, same minute: the target wins, the copier loses.
+- **Slippage check on Case A:** with 15% buy slippage, your minimum received is ≈ 6.68M tokens; the curve could absorb ≈ **3.8 SOL** of extra buys (from copiers or a sandwich bot) ahead of you and your trade would *still* fill — your slippage setting is effectively the size of the gap others can exploit (→ 5.10).
+- **Rule of thumb from these numbers:** on a curve this thin, every extra ~1 SOL of buying between the target and you raises your entry price by very roughly 4–5% at this curve size; on a pool with 1,000 SOL of quote reserve the same 10 SOL of inflow would move price only ≈ 2% (1.01² − 1).
+
+**Why it's good** *(why understanding latency helps you)*
+- It explains, with numbers, why so many copiers lose while the leaderboard wallet wins — and stops you blaming bad luck.
+- It gives you an objective filter: copy only where expected lag cost is small relative to the wallet's typical move.
+- It pushes you towards deeper pools and longer-horizon wallets, where copying is least disadvantaged.
+- It helps you set slippage deliberately instead of "high enough to make it go through".
+
+**Why it's bad / risks / limitations** *(why latency can't be engineered away)*
+- Even perfect infrastructure leaves you behind the target's own price impact (Case 0); you can shrink the latency tax, never eliminate it.
+- Faster infrastructure is an arms race: dedicated RPCs, streaming feeds and paid "fast senders" cost money and the leaders are professional bots ⏳ (→ 10.12).
+- Higher priority fees to win the race eat directly into small trades — paying 0.01 SOL to land a 0.1 SOL copy is a 10% cost.
+- Popular wallets get *more* copiers over time, so the latency tax on a given wallet tends to rise as it becomes famous (→ 22.29).
+- Some wallets know their copier flow and deliberately sell into it within seconds (→ 22.22); latency is then not just a cost but the mechanism of the trap.
+- Network congestion around big launches and graduations increases lag and failure rates exactly when stakes are highest.
+
+**Expert notes**
+- The latency tax is roughly `((X_you / X_target)² − 1)` on a constant-product pool, where `X` is the quote-side (virtual) reserve when each trade executes — memorise the square law.
+- Copier inflow is visible on chain: clusters of similar round-number buys (0.1, 0.25, 0.5, 1 SOL) from many wallets in the seconds after a known wallet's buy are a signature of copy bots.
+- When a wallet's past trades show the price reaching its **peak within 30–60 seconds** of its buy, the alpha is mostly the copier flow itself — avoid.
+- Graduated tokens with hundreds of SOL of liquidity can still be copied reasonably if the wallet's typical hold is hours to days and its winning moves are large multiples.
+- Latency also applies to *information*: if a wallet's edge is reacting to news or a KOL post, you are racing not just its copiers but everyone reading the same news (→ 21.28).
+- Measure in slots, not just seconds: two copies "1 second" apart may be 2–3 slots apart, and on a busy curve each slot can hold several buys.
+
+**Related**
+→ 5.8 Slippage · → 5.9 Priority fees · → 5.10 MEV & sandwiches · → 10.2 AMM math · → 10.3 Bonding curve math · → 10.4 Price impact · → 10.12 RPC infrastructure · → 22.18 Copy settings · → 22.22 Follower-farming traps · → 22.24 Measuring results
+
+---
+
+## 22.20 — Mirroring exits vs managing your own
+
+**Level:** 🟠 Advanced
+
+**What it is**
+- Every copy trade needs an exit plan, and there are three basic approaches: **mirror** the target's sells, **manage your own** exits (take-profit ladder, stop-loss, time stop), or a **hybrid** of the two.
+- **Full mirror:** when the target sells, you sell; if they sell 40% of their bag, a proportional mirror sells 40% of yours, a full-exit mirror sells 100%.
+- **Own management:** you ignore the target's sells and exit by your own rules, as if the copy were your own trade (→ 8.5, 8.6, 8.7).
+- **Hybrid:** you take some profit or cut losses by your own rules, and let the remainder follow the target's sells (or a trailing stop).
+- The problem every approach faces is **asymmetric information**: the target knows why they bought, how big their real position is (possibly across many wallets), and when they plan to leave; you only see trades after they land.
+- The target's exit is visible to you *after* it has moved the price, so mirroring is always a late exit — the latency tax of 22.19 applied a second time.
+- Many exits are **invisible to copy tools**: the target transfers tokens to another wallet and sells there, sells via an unusual route, sends to a CEX deposit address, or sells in pieces across several wallets.
+
+**What it's used for**
+- Protecting profits when the reason you copied (the target's conviction) has gone.
+- Avoiding the "held a copied bag to zero because the target sold through a wallet I wasn't watching" disaster.
+- Matching exits to *your* size and risk, which is often very different from the target's.
+
+**How to use it**
+1. **Decide the exit plan before enabling the copy**, not after the trade is open; write it in the bot settings and your journal (→ 16.4).
+2. **Take initials at a pre-set multiple** (e.g. sell enough at ~2× to recover cost) so that a late or missed target exit can't turn a winner into a loss (→ 8.6).
+3. **Mirror target sells on the remainder**, proportionally where your tool supports it, so you keep some exposure if the target is scaling out slowly.
+4. **Set a hard stop** (e.g. −35% to −50% on bonding-curve copies, tighter on deep pools) knowing that meme-coin stops can gap through on dumps (→ 8.7).
+5. **Set a time stop**: if the copy hasn't moved meaningfully in your chosen window (minutes for scalps, hours for swing copies), exit; capital stuck in dead copies is the commonest silent leak.
+6. **Watch token transfers, not just swaps**: set an alert on the target sending the token anywhere; a transfer out is often a hidden exit.
+7. **Watch the target's cluster** (→ 22.15): if linked wallets are selling while the "public" wallet holds, treat it as the target selling.
+8. **Check holder lists** periodically: if the target's balance has dropped but your tool saw no sell, assume they've left.
+9. **Never "average down" because the target is still holding** — they may be holding a free or tiny allocation they don't care about.
+
+**Why it's good**
+- Mirroring keeps you aligned with the person whose judgement you chose to follow, which is the logic of copying in the first place.
+- Own-management lets you exit *before* the target in some cases — you can beat them out of a crowded trade.
+- A hybrid gives you a guaranteed floor (initials out, hard stop) without abandoning upside the target may still see.
+- Writing exits in advance reduces greed and panic (→ 14.4, 14.6).
+
+**Why it's bad / risks / limitations**
+- Pure mirroring means you always sell after the target's dump has started, often into the liquidity hole they just created.
+- Pure mirroring fails completely when the target's exit is invisible (transfers, alt wallets, CEX deposits, OTC deals).
+- Targets often hold "moonbags" sized at a trivial share of their bankroll; mirroring them means holding a meaningful bag of yours to zero.
+- Targets often scalp in seconds; your copy may land just as they sell, so a mirrored sell turns your buy into an instant loss plus double fees.
+- Own-management without the target's context can cut winners early: some good wallets sit through −50% drawdowns because they have information or conviction you don't.
+- Hard stops on thin pools can trigger at terrible prices during a single large sell, then the price recovers (a stop-hunt or just a big holder exiting).
+- Proportional mirroring of many small partial sells means many transactions and fees on a small position.
+
+**Expert notes**
+- The target's **average hold time** (from 22.11 vetting) should set your exit style: copy scalpers' exits tightly or not at all; give swing traders room.
+- **Mirror the first sell, not the last:** a common hybrid is to exit a large chunk on the target's *first* meaningful sell, because the first sell is the best signal and subsequent ones arrive at worse prices.
+- Watch for **"sell to the copier" timing**: if the target's sells routinely start within seconds of copier buys arriving (→ 22.22), mirroring is pointless — stop copying that wallet.
+- A target sending tokens to a **fresh wallet funded at the same time** is a classic hidden-exit or obfuscation pattern; flag it in your notes for that wallet.
+- On graduated tokens with real liquidity, own-management often beats mirroring because you can set limit sells into strength ahead of the target ⏳ (→ 5.12).
+- Treat a target's CEX deposit of a token as a likely sale, even though it could be a transfer between their own accounts.
+
+**Worked example (hypothetical)**
+- You copy wallet `8wRt…Pn4L` into a graduated token at 0.2 SOL; your entry is 18% above theirs.
+- Plan: sell 50% at 2×, mirror target sells on the rest, hard stop −40%, time stop 6 hours.
+- The token runs to 2.3× your entry; your take-profit sells half (recovering ~1.15× your cost before fees, ~1.1× after).
+- Two hours later the target's balance drops 60%, but your tool shows no sell — Solscan shows a transfer to `Gq7z…Hm1D`, which sold minutes later.
+- Your transfer alert fires; you sell the rest at 1.6× your entry. A pure mirror would still have been holding, waiting for a sell that never came from the copied address.
+
+**Related**
+→ 8.5 Exit strategies & TP ladders · → 8.6 Initials out & moonbags · → 8.7 Stop losses · → 5.13 How to sell properly · → 16.4 Exit plan template · → 22.11 Vetting a wallet · → 22.15 Wallet clustering · → 22.19 Latency · → 22.22 Follower-farming traps
+
+---

@@ -434,3 +434,219 @@
 **Related:** → 18.21 Chain & launchpad rotation · 7.6 Liquidity rotation · 3 Blockchains & ecosystems · 21.22 Ticker wars · 21.28 Speed workflow
 
 ---
+## 21.24 — Time to dominance: when to wait and when to act
+
+**Level:** 🟠 Advanced
+
+**What it is**
+- **Time to dominance** is how long it takes for one version to become clearly canonical after a viral moment starts.
+- It varies a lot: for very obvious names with one clear source moment, a leader can be visible within minutes to an hour; for vague memes or contested fields it can take days, or never happen.
+- The core trade-off: **acting early** gives a better price but a higher chance of buying the wrong version; **waiting** gives a clearer picture but a worse price and less upside.
+- There is no universally correct time. The right choice depends on how clear the field is, how much you are risking, and how fast you can run the triage (→ 21.19, 21.28).
+
+**What it's used for**
+- Choosing a deliberate entry approach rather than reacting to FOMO.
+- Splitting a position across time ("starter now, add on confirmation") to manage the wrong-version risk.
+- Knowing when a moment has passed and it is better to skip.
+
+**How to use it**
+1. When a meme breaks, start a timer. Note the time of the source event and of the first version you can find.
+2. In the first minutes, do only elimination: drop dead versions, honeypots, heavily bundled tokens and late copies (→ 21.19 steps 3–8).
+3. Ask whether the field is **clear** (one version already ahead on liquidity, holders and CA consensus) or **contested**.
+4. If clear and the safety checks pass, a small **starter position** in the leader is a reasonable option *for those who choose to trade this*; plan to add only if the lead widens.
+5. If contested, either wait or split a very small amount across the top two, accepting that one will likely go near zero.
+6. Set a **re-check schedule** (e.g. 15 min, 1 hour, 4 hours) and look for widening or narrowing of the lead.
+7. Define **"too late"** in advance for yourself — for example, after a large multiple from first traction, or after the first big CEX listing pump — and stick to it (→ 18.22).
+8. If no version has a clear lead after several hours, consider the moment unplayable for you and move on.
+
+**Why it's good**
+- A planned approach replaces panic with process; you know what you will do before the moment hits.
+- Staged entries reduce the damage of picking the wrong version.
+- Waiting for confirmation avoids most of the scams and failed launches that cluster in the first minutes.
+
+**Why it's bad / risks / limitations**
+- Waiting means paying more; many people who "wait for confirmation" end up buying near local tops.
+- Early entries in news memes compete with bots and full-time snipers who are faster than any manual process (→ 18.9).
+- Leaders sometimes flip late (a CEX listing days later), so "confirmation" is never final.
+- The time-to-dominance window is shrinking as tools improve and more people run similar workflows; past timings may not repeat ⏳.
+
+**Expert notes**
+- Very clear news moments (a famous animal, a celebrity's own post) usually resolve fast; contested memes (an in-joke with several possible tickers) resolve slowly. Adjust your speed to the type.
+- Graduation from a bonding curve is a natural checkpoint: many traders treat "first version to graduate with healthy holders" as the first serious signal (→ 18.10).
+- The first major drawdown is a second checkpoint: a leader that holds liquidity and holders through it is more likely to stay the leader.
+- A CEX listing is a third checkpoint and often a local peak for the first wave; many news-meme leaders fell substantially after the listing-day spike (→ 7.10).
+- Most outsized returns on the canonical token historically came from buying *before* clarity; most consistent avoidance of losses came from buying *after* it. Choose which game you are playing and size accordingly.
+- For news memes, attention often decays within days. Time to dominance and time to decay can be close together, so a "late" entry can mean buying the peak (→ 21.8).
+- Keep a log of how long each viral moment took to produce a clear leader. Over time it will tell you how fast you need to be for the moments you trade (→ 18.30).
+
+**Real examples**
+- **PNUT:** Peanut was euthanised on 30 October 2024; the leading token was trading on pump.fun the next day, and its Binance listing came about 12 days later — a long window in which the leader was already identifiable but still had a very large move ahead. Survivorship bias warning: many other "clear" news leaders never got a listing.
+- **CHILLGUY:** launched 15 November 2024 and was reported at roughly $500M+ market cap within about a week, so the field had resolved within days; the artist's objection on 21 November came *after* dominance.
+- **Kekius Maximus:** the leading token moved within hours of Musk's name change on 31 December 2024, peaked around 1 January, and reportedly fell about 75% after he changed his name back — dominance and decay inside a few days.
+- **TRUMP:** dominance was instant (the source launched it), and the reported peak came within roughly two days of launch, followed by a long decline — the "clarity" was immediate, yet late buyers still lost heavily (→ 13.10).
+
+**Related:** → 21.19 Signals of the winner · 21.28 Speed workflow · 21.8 Hype lifecycle · 18.10 Graduation dynamics · 18.22 Market-cap milestones · 8.2 Position sizing
+
+---
+
+## 21.25 — Copycat traps: fake "official" tokens, swapped CAs & fake endorsements
+
+**Level:** 🟠 Advanced
+
+**What it is**
+- Copycat traps are scams designed for people who are trying to find "the right version". They exploit urgency, name searches and trust in screenshots.
+- **Fake "official" tokens**: tokens named "Official X", using the real logo and description, sometimes launched minutes after a real source announcement (→ 9.10).
+- **Swapped CAs**: a fake contract address posted where people expect the real one — in replies, Telegram groups, fake websites, edited screenshots, or pinned messages in hijacked groups (→ 9.11).
+- **Address poisoning / lookalike CAs**: a contract or wallet address that shares the first and last few characters with the real one, so a quick glance passes (→ 2).
+- **Fake endorsements**: doctored screenshots of a celebrity or source "posting" a CA, AI-generated videos or voices, impersonation accounts, and hacked real accounts posting scam tokens (→ 21.30).
+- **Lookalike websites**: clones of an official site with a slightly different domain, often offering a fake "airdrop" that asks you to connect your wallet and sign a draining transaction (→ 9.13).
+
+**What it's used for**
+- Protecting yourself at the exact moment you are most vulnerable — rushing to buy a viral token.
+- Recognising that "which version wins" research is itself a target: some of the "consensus" you see may be scam promotion.
+- Teaching friends and family who ask "is this the real one?" how to check.
+
+**How to use it**
+1. **Get the CA from the source, not from a post about the source.** Type the official site address yourself, or go to the source's verified profile directly (→ 17.4).
+2. **Compare the full CA**, not just the start and end. Paste both into a text editor or search box and check they match exactly.
+3. **Check token age and deployer**: a token deployed *after* the official announcement by an unrelated wallet is not official, whatever its name says.
+4. **Never trust screenshots** of posts; open the post itself on the platform. Check the account handle, join date and verification type.
+5. **Check whether the source account looks compromised**: sudden crypto posts from an account that never posts crypto, posts quickly deleted, posts in a different style (→ 9.10).
+6. **Never connect a wallet to claim an "airdrop"** linked from social media or DMs. Use a burner wallet with small funds for any new site, and read every signature request (→ 2).
+7. **Check aggregator and CEX pages** as a cross-reference: if CoinGecko/CMC or a major CEX lists the official token, its CA should match the one you have.
+8. **Run safety checks** even on the "official" token — mint/freeze authority, top holders, honeypot test — because fakes often add hidden functions (→ 17.5, 17.8).
+9. **Distrust urgency**: "official CA just dropped, buy before it's too late" in a group you have never seen before is a classic scam frame.
+10. If you realise you bought a fake, **stop**: do not "recover" funds through anyone who contacts you offering help — that is a recovery scam (→ 9.12).
+
+**Why it's good**
+- These checks take a minute and prevent the most common catastrophic losses in viral moments.
+- Verifying from the source directly is robust: it does not depend on any tool being correct.
+- The same habits protect you in every other part of crypto (→ 2, 17).
+
+**Why it's bad / risks / limitations**
+- Checks slow you down, and in fast moments that can feel costly; skipping them is how most people get caught.
+- Real accounts get hacked, so even "from the source" can be wrong if the account is compromised. Look for confirmation from more than one official channel.
+- AI-generated images, voices and video make fake endorsements more convincing and cheaper to make ⏳ (→ 21.30).
+- Wallet apps' scam warnings and verified badges help but are incomplete and vary by app ⏳.
+
+**Expert notes**
+- Scam deployers often create tokens with the *exact same* name, symbol and image as the real one within minutes, then pay for visibility (boosts, trending ads) so they appear above the real one in some lists (→ 11.10).
+- Watch for vanity CAs: some fakes are generated so that the address starts with the same characters as the real one, defeating "check the first four characters" habits.
+- Fake "migration" or "V2" announcements are a common trap after a real token pumps: "the team is migrating to a new contract, swap here". Real migrations are announced on all official channels and explained in detail (→ 19).
+- Hijacked Telegram groups and fake verification bots are a known vector: a "verify you are human" bot that asks you to run a command or connect a wallet is a scam (→ 9.11).
+- During large events, malicious-token deployments spike dramatically. Blockaid's TRUMP-day count (roughly 6,800 vs a roughly 3,300 daily average for "Trump"-named malicious tokens) is a good reminder of the volume (as reported).
+- A token that claims to be "official" but whose top holders include obvious fresh wallets funded from one source is almost certainly a farm (→ 6.7, 17.13).
+- Treat any celebrity "endorsement" first seen in a Telegram group or a reply as false until you see it yourself on the celebrity's own account.
+- Using someone's identity to promote a token, or promoting tokens without disclosure, can be illegal; in the UK, cryptoasset promotions are regulated by the FCA ⏳ (→ 12, 21.31).
+
+**Real examples**
+- **TRUMP (January 2025):** over 100 lookalike websites imitating gettrumpmemes.com were reported, many using small domain changes and fake "airdrop" pages that asked users to connect wallets. Dozens of tokens claimed to be official TRUMP or MELANIA (→ 13.10).
+- **DJT (June 2024):** a "DJT" token on Solana was promoted with claims of Trump-family involvement. The claims were disputed, the token collapsed, and the episode became a standard example of unverified "official" claims (as widely reported).
+- **Compromised or fake endorsements:** during the 2025 Trump-token wave, reports described posts and screenshots appearing to show endorsements of other tokens (e.g. tokens called POWER and WIN), with debate over whether accounts had been compromised or images faked. Hacked verified X accounts posting scam CAs have been a recurring pattern more generally (as reported).
+- **Fake "Barron" tokens:** after TRUMP and MELANIA, tokens using Barron Trump's name were reported as fake, with no family involvement (→ 21.26).
+
+**Related:** → 9.10 Celebrity & impersonation scams · 9.11 Telegram & Discord scams · 9.12 Recovery scams · 17.4 Verify the CA · 2 Wallets & security · 21.30 Deepfakes & AI hype
+
+---
+
+## 21.26 — Beta plays & derivatives ("the wife", "the son") — and why most die
+
+**Level:** 🟠 Advanced
+
+**What it is**
+- A **beta play** is a token that tries to ride the attention of a leading token by being *related* to it rather than a copy: the subject's partner, child, pet, rival, friend or a joke version (→ 15 Glossary).
+- Common forms: **family betas** ("the wife", "the son", "the dog's girlfriend"), **companion betas** (another animal from the same zoo or story), **rival betas** (the "other" animal in the news), **format betas** (same joke, different subject), and **ecosystem betas** (tokens on the leader's chain or launchpad).
+- Betas often move *after* the leader, especially when the leader has already run and traders look for "the next one" with a lower market cap.
+- A tiny number of betas become big in their own right, usually because they have **their own** viral source, not just a link to the leader.
+
+**What it's used for**
+- Understanding why your feed fills with "wife of X" and "X's friend" tokens after every big run.
+- Deciding whether a beta has independent strength (its own source, its own meme) or is pure derivative.
+- Reading market stage: when betas pump hard, the main narrative is often near or past its peak.
+
+**How to use it**
+1. Ask: **does this beta have its own viral moment?** If it only exists because of the leader, treat it as a short-lived sympathy trade at best.
+2. Check whether the relationship is **real** (a real partner, a real second animal at the same zoo) or invented. Invented links rarely hold attention.
+3. Run the full copycat triage on the beta too (→ 21.19): betas have their own copy fields and their own scams.
+4. Check the leader's state: betas usually follow the leader's direction. If the leader is breaking down, betas typically fall harder.
+5. Size betas *smaller* than the leader, since they inherit the leader's risk plus their own.
+6. Have a fast exit plan: many betas spike once, then bleed out within hours or days.
+
+**Why it's good**
+- Occasionally a beta has a real story and its own audience and becomes a meaningful token.
+- Lower market caps mean larger percentage moves when sympathy attention arrives.
+- Watching beta activity gives you a read on how "hot" the main narrative still is.
+
+**Why it's bad / risks / limitations**
+- Most betas are pure derivatives with no independent demand and go near zero.
+- They are frequently launched by the same farms that launch copies, with bundled supply and dumping devs (→ 9.6).
+- Betas tied to real people (children, partners) raise serious ethical issues and often attract denials or legal objections.
+- Official "family" tokens can hurt the main token by splitting attention and trust (MELANIA and TRUMP).
+- Betas are often the last thing that pumps in a narrative, so buying them is frequently buying the end of the cycle (→ 21.8).
+
+**Expert notes**
+- Distinguish **beta to the meme** (a token that benefits when the whole narrative is hot) from **beta to the token** (a token whose only story is "related to X"). The first can survive the leader's dip; the second rarely does.
+- Companion animals had their best odds when they had a *separate* viral clip; animals that only appeared in comment-section jokes usually did not.
+- Watch the leader's community: when it actively adopts or shares a beta, the beta has better odds than one promoted only by its own deployer.
+- When the source of the leader launches a related token, expect a short spike in the beta and pressure on the leader. Market participants read a second launch as possible extraction.
+- Ecosystem betas (e.g. "the launchpad's token" or "the chain's other memes") behave differently from family betas and depend more on overall chain flows (→ 7.6).
+- Beta-of-beta tokens ("the wife's dog") are almost always pure lottery tickets with farm-like supply; the cost of triage often exceeds the expected value.
+
+**Real examples**
+- **MELANIA (19 January 2025):** a source-launched "wife" token two days after TRUMP. It reportedly reached roughly $2B market cap within about a day, then fell roughly 90% within weeks, and its launch was widely reported to have hurt TRUMP's price (→ 13.10).
+- **Barron tokens (2025):** tokens using Barron Trump's name appeared after the official launches; they were reported as fakes with no family involvement — the classic "the son" beta that never had a source.
+- **Neiro (2024):** Neiro is a successful example of a "new dog of the Doge dog's owner" beta, but it had its own real event (Kabosu's owner adopting Neiro), it still fragmented into a ticker war, and even its winners fell far from their highs (→ 21.22).
+- **Pesto (2024):** the baby king penguin rose during the Moo Deng period as part of the "viral baby animal" theme; several Pesto tokens existed and none came close to Moo Deng's size, as far as reported figures show.
+- **Fred the raccoon (2024):** Fred was seized alongside Peanut the squirrel and also euthanised; Fred-themed tokens reportedly appeared as PNUT betas and none approached PNUT's size (no reliable figures found — treat as illustrative).
+
+**Related:** → 21.17 Why copies spawn · 21.22 Ticker wars · 7.2 Narratives & metas · 7.11 Celebrity & political tokens · 13.10 TRUMP & MELANIA · 13.15 MOODENG, PNUT
+
+---
+
+## Part summary — key takeaways
+
+- Every viral moment produces many copies; the default assumption for any same-named token is "copy, probably worthless" until proven otherwise (→ 21.17).
+- Only the contract address identifies a token. Tickers, names, logos and "official" labels can all be copied (→ 21.22, 21.25).
+- The winner is chosen by a coordination process: people buy what they expect others will buy, so the most obvious version tends to keep winning (→ 21.18, 21.21).
+- **First deployed often does not win. First to traction usually does** — the version that first gathers real holders, liquidity and CA consensus (→ 21.19).
+- The strongest historical combination is liquidity lead + holder lead + organic CA consensus, all growing together, plus clean distribution.
+- Source acknowledgement is the strongest tie-breaker and the most faked signal. Verify it on the source's own account or site, never via screenshots or replies (→ 21.20).
+- External stamps (CEX listings, aggregator pages) can lock in a leader or flip the crown, as the Neiro listing showed (→ 21.18, 21.22).
+- Mindshare decides where to search first; it rotates over time, and source launches override it (→ 21.23).
+- Acting early means better prices but more wrong-version risk; waiting means clarity at a higher price. Pick deliberately and size accordingly (→ 21.24).
+- Most of the value in triage is *elimination*: dropping 95%+ of versions as dead, late, bundled or fake is quick and usually correct.
+- "Official" does not mean safe — official tokens have had extreme insider concentration and large drawdowns (→ 13.10).
+- Picking the right version is only half the trade: even canonical news-meme tokens often fall 80–95% once attention fades.
+- Beta plays ("the wife", "the son") mostly die; the rare survivors had their own viral source (→ 21.26).
+- Leaders flip — through listings, endorsements, rugs or dev exits — so re-check the field, especially in the first hours.
+- Survivorship bias is everywhere in this topic: you hear about MOODENG and PNUT, not the hundreds of same-day copies that went to zero.
+- Not financial advice. Only risk money you can afford to lose entirely, and keep records for HMRC (→ 12).
+
+## Quick-reference card
+
+**Copycat triage in 10 lines**
+1. Find the real source event. No source → stop.
+2. Note the source's spelling/name. Expect copies with variations.
+3. Search ticker + full name on DexScreener (all chains), GMGN/Axiom/Photon and the launchpad ⏳.
+4. Sort by liquidity → then holders → then 1h volume. Keep the top 2–3.
+5. Note deploy time vs "first to traction" time (graduation, holders, liquidity jump).
+6. Safety: mint/freeze, LP, honeypot test, bundle/sniper %, top-10, clusters, dev history.
+7. X search + replies: which CA do unrelated people post?
+8. Source acknowledgement? Verify on the source's own profile/site only.
+9. Chain mindshare + external stamps (CEX, CoinGecko/CMC, community takeover).
+10. Clear leader → small sized entry with pre-set exits. Contested → wait or tiny split. No leader after hours → skip.
+
+**Signal cheat sheet**
+
+| Strong | Moderate | Weak / easily faked |
+|---|---|---|
+| Real source acknowledgement (verified directly) | Organic CA consensus in replies | First deployed |
+| Liquidity + holder lead, both widening | Chain mindshare | Volume alone |
+| CEX spot listing / aggregator page | Ticker matches the source's spelling | "Official", "Real", "First", "OG" in the name |
+| Lead held through first big drawdown | Fast graduation with clean holders | Screenshots, Telegram claims, paid boosts |
+
+**Red flags — walk away**
+- CA only available from replies, DMs or Telegram · "airdrop" asks to connect wallet · deployed after the official launch by an unrelated wallet · heavy bundles or linked top holders · "migration to V2, swap here" · endorsement you cannot find on the source's own account · volume high but holders flat.
+
+**Reminders**
+- Always buy by CA, not ticker. Leaders flip. First deployed ≠ winner. Official ≠ safe. Not financial advice.
