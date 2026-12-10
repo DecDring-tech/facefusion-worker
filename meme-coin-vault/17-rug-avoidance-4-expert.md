@@ -1,0 +1,284 @@
+# 17 — Rug Avoidance Mastery · Part 4: 🔴 Expert Systems
+
+> Parts 1–3 taught you to *see* rugs. Part 4 turns that knowledge into **systems**: a weighted scoring model, live monitoring of open positions, pre-decided exit protocols, forensic post-mortems that feed back into your model, probability-based sizing, and a habit of tracking how scams evolve.
+> It ends with **17.32, the master SOP** that ties all of Section 17 together, from "I found a CA" to "position closed".
+> After this part you should be able to: score any token's rug risk consistently, size positions so a rug is survivable, get alerted when risk changes mid-trade, exit by protocol rather than emotion, and learn something measurable from every loss.
+> This section is **defensive**. Nothing here explains how to run a rug, bundle a launch or manipulate a market. **Not financial advice.** Items marked ⏳ are time-sensitive: tools, thresholds and platform mechanics change fast. The reader is assumed to be UK-based.
+
+**Contents**
+- 17.26 Building a personal rug-risk scoring model
+- 17.27 Real-time monitoring & alerts on open positions
+- 17.28 Exit protocols when rug signals appear mid-trade
+- 17.29 Forensic post-mortems: learning from every rug
+- 17.30 Probabilistic thinking: no coin is "safe" — sizing for rug risk
+- 17.31 Evolving scam tactics & staying current ⏳
+- 17.32 The master rug-avoidance protocol (full SOP)
+- Part summary — key takeaways
+- Quick-reference card
+
+---
+
+## 17.26 — Building a personal rug-risk scoring model
+
+**Level:** 🔴 Expert
+
+**What it is**
+- A **rug-risk scoring model** is a fixed, written scorecard that turns the checks from Parts 1–3 into one comparable number (0–100, higher = riskier) plus a set of **hard gates** that reject a token outright regardless of score.
+- It has two layers: **non-compensatory gates** (any single failure = NO, nothing can "make up" for active mint authority) and **compensatory weighted factors** (several moderate concerns add up).
+- Each factor is scored on a small ordinal scale (0 = low risk, 1, 2, 3 = high risk) using **pre-defined bands**, then multiplied by its weight; weights sum to 100.
+- It is a *risk* score, not a *quality* score. A token can score 10 (low rug risk) and still be a terrible trade because nobody cares about the meme; opportunity is scored separately (→ 18.25).
+- "Personal" matters: the weights below are a starting template. Your version should be calibrated on your own journal of outcomes (→ 17.29), your chains and your time horizon.
+
+**What it's used for**
+- **Consistency:** the same token should get the same verdict whether you're calm at 10am or tilted at 2am after a loss.
+- **Speed:** once the bands are memorised, a full score takes 3–6 minutes with a terminal plus Bubblemaps/explorer open.
+- **Sizing input:** the score maps directly to a position-size multiplier (→ 17.30), so "a bit sketchy" becomes "quarter size" instead of a vague feeling.
+- **Learning loop:** storing the factor scores for every trade lets you later test which factors actually predicted rugs in *your* data.
+- **Re-scoring mid-trade:** the same card, re-run when an alert fires (→ 17.27), tells you whether risk has materially changed.
+
+**How to use it**
+1. **Run the hard gates first** (table A). Any "fail" = stop. Do not score; do not "just take a small one".
+2. **Score each weighted factor 0–3** using the bands in table B. Write down the evidence for each score in one line (e.g. "top10 ex-pool 24% — Solscan holders, 14:05").
+3. **Unknown = 2 by default.** If you cannot verify a factor (tool down, chain unsupported, data hidden), score it 2, not 0. Missing data is itself risk.
+4. **Compute points** for each factor: `weight × score ÷ 3`. Sum to a total out of 100.
+5. **Map the total to a band** (table C) and apply the size multiplier and monitoring level.
+6. **Apply the "two-3s rule":** if any two factors score 3, treat the token as Extreme regardless of total. Concentrated danger in two places is worse than mild danger everywhere.
+7. **Log the card** (all 11 factor scores, total, decision, size) in your journal before you buy (→ 16.5).
+8. **Re-score on triggers:** graduation/migration, any monitoring alert, a 3x move either way, or every 24h held.
+
+**Table A — Hard gates (any fail = NO TRADE)** ⏳ thresholds are starting points, consistent with → 16.2
+
+| # | Gate | Fail condition |
+|---|---|---|
+| G1 | Source of CA | CA came from a DM, reply, or unofficial link; doesn't match official socials (→ 17.4) |
+| G2 | Mint authority / hidden mint | Active on Solana; owner-callable mint on EVM (→ 17.6, 17.18) |
+| G3 | Freeze authority / blacklist | Freeze active (SOL); owner blacklist/whitelist on EVM |
+| G4 | Dangerous Token-2022 extensions | Permanent delegate, unknown transfer hook, changeable transfer fee (→ 17.19) |
+| G5 | Sellability | Honeypot / sell simulation fails / sell tax > 10% or modifiable (→ 17.8) |
+| G6 | Liquidity control | Post-graduation/manual LP unlocked, or lock expires within days, or fake locker (→ 17.7, 17.25) |
+| G7 | Upgradeability | Upgradeable proxy controlled by an EOA with no timelock (EVM) (→ 17.18) |
+| G8 | Single-wallet concentration | Any non-pool, non-burn, non-CEX wallet > 10% |
+| G9 | Top-10 concentration | Top 10 (ex-pool/burn/CEX) > 30% |
+| G10 | Bundle/sniper supply still held | > 15% of supply still held by bundle/sniper-flagged wallets (→ 17.10, 17.11) |
+| G11 | Dev holding | Dev/deployer-linked wallets hold > 5% |
+| G12 | Known bad actor | Deployer or funder linked to a confirmed prior rug (→ 17.12) |
+
+**Table B — Weighted factors (score 0–3; points = weight × score ÷ 3)**
+
+| # | Factor (weight) | 0 — low risk | 1 | 2 | 3 — high risk |
+|---|---|---|---|---|---|
+| F1 | Contract & privilege residuals (10) | Standard launchpad/SPL or verified EVM code; all authorities revoked; immutable metadata; no tax | Mutable metadata, or fixed tax ≤ 2%, or benign extension (e.g. metadata pointer) | Owner not renounced but no dangerous functions found; tax 3–5%; unusual but unexploited code paths | Owner-adjustable parameters (limits, fees within capped range), unverified code, obfuscated logic |
+| F2 | Liquidity structure & depth (12) | LP burned / platform-controlled; liquidity ≥ 10% of mcap; one main pool | Liquidity 5–10% of mcap, or reputable lock > 6 months | Liquidity 2–5% of mcap; lock < 30 days; extra pools seeded by deployer | Liquidity < 2% of mcap; one-sided or team-controlled concentrated liquidity (→ 13.11, 10.5) |
+| F3 | Top-10 holders ex-pool/burn/CEX (12) | < 12% | 12–20% | 20–25% | 25–30% (> 30% = gate G9) |
+| F4 | Bundle/sniper/insider supply still held (15) | < 3% | 3–6% | 6–10% | 10–15% (> 15% = gate G10) |
+| F5 | Dev wallet forensics (12) | Funded from an aged, traceable wallet; no prior launches or prior launches still alive; dev < 1% | Fresh wallet, clean funding, no history | Serial deployer with mostly dead launches; fresh CEX-funded wallet; dev dumped whole bag in first minutes | Bridge/mixer-hop funding, ties to suspicious deployers, dev holds 3–5% (> 5% = G11) |
+| F6 | Linked clusters (Bubblemaps/funding) (10) | No meaningful clusters in top 50 | Small clusters < 3% combined | Linked clusters 3–10% | Linked clusters > 10% |
+| F7 | Volume authenticity (8) | Many unique makers; natural size distribution; sane vol/liquidity | Some bot patterns, mostly organic | High vol/liquidity with flat price; repeated identical sizes; few makers | Volume mostly wash (→ 17.14) |
+| F8 | Social authenticity (7) | Aged accounts, real engagement, organic replies | New but organic | New account with bought followers; renamed account; bot replies | Impersonation, fake partnerships, deleted/locked chats (→ 17.15, 17.16) |
+| F9 | Promotion pattern (6) | Organic spread, no paid calls | Disclosed boosts/ads only | Synchronised KOL posts, call-group pushes | Known dumper KOL wallets in holders; celebrity with undisclosed allocation (→ 17.22, 17.23) |
+| F10 | Order flow & chart (5) | Healthy two-way trade, dips bought by varied wallets | Slightly odd | Staircase with almost no sells; large sells absorbed by linked wallets | Pre-rug patterns: liquidity drip, insiders consolidating, dev transfers to new wallets (→ 17.24) |
+| F11 | Age & context (3) | > 7 days, survived real drawdowns | > 24h | < 24h | < 1h, or a launchpad/chain with a current rug wave ⏳ |
+
+**Table C — Score bands → action** (illustrative starting point; calibrate on your own data)
+
+| Total | Band | Size multiplier (of your normal unit, → 8.2) | Monitoring (→ 17.27) |
+|---|---|---|---|
+| 0–20 | 🟢 Low (still not "safe") | 1.0× | Standard alerts |
+| 21–35 | 🟡 Moderate | 0.5× | Standard + dev/top-holder sell alerts |
+| 36–50 | 🟠 High | 0.25×, scalp-only, pre-set exits | Tight: all alerts, stay at screen |
+| > 50, or two factors at 3, or any gate fail | 🔴 Extreme | 0× — no trade | — |
+
+**Why it's good**
+- Turns a pile of 30+ checks into one decision you can execute in minutes, which matters when launches move in seconds.
+- Separates "instant kill" problems from "adds up" problems, which is how real risk behaves: one mint authority is fatal, one new X account isn't.
+- Forces you to write evidence down, which exposes lazy checks ("I didn't actually look at the funding wallets").
+- Makes your process auditable: after 100 trades you can see whether Moderate-band tokens really rugged less than High-band ones.
+- Reduces the influence of hype, since a KOL post can only move F9 (6 points), not override 94 other points.
+
+**Why it's bad / risks / limitations**
+- **False precision:** a score of 31 vs 34 means nothing. The bands are what matter; don't argue over single points.
+- **Goodhart's law:** once a metric becomes widely used, scammers optimise against it. Public tools' thresholds (top-10 %, bundle %) are already gamed by spreading supply across many fresh wallets (→ 17.31).
+- **Garbage in, garbage out:** terminal "bundle" and "insider" flags are heuristics that miss some wallets and mislabel others ⏳.
+- **Correlated factors:** F4, F5 and F6 often measure the same insider group from three angles; adding them can double-count. That's acceptable for a defensive model (it errs towards caution) but be aware of it.
+- **Static weights in a changing market:** a model calibrated during one launchpad meta can be wrong after platform mechanics change ⏳.
+- **It cannot see intent.** A clean-looking team can still decide to dump next week (→ 17.20); a score is a snapshot, not a promise.
+
+**Expert notes**
+- **Use separate cards per context.** A bonding-curve token (pre-graduation), a freshly migrated token, a manual EVM deploy and a week-old runner have different risk drivers. For bonding-curve tokens, F2 is mostly irrelevant and F4/F5 dominate; for manual EVM deploys, F1 and the gates dominate.
+- **Calibrate with outcomes.** After ~100 logged tokens, tabulate "rugged / soft-rugged within 7 days" (yes/no) per band. If your 🟢 band rugs nearly as often as 🟠, your factors are not discriminating and need rework.
+- **Graduate to a simple statistical model only if you have data.** With a few hundred labelled examples, a logistic regression on the 11 factor scores gives data-driven weights; with fewer, hand weights plus judgement are more robust than an overfit model.
+- **Measure calibration, not just accuracy.** If you assign probabilities (→ 17.30), track a Brier score (mean squared error of your probability vs outcome) over time; lower is better.
+- **Asymmetric error costs:** a false negative (buying a rug) costs ~100% of the position; a false positive (skipping a fine token) costs only opportunity. Weight your model so it errs towards false positives.
+- **Recency weighting:** when updating weights, give the last 1–3 months more influence than older trades, because tactics evolve (→ 17.31).
+- **Score the delta, not just the level.** A token going from 22 to 38 in an hour is more alarming than one sitting at 38 since launch; rising risk often means insiders are preparing to exit.
+- **Keep a "veto" slot.** Allow yourself one free-text veto ("something feels off: dev replies are scripted") that can reject but never approve. Intuition may veto; it may not override gates.
+- **Opportunity and risk are separate axes.** A 2×2 (low/high risk × low/high opportunity) works better than blending them; only low-risk/high-opportunity gets full size.
+- **Exclude the right addresses** before computing concentration: the AMM pool vault, burn addresses, bonding-curve account, and labelled CEX hot wallets. Including them makes everything look concentrated; wrongly excluding an insider wallet labelled as "pool" makes things look clean.
+
+**Worked example (hypothetical)**
+- Token **$GLORP** (hypothetical), Solana, graduated from a launchpad to its AMM 3 hours ago; mcap $1.2M, liquidity $180k.
+- **Gates:** CA matches the project's X bio ✅; mint & freeze revoked ✅; standard SPL token ✅; sell simulation fine ✅; LP platform-controlled ✅ ⏳; largest wallet 4.1% ✅; top-10 24% ✅; bundle-held 9% ✅; dev 0% ✅; no confirmed rug links ✅. All gates pass.
+
+| Factor | Evidence (one line) | Score | Points |
+|---|---|---|---|
+| F1 Contract (10) | Standard token, but metadata mutable | 1 | 3.3 |
+| F2 Liquidity (12) | Liquidity 15% of mcap, single pool | 0 | 0.0 |
+| F3 Top-10 (12) | 24% ex-pool | 2 | 8.0 |
+| F4 Bundles (15) | 9% still held by bundle-flagged wallets | 2 | 10.0 |
+| F5 Dev (12) | Fresh CEX-funded wallet; 6 prior launches all dead < $100k; sold whole bag at graduation | 2 | 8.0 |
+| F6 Clusters (10) | Two clusters (5% + 4%) share one funder | 2 | 6.7 |
+| F7 Volume (8) | Mostly organic, some repeated micro-buys | 1 | 2.7 |
+| F8 Social (7) | X account 3 days old, 4k followers, ~20 likes/post | 2 | 4.7 |
+| F9 Promotion (6) | Two KOLs posted within 5 minutes of each other | 2 | 4.0 |
+| F10 Order flow (5) | Mostly healthy, minor staircase | 1 | 1.7 |
+| F11 Context (3) | < 24h old | 2 | 2.0 |
+| **Total** | | | **51.1 → 🔴 Extreme: no trade** |
+
+- **Lesson:** every gate passed and the chart looked strong, yet the *combination* of linked clusters, a serial-deployer dev and synchronised KOL posts pushes it over 50. That pattern is typical of an insider-distribution setup.
+- **Sensitivity check:** if the two clusters turned out to be unrelated (F6 → 0) and the dev had one prior launch still alive (F5 → 1), the total would fall to ~40 (🟠 High): a quarter-size scalp at most, with tight alerts.
+
+**Related**
+→ 6.15 Full research checklist · → 16.1 Pre-buy checklist · → 16.2 60-second rug check · → 17.5 Reading safety-checker reports · → 17.9–17.13 Holder, bundle, dev & cluster forensics · → 17.30 Sizing for rug risk · → 18.25 Scoring early candidates
+
+---
+
+## 17.27 — Real-time monitoring & alerts on open positions
+
+**Level:** 🔴 Expert
+
+**What it is**
+- **Position monitoring** is watching the specific on-chain and off-chain signals that tell you a token you *already hold* is becoming more dangerous, and getting notified fast enough to act.
+- It is different from discovery alerts (→ 18.26): discovery asks "what's new and interesting?", monitoring asks "has anything changed about the thing I'm exposed to?"
+- It runs on three layers: **built-in tool alerts** (terminal dev-sell alerts, wallet trackers), **third-party webhook/alert services**, and **your own scripts** reading APIs and RPC directly.
+- The goal is not to beat a one-transaction hard rug (usually impossible) but to catch **slow rugs, staged insider exits, authority changes and liquidity erosion** while there is still liquidity to sell into.
+
+**What it's used for**
+- Catching the **dev or insider cluster starting to sell** in tranches (→ 17.20).
+- Detecting **liquidity drops** (LP withdrawals, a pool being drained by sells) before the price fully reflects them.
+- Spotting **privilege changes**: mint/freeze authority re-assigned (rare after revocation, but possible on non-standard tokens), owner changes, proxy upgrades, tax changes on EVM.
+- Watching **top-holder consolidation**: many small insider wallets transferring to one wallet, often a prelude to a large sell.
+- Tracking **KOL/caller wallets** that bought before promoting, so you know when they exit (→ 17.22).
+- Noticing **social collapse**: X account renamed/deleted, Telegram locked, website down.
+
+**How to use it**
+1. **At entry, build a watchlist for the position:** token mint/contract, main pool address, deployer wallet, dev-linked wallets, top 10–20 non-pool holders, identified bundle/sniper clusters, and any KOL wallets that hold it.
+2. **Set terminal alerts** (e.g. dev-sell or top-holder-sell notifications in tools such as GMGN, Photon, BullX or Axiom ⏳ — feature sets change).
+3. **Set wallet-tracking alerts** for dev and cluster wallets in a tracker such as Cielo or the tracking tab of your terminal ⏳, delivered to Telegram/push.
+4. **Set price/liquidity alerts**: DexScreener or your terminal for price; for liquidity you may need a script (below), as many UIs alert on price only ⏳.
+5. **For important positions, run a small script** polling liquidity, top holders and authorities every 15–60 seconds, or use a webhook service (e.g. Helius webhooks on Solana ⏳) for event-driven alerts on specific accounts.
+6. **Tier your alerts:** 🔴 Critical (act now), 🟠 Warning (re-score now), 🔵 Info (review later). Route Critical to a loud phone notification, the rest to a quiet channel.
+7. **Pre-define the action for each alert** in your exit protocol (→ 17.28) *before* any alert fires.
+8. **Test the alert path** with a harmless trigger (e.g. a threshold you know will fire) so you know notifications actually arrive.
+9. **Tear down** monitors when the position closes, to prevent alert fatigue and stale noise.
+
+**Suggested alert thresholds** (starting points ⏳; tune to the token's size and volatility)
+
+| Signal | 🟠 Warning | 🔴 Critical |
+|---|---|---|
+| Pool liquidity (USD or quote-asset side) | −20% in 10 min not explained by price | −35% in 10 min, or any LP-removal tx |
+| Dev / dev-linked wallets | Any sell or transfer out | Sells > 25% of their remaining bag |
+| Bundle/insider cluster | Combined sells > 2% of supply in 30 min | > 5% of supply in 30 min |
+| Top-holder consolidation | 3+ top wallets transfer to one new wallet | Consolidated wallet starts selling |
+| Authorities / owner / tax (EVM) | Any ownership transfer | Tax, limits or blacklist changed; proxy upgraded |
+| KOL/caller wallet | Partial sell | Full exit |
+| Socials | X handle renamed, website slow | X deleted, TG locked/deleted, site down |
+| Price | −30% from local high on rising sell count | −50% in < 5 min |
+
+**Illustrative Python sketch (read-only, Solana)** — endpoints, fields and rate limits may change ⏳; public RPC is heavily rate-limited, so use your own provider key via an environment variable for anything serious.
+
+```python
+# Read-only position monitor sketch. No private keys. Endpoints/fields may change ⏳
+import os, time, requests
+
+RPC = os.environ.get("SOLANA_RPC", "https://api.mainnet-beta.solana.com")  # public = rate-limited
+MINT = "PASTE_MINT"                      # token you hold
+WATCH = {"dev": "PASTE_DEV_WALLET"}      # add cluster/KOL wallets here
+POLL_S = 30
+
+def rpc(method, params):
+    r = requests.post(RPC, json={"jsonrpc": "2.0", "id": 1, "method": method, "params": params}, timeout=10)
+    r.raise_for_status()
+    return r.json()["result"]
+
+def liquidity_usd():
+    pairs = requests.get(f"https://api.dexscreener.com/latest/dex/tokens/{MINT}", timeout=10).json().get("pairs") or []
+    return max(((p.get("liquidity") or {}).get("usd", 0) for p in pairs), default=0)
+
+def authorities():
+    info = rpc("getAccountInfo", [MINT, {"encoding": "jsonParsed"}])["value"]["data"]["parsed"]["info"]
+    return info.get("mintAuthority"), info.get("freezeAuthority")
+
+def wallet_balance(owner):
+    res = rpc("getTokenAccountsByOwner", [owner, {"mint": MINT}, {"encoding": "jsonParsed"}])["value"]
+    return sum(float(a["account"]["data"]["parsed"]["info"]["tokenAmount"]["uiAmount"] or 0) for a in res)
+
+def alert(level, msg):            # swap for the Telegram alert() from 10.11
+    print(f"[{level}] {time.strftime('%H:%M:%S')} {msg}")
+
+base_liq = liquidity_usd()
+base_auth = authorities()
+base_bal = {k: wallet_balance(v) for k, v in WATCH.items()}
+
+while True:
+    try:
+        liq = liquidity_usd()
+        if base_liq and liq < base_liq * 0.65:
+            alert("CRITICAL", f"liquidity {liq:,.0f} vs {base_liq:,.0f} (-35%+)")
+        elif base_liq and liq < base_liq * 0.80:
+            alert("WARN", f"liquidity down 20%+: {liq:,.0f}")
+        if authorities() != base_auth:
+            alert("CRITICAL", "mint/freeze authority changed")
+        for name, addr in WATCH.items():
+            bal = wallet_balance(addr)
+            if bal < base_bal[name] * 0.75:
+                alert("CRITICAL", f"{name} balance down 25%+ ({bal:,.0f})")
+            elif bal < base_bal[name]:
+                alert("WARN", f"{name} moved tokens ({bal:,.0f})")
+            base_bal[name] = max(bal, 0)        # re-baseline after alerting to avoid repeats
+    except Exception as e:                      # network errors, 429s, schema changes
+        alert("INFO", f"monitor error: {e}")
+    time.sleep(POLL_S)
+```
+
+- **What the sketch deliberately leaves out:** auto-selling. A script that holds a private key and sells on its own is a much bigger security and bug risk (→ 10.11); for most people, alert-then-manual-sell is the right trade-off.
+- **Known blind spots of this sketch:** a dev who moves tokens to a *new* wallet before selling shows only as a "WARN" transfer, not a sell; follow the destination wallet manually or add it to `WATCH`.
+- **Liquidity in USD moves with price**, so a falling price alone lowers "liquidity USD". Better: track the *quote-asset* side (SOL/WETH in the pool) from the pool's vault accounts, which only drops when quote asset actually leaves.
+
+**Why it's good**
+- Converts "I'll keep an eye on it" (which fails the moment you sleep or get distracted) into a system that watches every second.
+- Catches the **most common modern rug shapes**, which are staged and take minutes to hours, not one block.
+- Makes your exit protocol executable: an alert with a pre-decided action removes the hesitation that costs most of the remaining value.
+- Logs create a timeline you can reuse in post-mortems (→ 17.29).
+
+**Why it's bad / risks / limitations**
+- **You cannot out-run a single-transaction LP pull or a huge market sell.** On Solana, slots are roughly 400ms ⏳; by the time an alert reaches your phone, the damage from one big transaction is done. Monitoring reduces losses from *slow* rugs, not instant ones.
+- **Alert fatigue** is real: too many Info/Warning pings and you start ignoring Critical ones. Prune ruthlessly.
+- **Third-party tools fail exactly when you need them**: rate limits (HTTP 429), outages during market-wide volatility, delayed indexing.
+- **Labels are imperfect:** a "dev sold" alert may be a harmless transfer to a fee wallet, and a real insider may be unlabelled.
+- **Security:** scripts and bots downloaded from Telegram/GitHub are a classic key-stealing vector (→ 9.11, 10.11). Read-only monitoring needs no private key; never give it one.
+- **Data poisoning:** token names/metadata are attacker-controlled text; don't let a script click or open links from them.
+
+**Expert notes**
+- **Latency ladder** (fastest to slowest, roughly): streaming gRPC/Geyser feeds < websocket subscriptions (`accountSubscribe`, `logsSubscribe`) < provider webhooks < API polling ⏳. For *slow-rug* monitoring, 15–30s polling is usually adequate; for insider-cluster sells on a hot token, websockets on the specific token accounts are worth the effort.
+- **Watch token accounts, not just wallets.** On Solana, balances live in token accounts owned by wallets; subscribing directly to the relevant token accounts (dev, top holders, pool vaults) is the most precise trigger.
+- **Watch the funder too.** Insiders often re-fund fresh wallets from the same source before a coordinated exit; activity at the original funder can be an early warning.
+- **EVM mempool watching**: historically, some defensive bots watched the public mempool for `removeLiquidity` or owner calls and tried to sell first. Many rugs now go through private transaction routes, so don't rely on it ⏳.
+- **Correlate alerts:** one dev transfer is noise; dev transfer + top-holder consolidation + falling quote-side liquidity within 15 minutes is a coordinated exit. Build rules that fire on combinations.
+- **Re-baseline smartly:** after an alert fires, reset the baseline to avoid repeat pings, but keep a session log of cumulative change so slow drips (5% every hour) still accumulate into a Critical.
+- **Off-chain monitors are cheap and underused:** a simple check that the X handle still resolves, the Telegram is still public and the website returns 200 often catches abandonment early.
+- **Sleep policy:** if you cannot monitor (sleeping, travelling, working), either reduce to a size you'd accept losing entirely overnight or set alerts loud enough to wake you. "I'll check in the morning" is how slow rugs finish.
+- **Monitor the exit route as well as the token:** check that your terminal/aggregator still routes sells, and keep enough native token (SOL/ETH) for priority fees at all times (→ 5.9).
+
+**Worked example (hypothetical)**
+- You hold $1,000 of **$BLIP** (hypothetical) at $2M mcap; the pool holds ~1,500 SOL on the quote side. Your watchlist: dev, a 7-wallet bundle cluster (8% of supply), two KOL wallets.
+- 21:02 — 🟠 three cluster wallets transfer tokens to one fresh wallet (consolidation). You re-score: F10 moves 1 → 3, total rises from 30 to 36 (🟠). Protocol says: cut to half.
+- 21:06 — you sell 50%, filling at −4% vs your entry.
+- 21:19 — 🔴 the consolidated wallet sells 4% of supply in three transactions; quote-side liquidity drops ~22% and price −38%.
+- 21:20 — protocol says exit all; you sell the rest, filling at −41% vs your entry.
+- Outcome: blended loss on the position about −23% instead of the roughly −85% the token reached by 23:00. Monitoring did not prevent a loss; it **capped** it.
+
+**Related**
+→ 6.14 Wallet-tracking tools · → 10.10 APIs for data · → 10.11 Building alerts & bots · → 10.12 RPC infrastructure · → 17.20 Slow rugs · → 17.24 Pre-rug order-flow patterns · → 17.28 Exit protocols · → 18.26 Discovery pipelines
+
+---
+
