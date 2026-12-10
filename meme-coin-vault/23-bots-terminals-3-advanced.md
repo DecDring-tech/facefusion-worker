@@ -176,3 +176,136 @@
 **Related:** → 5.12 Limit orders & DCA · 8.5 Exit strategies · 8.6 Initials & moonbags · 8.7 Stop losses · 10.4 Price impact calculations · 17.28 Exit protocols when rug signals appear · 23.20 Priority fees · 23.22 Measuring fill quality
 
 ---
+
+## 23.19 — Copy-trade & wallet-tracking features
+
+**Level:** 🟠 Advanced
+
+**What it is**
+- **Wallet tracking** means following specific wallets and getting alerts when they buy, sell or receive tokens. Terminals and dedicated tools (GMGN, Cielo, Birdeye and others ⏳) show tracked-wallet activity in a feed, on charts and in Telegram alerts (→ 22.5).
+- **Copy-trading** goes a step further: the bot automatically places a trade in *your* wallet when a tracked wallet trades. You set rules for how much, when and under what conditions.
+- Common copy settings ⏳: **fixed amount** (always buy 0.2 SOL), **proportional/ratio** (buy X% of what they buy), **max per trade**, **max total exposure per token**, **copy buys only / copy sells too**, **minimum and maximum market cap**, **minimum liquidity**, **token blacklist**, **delay or confirmation**, and **attached TP/SL** (→ 22.18).
+- **Sell mirroring** options: sell the same percentage they sell, sell everything when they sell anything, or ignore their sells and use your own exits (→ 22.20).
+- **Multi-wallet confluence** features: only buy when two or more tracked wallets buy the same token within a window (→ 22.21).
+- Tracking data comes from the tool's indexer reading on-chain transactions. Labels such as "smart money", "KOL" or "sniper" are the tool's classifications, not verified facts (→ 22.12).
+- The tracked wallet's transaction must land on-chain, be indexed, trigger the rule, and then *your* transaction must be built, sent and landed. Every step adds delay (→ 22.19).
+
+**What it's used for**
+- Learning: watching how consistently profitable wallets enter, size and exit teaches more than any thread.
+- Alerting: getting a heads-up that a wallet you trust has bought, so you can research and decide yourself.
+- Partial automation: copying a small, capped amount of a carefully vetted wallet's buys while managing your own exits.
+- Defence: tracking known dev wallets, rugger clusters and insider wallets on tokens you hold, so you get an alert the moment they sell (→ 17.27).
+
+**How to use it**
+1. Prefer **tracking with alerts** over automatic copying until you have vetted a wallet over weeks, not days (→ 22.11).
+2. Vet each wallet: realised (not unrealised) PnL, number of trades, consistency across market conditions, average hold time, and whether its "wins" are mostly early insider entries you could never replicate (→ 22.11, 22.12).
+3. Exclude wallets that are clearly bots: hundreds of trades a day, sub-second holds, arbitrage patterns. Copying them adds your latency to a strategy whose edge *is* latency (→ 22.14).
+4. Use a **dedicated copy wallet** with a capped balance, separate from manual trading, so you can measure copy results cleanly (→ 23.21).
+5. Set **fixed small amounts** rather than proportional size. Proportional copying of a whale can produce a trade far larger than you intended.
+6. Set **max market cap at entry** and **max price move since their buy** if available ⏳, so you do not buy after the move has already happened.
+7. Set **minimum liquidity** so you are not copying into pools you cannot exit.
+8. Decide on exits: many experienced users copy entries but use their own TP ladder, because mirroring a wallet's sells means selling after them, into their selling (→ 22.20).
+9. Turn on a **per-token cap** so repeated buys by the same wallet (or a wallet splitting buys) do not stack your exposure.
+10. Review weekly: your fill vs their fill on each copied trade, your PnL vs theirs, and how many of their trades you even managed to copy (→ 23.22).
+11. Remove wallets quickly when behaviour changes. Good wallets go cold, get sold, or start farming followers.
+
+**Why it's good**
+- Wallet tracking is one of the few information sources that is not pure marketing: on-chain actions cost real money.
+- Alerts on dev and insider wallets of your own positions are a genuinely useful defensive tool.
+- Copying with strict caps and your own exits can be a structured way to gain exposure to tokens you would otherwise miss.
+- Seeing your fill vs the leader's fill quantifies latency costs clearly, which is a useful lesson in itself.
+
+**Why it's bad / risks / limitations**
+- **You always buy higher.** By the time your copy lands, the tracked wallet's own buy (and other copiers' buys) has moved price; on thin tokens the difference can be large (→ 22.19).
+- **Follower farming:** some wallets are run specifically to be copied. They buy, wait for copiers and alert-followers to push price, then sell into them. Your copy buy *is* their profit (→ 22.22).
+- **Hidden alt wallets:** a public "smart" wallet can buy a small amount while linked wallets hold much more, so the visible trade is bait (→ 22.15).
+- **Cooked PnL:** wallets can show impressive numbers from a few lucky trades, from tokens received free, or from insider allocations you cannot replicate (→ 22.12).
+- **Sell mirroring is structurally late.** Their sell lands, then yours; on a dump, you sell after them and possibly after every other copier.
+- **Copying bots and snipers** inherits their risk without their speed. Their strategy may rely on landing in the first block; yours lands several slots later.
+- **Data errors:** misread transfers, airdrops or internal moves can be classified as buys or sells and trigger copies that make no sense.
+- **Volume of trades:** an active wallet can trigger dozens of copies a day; fees alone can sink the strategy even if the leader is profitable.
+- **Sold wallet lists** and "alpha groups" sharing wallets are often recycled, already-crowded, or deliberately seeded with bait wallets.
+
+**Expert notes**
+- Measure **copy slippage**: your average entry price divided by the leader's entry price, minus one. If it is consistently above the leader's typical profit per trade, the copy cannot work no matter how good the leader is.
+- The best use of copy features is often **inverse**: tracking wallets you have identified as serial ruggers, bundlers or dumpers and avoiding or exiting tokens they touch.
+- Confluence of several *independent* wallets is more informative than one wallet's buy, but check they are actually independent (shared funding sources mean one actor) (→ 22.15, 22.21).
+- A wallet that publicly appears on leaderboards and in KOL posts is more likely to be crowded or farming; the most useful wallets are often obscure and found by reverse-engineering early buyers of past winners (→ 22.10).
+- Copy delays of a few seconds are not always bad: a short delay lets you skip trades the leader exits almost immediately, which can filter out some bait.
+- Track the **fee split**: some tools charge the same per-trade fee on every copy, so a high-frequency leader turns into a high-fee strategy for you ⏳.
+- Copy-trading another person's trades is legal, but paying or being paid to promote tokens to copiers without disclosure is a financial-promotion and ethics problem (→ 12, 23.31).
+
+**Worked example (hypothetical)**
+- A trader copies a vetted wallet with fixed 0.2 SOL buys, max entry market cap $300k, own exits (50% at 2×, trailing stop on the rest).
+- Over a month, the leader's average entry on copied tokens was at about $80k market cap; the trader's copies landed at about $110k on average, because of indexing delay plus other copiers. That is about 37% worse entry.
+- The leader's median win was about 2×; at 37% worse entry, the trader's median win shrank to about 1.45× before fees, and many leader trades that were small wins became small losses for the copier.
+- The trader switches the wallet to alert-only, uses alerts as a research prompt, and keeps automatic copying only for a second wallet whose typical holds are hours, not minutes, where latency matters less.
+
+**Related:** → 8.12 Copy trading · 22.11 Vetting a wallet · 22.12 Fake smart money · 22.18 Copy settings · 22.19 Latency · 22.22 Copy-trade traps · 23.21 Multi-wallet management · 23.22 Fill quality
+
+---
+
+## 23.20 — Priority fees, Jito tips, MEV protection & landing rates
+
+**Level:** 🟠 Advanced
+
+**What it is**
+- On Solana, every transaction pays a **base fee** (5,000 lamports, i.e. 0.000005 SOL, per signature ⏳). This is tiny and does not change with congestion.
+- The **priority fee** is optional: you set a **compute-unit (CU) price** in micro-lamports and a **CU limit**; the fee = CU price × CU limit. Under current rules the priority fee goes to the block-producing validator and is charged on the CU limit you *request*, not what you use ⏳ (→ 5.9).
+- A **Jito tip** is a separate SOL transfer to one of Jito's tip accounts, included in a transaction or bundle sent through Jito's block engine. Jito documents a minimum tip (1,000 lamports at the time of writing ⏳); competitive tips are usually far higher and change with demand.
+- **Bundles** are up to 5 transactions executed in order and all-or-nothing through Jito ⏳. If any transaction in the bundle fails, the bundle is not included.
+- **Third-party "fast send" or landing services** also exist: they forward your transaction through staked connections or multiple paths, and many require their own tip transfer ⏳. Terminals often send one trade through several paths at once.
+- **MEV protection** on Solana generally means sending your transaction privately (bundles or protected senders) rather than through paths where it can be seen and sandwiched before landing. It reduces, but does not eliminate, sandwich risk (→ 10.6).
+- On EVM chains, the equivalent levers are the **EIP-1559 priority fee**, **builder payments/bribes** via private routes, and **private RPCs** such as Flashbots Protect or MEV Blocker ⏳ (→ 23.27).
+- **Landing rate** is the fraction of your sent transactions that are included in a block within your time window. **Success rate** is the fraction that land *and* execute without error. Both matter and are different.
+
+**What it's used for**
+- Getting buys and sells included quickly during congestion: launches, migrations, crashes.
+- Protecting larger trades from sandwiching.
+- Making automated orders (TP/SL, snipes) reliable enough to trust.
+
+**How to use it**
+1. Start from your tool's presets ("Fast", "Turbo", "Anti-MEV") and look at what each actually sets: CU price, CU limit, tip amount and send route ⏳.
+2. Express all fees **in SOL and as a percentage of trade size**. A fee that is invisible on a 5 SOL trade can be the main cost of a 0.05 SOL trade.
+3. Set fees per action type: modest for routine buys, higher for exits in a crash, highest only for genuinely time-critical trades. Many tools allow separate buy and sell fee presets ⏳.
+4. Turn on MEV protection for any trade where your slippage tolerance times your trade size is meaningful money (→ 5.10).
+5. Watch landing: count how often trades fail to land or land late with your current settings (→ 23.22). Raise fees only if landing, not slippage, is the problem.
+6. Check failed transactions on the explorer to separate causes: slippage exceeded, blockhash expired, insufficient SOL, compute budget exceeded (→ 23.23).
+7. Revisit settings when network conditions change; a preset that was fine in a quiet week can be useless during a mania.
+
+**Why it's good**
+- Correctly tuned fees materially improve fill reliability in hype periods.
+- MEV-protected routes can save more than they cost on larger trades by avoiding sandwiches.
+- Because the Solana priority fee is CU price × CU limit, tools that set tight CU limits can pay the same CU price for less total SOL.
+- Bundles give atomicity: either the whole sequence executes or nothing does.
+
+**Why it's bad / risks / limitations — the trade-offs**
+- **Fees are a guaranteed cost; the benefit is probabilistic.** You pay the priority fee whenever the transaction lands, even if it then fails on slippage.
+- **Failed-but-landed transactions still cost base + priority fees.** Spamming retries with rising fees during a crash is a fast way to lose money without selling anything.
+- **Tips depend on route behaviour.** Because a Jito tip is an instruction inside the transaction or bundle, it is generally only paid when that transaction or bundle executes successfully; a bundle that fails is not included at all. Behaviour of third-party senders varies, so check your tool's documentation ⏳.
+- **Fee wars favour professionals.** Bots optimised for latency pay whatever it takes on the trades that matter to them; a retail user bidding up fees is mostly competing with other retail users.
+- **Private routes can land more slowly.** Sending only through Jito means only Jito-client leaders can include your bundle; most stake runs it today ⏳, but not all slots, so there can be short gaps.
+- **MEV protection is not absolute.** Sandwiching moved into private arrangements after Jito closed its public mempool in 2024, and some validators were reported to sandwich directly ⏳ (→ 10.6).
+- **Over-tipping hides losses.** A trader who never looks at fees can lose a large fraction of a small account to tips and priority fees alone.
+- **CU limit misconfiguration:** too low and the transaction fails with "compute budget exceeded"; too high and you overpay for the priority fee.
+
+**Expert notes**
+- Think in **fee per unit of urgency**: an exit from a rugging token is worth paying for; a routine entry into a token you could buy in five minutes usually is not.
+- The landing problem is often the **send path**, not the fee size: stale blockhashes, an overloaded RPC, or not using staked connections. Doubling the fee does not fix a bad path (→ 10.12, 23.22).
+- Many tools send the same signed transaction via several routes at once; it can only land once because the signature is unique. This improves landing at the cost of paying tips to whichever route wins ⏳.
+- Some aggregators and terminals offer **dynamic priority fees** based on recent fee levels for the accounts your transaction touches ⏳. These usually beat static guesses, but check the caps so a spike does not cost you a large fee on a small trade.
+- On EVM, a too-low priority fee causes a *stuck* transaction (pending), which blocks later transactions with higher nonces; on Solana, a too-low fee usually means the transaction simply expires (→ 23.23).
+- Keep fees in your trade journal as a separate column; across hundreds of trades, total fees are often the single largest controllable cost (→ 8.16).
+- Tip and priority-fee levels that "work" change with demand; treat any number you read in a guide, including this one, as an example, not a recommendation ⏳.
+
+**Worked example — what a round trip really costs (hypothetical numbers ⏳)**
+- Assumptions: per-trade bot fee 1% each side; priority fee 0.001 SOL per transaction (e.g. CU limit 200,000 × CU price 5,000,000 micro-lamports = 10¹² micro-lamports = 1,000,000 lamports); Jito tip 0.001 SOL per transaction; base fee 0.000005 SOL. Token-account rent of roughly 0.002 SOL is paid on first buy and mostly recoverable by closing the account later, so it is left out.
+- **0.5 SOL trade:** buy side = 0.005 (bot fee) + 0.001 + 0.001 + ~0 = ~0.007 SOL; sell side about the same. Round trip ≈ 0.014 SOL ≈ **2.8%** of the position, before price impact, slippage or MEV.
+- **0.05 SOL trade:** buy = 0.0005 + 0.001 + 0.001 = ~0.0025 SOL; sell about the same. Round trip ≈ 0.005 SOL ≈ **10%** of the position. The token must rise about 10% just for you to break even.
+- **Failed attempts:** if two sell attempts land but fail on slippage before the third succeeds, you pay roughly 2 × 0.001 SOL in extra priority fees (tips generally not, if the route only pays on success ⏳). On the 0.05 SOL position that adds another ~4%.
+- **Tighter CU limit:** the same CU price with a 100,000 CU limit halves the priority fee to 0.0005 SOL. If your swap only needs about 80,000 CU, that is free savings; if it needs 150,000, the transaction fails.
+- **Lesson:** fixed per-transaction costs dominate small trades. Either trade larger (within your risk limits) or lower fees and accept slower landing on non-urgent trades.
+
+**Related:** → 3.9 Gas & fees · 5.9 Priority fees & tips · 5.10 MEV & sandwiches · 10.6 MEV in depth · 10.12 RPC infrastructure · 19.25 Transaction ordering & MEV · 23.22 Measuring fill quality · 23.26 Solana execution technically
+
+---
