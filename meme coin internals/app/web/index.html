@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meme Coin Internals</title>
+<style>
+  :root { --bg:#0e1116; --card:#161b22; --line:#2a313c; --text:#e6edf3; --mute:#8b949e;
+          --green:#3fb950; --red:#f85149; --amber:#d29922; --blue:#58a6ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+  header { display:flex; align-items:center; justify-content:space-between; padding:16px 24px; border-bottom:1px solid var(--line); flex-wrap:wrap; gap:12px; }
+  h1 { font-size:18px; margin:0; }
+  .wrap { padding:20px 24px; display:grid; gap:16px; max-width:1300px; margin:0 auto; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; }
+  .row { display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }
+  .stat .k { color:var(--mute); font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
+  .stat .v { font-size:22px; font-weight:600; margin-top:4px; font-variant-numeric:tabular-nums; }
+  button { border:0; border-radius:8px; padding:12px 22px; font-weight:700; font-size:15px; cursor:pointer; }
+  .start { background:var(--green); color:#04130a; font-size:18px; padding:14px 40px; }
+  .stop { background:#30363d; color:var(--text); }
+  .panic { background:var(--red); color:#fff; }
+  .seg button { background:#21262d; color:var(--mute); padding:8px 16px; border-radius:0; }
+  .seg button.on { background:var(--blue); color:#021; }
+  .seg button.on.live { background:var(--red); color:#fff; }
+  .seg { display:inline-flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+  th, td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); white-space:nowrap; }
+  th { color:var(--mute); font-weight:500; font-size:12px; }
+  .pos { color:var(--green); } .neg { color:var(--red); } .mute { color:var(--mute); }
+  .badge { display:inline-block; padding:2px 8px; border-radius:20px; font-size:12px; font-weight:600; }
+  .b-paper { background:#1f3a5f; color:#9ecbff; } .b-live { background:#5c1a1a; color:#ffb3ad; }
+  .b-run { background:#173d22; color:#7ee787; } .b-stop { background:#30363d; color:var(--mute); }
+  .log { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:12px; max-height:320px; overflow:auto; white-space:pre-wrap; color:#c9d1d9; }
+  .warn { border-color:#5c1a1a; background:#1d1214; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:900px){ .grid2 { grid-template-columns:1fr; } }
+  a { color:var(--blue); text-decoration:none; }
+  .addr { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:13px; }
+  #msg { color:var(--amber); min-height:1em; }
+</style>
+</head>
+<body>
+<header>
+  <div class="row">
+    <h1>🐸 Meme Coin Internals</h1>
+    <span id="modeBadge" class="badge b-paper">PAPER</span>
+    <span id="runBadge" class="badge b-stop">STOPPED</span>
+  </div>
+  <div class="row mute" id="conn">connecting…</div>
+</header>
+
+<div class="wrap">
+  <div class="card row" style="justify-content:space-between">
+    <div>
+      <div class="mute">Wallet</div>
+      <div class="addr" id="wallet">—</div>
+      <div class="mute" id="walletSol"></div>
+    </div>
+    <div class="row">
+      <div class="seg" id="modeSeg">
+        <button data-mode="paper" class="on">Paper (fake money)</button>
+        <button data-mode="live">Live (real money)</button>
+      </div>
+      <label class="mute" id="confirmWrap" style="display:none"><input type="checkbox" id="confirmLive">
+        I understand live trading can lose all the SOL in this wallet</label>
+    </div>
+    <div class="row">
+      <button class="start" id="startBtn">START</button>
+      <button class="stop" id="stopBtn">Stop buying</button>
+      <button class="panic" id="sellAllBtn">Sell all &amp; stop</button>
+    </div>
+  </div>
+  <div id="msg"></div>
+
+  <div class="stats">
+    <div class="card stat"><div class="k">Balance (SOL)</div><div class="v" id="bal">—</div></div>
+    <div class="card stat"><div class="k">Today P&amp;L</div><div class="v" id="day">—</div></div>
+    <div class="card stat"><div class="k">Total P&amp;L (this mode)</div><div class="v" id="tot">—</div></div>
+    <div class="card stat"><div class="k">Win rate</div><div class="v" id="wr">—</div></div>
+    <div class="card stat"><div class="k">Launches seen</div><div class="v" id="seen">—</div></div>
+    <div class="card stat"><div class="k">Passed filters / bought</div><div class="v" id="funnel">—</div></div>
+  </div>
+
+  <div class="card">
+    <div class="row" style="justify-content:space-between"><b>Open positions</b><span class="mute" id="solusd"></span></div>
+    <table><thead><tr><th>Coin</th><th>Now</th><th>Peak</th><th>Value</th><th>Cost</th><th>Banked</th><th>Left</th><th>Mcap</th><th>Age</th></tr></thead>
+      <tbody id="positions"><tr><td colspan="9" class="mute">None yet.</td></tr></tbody></table>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <b>Closed trades</b>
+      <table><thead><tr><th>Time</th><th>Coin</th><th>Result</th><th>P&amp;L (SOL)</th><th>Peak</th><th>Mode</th></tr></thead>
+        <tbody id="closed"><tr><td colspan="6" class="mute">None yet.</td></tr></tbody></table>
+    </div>
+    <div class="card">
+      <b>Live log</b>
+      <div class="log" id="log"></div>
+    </div>
+  </div>
+
+  <div class="card warn mute">
+    Not financial advice. Most new meme coins go to zero; no settings guarantee profit. Start in <b>Paper</b> mode,
+    let it run for days, and check <code>data/trades.csv</code> and <code>data/outcomes.csv</code> before risking real money.
+    Live mode uses only the wallet in <code>keys/</code> — keep only money you can afford to lose in it.
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const fmt = (n, d=4) => (n === null || n === undefined) ? "—" : Number(n).toFixed(d);
+const sgn = n => n > 0 ? "pos" : (n < 0 ? "neg" : "");
+const usd = n => n ? "$" + Math.round(n).toLocaleString() : "—";
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let state = null;
+
+async function post(path, body={}) {
+  const r = await fetch(path, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)});
+  const j = await r.json(); $("msg").textContent = j.ok ? "" : (j.error || "Error"); return j;
+}
+$("startBtn").onclick = () => post("/api/start");
+$("stopBtn").onclick = () => post("/api/stop");
+$("sellAllBtn").onclick = () => { if (confirm("Sell every open position now and stop buying?")) post("/api/sell_all"); };
+document.querySelectorAll("#modeSeg button").forEach(b => b.onclick = async () => {
+  const mode = b.dataset.mode;
+  if (mode === "live") {
+    $("confirmWrap").style.display = "inline";
+    if (!$("confirmLive").checked) { $("msg").textContent = "Tick the confirmation box, then click Live again."; return; }
+  }
+  await post("/api/mode", {mode, confirmed: $("confirmLive").checked});
+});
+
+function render(s) {
+  state = s;
+  $("conn").textContent = `feed: ${s.feed} · ${s.rpc}`;
+  $("modeBadge").textContent = s.mode.toUpperCase();
+  $("modeBadge").className = "badge " + (s.mode === "live" ? "b-live" : "b-paper");
+  $("runBadge").textContent = s.running ? "RUNNING" : "STOPPED";
+  $("runBadge").className = "badge " + (s.running ? "b-run" : "b-stop");
+  document.querySelectorAll("#modeSeg button").forEach(b => {
+    b.classList.toggle("on", b.dataset.mode === s.mode);
+    b.classList.toggle("live", b.dataset.mode === "live");
+  });
+  $("wallet").textContent = s.wallet || "No wallet key yet — paper mode only (add it in keys/wallet secret key.txt)";
+  $("walletSol").textContent = s.wallet_sol !== null && s.wallet_sol !== undefined ? `Real wallet balance: ${fmt(s.wallet_sol)} SOL` : "";
+  $("bal").textContent = fmt(s.balance);
+  $("day").textContent = fmt(s.day_pnl); $("day").className = "v " + sgn(s.day_pnl);
+  const tp = s.total_pnl[s.mode]; $("tot").textContent = fmt(tp); $("tot").className = "v " + sgn(tp);
+  $("wr").textContent = s.win_rate === null ? "—" : s.win_rate + "%";
+  $("seen").textContent = s.stats.seen.toLocaleString();
+  $("funnel").textContent = `${s.stats.passed_entry} / ${s.stats.bought}`;
+  $("solusd").textContent = s.sol_usd ? `SOL ≈ $${s.sol_usd.toFixed(2)}` : "";
+  $("positions").innerHTML = s.positions.length ? s.positions.map(p => `<tr>
+      <td><a href="https://dexscreener.com/solana/${esc(p.mint)}" target="_blank" rel="noopener">${esc(p.symbol)}</a>${p.graduated ? " 🎓" : ""}</td>
+      <td class="${sgn(p.multiple - 1)}">${p.multiple}x</td><td>${p.peak}x</td>
+      <td>${fmt(p.value_sol)}</td><td>${fmt(p.cost_sol)}</td><td>${fmt(p.realized_sol)}</td>
+      <td>${p.left_pct}%</td><td>${usd(p.mcap_usd)}</td><td>${p.age_min}m</td></tr>`).join("")
+    : `<tr><td colspan="9" class="mute">None yet.</td></tr>`;
+  $("closed").innerHTML = s.closed.length ? s.closed.map(c => `<tr><td>${esc(c.time)}</td>
+      <td><a href="https://dexscreener.com/solana/${esc(c.mint)}" target="_blank" rel="noopener">${esc(c.symbol)}</a></td>
+      <td>${c.x}x</td><td class="${sgn(c.pnl_sol)}">${fmt(c.pnl_sol)}</td><td>${c.peak}x</td><td>${esc(c.mode)}</td></tr>`).join("")
+    : `<tr><td colspan="6" class="mute">None yet.</td></tr>`;
+  $("log").textContent = s.log.join("\n");
+}
+
+async function tick() {
+  try { render(await (await fetch("/api/state")).json()); }
+  catch (e) { $("conn").textContent = "bot not running — start it with the START file"; }
+}
+tick(); setInterval(tick, 1500);
+</script>
+</body>
+</html>

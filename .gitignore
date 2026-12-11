@@ -1,0 +1,7 @@
+# --- Meme coin internals: NEVER commit secrets or local data ---
+meme coin internals/keys/*.txt
+meme coin internals/data/
+meme coin internals/app/.venv/
+meme coin internals/app/settings.local.json
+__pycache__/
+*.pyc
