@@ -40,6 +40,7 @@
   "rpc_requests_per_second_helius": 8,
 
   "track_outcomes": true,
+  "record_research": true,
   "outcome_check_minutes": [5, 30],
 
   "web_port": 8777

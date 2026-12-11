@@ -17,6 +17,8 @@ sys.path.insert(0, HERE)
 import keys  # noqa: E402
 from engine import Engine  # noqa: E402
 
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), "research"))
+
 
 def load_settings():
     with open(os.path.join(HERE, "settings.json"), encoding="utf-8") as f:
@@ -103,8 +105,18 @@ def main():
     print("=" * 60)
     if "--no-browser" not in sys.argv:
         webbrowser.open(url)
+    async def run_all():
+        tasks = [engine.run()]
+        if settings.get("record_research", True):
+            from recorder import Recorder
+            rec = Recorder(engine.chain.rpc_url, None, verbose=False)
+            engine.recorder = rec
+            engine.log("🔬 Research recorder on: logging every launch to data/research/ (for the boomer study).")
+            tasks.append(rec.run())
+        await asyncio.gather(*tasks)
+
     try:
-        asyncio.run(engine.run())
+        asyncio.run(run_all())
     except KeyboardInterrupt:
         print("\nShutting down. Any open live positions stay in your wallet.")
     finally:

@@ -72,6 +72,25 @@ To change settings, copy `settings.json` to `settings.local.json`, edit that fil
 `outcomes.csv` is how you find out whether the filters actually pick winners — e.g. did the skipped coins
 do better than the bought ones? Tune one setting at a time and compare.
 
+## 🔬 The boomer study (runs automatically)
+
+While START is running, a research recorder logs **every** pump.fun launch to `data/research/`:
+its price path, transaction counts and a snapshot each time it first crosses $5k / $8k / $12k / $16k / $20k.
+(With a Helius key it also records holder concentration at each snapshot.)
+
+Double-click **BOOMER REPORT** any time. It:
+1. Labels every coin at least 6 hours old: **boomer = reached $300k+** (fake market caps excluded —
+   a "market cap" more than 50× the real liquidity is treated as fake).
+2. Shows the base rate (how many coins that hit $12k became boomers) and the break-even hit rate.
+3. For each early signal, shows the rule that most raises the boomer rate ("lift").
+
+You need roughly **20–50 genuine boomers** before the rules mean anything — at ~3 a day that's 1–3 weeks of
+leaving START running. The longer it runs, the better the answers. Run the report daily: it re-checks coins
+and keeps their highest-seen market cap. Options, e.g. a $20k entry and $1M boomers:
+`BOOMER REPORT` → or in a terminal: `python research/boomer_report.py --entry 20000 --boomer-usd 1000000`.
+
+Findings so far: `research/FINDINGS.md`.
+
 ## Troubleshooting
 
 | Problem | Fix |

@@ -68,6 +68,7 @@ class Engine:
         self.stats = {"seen": 0, "passed_creation": 0, "evaluated": 0, "passed_entry": 0,
                       "bought": 0, "skipped_busy": 0, "wins": 0, "losses": 0}
         self.pending_evals = 0
+        self.recorder = None
         self.feed_status = "not connected"
         self.launch_log = CsvLog("launches.csv", [
             "time", "mint", "symbol", "name", "stage", "decision", "reason", "dev_buy_sol",
@@ -149,6 +150,8 @@ class Engine:
             "win_rate": round(100 * wins / (wins + losses), 1) if wins + losses else None,
             "stats": dict(self.stats), "feed": self.feed_status, "rpc": self.chain.rpc_name,
             "sol_usd": self.chain.sol_usd, "live_ready": self.live_ready()[0],
+            "research": ({"recorded": self.recorder.stats.get("finished", 0),
+                          "tracking": len(self.recorder.tokens)} if self.recorder else None),
             "positions": [{
                 "symbol": p["symbol"], "mint": p["mint"], "multiple": round(p["multiple"], 2),
                 "peak": round(p["peak"], 2), "value_sol": round(p["value_sol"], 4),

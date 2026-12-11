@@ -134,7 +134,8 @@ document.querySelectorAll("#modeSeg button").forEach(b => b.onclick = async () =
 
 function render(s) {
   state = s;
-  $("conn").textContent = `feed: ${s.feed} · ${s.rpc}`;
+  $("conn").textContent = `feed: ${s.feed} · ${s.rpc}` +
+    (s.research ? ` · research: ${s.research.recorded} recorded, ${s.research.tracking} tracking` : "");
   $("modeBadge").textContent = s.mode.toUpperCase();
   $("modeBadge").className = "badge " + (s.mode === "live" ? "b-live" : "b-paper");
   $("runBadge").textContent = s.running ? "RUNNING" : "STOPPED";

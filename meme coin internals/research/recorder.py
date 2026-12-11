@@ -31,6 +31,7 @@ USDC = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
 OFFSETS = ([3, 5, 8, 10, 13, 16, 20, 25, 30, 35, 40, 50, 60, 75, 90, 105, 120]
            + list(range(140, 301, 20)) + list(range(330, 1201, 30)) + list(range(1260, 2701, 60)))
 TX_AT = (10, 30, 60)
+ENTRY_USD = (5000, 8000, 12000, 16000, 20000)   # snapshot the coin when it first crosses each
 TRACK_SECONDS = 2700          # 45 minutes
 DEAD_AFTER = 600              # stop early if dead this long after creation
 DEAD_RATIO = 0.75             # "dead" = mcap below 75% of creation mcap
@@ -47,9 +48,11 @@ def decode(b64):
 
 
 class Recorder:
-    def __init__(self, rpc, minutes):
+    def __init__(self, rpc, minutes=None, verbose=True):
         self.rpc = rpc
-        self.until = time.time() + minutes * 60
+        self.verbose = verbose
+        self.holders_ok = True
+        self.until = time.time() + minutes * 60 if minutes else float("inf")
         self.s = requests.Session()
         self.tokens = {}
         self.sol_usd = None
@@ -94,7 +97,8 @@ class Recorder:
                                 continue
                             self.tokens[m["mint"]] = {
                                 "t0": time.time(), "create": m, "samples": [], "txs": {},
-                                "next": 0, "done": False, "graduated_at": None, "dex": []}
+                                "next": 0, "done": False, "graduated_at": None, "dex": [],
+                                "entry": {}, "entry_pending": []}
             except Exception:  # noqa: BLE001
                 await asyncio.sleep(3)
 
@@ -123,6 +127,14 @@ class Recorder:
                         continue
                     vt, vs, rt, rs, complete = dec
                     t["samples"].append([round(ts - t["t0"], 2), off, vs, vt, complete])
+                    if self.sol_usd and not complete:
+                        mc_sol = (vs / 1e9) / (vt / 1e6) * 1e9
+                        for thr in ENTRY_USD:
+                            label = str(thr)
+                            if label not in t["entry"] and mc_sol * self.sol_usd >= thr:
+                                t["entry"][label] = {"secs": round(ts - t["t0"], 1), "mcap_sol": round(mc_sol, 2),
+                                                     "sol_usd": self.sol_usd, "real_tok": rt}
+                                t["entry_pending"].append(label)
                     if complete:
                         t["graduated_at"] = round(ts - t["t0"], 1)
             await self.finish_old()
@@ -137,6 +149,25 @@ class Recorder:
                         res = await asyncio.to_thread(self.call, "getSignaturesForAddress",
                                                       [t["create"]["bondingCurveKey"], {"limit": 200}])
                         t["txs"][str(at)] = len(res) if res is not None else None
+                while t["entry_pending"] and not t["done"]:
+                    label = t["entry_pending"].pop(0)
+                    snap = t["entry"][label]
+                    res = await asyncio.to_thread(self.call, "getSignaturesForAddress",
+                                                  [t["create"]["bondingCurveKey"], {"limit": 1000}])
+                    snap["txs"] = len(res) if res is not None else None
+                    if self.holders_ok:
+                        h = await asyncio.to_thread(self.call, "getTokenLargestAccounts", [mint])
+                        if h is None:
+                            self.holders_ok = False      # public RPC blocks this; needs Helius
+                        else:
+                            amts = [int(a["amount"]) for a in h.get("value", [])]
+                            rt = snap.get("real_tok") or 0
+                            for i, amt in enumerate(amts):
+                                if rt and abs(amt - rt) <= 0.005 * rt:
+                                    amts.pop(i)
+                                    break
+                            snap["top1_pct"] = round(100 * (amts[0] if amts else 0) / 1e15, 2)
+                            snap["top10_pct"] = round(100 * sum(amts[:10]) / 1e15, 2)
             await asyncio.sleep(0.5)
 
     async def dex_loop(self):
@@ -188,6 +219,7 @@ class Recorder:
                 t["done"] = True
                 rec = {"mint": mint, "t0": t["t0"], "create": t["create"], "samples": t["samples"],
                        "txs": t["txs"], "graduated_at": t["graduated_at"], "dex": t["dex"],
+                       "entry": t["entry"],
                        "sol_usd": self.sol_usd, "ended": "dead" if dead else "time"}
                 with open(self.out, "a", encoding="utf-8") as f:
                     f.write(json.dumps(rec) + "\n")
@@ -196,8 +228,9 @@ class Recorder:
 
     async def status(self):
         while time.time() < self.until + TRACK_SECONDS + 60 or self.tokens:
-            print(time.strftime("%H:%M:%S"), json.dumps(self.stats), "tracking", len(self.tokens),
-                  "sol_usd", self.sol_usd, flush=True)
+            if self.verbose:
+                print(time.strftime("%H:%M:%S"), json.dumps(self.stats), "tracking", len(self.tokens),
+                      "sol_usd", self.sol_usd, flush=True)
             await asyncio.sleep(60)
 
     async def guard(self, name, fn):
@@ -216,7 +249,7 @@ class Recorder:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--minutes", type=float, default=120)
+    ap.add_argument("--minutes", type=float, default=0, help="0 = run until stopped")
     ap.add_argument("--rpc", default="https://api.mainnet-beta.solana.com")
     a = ap.parse_args()
-    asyncio.run(Recorder(a.rpc, a.minutes).run())
+    asyncio.run(Recorder(a.rpc, a.minutes or None).run())
