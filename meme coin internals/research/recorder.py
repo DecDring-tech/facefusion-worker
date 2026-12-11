@@ -38,7 +38,11 @@ DEAD_RATIO = 0.75             # "dead" = mcap below 75% of creation mcap
 
 def decode(b64):
     d = base64.b64decode(b64)
+    if len(d) < 49:
+        return None
     vt, vs, rt, rs, ts = struct.unpack_from("<QQQQQ", d, 8)
+    if vt == 0:
+        return None
     return vt, vs, rt, rs, bool(d[48])
 
 
@@ -108,9 +112,10 @@ class Recorder:
                     t = self.tokens[mint]
                     off = OFFSETS[t["next"]]
                     t["next"] += 1
-                    if not acc:
+                    dec = decode(acc["data"][0]) if acc else None
+                    if not dec:
                         continue
-                    vt, vs, rt, rs, complete = decode(acc["data"][0])
+                    vt, vs, rt, rs, complete = dec
                     t["samples"].append([round(ts - t["t0"], 2), off, vs, vt, complete])
                     if complete:
                         t["graduated_at"] = round(ts - t["t0"], 1)
@@ -189,9 +194,18 @@ class Recorder:
                   "sol_usd", self.sol_usd, flush=True)
             await asyncio.sleep(60)
 
+    async def guard(self, name, fn):
+        while True:
+            try:
+                return await fn()
+            except Exception as e:  # noqa: BLE001
+                print(f"{time.strftime('%H:%M:%S')} {name} error: {e!r} (restarting loop)", flush=True)
+                await asyncio.sleep(2)
+
     async def run(self):
-        await asyncio.gather(self.feed(), self.sampler(), self.tx_counter(), self.dex_loop(),
-                             self.price_loop(), self.status())
+        await asyncio.gather(self.guard("feed", self.feed), self.guard("sampler", self.sampler),
+                             self.guard("tx", self.tx_counter), self.guard("dex", self.dex_loop),
+                             self.guard("price", self.price_loop), self.guard("status", self.status))
 
 
 if __name__ == "__main__":
