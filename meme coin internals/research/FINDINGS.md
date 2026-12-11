@@ -1,0 +1,33 @@
+# Research findings log
+
+## 2026-12-11 — first boomer scan (free data)
+
+Sources: GeckoTerminal PumpSwap top pools (2 sorts × 10 pages), DexScreener liquidity/volume, live recorder.
+SOL ≈ $57.4.
+
+| Measure | Value |
+|---|---|
+| Launches seen by recorder | ~135 in ~26 min ≈ **~7,500/day** |
+| pump.fun graduations (SOL-quoted, "pump" mint) in last 3 days | ~81 (≈ 60/day on the latest day) |
+| Graduation market cap at this SOL price | ≈ **$23k** (curve completes ≈ 410 SOL mcap) |
+| Genuine $1M+ boomers among recent graduates | ~1–2 in 3 days (rough) |
+| Fake-cap tokens among top pools | ≥5 flagged by mcap/liquidity > 150; more likely (see below) |
+
+**Fake market caps are common.** Several new tokens showed $22M–$998M "market cap" with only $0.3–2M liquidity,
+~20k near-identical 24h transaction counts and modest volume — creator-held supply + bot volume. Genuine runners
+look different (e.g. BITPE: $1.4M mcap, $80k liquidity, $2.9M volume, 294k txns; mcap/liquidity ≈ 17).
+Rule of thumb from this sample: genuine runners mcap/liquidity ≈ 10–30; fakes ≈ 75–500.
+
+**Base-rate implication (rough, one day):** boomer ≈ 1 in ~7,500 launches, ≈ 1 in ~60 graduates,
+probably ≈ 1 in ~100 coins that touch $12k. $12k → $1M ≈ 83x gross; realistic exit 40–60x → break-even
+hit rate ≈ 2%. Buying every $12k coin is likely slightly negative; a filter with ≥2–3× boomer enrichment would
+make the "cut duds fast, ride boomers" plan positive. Validating such a filter needs ~50+ genuine boomers
+(weeks of free recording, or historical data from Dune/Bitquery).
+
+**Technical notes**
+- pump.fun now launches some coins quoted in other tokens (e.g. WBTC, ANT); their create events lack
+  `bondingCurveKey`/`vSolInBondingCurve`. Bot and recorder skip them.
+- After graduation, the old bonding-curve account keeps receiving creator-fee sweep transactions
+  (`SweepCreatorFee`, `TransferCreatorFeesToPump`), so a boomer's launch trades are buried under many later
+  signatures; boomer_study.py must page far back (or use a historical data source).
+- Public Solana RPC blocks `getTokenLargestAccounts` (per-method 429); holder checks need a Helius key.
