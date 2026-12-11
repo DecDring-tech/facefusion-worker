@@ -189,6 +189,8 @@ class Engine:
                         msg = json.loads(raw)
                         if msg.get("txType") == "create" and msg.get("mint"):
                             self.stats["seen"] += 1
+                            if not msg.get("bondingCurveKey") or msg.get("vSolInBondingCurve") is None:
+                                continue   # non-SOL-quoted / new-format launch: price maths assumes SOL
                             if self.running:
                                 self._on_create(msg)
             except Exception as e:  # noqa: BLE001

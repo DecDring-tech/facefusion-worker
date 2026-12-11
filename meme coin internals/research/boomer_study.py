@@ -1,0 +1,196 @@
+"""Boomer study: what did coins that later hit $1M look like at the moment they first hit $12k?
+
+Input : ../data/research/gt_pumpswap.json  (graduated pump.fun coins + current FDV, from GeckoTerminal)
+Output: ../data/research/boomer_features.jsonl (one row per coin, features at the $12k moment)
+
+For each coin it rebuilds every trade on the pump.fun bonding curve from launch (free Solana RPC,
+pump.fun TradeEvent logs) until market cap first reaches the entry threshold, then records:
+time to threshold, trades, buys/sells, unique buyers, creator buy & whether the creator sold,
+biggest-holder and top-5 share, buy-size stats, first-block (bundle-like) buying, volume.
+Read-only.
+"""
+import argparse
+import base64
+import hashlib
+import json
+import os
+import statistics as st
+import struct
+import time
+
+import base58
+import requests
+from solders.pubkey import Pubkey
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DATA = os.path.join(os.path.dirname(HERE), "data", "research")
+PUMP = Pubkey.from_string("6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P")
+TRADE = hashlib.sha256(b"event:TradeEvent").digest()[:8]
+CPI_TAG = bytes.fromhex("e445a52e51cb9a1d")      # anchor emit_cpi prefix
+SOL_MINT = "So11111111111111111111111111111111111111112"
+
+
+class Rpc:
+    def __init__(self, url, rps):
+        self.url, self.gap, self.last = url, 1 / rps, 0
+        self.s = requests.Session()
+
+    def __call__(self, method, params):
+        for i in range(6):
+            wait = self.last + self.gap - time.time()
+            if wait > 0:
+                time.sleep(wait)
+            self.last = time.time()
+            try:
+                r = self.s.post(self.url, json={"jsonrpc": "2.0", "id": 1, "method": method, "params": params},
+                                timeout=30)
+                if r.status_code == 429:
+                    time.sleep(2 + 2 * i)
+                    continue
+                j = r.json()
+                if "error" in j:
+                    time.sleep(1 + i)
+                    continue
+                return j["result"]
+            except Exception:  # noqa: BLE001
+                time.sleep(1 + i)
+        return None
+
+
+def trade_events(tx):
+    out = []
+    meta = tx.get("meta") or {}
+    blobs = []
+    for line in meta.get("logMessages") or []:
+        if line.startswith("Program data: "):
+            try:
+                blobs.append(base64.b64decode(line[14:]))
+            except ValueError:
+                pass
+    for grp in meta.get("innerInstructions") or []:
+        for ix in grp.get("instructions", []):
+            try:
+                d = base58.b58decode(ix.get("data", ""))
+            except ValueError:
+                continue
+            if d[:8] == CPI_TAG:
+                blobs.append(d[8:])
+    for d in blobs:
+        if d[:8] != TRADE or len(d) < 8 + 32 + 16 + 1 + 32 + 24:
+            continue
+        o = 8
+        mint = base58.b58encode(d[o:o + 32]).decode(); o += 32
+        sol, tok = struct.unpack_from("<QQ", d, o); o += 16
+        is_buy = bool(d[o]); o += 1
+        user = base58.b58encode(d[o:o + 32]).decode(); o += 32
+        ts, vs, vt = struct.unpack_from("<qQQ", d, o)
+        out.append({"mint": mint, "sol": sol / 1e9, "tok": tok / 1e6, "buy": is_buy, "user": user,
+                    "ts": ts, "vs": vs, "vt": vt})
+    return out
+
+
+def mcap_sol(vs, vt):
+    return (vs / 1e9) / (vt / 1e6) * 1e9
+
+
+def study(rpc, mint, threshold_sol, max_txs):
+    curve, _ = Pubkey.find_program_address([b"bonding-curve", bytes(Pubkey.from_string(mint))], PUMP)
+    sigs, before = [], None
+    while True:
+        p = {"limit": 1000}
+        if before:
+            p["before"] = before
+        r = rpc("getSignaturesForAddress", [str(curve), p])
+        if not r:
+            break
+        sigs += r
+        before = r[-1]["signature"]
+        if len(r) < 1000 or len(sigs) > 20000:
+            break
+    if not sigs:
+        return {"mint": mint, "error": "no curve txs"}
+    sigs = [s for s in sigs[::-1] if not s.get("err")]
+    trades, creator, create_slot, crossed = [], None, None, None
+    for n, s in enumerate(sigs[:max_txs]):
+        tx = rpc("getTransaction", [s["signature"], {"encoding": "json", "maxSupportedTransactionVersion": 0}])
+        if not tx:
+            continue
+        evs = [e for e in trade_events(tx) if e["mint"] == mint]
+        for e in evs:
+            e["slot"] = tx["slot"]
+            if create_slot is None:
+                create_slot, creator = tx["slot"], e["user"]
+            trades.append(e)
+            if mcap_sol(e["vs"], e["vt"]) >= threshold_sol:
+                crossed = len(trades)
+                break
+        if crossed:
+            break
+    if not trades:
+        return {"mint": mint, "error": "no trade events decoded", "curve_txs": len(sigs)}
+    t0 = trades[0]["ts"]
+    buys = [t for t in trades if t["buy"]]
+    sells = [t for t in trades if not t["buy"]]
+    net = {}
+    for t in trades:
+        net[t["user"]] = net.get(t["user"], 0) + (t["tok"] if t["buy"] else -t["tok"])
+    holders = sorted((v for v in net.values() if v > 0), reverse=True)
+    first_slot = [t for t in buys if t["slot"] == create_slot]
+    buy_sizes = [t["sol"] for t in buys]
+    return {
+        "mint": mint, "crossed": bool(crossed), "curve_txs_total": len(sigs),
+        "secs_to_entry": trades[-1]["ts"] - t0, "trades": len(trades), "buys": len(buys), "sells": len(sells),
+        "uniq_buyers": len({t["user"] for t in buys}),
+        "dev_buy_sol": sum(t["sol"] for t in buys if t["user"] == creator and t["slot"] == create_slot),
+        "dev_sold": any(t["user"] == creator for t in sells),
+        "top1_pct": 100 * holders[0] / 1e9 if holders else 0,
+        "top5_pct": 100 * sum(holders[:5]) / 1e9,
+        "top10_pct": 100 * sum(holders[:10]) / 1e9,
+        "first_slot_buys": len(first_slot), "first_slot_sol": sum(t["sol"] for t in first_slot),
+        "avg_buy_sol": st.mean(buy_sizes) if buy_sizes else 0,
+        "median_buy_sol": st.median(buy_sizes) if buy_sizes else 0,
+        "max_buy_sol": max(buy_sizes) if buy_sizes else 0,
+        "sell_ratio": len(sells) / len(trades), "volume_sol": sum(t["sol"] for t in trades),
+        "mcap_sol_at_entry": mcap_sol(trades[-1]["vs"], trades[-1]["vt"]),
+        "launch_ts": t0,
+    }
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--entry-usd", type=float, default=12000)
+    ap.add_argument("--sol-usd", type=float, default=57.3)
+    ap.add_argument("--rpc", default="https://api.mainnet-beta.solana.com")
+    ap.add_argument("--rps", type=float, default=3)
+    ap.add_argument("--max-txs", type=int, default=500)
+    a = ap.parse_args()
+    coins = json.load(open(os.path.join(DATA, "gt_pumpswap.json")))
+    out_path = os.path.join(DATA, "boomer_features.jsonl")
+    done = set()
+    if os.path.exists(out_path):
+        done = {json.loads(l)["mint"] for l in open(out_path)}
+    todo = [(m, c) for m, c in coins.items() if m.endswith("pump") and c["quote"] == SOL_MINT and m not in done]
+    # boomers first, then duds, skip the ambiguous middle
+    todo = [x for x in todo if x[1]["fdv"] >= 1e6] + [x for x in todo if x[1]["fdv"] < 1e5]
+    rpc = Rpc(a.rpc, a.rps)
+    thr = a.entry_usd / a.sol_usd
+    print(f"{len(todo)} coins to study; entry threshold {thr:.0f} SOL mcap (~${a.entry_usd:,.0f})", flush=True)
+    for i, (mint, c) in enumerate(todo, 1):
+        t = time.time()
+        try:
+            row = study(rpc, mint, thr, a.max_txs)
+        except Exception as e:  # noqa: BLE001
+            row = {"mint": mint, "error": repr(e)[:200]}
+        row.update({"name": c["name"], "fdv_now": c["fdv"], "label": "boomer" if c["fdv"] >= 1e6 else "dud"})
+        with open(out_path, "a") as f:
+            f.write(json.dumps(row) + "\n")
+        if "error" in row:
+            info = "ERR " + row["error"]
+        else:
+            info = f"trades {row['trades']} secs {row['secs_to_entry']} crossed {row['crossed']}"
+        print(f"[{i}/{len(todo)}] {c['name'][:22]:22s} {row['label']:6s} fdv ${c['fdv']:,.0f} {info}"
+              f" ({time.time() - t:.0f}s)", flush=True)
+
+
+if __name__ == "__main__":
+    main()

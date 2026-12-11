@@ -86,6 +86,12 @@ class Recorder:
                         m = json.loads(raw)
                         if m.get("txType") == "create" and m.get("mint"):
                             self.stats["seen"] += 1
+                            if not m.get("bondingCurveKey") or m.get("vSolInBondingCurve") is None:
+                                # non-SOL-quoted or new-format launch: keep raw sample, don't track
+                                self.stats["skipped_nonstd"] = self.stats.get("skipped_nonstd", 0) + 1
+                                with open(os.path.join(OUT_DIR, "nonstandard_creates.jsonl"), "a") as f:
+                                    f.write(json.dumps(m) + "\n")
+                                continue
                             self.tokens[m["mint"]] = {
                                 "t0": time.time(), "create": m, "samples": [], "txs": {},
                                 "next": 0, "done": False, "graduated_at": None, "dex": []}
