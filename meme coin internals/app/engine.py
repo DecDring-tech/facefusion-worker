@@ -247,23 +247,30 @@ class Engine:
             row["txs"] = txs
             if txs < s["filter_min_txs_at_entry"]:
                 return self._reject(row, f"only {txs} txs", m, mc_now)
+            holders = None
             try:
                 holders = await self.chain.largest_holders(m["mint"])
             except Exception:  # noqa: BLE001
-                return self._reject(row, "couldn't check holders (add a Helius key)", m, mc_now)
-            raw_supply = ch.TOTAL_SUPPLY * 10 ** ch.TOKEN_DECIMALS
-            others = list(holders)
-            for i, amt in enumerate(others):          # drop the curve's own token account
-                if curve["real_tok"] and abs(amt - curve["real_tok"]) <= 0.005 * curve["real_tok"]:
-                    others.pop(i)
-                    break
-            top1 = 100 * (others[0] if others else 0) / raw_supply
-            top10 = 100 * sum(others[:10]) / raw_supply
-            row.update({"top1_pct": round(top1, 2), "top10_pct": round(top10, 2)})
-            if top1 > s["filter_max_top_holder_pct"]:
-                return self._reject(row, f"top holder {top1:.1f}%", m, mc_now)
-            if top10 > s["filter_max_top10_pct"]:
-                return self._reject(row, f"top10 hold {top10:.1f}%", m, mc_now)
+                if self.api_keys.get("helius"):
+                    return self._reject(row, "couldn't check holders", m, mc_now)
+                if not getattr(self, "_warned_holders", False):
+                    self._warned_holders = True
+                    self.log("ℹ️ Public Solana RPC blocks the holder check, so it's being skipped. "
+                             "Add a free HELIUS_API_KEY to enable it.")
+            if holders is not None:
+                raw_supply = ch.TOTAL_SUPPLY * 10 ** ch.TOKEN_DECIMALS
+                others = list(holders)
+                for i, amt in enumerate(others):          # drop the curve's own token account
+                    if curve["real_tok"] and abs(amt - curve["real_tok"]) <= 0.005 * curve["real_tok"]:
+                        others.pop(i)
+                        break
+                top1 = 100 * (others[0] if others else 0) / raw_supply
+                top10 = 100 * sum(others[:10]) / raw_supply
+                row.update({"top1_pct": round(top1, 2), "top10_pct": round(top10, 2)})
+                if top1 > s["filter_max_top_holder_pct"]:
+                    return self._reject(row, f"top holder {top1:.1f}%", m, mc_now)
+                if top10 > s["filter_max_top10_pct"]:
+                    return self._reject(row, f"top10 hold {top10:.1f}%", m, mc_now)
             # ---- passed every filter ----
             self.stats["passed_entry"] += 1
             ok, why = self._can_open()
