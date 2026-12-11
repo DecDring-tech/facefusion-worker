@@ -42,8 +42,10 @@ class Rpc:
         self.s = requests.Session()
 
     def __call__(self, method, params):
-        for attempt in range(8):
-            url = self.urls[self.i % len(self.urls)]
+        skip = set()
+        for attempt in range(10):
+            pool = [u for u in self.urls if u not in skip] or self.urls
+            url = pool[self.i % len(pool)]
             self.i += 1
             wait = self.last[url] + self.gap - time.time()
             if wait > 0:
@@ -56,7 +58,11 @@ class Rpc:
                     time.sleep(0.5 * (attempt + 1))
                     continue
                 j = r.json()
-                if "error" in j or j.get("result") is None and method == "getTransaction":
+                if "error" in j or (j.get("result") is None and method == "getTransaction"):
+                    if url != self.urls[0]:
+                        skip.add(url)            # e.g. PublicNode has no old history: use the main endpoint
+                    else:
+                        time.sleep(0.7 * (attempt + 1))
                     continue
                 return j.get("result")
             except Exception:  # noqa: BLE001
@@ -82,7 +88,11 @@ def trade_events(tx):
                 continue
             if d[:8] == CPI_TAG:
                 blobs.append(d[8:])
+    seen = set()
     for d in blobs:
+        if d in seen:                      # same event appears in logs AND as a self-CPI: count once
+            continue
+        seen.add(d)
         if d[:8] != TRADE or len(d) < 8 + 32 + 16 + 1 + 32 + 24:
             continue
         o = 8
@@ -148,7 +158,7 @@ def study(rpc, mint, thresholds_sol, max_txs):
     trades, creator, create_slot = [], None, None
     at, pending = {}, dict(sorted(thresholds_sol.items(), key=lambda kv: kv[1]))
     for s in sigs[:max_txs]:
-        tx = rpc("getTransaction", [s["signature"], {"encoding": "json", "maxSupportedTransactionVersion": 0}])
+        tx = rpc("getTransaction", [s["signature"], {"encoding": "json", "maxSupportedTransactionVersion": 1}])
         if not tx:
             continue
         for e in (e for e in trade_events(tx) if e["mint"] == mint):
@@ -195,7 +205,7 @@ def lite_study(rpc, mint, grad_ts, early_txs=40, max_pages=300):
     pre = [x for x in sigs if x["blockTime"] <= grad_ts]
     trades, creator, create_slot = [], None, None
     for x in pre[:early_txs]:
-        tx = rpc("getTransaction", [x["signature"], {"encoding": "json", "maxSupportedTransactionVersion": 0}])
+        tx = rpc("getTransaction", [x["signature"], {"encoding": "json", "maxSupportedTransactionVersion": 1}])
         if not tx:
             continue
         for e in (e for e in trade_events(tx) if e["mint"] == mint):
@@ -205,6 +215,13 @@ def lite_study(rpc, mint, grad_ts, early_txs=40, max_pages=300):
             trades.append(e)
     if not trades:
         return {"mint": mint, "error": "no trade events decoded", "launch_ts": launch_ts}
+    first = trades[0]
+    # SOL-quoted pump.fun curves start at 30 SOL virtual reserves; anything else is another quote asset
+    sol_quoted = abs((first["vs"] - first["sol"] * 1e9 * (1 if first["buy"] else -1)) - 30e9) < 3e9
+    if not sol_quoted or all(t["sol"] == 0 for t in trades) or all(t["vs"] == 0 for t in trades):
+        return {"mint": mint, "skip": "non-SOL quote or instant full-curve buy", "launch_ts": launch_ts,
+                "curve_txs_to_grad": len(pre), "secs_to_grad": grad_ts - launch_ts}
+    trades = [t for t in trades if t["vs"] > 0]
     early = snapshot(trades, creator, create_slot)
     secs_to_grad = max(grad_ts - launch_ts, 1)
     lite = {"secs_to_grad": secs_to_grad, "curve_txs_to_grad": len(pre),

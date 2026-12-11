@@ -191,7 +191,7 @@ def resolve_graduates(rpc, index, deadline):
     for sig in todo:
         if time.time() > deadline:
             break
-        tx = rpc("getTransaction", [sig, {"encoding": "json", "maxSupportedTransactionVersion": 0}])
+        tx = rpc("getTransaction", [sig, {"encoding": "json", "maxSupportedTransactionVersion": 1}])
         mints = []
         if tx:
             mints = sorted({b["mint"] for b in (tx["meta"].get("postTokenBalances") or [])
@@ -439,7 +439,7 @@ def main():
         studies[mint] = row
         n += 1
         log(f"studied {mint[:8]}… ({time.time() - t:.0f}s) "
-            f"{'ERR ' + row['error'] if 'error' in row else ('lite ok' if 'lite' in row else 'crossed ' + ','.join(sorted(row['at'], key=int)))}")
+            f"{'ERR ' + row['error'] if 'error' in row else ('SKIP ' + row['skip'] if 'skip' in row else ('lite ok' if 'lite' in row else 'crossed ' + ','.join(sorted(row['at'], key=int))))}")
     log(f"studied this run: {n}")
     labels = relabel(studies) if not grads else labels
     report(studies, labels, grads_total=(len(boomers), len(duds)) if grads else None, sol_usd=sol_usd)
