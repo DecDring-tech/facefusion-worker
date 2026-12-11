@@ -128,7 +128,7 @@ def relabel(studies):
             lab["max_seen_usd"] = max(lab["max_seen_usd"], curve_peak)
             if m in best:
                 cap, liq = best[m]
-                if liq and cap / liq > 50:
+                if (liq and cap / liq > 30) or liq < 20000:
                     lab["fake"] = True
                 else:
                     lab["max_seen_usd"] = max(lab["max_seen_usd"], cap)
@@ -228,7 +228,7 @@ def label_mints(mints_ts, labels):
             lab = labels.setdefault(m, {"max_seen_usd": 0, "fake": False})
             if m in best:
                 cap, liq = best[m]
-                if liq and cap / liq > 50:
+                if (liq and cap / liq > 30) or liq < 20000:
                     lab["fake"] = True
                 else:
                     lab["max_seen_usd"] = max(lab["max_seen_usd"], cap)
@@ -259,6 +259,10 @@ def build_lite_rows(studies, labels, boomer_usd, min_age_h, grads_total):
         if not lite or not lab or now - r.get("grad_ts", now) < min_age_h * 3600:
             continue
         row = {k: (float(lite[k]) if lite.get(k) is not None else None) for k in LITE_FEATS}
+        scripted = (lite.get("secs_to_grad", 999) <= 5 and lite.get("early_top1_pct", 0) >= 50) or \
+            lite.get("dev_buy_sol", 0) >= 50
+        if scripted:            # creator bought the whole curve: engineered fake-cap template, never a real boomer
+            continue
         row["boomer"] = int(lab["max_seen_usd"] >= boomer_usd and not lab["fake"])
         row["launch_ts"] = r["grad_ts"]
         rows.append(row)

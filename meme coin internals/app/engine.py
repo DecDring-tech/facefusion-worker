@@ -214,6 +214,8 @@ class Engine:
             reason = "missing name/symbol"
         elif s.get("filter_skip_mayhem_mode") and m.get("is_mayhem_mode"):
             reason = "mayhem mode"
+        elif dev_sol >= 50 or dev_pct >= 50:
+            reason = f"scripted launch: creator bought {dev_sol:.0f} SOL / {dev_pct:.0f}% (fake-cap template)"
         elif dev_sol > s["filter_max_dev_buy_sol"]:
             reason = f"dev bought {dev_sol:.2f} SOL"
         elif dev_pct > s["filter_max_dev_buy_pct"]:

@@ -31,3 +31,14 @@ make the "cut duds fast, ride boomers" plan positive. Validating such a filter n
   (`SweepCreatorFee`, `TransferCreatorFeesToPump`), so a boomer's launch trades are buried under many later
   signatures; boomer_study.py must page far back (or use a historical data source).
 - Public Solana RPC blocks `getTokenLargestAccounts` (per-method 429); holder checks need a Helius key.
+
+## 2026-12-11 (evening) — historical graduate study
+
+- pump.fun graduations: ~1,150/day (from the migration account `39azUY…` ⏳).
+- Labelling "boomer = DexScreener market cap ≥ $300k" over 3 days of graduates looked like ~2% boomers, but
+  most of them were one **scripted fake-cap template**: creator buys the whole curve for exactly 85 SOL,
+  graduates in 1 second, keeps 79.3% of supply, bots trade it to a "$1–7M market cap" on ~$60–160k liquidity
+  (UOF, WEC, NBR, SPCX8F, KAI… repeated tickers).
+- Genuine new runners in those 3 days: about one (QLAUDIA). Too few to learn any signal from.
+- Changes: study and bot now treat "creator bought ≥50 SOL / ≥50% or graduated ≤5s with a ≥50% holder" as a
+  scripted fake and never a boomer; DexScreener fake rule tightened to mcap/liquidity > 30 or liquidity < $20k.
