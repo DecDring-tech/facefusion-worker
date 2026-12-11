@@ -138,18 +138,147 @@ def relabel(studies):
     return labels
 
 
+MIGRATION_AUTH = "39azUYFWPz3VHgKCf3VChUwbpURdCHRxjWVowf5jUJjg"   # pump.fun graduation (Migrate) signer ⏳
+GRAD_INDEX = os.path.join(OUT, "grad_index.json")
+GRADS = os.path.join(OUT, "graduates.jsonl")
+
+
+def index_graduations(rpc, days, deadline):
+    """Page the migration account's history back `days` days; store non-failed signatures."""
+    st_ = json.load(open(GRAD_INDEX)) if os.path.exists(GRAD_INDEX) else {"sigs": {}, "oldest": None, "done": False}
+    if st_["done"]:
+        return st_
+    cutoff = time.time() - days * 86400
+    before = st_["oldest"]
+    while time.time() < deadline:
+        p = {"limit": 1000}
+        if before:
+            p["before"] = before
+        res = rpc("getSignaturesForAddress", [MIGRATION_AUTH, p])
+        if not res:
+            break
+        for x in res:
+            if not x.get("err") and x.get("blockTime"):
+                st_["sigs"][x["signature"]] = x["blockTime"]
+        before = res[-1]["signature"]
+        st_["oldest"] = before
+        if res[-1].get("blockTime", 0) < cutoff or len(res) < 1000:
+            st_["done"] = True
+            break
+    json.dump(st_, open(GRAD_INDEX, "w"))
+    log(f"graduation index: {len(st_['sigs'])} migration txs, complete={st_['done']}")
+    return st_
+
+
+def load_grads():
+    g = {}
+    if os.path.exists(GRADS):
+        for line in open(GRADS, encoding="utf-8"):
+            try:
+                r = json.loads(line)
+                g[r["sig"]] = r
+            except (ValueError, KeyError):
+                pass
+    return g
+
+
+def resolve_graduates(rpc, index, deadline):
+    """Fetch each migration tx once to learn which coin graduated."""
+    done = load_grads()
+    # oldest first: older coins have had time to boom or die, so they can be labelled now
+    todo = [s_ for s_ in sorted(index["sigs"], key=lambda k: index["sigs"][k]) if s_ not in done]
+    n = 0
+    for sig in todo:
+        if time.time() > deadline:
+            break
+        tx = rpc("getTransaction", [sig, {"encoding": "json", "maxSupportedTransactionVersion": 0}])
+        mints = []
+        if tx:
+            mints = sorted({b["mint"] for b in (tx["meta"].get("postTokenBalances") or [])
+                            if b["mint"].endswith("pump")})
+        rec = {"sig": sig, "ts": index["sigs"][sig], "mints": mints}
+        with open(GRADS, "a", encoding="utf-8") as f:
+            f.write(json.dumps(rec) + "\n")
+        done[sig] = rec
+        n += 1
+    mints = {m: r["ts"] for r in done.values() for m in r["mints"]}
+    log(f"resolved {n} migration txs this run; known graduates: {len(mints)} "
+        f"({len(index['sigs']) - len(done)} txs left)")
+    return mints
+
+
+def label_mints(mints_ts, labels):
+    """DexScreener current cap/liquidity for every graduate (boomer = >= $300k genuine)."""
+    s = requests.Session()
+    todo = [m for m in mints_ts if time.time() - labels.get(m, {}).get("checked", 0) > 6 * 3600]
+    for i in range(0, len(todo), 30):
+        chunk = todo[i:i + 30]
+        try:
+            pairs = s.get("https://api.dexscreener.com/tokens/v1/solana/" + ",".join(chunk), timeout=20).json()
+        except Exception:  # noqa: BLE001
+            continue
+        best = {}
+        for p in pairs or []:
+            m = p.get("baseToken", {}).get("address")
+            cap = p.get("marketCap") or p.get("fdv") or 0
+            liq = (p.get("liquidity") or {}).get("usd") or 0
+            if m in chunk and liq >= best.get(m, (0, 0))[1]:
+                best[m] = (cap, liq)
+        for m in chunk:
+            lab = labels.setdefault(m, {"max_seen_usd": 0, "fake": False})
+            if m in best:
+                cap, liq = best[m]
+                if liq and cap / liq > 50:
+                    lab["fake"] = True
+                else:
+                    lab["max_seen_usd"] = max(lab["max_seen_usd"], cap)
+            lab["checked"] = time.time()
+            lab["graduated_ts"] = mints_ts[m]
+        time.sleep(1.1)
+    json.dump(labels, open(LABELS, "w"), indent=0)
+    return labels
+
+
 FEATS = ["secs", "trades", "buys", "sells", "uniq_buyers", "dev_buy_sol", "top1_pct", "top5_pct", "top10_pct",
          "first_slot_buys", "first_slot_sol", "avg_buy_sol", "median_buy_sol", "max_buy_sol", "sell_ratio",
          "volume_sol", "dev_sold"]
 
 
+LITE_FEATS = ["secs_to_grad", "curve_txs_to_grad", "txs_per_min", "early_secs", "early_uniq_buyers",
+              "early_sell_ratio", "early_top1_pct", "early_top5_pct", "early_mcap_sol", "dev_buy_sol",
+              "dev_sold_early", "first_slot_buys", "first_slot_sol", "early_avg_buy_sol", "early_max_buy_sol",
+              "launch_hour_utc"]
+GRAD_MCAP_SOL = 411.0     # pump.fun curve completes at ~411 SOL market cap ⏳
+
+
+def build_lite_rows(studies, labels, boomer_usd, min_age_h, grads_total):
+    now = time.time()
+    rows = []
+    for m, r in studies.items():
+        lite, lab = r.get("lite"), labels.get(m)
+        if not lite or not lab or now - r.get("grad_ts", now) < min_age_h * 3600:
+            continue
+        row = {k: (float(lite[k]) if lite.get(k) is not None else None) for k in LITE_FEATS}
+        row["boomer"] = int(lab["max_seen_usd"] >= boomer_usd and not lab["fake"])
+        row["launch_ts"] = r["grad_ts"]
+        rows.append(row)
+    rows.sort(key=lambda x: x["launch_ts"])
+    b_lab, d_lab = grads_total
+    d_studied = sum(1 for r in rows if not r["boomer"])
+    b_studied = sum(1 for r in rows if r["boomer"])
+    for r in rows:
+        r["w"] = (d_lab / d_studied if d_studied else 1.0) if not r["boomer"] else \
+                 (b_lab / b_studied if b_studied else 1.0)
+    return rows
+
+
 def rule_stats(rows, feat, op, v):
+    """Weighted (coins, boomers) for rows matching the rule. Duds carry weight = duds they represent."""
     sub = [r for r in rows if r[feat] is not None and (r[feat] <= v if op == "<=" else r[feat] >= v)]
-    hits = sum(r["boomer"] for r in sub)
-    return len(sub), hits
+    return sum(r["w"] for r in sub), sum(r["w"] for r in sub if r["boomer"]), len(sub)
 
 
-def report(studies, labels, entry=12000, boomer_usd=300000, min_age_h=12):
+def build_rows(studies, labels, entry, boomer_usd, min_age_h, grads_total=None):
     now = time.time()
     rows = []
     for m, r in studies.items():
@@ -157,62 +286,100 @@ def report(studies, labels, entry=12000, boomer_usd=300000, min_age_h=12):
         lab = labels.get(m)
         if not snap or not lab or now - r.get("launch_ts", now) < min_age_h * 3600:
             continue
+        if grads_total is not None and r.get("source") != "history":
+            continue
         row = {k: (float(snap[k]) if snap.get(k) is not None else None) for k in FEATS}
         row["boomer"] = int(lab["max_seen_usd"] >= boomer_usd and not lab["fake"])
-        row["boomer_1m"] = int(lab["max_seen_usd"] >= 1e6 and not lab["fake"])
         row["launch_ts"] = r["launch_ts"]
         rows.append(row)
     rows.sort(key=lambda x: x["launch_ts"])
-    lines = [f"# Boomer research report", "",
+    # weights: in history mode, duds were sampled; each studied dud stands for several real ones
+    for r in rows:
+        r["w"] = 1.0
+    if grads_total:
+        b_lab, d_lab = grads_total
+        d_studied = sum(1 for r in rows if not r["boomer"])
+        if d_studied:
+            for r in rows:
+                if not r["boomer"]:
+                    r["w"] = d_lab / d_studied
+    return rows
+
+
+def evaluate(rows, entry, boomer_usd, feats=None, entry_label=None):
+    feats = feats or FEATS
+    entry_label = entry_label or f"${entry:,}"
+    lines, best_ok = [], None
+    n_boom = sum(r["boomer"] for r in rows)
+    wsum = sum(r["w"] for r in rows)
+    if len(rows) < 40 or n_boom < 5:
+        return lines + [f"Not enough data at {entry_label} yet ({len(rows)} coins, {n_boom} boomers).", ""], None
+    cut = int(len(rows) * 0.6)
+    train, test = rows[:cut], rows[cut:]
+    base_tr = sum(r["w"] for r in train if r["boomer"]) / sum(r["w"] for r in train)
+    base_te = sum(r["w"] for r in test if r["boomer"]) / max(sum(r["w"] for r in test), 1e-9)
+    payoff = boomer_usd / entry * 0.5
+    breakeven = 1 / payoff
+    lines += [f"### Entry {entry_label}", "",
+              f"- Studied coins: {len(rows)} ({n_boom} boomers); represents ~{wsum:,.0f} real coins",
+              f"- Base boomer rate: older coins {100 * base_tr:.2f}% · newer coins {100 * base_te:.2f}%",
+              f"- Break-even hit rate (capturing half of a ${boomer_usd:,} move ≈ {payoff:.1f}x): **{100 * breakeven:.1f}%**",
+              "", "| Rule (picked on older coins) | Older: hit rate (boomers) | Newer, unseen: hit rate (boomers / coins) | Beats break-even on unseen? |",
+              "|---|---|---|---|"]
+    for f in feats:
+        vals = sorted({r[f] for r in train if r[f] is not None})
+        best = None
+        for v in vals:
+            for op in ("<=", ">="):
+                w, h, n = rule_stats(train, f, op, v)
+                if n < 10 or w < 0.1 * sum(r["w"] for r in train) or h < 2:
+                    continue
+                lift = (h / w) / base_tr if base_tr else 0
+                if not best or lift > best[0]:
+                    best = (lift, op, v, w, h)
+        if not best:
+            continue
+        _, op, v, w, h = best
+        tw, th, tn = rule_stats(test, f, op, v)
+        thit = th / tw if tw else 0
+        tb = sum(1 for r in test if r["boomer"] and r[f] is not None and (r[f] <= v if op == "<=" else r[f] >= v))
+        ok = tn >= 20 and tb >= 3 and thit >= 1.25 * breakeven
+        lines.append(f"| {f} {op} {v:g} | {100 * h / w:.2f}% ({int(h)}) | {100 * thit:.2f}% ({tb} / {tn}) | "
+                     f"{'✅' if ok else '—'} |")
+        if ok and (not best_ok or thit > best_ok[1]):
+            best_ok = (f"{f} {op} {v:g}", thit, tn, tb, breakeven, entry_label)
+    return lines + [""], best_ok
+
+
+def report(studies, labels, boomer_usd=300000, min_age_h=12, grads_total=None, sol_usd=57.0):
+    lines = ["# Boomer research report", "",
              f"_Updated {dt.datetime.now(dt.timezone.utc):%Y-%m-%d %H:%M} UTC_", "",
              f"- Coins studied: **{len(studies)}** (errors: {sum('error' in r for r in studies.values())})",
-             f"- Crossed ${entry:,} and old enough to label (≥{min_age_h}h): **{len(rows)}**",
-             f"- Boomers (≥${boomer_usd:,}, not fake): **{sum(r['boomer'] for r in rows)}** · "
-             f"$1M+: **{sum(r['boomer_1m'] for r in rows)}**"]
-    verdict = "NOT YET — not enough data"
-    if len(rows) >= 40 and sum(r["boomer"] for r in rows) >= 5:
-        cut = int(len(rows) * 0.6)
-        train, test = rows[:cut], rows[cut:]
-        base_tr = sum(r["boomer"] for r in train) / len(train)
-        base_te = sum(r["boomer"] for r in test) / len(test) if test else 0
-        payoff = boomer_usd / entry * 0.5           # assume you capture half the move on a boomer
-        breakeven = 1 / payoff
-        lines += ["", f"- Base boomer rate at ${entry:,}: train {100 * base_tr:.1f}% · test {100 * base_te:.1f}%",
-                  f"- Break-even hit rate (capturing half of a ${boomer_usd:,} move ≈ {payoff:.1f}x): "
-                  f"**{100 * breakeven:.1f}%**", "",
-                  "| Rule (chosen on older coins) | Train: coins / boomers / hit | Test (newer, unseen): coins / boomers / hit | Beats break-even on test? |",
-                  "|---|---|---|---|"]
-        best_ok = None
-        for f in FEATS:
-            vals = sorted({r[f] for r in train if r[f] is not None})
-            best = None
-            for v in vals:
-                for op in ("<=", ">="):
-                    n, h = rule_stats(train, f, op, v)
-                    if n < max(10, 0.15 * len(train)):
-                        continue
-                    lift = (h / n) / base_tr if base_tr else 0
-                    if not best or lift > best[0]:
-                        best = (lift, op, v, n, h)
-            if not best:
-                continue
-            _, op, v, n, h = best
-            tn, th = rule_stats(test, f, op, v)
-            thit = th / tn if tn else 0
-            ok = tn >= 20 and th >= 3 and thit >= 1.25 * breakeven
-            lines.append(f"| {f} {op} {v:g} | {n} / {h} / {100 * h / n:.1f}% | {tn} / {th} / {100 * thit:.1f}% | "
-                         f"{'✅' if ok else '—'} |")
-            if ok and (not best_ok or thit > best_ok[1]):
-                best_ok = (f"{f} {op} {v:g}", thit, tn, th)
-        total_boomers = sum(r["boomer"] for r in rows)
-        if best_ok and total_boomers >= 30:
-            verdict = (f"PROMISING — rule `{best_ok[0]}` hit {100 * best_ok[1]:.1f}% on {best_ok[2]} unseen coins "
-                       f"({best_ok[3]} boomers) vs break-even {100 * breakeven:.1f}%")
-        elif best_ok:
-            verdict = f"EARLY SIGN — `{best_ok[0]}` beats break-even on test, but only {total_boomers} boomers so far (need 30)"
-        else:
-            verdict = "NO EDGE YET — no rule beats break-even on unseen coins"
-    lines += ["", f"## VERDICT: {verdict}", ""]
+             f"- History mode: {'graduates — ' + str(grads_total[0]) + ' boomers / ' + str(grads_total[1]) + ' duds labelled' if grads_total else 'off'}",
+             f"- Boomer = peak ≥ ${boomer_usd:,} with real liquidity (fake caps excluded)", ""]
+    best = None
+    if grads_total:
+        rows = build_lite_rows(studies, labels, boomer_usd, min_age_h, grads_total)
+        grad_usd = GRAD_MCAP_SOL * sol_usd
+        l, ok = evaluate(rows, grad_usd, boomer_usd, LITE_FEATS, f"at graduation (≈${grad_usd:,.0f})")
+        lines += l
+        if ok and sum(r["boomer"] for r in rows) >= 30:
+            best = ok
+    for entry in (12000, 20000):
+        rows = build_rows(studies, labels, entry, boomer_usd, min_age_h, grads_total)
+        l, ok = evaluate(rows, entry, boomer_usd)
+        lines += l
+        total_boom = sum(r["boomer"] for r in rows)
+        if ok and total_boom >= 30 and (not best or ok[1] / ok[4] > best[1] / best[4]):
+            best = ok
+    if best:
+        verdict = (f"PROMISING — entry {best[5]}, rule `{best[0]}` hit {100 * best[1]:.1f}% on {best[2]} unseen "
+                   f"coins ({best[3]} boomers) vs break-even {100 * best[4]:.1f}%")
+    elif any("✅" in x for x in lines):
+        verdict = "EARLY SIGN — a rule beats break-even on unseen coins, but fewer than 30 boomers behind it yet"
+    else:
+        verdict = "NO EDGE YET — no rule beats break-even on unseen coins (or not enough data)"
+    lines += [f"## VERDICT: {verdict}", ""]
     open(REPORT, "w").write("\n".join(lines))
     log("REPORT:", verdict)
     return verdict
@@ -221,42 +388,61 @@ def report(studies, labels, entry=12000, boomer_usd=300000, min_age_h=12):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--minutes", type=float, default=40)
-    ap.add_argument("--rps", type=float, default=3)
+    ap.add_argument("--rps", type=float, default=5)
     ap.add_argument("--max-txs", type=int, default=900)
+    ap.add_argument("--history-days", type=float, default=14)
+    ap.add_argument("--duds-per-boomer", type=float, default=3)
     ap.add_argument("--rpc", default="https://api.mainnet-beta.solana.com")
     a = ap.parse_args()
     deadline = time.time() + a.minutes * 60
     os.makedirs(OUT, exist_ok=True)
     sol_usd = sol_price() or 57.0
     log(f"SOL ≈ ${sol_usd:.2f}")
-    studies = load_studies()
-    cands = candidates()
-    todo = [m for m in cands if m not in studies]
-    todo.sort(key=lambda m: (cands[m]["dex"] != "pumpswap", -cands[m]["fdv"]))
-    log(f"{len(todo)} new coins to study (already studied: {len(studies)})")
     rpc = B.Rpc(a.rpc, a.rps)
     thr = {str(e): e / sol_usd for e in ENTRIES}
+    studies = load_studies()
+    labels = json.load(open(LABELS)) if os.path.exists(LABELS) else {}
+
+    # 1) historical graduates: index -> resolve coin -> label
+    index = index_graduations(rpc, a.history_days, deadline - 10 * 60)
+    grads = resolve_graduates(rpc, index, min(deadline - 10 * 60, time.time() + a.minutes * 60 * 0.45))
+    labels = label_mints(grads, labels)
+    old = {m: ts for m, ts in grads.items() if time.time() - ts > 12 * 3600}
+    boomers = [m for m in old if labels.get(m, {}).get("max_seen_usd", 0) >= 3e5 and not labels[m].get("fake")]
+    duds = [m for m in old if m not in boomers and not labels.get(m, {}).get("fake")]
+    log(f"labelled graduates (>12h old): {len(boomers)} boomers, {len(duds)} duds")
+
+    # 2) study queue: every boomer, plus a random sample of duds
+    import random
+    rnd = random.Random(42)
+    rnd.shuffle(duds)
+    queue = [m for m in boomers if m not in studies] + [m for m in duds if m not in studies]
+    log(f"study queue: {len(queue)} (boomers first)")
+
+    # 3) if history is exhausted, add fresh coins from GeckoTerminal
+    if not queue and time.time() < deadline - 12 * 60:
+        cands = candidates()
+        queue = [m for m in cands if m not in studies]
     n = 0
-    for mint in todo:
-        if time.time() > deadline - 8 * 60:
+    for mint in queue:
+        if time.time() > deadline - 6 * 60:
             break
         t = time.time()
         try:
-            row = B.study(rpc, mint, thr, a.max_txs)
+            row = B.lite_study(rpc, mint, grads[mint]) if mint in grads else B.study(rpc, mint, thr, a.max_txs)
         except Exception as e:  # noqa: BLE001
             row = {"mint": mint, "error": repr(e)[:200]}
-        if row.get("curve_txs_total", 0) > 20000:
-            row["note"] = "very old/busy curve; launch may be incomplete"
-        row.update({"sol_usd": sol_usd, "gt": cands[mint], "studied_at": time.time()})
+        row.update({"sol_usd": sol_usd, "studied_at": time.time(),
+                    "source": "history" if mint in grads else "live"})
         with open(STUDIES, "a", encoding="utf-8") as f:
             f.write(json.dumps(row) + "\n")
         studies[mint] = row
         n += 1
-        log(f"studied {mint[:8]}… {cands[mint]['name']} ({time.time() - t:.0f}s) "
-            f"{'ERR ' + row['error'] if 'error' in row else 'crossed ' + ','.join(sorted(row['at'], key=int))}")
+        log(f"studied {mint[:8]}… ({time.time() - t:.0f}s) "
+            f"{'ERR ' + row['error'] if 'error' in row else ('lite ok' if 'lite' in row else 'crossed ' + ','.join(sorted(row['at'], key=int)))}")
     log(f"studied this run: {n}")
-    labels = relabel(studies)
-    report(studies, labels)
+    labels = relabel(studies) if not grads else labels
+    report(studies, labels, grads_total=(len(boomers), len(duds)) if grads else None, sol_usd=sol_usd)
 
 
 if __name__ == "__main__":

@@ -31,29 +31,36 @@ SOL_MINT = "So11111111111111111111111111111111111111112"
 
 
 class Rpc:
-    def __init__(self, url, rps):
-        self.url, self.gap, self.last = url, 1 / rps, 0
+    """Round-robins across several free endpoints; on 429/error tries the next one.
+    PublicNode is fast but keeps only ~1 day of history; the main endpoint has full history."""
+
+    def __init__(self, url, rps, extra=("https://solana-rpc.publicnode.com",)):
+        self.urls = [url] + [u for u in extra if u != url]
+        self.gap = 1 / rps
+        self.last = {u: 0 for u in self.urls}
+        self.i = 0
         self.s = requests.Session()
 
     def __call__(self, method, params):
-        for i in range(6):
-            wait = self.last + self.gap - time.time()
+        for attempt in range(8):
+            url = self.urls[self.i % len(self.urls)]
+            self.i += 1
+            wait = self.last[url] + self.gap - time.time()
             if wait > 0:
                 time.sleep(wait)
-            self.last = time.time()
+            self.last[url] = time.time()
             try:
-                r = self.s.post(self.url, json={"jsonrpc": "2.0", "id": 1, "method": method, "params": params},
+                r = self.s.post(url, json={"jsonrpc": "2.0", "id": 1, "method": method, "params": params},
                                 timeout=30)
                 if r.status_code == 429:
-                    time.sleep(2 + 2 * i)
+                    time.sleep(0.5 * (attempt + 1))
                     continue
                 j = r.json()
-                if "error" in j:
-                    time.sleep(1 + i)
+                if "error" in j or j.get("result") is None and method == "getTransaction":
                     continue
-                return j["result"]
+                return j.get("result")
             except Exception:  # noqa: BLE001
-                time.sleep(1 + i)
+                time.sleep(0.5 * (attempt + 1))
         return None
 
 
@@ -161,6 +168,56 @@ def study(rpc, mint, thresholds_sol, max_txs):
     return {"mint": mint, "curve_txs_total": len(sigs), "launch_ts": trades[0]["ts"],
             "max_mcap_sol_seen": max(mcap_sol(t["vs"], t["vt"]) for t in trades),
             "trades_fetched": len(trades), "at": at}
+
+
+def lite_study(rpc, mint, grad_ts, early_txs=40, max_pages=300):
+    """Cheap study of a graduated coin: speed/activity from signature lists, early structure from the
+    first `early_txs` transactions (creator buy, first-block bundle, early buyers, concentration)."""
+    curve, _ = Pubkey.find_program_address([b"bonding-curve", bytes(Pubkey.from_string(mint))], PUMP)
+    sigs, before, pages = [], None, 0
+    while pages < max_pages:
+        p = {"limit": 1000}
+        if before:
+            p["before"] = before
+        r = rpc("getSignaturesForAddress", [str(curve), p])
+        pages += 1
+        if not r:
+            break
+        sigs += r
+        before = r[-1]["signature"]
+        if len(r) < 1000:
+            break
+    if not sigs:
+        return {"mint": mint, "error": "no curve txs"}
+    complete_history = pages < max_pages
+    sigs = [x for x in sigs[::-1] if not x.get("err") and x.get("blockTime")]
+    launch_ts = sigs[0]["blockTime"]
+    pre = [x for x in sigs if x["blockTime"] <= grad_ts]
+    trades, creator, create_slot = [], None, None
+    for x in pre[:early_txs]:
+        tx = rpc("getTransaction", [x["signature"], {"encoding": "json", "maxSupportedTransactionVersion": 0}])
+        if not tx:
+            continue
+        for e in (e for e in trade_events(tx) if e["mint"] == mint):
+            e["slot"] = tx["slot"]
+            if create_slot is None:
+                create_slot, creator = tx["slot"], e["user"]
+            trades.append(e)
+    if not trades:
+        return {"mint": mint, "error": "no trade events decoded", "launch_ts": launch_ts}
+    early = snapshot(trades, creator, create_slot)
+    secs_to_grad = max(grad_ts - launch_ts, 1)
+    lite = {"secs_to_grad": secs_to_grad, "curve_txs_to_grad": len(pre),
+            "txs_per_min": 60 * len(pre) / secs_to_grad,
+            "early_secs": early["secs"], "early_uniq_buyers": early["uniq_buyers"],
+            "early_sell_ratio": early["sell_ratio"], "early_top1_pct": early["top1_pct"],
+            "early_top5_pct": early["top5_pct"], "early_mcap_sol": early["mcap_sol"],
+            "dev_buy_sol": early["dev_buy_sol"], "dev_sold_early": early["dev_sold"],
+            "first_slot_buys": early["first_slot_buys"], "first_slot_sol": early["first_slot_sol"],
+            "early_avg_buy_sol": early["avg_buy_sol"], "early_max_buy_sol": early["max_buy_sol"],
+            "launch_hour_utc": time.gmtime(launch_ts).tm_hour}
+    return {"mint": mint, "launch_ts": launch_ts, "grad_ts": grad_ts, "complete_history": complete_history,
+            "lite": lite}
 
 
 def main():
