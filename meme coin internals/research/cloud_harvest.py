@@ -92,15 +92,21 @@ def candidates():
 
 
 def load_studies():
+    import glob
     rows = {}
-    if os.path.exists(STUDIES):
-        for line in open(STUDIES, encoding="utf-8"):
+    for path in [STUDIES] + sorted(glob.glob(os.path.join(OUT, "studies_w*.jsonl"))):
+        if not os.path.exists(path):
+            continue
+        for line in open(path, encoding="utf-8"):
             try:
                 r = json.loads(line)
                 rows[r["mint"]] = r
             except (ValueError, KeyError):
                 pass
     return rows
+
+
+WORKER = None   # (i, n) when running as one of several parallel study workers
 
 
 def relabel(studies):
@@ -398,6 +404,10 @@ def main():
     ap.add_argument("--minutes", type=float, default=40)
     ap.add_argument("--rps", type=float, default=5)
     ap.add_argument("--resolve-minutes", type=float, default=None)
+    ap.add_argument("--worker", default=None, help="i/n: study only this slice, write studies_w<i>.jsonl")
+    ap.add_argument("--no-report", action="store_true")
+    ap.add_argument("--dud-sample", type=int, default=300)
+    ap.add_argument("--early-txs", type=int, default=20)
     ap.add_argument("--max-txs", type=int, default=900)
     ap.add_argument("--history-days", type=float, default=4)
     ap.add_argument("--duds-per-boomer", type=float, default=3)
@@ -426,8 +436,13 @@ def main():
     import random
     rnd = random.Random(42)
     rnd.shuffle(duds)
-    dud_sample = duds[:max(600, int(len(boomers) * a.duds_per_boomer))]
+    dud_sample = duds[:max(a.dud_sample, int(len(boomers) * a.duds_per_boomer))]
     queue = [m for m in boomers if m not in studies] + [m for m in dud_sample if m not in studies]
+    out_path = STUDIES
+    if a.worker:
+        wi, wn = (int(x) for x in a.worker.split("/"))
+        queue = [m for k, m in enumerate(queue) if k % wn == wi]
+        out_path = os.path.join(OUT, f"studies_w{wi}.jsonl")
     log(f"study queue: {len(queue)} (boomers first)")
 
     # 3) if history is exhausted, add fresh coins from GeckoTerminal
@@ -440,12 +455,13 @@ def main():
             break
         t = time.time()
         try:
-            row = B.lite_study(rpc, mint, grads[mint]) if mint in grads else B.study(rpc, mint, thr, a.max_txs)
+            row = B.lite_study(rpc, mint, grads[mint], early_txs=a.early_txs) if mint in grads \
+                else B.study(rpc, mint, thr, a.max_txs)
         except Exception as e:  # noqa: BLE001
             row = {"mint": mint, "error": repr(e)[:200]}
         row.update({"sol_usd": sol_usd, "studied_at": time.time(),
                     "source": "history" if mint in grads else "live"})
-        with open(STUDIES, "a", encoding="utf-8") as f:
+        with open(out_path, "a", encoding="utf-8") as f:
             f.write(json.dumps(row) + "\n")
         studies[mint] = row
         n += 1
@@ -453,6 +469,8 @@ def main():
             f"{'ERR ' + row['error'] if 'error' in row else ('SKIP ' + row['skip'] if 'skip' in row else ('lite ok' if 'lite' in row else 'crossed ' + ','.join(sorted(row['at'], key=int))))}")
     log(f"studied this run: {n}")
     labels = relabel(studies) if not grads else labels
+    if a.no_report:
+        return
     cutoff = time.time() - a.history_days * 86400
     known = load_grads()
     unresolved = sum(1 for k, v in index["sigs"].items() if v >= cutoff and k not in known)
