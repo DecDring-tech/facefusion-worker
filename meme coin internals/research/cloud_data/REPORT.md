@@ -1,9 +1,16 @@
 # Boomer research report
 
-_Updated 2026-12-11 16:23 UTC_
+_Updated 2026-12-12 09:25 UTC_
 
-- Coins studied: **0** (errors: 0)
-- Crossed $12,000 and old enough to label (≥12h): **0**
-- Boomers (≥$300,000, not fake): **0** · $1M+: **0**
+- Coins studied: **2** (errors: 0)
+- History mode: graduates — 1 boomers / 317 duds labelled
+- Boomer = peak ≥ $300,000 with real liquidity (fake caps excluded)
+- History pass: in progress
 
-## VERDICT: NOT YET — not enough data
+Not enough data at at graduation (≈$23,773) yet (2 coins, 1 boomers).
+
+Not enough data at $12,000 yet (0 coins, 0 boomers).
+
+Not enough data at $20,000 yet (0 coins, 0 boomers).
+
+## VERDICT: NO EDGE YET — no rule beats break-even on unseen coins (or not enough data)
