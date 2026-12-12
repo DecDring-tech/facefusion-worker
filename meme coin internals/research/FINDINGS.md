@@ -42,3 +42,17 @@ make the "cut duds fast, ride boomers" plan positive. Validating such a filter n
 - Genuine new runners in those 3 days: about one (QLAUDIA). Too few to learn any signal from.
 - Changes: study and bot now treat "creator bought ≥50 SOL / ≥50% or graduated ≤5s with a ≥50% holder" as a
   scripted fake and never a boomer; DexScreener fake rule tightened to mcap/liquidity > 30 or liquidity < $20k.
+
+## 2026-12-12 — verdict from 4 days of pump.fun graduates
+
+- 2,984 graduates (Dec 8–12) resolved from the migration account; labelled with DexScreener (genuine = cap ≥ $300k,
+  liquidity ≥ $20k, mcap/liquidity ≤ 30; scripted launches excluded).
+- 18 "boomer" candidates studied: 4 were the scripted 85-SOL/1-second/79.3% template, ~5 were old coins (launched
+  months/years ago) migrating recently, ~7 undecodable or non-SOL, ≈1 genuine new runner (graduated in ~35 min,
+  peaked ≈ $840k).
+- Genuine new boomers ≈ 1 per several hundred graduates. Buying at graduation (≈ $23k) needs ≈ 16% hit rate to break
+  even (capturing half of a $300k move); best early-signal rules hit ≈ 3% on older coins and none held up on newer
+  unseen coins.
+- **Verdict: NO EDGE.** Do not trade the bot with real money. Keep its scripted-launch filter.
+- Caveats: labels use current (not peak) market cap; ~78 coins failed to decode — some real boomers are likely missed,
+  but not enough to close a ~50× gap.
