@@ -355,12 +355,14 @@ def evaluate(rows, entry, boomer_usd, feats=None, entry_label=None):
     return lines + [""], best_ok
 
 
-def report(studies, labels, boomer_usd=300000, min_age_h=12, grads_total=None, sol_usd=57.0):
+def report(studies, labels, boomer_usd=300000, min_age_h=12, grads_total=None, sol_usd=57.0,
+           history_complete=False):
     lines = ["# Boomer research report", "",
              f"_Updated {dt.datetime.now(dt.timezone.utc):%Y-%m-%d %H:%M} UTC_", "",
              f"- Coins studied: **{len(studies)}** (errors: {sum('error' in r for r in studies.values())})",
              f"- History mode: {'graduates — ' + str(grads_total[0]) + ' boomers / ' + str(grads_total[1]) + ' duds labelled' if grads_total else 'off'}",
-             f"- Boomer = peak ≥ ${boomer_usd:,} with real liquidity (fake caps excluded)", ""]
+             f"- Boomer = peak ≥ ${boomer_usd:,} with real liquidity (fake caps excluded)",
+             f"- History pass: {'COMPLETE' if history_complete else 'in progress'}", ""]
     best = None
     if grads_total:
         rows = build_lite_rows(studies, labels, boomer_usd, min_age_h, grads_total)
@@ -393,6 +395,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--minutes", type=float, default=40)
     ap.add_argument("--rps", type=float, default=5)
+    ap.add_argument("--resolve-minutes", type=float, default=None)
     ap.add_argument("--max-txs", type=int, default=900)
     ap.add_argument("--history-days", type=float, default=14)
     ap.add_argument("--duds-per-boomer", type=float, default=3)
@@ -409,7 +412,8 @@ def main():
 
     # 1) historical graduates: index -> resolve coin -> label
     index = index_graduations(rpc, a.history_days, deadline - 10 * 60)
-    grads = resolve_graduates(rpc, index, min(deadline - 10 * 60, time.time() + a.minutes * 60 * 0.45))
+    rmin = a.resolve_minutes if a.resolve_minutes is not None else a.minutes * 0.45
+    grads = resolve_graduates(rpc, index, min(deadline - 2 * 60, time.time() + rmin * 60))
     labels = label_mints(grads, labels)
     old = {m: ts for m, ts in grads.items() if time.time() - ts > 12 * 3600}
     boomers = [m for m in old if labels.get(m, {}).get("max_seen_usd", 0) >= 3e5 and not labels[m].get("fake")]
@@ -429,7 +433,7 @@ def main():
         queue = [m for m in cands if m not in studies]
     n = 0
     for mint in queue:
-        if time.time() > deadline - 6 * 60:
+        if time.time() > deadline - 1.5 * 60:
             break
         t = time.time()
         try:
@@ -446,7 +450,12 @@ def main():
             f"{'ERR ' + row['error'] if 'error' in row else ('SKIP ' + row['skip'] if 'skip' in row else ('lite ok' if 'lite' in row else 'crossed ' + ','.join(sorted(row['at'], key=int))))}")
     log(f"studied this run: {n}")
     labels = relabel(studies) if not grads else labels
-    report(studies, labels, grads_total=(len(boomers), len(duds)) if grads else None, sol_usd=sol_usd)
+    unresolved = len(index["sigs"]) - len(load_grads())
+    remaining = [m for m in boomers + duds if m not in studies]
+    complete = bool(index.get("done")) and unresolved == 0 and not remaining
+    log(f"history: unresolved migration txs {unresolved}, unstudied labelled graduates {len(remaining)}")
+    report(studies, labels, grads_total=(len(boomers), len(duds)) if grads else None, sol_usd=sol_usd,
+           history_complete=complete)
 
 
 if __name__ == "__main__":
