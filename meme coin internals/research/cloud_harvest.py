@@ -182,11 +182,13 @@ def load_grads():
     return g
 
 
-def resolve_graduates(rpc, index, deadline):
-    """Fetch each migration tx once to learn which coin graduated."""
+def resolve_graduates(rpc, index, deadline, days=None):
+    """Fetch each migration tx once to learn which coin graduated (only within the last `days`)."""
     done = load_grads()
+    cutoff = time.time() - days * 86400 if days else 0
+    window = {k: v for k, v in index["sigs"].items() if v >= cutoff}
     # oldest first: older coins have had time to boom or die, so they can be labelled now
-    todo = [s_ for s_ in sorted(index["sigs"], key=lambda k: index["sigs"][k]) if s_ not in done]
+    todo = [s_ for s_ in sorted(window, key=lambda k: window[k]) if s_ not in done]
     n = 0
     for sig in todo:
         if time.time() > deadline:
@@ -201,9 +203,9 @@ def resolve_graduates(rpc, index, deadline):
             f.write(json.dumps(rec) + "\n")
         done[sig] = rec
         n += 1
-    mints = {m: r["ts"] for r in done.values() for m in r["mints"]}
+    mints = {m: r["ts"] for r in done.values() for m in r["mints"] if r["ts"] >= cutoff}
     log(f"resolved {n} migration txs this run; known graduates: {len(mints)} "
-        f"({len(index['sigs']) - len(done)} txs left)")
+        f"({len(todo) - n} txs left in window)")
     return mints
 
 
@@ -397,7 +399,7 @@ def main():
     ap.add_argument("--rps", type=float, default=5)
     ap.add_argument("--resolve-minutes", type=float, default=None)
     ap.add_argument("--max-txs", type=int, default=900)
-    ap.add_argument("--history-days", type=float, default=14)
+    ap.add_argument("--history-days", type=float, default=4)
     ap.add_argument("--duds-per-boomer", type=float, default=3)
     ap.add_argument("--rpc", default="https://api.mainnet-beta.solana.com")
     a = ap.parse_args()
@@ -413,7 +415,7 @@ def main():
     # 1) historical graduates: index -> resolve coin -> label
     index = index_graduations(rpc, a.history_days, deadline - 2 * 60)
     rmin = a.resolve_minutes if a.resolve_minutes is not None else a.minutes * 0.45
-    grads = resolve_graduates(rpc, index, min(deadline - 2 * 60, time.time() + rmin * 60))
+    grads = resolve_graduates(rpc, index, min(deadline - 2 * 60, time.time() + rmin * 60), a.history_days)
     labels = label_mints(grads, labels)
     old = {m: ts for m, ts in grads.items() if time.time() - ts > 12 * 3600}
     boomers = [m for m in old if labels.get(m, {}).get("max_seen_usd", 0) >= 3e5 and not labels[m].get("fake")]
@@ -451,7 +453,9 @@ def main():
             f"{'ERR ' + row['error'] if 'error' in row else ('SKIP ' + row['skip'] if 'skip' in row else ('lite ok' if 'lite' in row else 'crossed ' + ','.join(sorted(row['at'], key=int))))}")
     log(f"studied this run: {n}")
     labels = relabel(studies) if not grads else labels
-    unresolved = len(index["sigs"]) - len(load_grads())
+    cutoff = time.time() - a.history_days * 86400
+    known = load_grads()
+    unresolved = sum(1 for k, v in index["sigs"].items() if v >= cutoff and k not in known)
     remaining = [m for m in boomers + dud_sample if m not in studies]
     complete = bool(index.get("done")) and unresolved == 0 and not remaining
     log(f"history: unresolved migration txs {unresolved}, unstudied labelled graduates {len(remaining)}")
