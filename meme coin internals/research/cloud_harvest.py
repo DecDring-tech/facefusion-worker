@@ -411,7 +411,7 @@ def main():
     labels = json.load(open(LABELS)) if os.path.exists(LABELS) else {}
 
     # 1) historical graduates: index -> resolve coin -> label
-    index = index_graduations(rpc, a.history_days, deadline - 10 * 60)
+    index = index_graduations(rpc, a.history_days, deadline - 2 * 60)
     rmin = a.resolve_minutes if a.resolve_minutes is not None else a.minutes * 0.45
     grads = resolve_graduates(rpc, index, min(deadline - 2 * 60, time.time() + rmin * 60))
     labels = label_mints(grads, labels)
@@ -424,7 +424,8 @@ def main():
     import random
     rnd = random.Random(42)
     rnd.shuffle(duds)
-    queue = [m for m in boomers if m not in studies] + [m for m in duds if m not in studies]
+    dud_sample = duds[:max(600, int(len(boomers) * a.duds_per_boomer))]
+    queue = [m for m in boomers if m not in studies] + [m for m in dud_sample if m not in studies]
     log(f"study queue: {len(queue)} (boomers first)")
 
     # 3) if history is exhausted, add fresh coins from GeckoTerminal
@@ -451,7 +452,7 @@ def main():
     log(f"studied this run: {n}")
     labels = relabel(studies) if not grads else labels
     unresolved = len(index["sigs"]) - len(load_grads())
-    remaining = [m for m in boomers + duds if m not in studies]
+    remaining = [m for m in boomers + dud_sample if m not in studies]
     complete = bool(index.get("done")) and unresolved == 0 and not remaining
     log(f"history: unresolved migration txs {unresolved}, unstudied labelled graduates {len(remaining)}")
     report(studies, labels, grads_total=(len(boomers), len(duds)) if grads else None, sol_usd=sol_usd,

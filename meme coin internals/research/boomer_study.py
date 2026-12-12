@@ -64,7 +64,11 @@ class Rpc:
                     else:
                         time.sleep(0.7 * (attempt + 1))
                     continue
-                return j.get("result")
+                res = j.get("result")
+                if method == "getSignaturesForAddress" and res == [] and url != self.urls[0]:
+                    skip.add(url)               # PublicNode returns [] for history it doesn't keep
+                    continue
+                return res
             except Exception:  # noqa: BLE001
                 time.sleep(0.5 * (attempt + 1))
         return None
