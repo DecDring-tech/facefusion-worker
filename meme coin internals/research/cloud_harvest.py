@@ -471,9 +471,8 @@ def main():
     log(f"labelled graduates (>12h old): {len(boomers)} boomers, {len(duds)} duds")
 
     # 2) study queue: every boomer, plus a random sample of duds
-    import random
-    rnd = random.Random(42)
-    rnd.shuffle(duds)
+    import hashlib
+    duds.sort(key=lambda m: hashlib.sha1(m.encode()).hexdigest())   # stable random sample as the list grows
     dud_sample = duds[:max(a.dud_sample, int(len(boomers) * a.duds_per_boomer))]
     queue = [m for m in boomers if m not in studies] + [m for m in dud_sample if m not in studies]
     out_path = STUDIES
