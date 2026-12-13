@@ -205,6 +205,8 @@ def lite_study(rpc, mint, grad_ts, early_txs=40, max_pages=300):
         return {"mint": mint, "error": "no curve txs"}
     complete_history = pages < max_pages
     sigs = [x for x in sigs[::-1] if not x.get("err") and x.get("blockTime")]
+    if not sigs:
+        return {"mint": mint, "error": "no successful curve txs"}
     launch_ts = sigs[0]["blockTime"]
     pre = [x for x in sigs if x["blockTime"] <= grad_ts]
     trades, creator, create_slot, fetch_fail = [], None, None, 0
