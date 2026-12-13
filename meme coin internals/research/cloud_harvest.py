@@ -157,9 +157,12 @@ GRADS = os.path.join(OUT, "graduates.jsonl")
 def index_graduations(rpc, days, deadline):
     """Page the migration account's history back `days` days; store non-failed signatures."""
     st_ = json.load(open(GRAD_INDEX)) if os.path.exists(GRAD_INDEX) else {"sigs": {}, "oldest": None, "done": False}
+    cutoff = time.time() - days * 86400
+    oldest_ts = min(st_["sigs"].values()) if st_["sigs"] else None
+    if st_["done"] and oldest_ts is not None and oldest_ts > cutoff + 3600:
+        st_["done"] = False                     # window was widened: keep paging further back
     if st_["done"]:
         return st_
-    cutoff = time.time() - days * 86400
     before = st_["oldest"]
     while time.time() < deadline:
         p = {"limit": 1000}
