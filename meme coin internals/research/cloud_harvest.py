@@ -100,12 +100,17 @@ def load_studies():
         for line in open(path, encoding="utf-8"):
             try:
                 r = json.loads(line)
+                if r.get("error") in RETRYABLE and r["mint"] not in rows:
+                    continue                    # rate-limited before: study it again
+                if r.get("error") in RETRYABLE and "error" not in rows.get(r["mint"], {"error": 1}):
+                    continue                    # keep an earlier successful study
                 rows[r["mint"]] = r
             except (ValueError, KeyError):
                 pass
     return rows
 
 
+RETRYABLE = {"tx fetch failed", "no trade events decoded"}
 WORKER = None   # (i, n) when running as one of several parallel study workers
 
 
@@ -230,20 +235,47 @@ def label_mints(mints_ts, labels):
             m = p.get("baseToken", {}).get("address")
             cap = p.get("marketCap") or p.get("fdv") or 0
             liq = (p.get("liquidity") or {}).get("usd") or 0
-            if m in chunk and liq >= best.get(m, (0, 0))[1]:
-                best[m] = (cap, liq)
+            if m in chunk and liq >= best.get(m, (0, 0, None, 0))[1]:
+                best[m] = (cap, liq, p.get("pairAddress"), (p.get("volume") or {}).get("h24") or 0)
         for m in chunk:
             lab = labels.setdefault(m, {"max_seen_usd": 0, "fake": False})
             if m in best:
-                cap, liq = best[m]
+                cap, liq, pair, vol = best[m]
+                lab["pair"], lab["liq"], lab["vol24"] = pair, liq, vol
                 if (liq and cap / liq > 30) or liq < 20000:
-                    lab["fake"] = True
+                    lab["fake_now"] = True
                 else:
                     lab["max_seen_usd"] = max(lab["max_seen_usd"], cap)
+                lab["fake"] = bool(liq and cap / liq > 30 and liq > 0)
             lab["checked"] = time.time()
             lab["graduated_ts"] = mints_ts[m]
         time.sleep(1.1)
     json.dump(labels, open(LABELS, "w"), indent=0)
+    return labels
+
+
+def peak_labels(labels, deadline, max_calls=60):
+    """Peak market cap from GeckoTerminal hourly candles, so coins that ran and then crashed still count.
+    Only checks coins that plausibly ran (some liquidity or volume left) and haven't been checked in 24h."""
+    cands = [m for m, l in labels.items() if l.get("pair") and not l.get("fake")
+             and time.time() - l.get("peak_checked", 0) > 86400
+             and (l.get("liq", 0) >= 5000 or l.get("vol24", 0) >= 20000)]
+    cands.sort(key=lambda m: -(labels[m].get("vol24", 0)))
+    n = 0
+    for m in cands[:max_calls]:
+        if time.time() > deadline:
+            break
+        lab = labels[m]
+        d = gt_get(f"/networks/solana/pools/{lab['pair']}/ohlcv/hour", aggregate=4, limit=1000, currency="usd")
+        candles = ((d.get("data") or {}).get("attributes") or {}).get("ohlcv_list") or []
+        if candles:
+            hi = max(c[2] for c in candles)
+            lab["peak_usd"] = hi * 1e9                       # pump.fun supply = 1B
+            lab["max_seen_usd"] = max(lab["max_seen_usd"], lab["peak_usd"])
+        lab["peak_checked"] = time.time()
+        n += 1
+    json.dump(labels, open(LABELS, "w"), indent=0)
+    log(f"peak check: {n} coins via GeckoTerminal ({len(cands) - n} candidates left)")
     return labels
 
 
@@ -407,9 +439,10 @@ def main():
     ap.add_argument("--worker", default=None, help="i/n: study only this slice, write studies_w<i>.jsonl")
     ap.add_argument("--no-report", action="store_true")
     ap.add_argument("--dud-sample", type=int, default=300)
+    ap.add_argument("--peak-minutes", type=float, default=2.5)
     ap.add_argument("--early-txs", type=int, default=20)
     ap.add_argument("--max-txs", type=int, default=900)
-    ap.add_argument("--history-days", type=float, default=4)
+    ap.add_argument("--history-days", type=float, default=7)
     ap.add_argument("--duds-per-boomer", type=float, default=3)
     ap.add_argument("--rpc", default="https://api.mainnet-beta.solana.com")
     a = ap.parse_args()
@@ -427,6 +460,8 @@ def main():
     rmin = a.resolve_minutes if a.resolve_minutes is not None else a.minutes * 0.45
     grads = resolve_graduates(rpc, index, min(deadline - 2 * 60, time.time() + rmin * 60), a.history_days)
     labels = label_mints(grads, labels)
+    if a.peak_minutes > 0:
+        labels = peak_labels(labels, min(deadline - 60, time.time() + a.peak_minutes * 60))
     old = {m: ts for m, ts in grads.items() if time.time() - ts > 12 * 3600}
     boomers = [m for m in old if labels.get(m, {}).get("max_seen_usd", 0) >= 3e5 and not labels[m].get("fake")]
     duds = [m for m in old if m not in boomers and not labels.get(m, {}).get("fake")]

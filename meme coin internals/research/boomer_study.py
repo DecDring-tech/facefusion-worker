@@ -207,10 +207,11 @@ def lite_study(rpc, mint, grad_ts, early_txs=40, max_pages=300):
     sigs = [x for x in sigs[::-1] if not x.get("err") and x.get("blockTime")]
     launch_ts = sigs[0]["blockTime"]
     pre = [x for x in sigs if x["blockTime"] <= grad_ts]
-    trades, creator, create_slot = [], None, None
+    trades, creator, create_slot, fetch_fail = [], None, None, 0
     for x in pre[:early_txs]:
         tx = rpc("getTransaction", [x["signature"], {"encoding": "json", "maxSupportedTransactionVersion": 1}])
         if not tx:
+            fetch_fail += 1
             continue
         for e in (e for e in trade_events(tx) if e["mint"] == mint):
             e["slot"] = tx["slot"]
@@ -218,7 +219,10 @@ def lite_study(rpc, mint, grad_ts, early_txs=40, max_pages=300):
                 create_slot, creator = tx["slot"], e["user"]
             trades.append(e)
     if not trades:
-        return {"mint": mint, "error": "no trade events decoded", "launch_ts": launch_ts}
+        err = "tx fetch failed" if fetch_fail else "no trade events decoded"
+        return {"mint": mint, "error": err, "launch_ts": launch_ts}
+    if fetch_fail > len(pre[:early_txs]) // 2:
+        return {"mint": mint, "error": "tx fetch failed", "launch_ts": launch_ts}
     first = trades[0]
     # SOL-quoted pump.fun curves start at 30 SOL virtual reserves; anything else is another quote asset
     sol_quoted = abs((first["vs"] - first["sol"] * 1e9 * (1 if first["buy"] else -1)) - 30e9) < 3e9
