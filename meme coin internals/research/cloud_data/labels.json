@@ -29129,14 +29129,16 @@
 "graduated_ts": 1797071557
 },
 "zZtpExZ1NjzsJuAYiLXsMr3jGgzuLsDY14BY2R1pump": {
-"max_seen_usd": 0,
+"max_seen_usd": 89031554.97951686,
 "fake": false,
 "pair": "DeVYJ86XH5hNU1AXKWHi4wDBPDnedBdaPCVJsR4yyKUJ",
 "liq": 1130.87,
 "vol24": 323791.87,
 "fake_now": true,
 "checked": 1797207482.7196722,
-"graduated_ts": 1797071721
+"graduated_ts": 1797071721,
+"peak_usd": 89031554.97951686,
+"peak_checked": 1797208787.470177
 },
 "4u5756SHhFM4y8yhB1Ybq22QZ4UpjutLjVUbM55hpump": {
 "max_seen_usd": 0,
@@ -29947,14 +29949,16 @@
 "graduated_ts": 1797081537
 },
 "o2QbNg87ekEUtRHudmmETuQjbXs9Z4gTbgUnrHWpump": {
-"max_seen_usd": 0,
+"max_seen_usd": 106023018.57336618,
 "fake": false,
 "pair": "E5Vc7ad9oPwYceZa7S1iS43g6GZzQXt1z7K1SqbnZPjC",
 "liq": 1038.84,
 "vol24": 345001.98,
 "fake_now": true,
 "checked": 1797207487.529931,
-"graduated_ts": 1797081616
+"graduated_ts": 1797081616,
+"peak_usd": 106023018.57336618,
+"peak_checked": 1797208784.3830068
 },
 "9Ad7YNHBtdYSdmVs4uxYHJdxrocWq2nJHgoa6Ynmpump": {
 "max_seen_usd": 0,
@@ -30495,13 +30499,15 @@
 "graduated_ts": 1797088972
 },
 "jE95BeKU4gbn2jsBvwWfT8dmGZhAuFUrfg5CzH5pump": {
-"max_seen_usd": 331600,
+"max_seen_usd": 350392.1330626799,
 "fake": false,
 "pair": "89zSMF6k8jjTw1HVqpdQ38SSDzFwTgQRuD7kJh9PkR4w",
 "liq": 38113.28,
 "vol24": 317779.34,
 "checked": 1797207489.926385,
-"graduated_ts": 1797089158
+"graduated_ts": 1797089158,
+"peak_usd": 350392.1330626799,
+"peak_checked": 1797208790.5751371
 },
 "6NnhZe8KFNsCE7LzepD6HQt2a1vb9H5jpzNCCf2Cpump": {
 "max_seen_usd": 0,
@@ -31566,13 +31572,15 @@
 "graduated_ts": 1797099658
 },
 "KnJQ51d3Bw8tUrt3fvLXJH11mcBvs4ckccb9SSBpump": {
-"max_seen_usd": 231699,
+"max_seen_usd": 258926.00869221266,
 "fake": false,
 "pair": "4sK1GzUUZxDi4RYdS3bEZisPiZNwLE43jcGhr8R755UA",
 "liq": 30983.55,
 "vol24": 254816.15,
 "checked": 1797207494.6950424,
-"graduated_ts": 1797099677
+"graduated_ts": 1797099677,
+"peak_usd": 258926.00869221266,
+"peak_checked": 1797208861.2536802
 },
 "31R9882iDj9Cu2ox7TDP7JH6FFeVKHxMvShiJGGCpump": {
 "max_seen_usd": 0,
@@ -33032,13 +33040,15 @@
 "graduated_ts": 1797115977
 },
 "J4ZkcGKp1pdvMW6w8DK2mwLVQQ5DSMD2fyHEWHYgpump": {
-"max_seen_usd": 101195,
+"max_seen_usd": 151552.74227237306,
 "fake": false,
 "pair": "AJnFzEw6vtnEo7ejHU982oDyNfPTEaPKxkyferAaKkaQ",
 "liq": 20560.26,
 "vol24": 284280.37,
 "checked": 1797207500.6670036,
-"graduated_ts": 1797115982
+"graduated_ts": 1797115982,
+"peak_usd": 151552.74227237306,
+"peak_checked": 1797208815.4719384
 },
 "6u1hMhV8jLwZpab2QgD7yfdP5dCMeiHTgafwvocFpump": {
 "max_seen_usd": 0,
@@ -34925,14 +34935,16 @@
 "graduated_ts": 1797130636
 },
 "Fr1sapx829MkojZPSKVzmbeFqk6yQBBa8EmVo4Vpump": {
-"max_seen_usd": 0,
+"max_seen_usd": 154808.66067414606,
 "fake": false,
 "pair": "EcSzRCeF4cJHHrPGTm5Y9q6dwwXZGJ8zaTh5pRRhBmeN",
 "liq": 1163,
 "vol24": 314957.09,
 "fake_now": true,
 "checked": 1797207509.0485606,
-"graduated_ts": 1797130771
+"graduated_ts": 1797130771,
+"peak_usd": 154808.66067414606,
+"peak_checked": 1797208793.568952
 },
 "7wN1mdpbaEc5xxpUVJ6k1x3jSGbp12JRXyRvuiWtpump": {
 "max_seen_usd": 0,
@@ -35017,14 +35029,16 @@
 "graduated_ts": 1797131723
 },
 "7GyNaTLGakFdo9nPyFwSqsr371AsYZkNZQNYjSPwpump": {
-"max_seen_usd": 0,
+"max_seen_usd": 82908.7999975438,
 "fake": false,
 "pair": "39AbBukqQAt7y5RzipAWdCATf3f3VfFoTMMqyRWmeWep",
 "liq": 1432.57,
 "vol24": 247587.33,
 "fake_now": true,
 "checked": 1797207509.0485754,
-"graduated_ts": 1797131741
+"graduated_ts": 1797131741,
+"peak_usd": 82908.7999975438,
+"peak_checked": 1797208864.4558923
 },
 "58vo6kQbDpra7BaTWqDUGkKGvj7QEAMRjCCtPRESpump": {
 "max_seen_usd": 0,
@@ -35348,14 +35362,16 @@
 "graduated_ts": 1797136040
 },
 "5coqqMnbnHQ8uKo4cEH31EvoGYYzgYVkB7pVhwkzpump": {
-"max_seen_usd": 0,
+"max_seen_usd": 54278.342854421826,
 "fake": false,
 "pair": "ExAdGA7LwHjAvZqewUAqx6XEmwpXBBRZo65fRFMyhfgt",
 "liq": 1847.38,
 "vol24": 294118.41,
 "fake_now": true,
 "checked": 1797207510.242768,
-"graduated_ts": 1797136454
+"graduated_ts": 1797136454,
+"peak_usd": 54278.342854421826,
+"peak_checked": 1797208808.9991362
 },
 "3Rv9t4bgrv1VE1MaYTGCKfCVSzgHKyEMKDb5vbZnpump": {
 "max_seen_usd": 0,
@@ -36102,14 +36118,16 @@
 "graduated_ts": 1797146763
 },
 "BNnXYUYBaJjmnYeBWKHVpdso6dXNKKhoT4C1rLmmpump": {
-"max_seen_usd": 0,
+"max_seen_usd": 120521.67253463311,
 "fake": false,
 "pair": "HoQLnW8irsS2veKFrYPN9HX2f2yosmP3CtgKzT8ascKC",
 "liq": 1295.08,
 "vol24": 270804.53,
 "fake_now": true,
 "checked": 1797207512.636898,
-"graduated_ts": 1797147208
+"graduated_ts": 1797147208,
+"peak_usd": 120521.67253463311,
+"peak_checked": 1797208845.5860817
 },
 "7sY4TnaLhEyArDJCNTyNTvuFcn3RJAqkdSYJsm2kpump": {
 "max_seen_usd": 0,
@@ -37658,14 +37676,16 @@
 "graduated_ts": 1797170935
 },
 "C2Qmxp4NnVKWF6nFE3s79n9XUFZVJEozikvrH77spump": {
-"max_seen_usd": 0,
+"max_seen_usd": 83089.79255739502,
 "fake": false,
 "pair": "4NwfbUM7iuAYtDkDqnkLSkXAw8a38tZtpzNYKP2GKsed",
 "liq": 4497.73,
 "vol24": 276646.31,
 "fake_now": true,
 "checked": 1797207753.3989122,
-"graduated_ts": 1797170969
+"graduated_ts": 1797170969,
+"peak_usd": 83089.79255739502,
+"peak_checked": 1797208818.9776602
 },
 "HLfvLkyFZyTbvEDDuymadXQ9FcoHrE5WJDR2Sqkspump": {
 "max_seen_usd": 0,
@@ -37880,13 +37900,15 @@
 "graduated_ts": 1797173608
 },
 "3maK8amcCxaCg21BBdMyJeBjcUcWcLDzMNmAG8nupump": {
-"max_seen_usd": 104216,
+"max_seen_usd": 164481.73221394082,
 "fake": false,
 "pair": "7QGTzqKL5R8F1z8iiN9YgCPBfv6pMxP8SxF74y5Sj3Xf",
 "liq": 27180.22,
 "vol24": 239740.25,
 "checked": 1797207754.5940633,
-"graduated_ts": 1797173683
+"graduated_ts": 1797173683,
+"peak_usd": 164481.73221394082,
+"peak_checked": 1797208892.3656664
 },
 "9noe3eBEtTyqpjbTDgwdkpjUt8hMyZeyMzkdyaNpump": {
 "max_seen_usd": 0,
@@ -38149,14 +38171,16 @@
 "graduated_ts": 1797176288
 },
 "3cqJc8uufqK8GrWLCdLrEgGnbtm6Vvs4ESvs9Qvrpump": {
-"max_seen_usd": 0,
+"max_seen_usd": 73825.60296914226,
 "fake": false,
 "pair": "6Doh4KDxVUrLTDG61ZJoQbEDssk96jk3n9L9R5p29HS8",
 "liq": 1580.47,
 "vol24": 268834.68,
 "fake_now": true,
 "checked": 1797207755.783738,
-"graduated_ts": 1797176307
+"graduated_ts": 1797176307,
+"peak_usd": 73825.60296914226,
+"peak_checked": 1797208848.5664444
 },
 "ArsFU9LZqEjdRd4usvwy5JyHKfriw8APUYoetZ7Epump": {
 "max_seen_usd": 0,
@@ -38299,14 +38323,16 @@
 "graduated_ts": 1797177755
 },
 "6WLvAcdtSW2yixsJ96tWB3DGHbgQXL2zHrVMFZsmpump": {
-"max_seen_usd": 0,
+"max_seen_usd": 68892.72565117764,
 "fake": false,
 "pair": "6noNFyUdf7ftzqtK8G84CxRYqTJawe8knDRxMqcACB41",
 "liq": 1955.63,
 "vol24": 243287.33,
 "fake_now": true,
 "checked": 1797207756.9694562,
-"graduated_ts": 1797177872
+"graduated_ts": 1797177872,
+"peak_usd": 68892.72565117764,
+"peak_checked": 1797208868.2663414
 },
 "nHx2gkYXwGW7gkKQyRqButjdJk3gWd41BovR9rWpump": {
 "max_seen_usd": 0,
@@ -38339,14 +38365,16 @@
 "graduated_ts": 1797178664
 },
 "icufpyeDSfpUV6DaMF9NGJiKezBMgBa7F1eRN11pump": {
-"max_seen_usd": 0,
+"max_seen_usd": 152203.09624069225,
 "fake": false,
 "pair": "AzFVhC6DtbgdSp6aRkeDgVwphNVz2iv8FMLFySjuSLno",
 "liq": 1172.87,
 "vol24": 287990.04,
 "fake_now": true,
 "checked": 1797207756.969466,
-"graduated_ts": 1797178827
+"graduated_ts": 1797178827,
+"peak_usd": 152203.09624069225,
+"peak_checked": 1797208812.1467214
 },
 "4YUPwsUPdyWNjNVE3hyhyv68QmTf7ws3uwEJusempump": {
 "max_seen_usd": 0,
@@ -38659,14 +38687,16 @@
 "graduated_ts": 1797182448
 },
 "G2NxjsSe3RnEoF7auyutaZupPvm5HsWaf8GQTXhGpump": {
-"max_seen_usd": 0,
+"max_seen_usd": 115342.16260588572,
 "fake": false,
 "pair": "AC8N4TRD6pRLuW1TjV1kUkfVpMCX4FNnosotvnsZgP6n",
 "liq": 1225.18,
 "vol24": 259130.6,
 "fake_now": true,
 "checked": 1797207758.174811,
-"graduated_ts": 1797182516
+"graduated_ts": 1797182516,
+"peak_usd": 115342.16260588572,
+"peak_checked": 1797208858.2267816
 },
 "EJv79H7nRct7ESpwLzvji1xZcsEKLsS8ZwkuSSwbpump": {
 "max_seen_usd": 0,
@@ -38679,24 +38709,28 @@
 "graduated_ts": 1797182779
 },
 "HdjKadx8yGLxyoW6Nk7z5XZfdx9WYxDxzqQ3ViEApump": {
-"max_seen_usd": 0,
+"max_seen_usd": 69620.14186964591,
 "fake": false,
 "pair": "5x91ERXi7Y3TVMah73oSqG9GC3EBHPwRSdyydNWp1nQV",
 "liq": 5207.21,
 "vol24": 263789.04,
 "fake_now": true,
 "checked": 1797207758.174814,
-"graduated_ts": 1797182845
+"graduated_ts": 1797182845,
+"peak_usd": 69620.14186964591,
+"peak_checked": 1797208851.8603601
 },
 "5UYvSX6R4wQE7UQsYNEHx1iAMfWXUQieHLzCqnX5pump": {
-"max_seen_usd": 0,
+"max_seen_usd": 75759.61808587624,
 "fake": false,
 "pair": "67J7RcSaz1vM2CY6UkrTkDFadE898dgu11e87HvkRb6J",
 "liq": 1289.18,
 "vol24": 298352.15,
 "fake_now": true,
 "checked": 1797207758.174815,
-"graduated_ts": 1797182847
+"graduated_ts": 1797182847,
+"peak_usd": 75759.61808587624,
+"peak_checked": 1797208802.8710103
 },
 "9KoqEXPxvDCGnnGFosypiABhurXPrrxt1FzttGhqpump": {
 "max_seen_usd": 0,
@@ -38919,14 +38953,16 @@
 "graduated_ts": 1797185814
 },
 "7vowJKyALf2Ry41wVvByx6NuSneT76MqcMNzknnnpump": {
-"max_seen_usd": 0,
+"max_seen_usd": 146028.7372356307,
 "fake": false,
 "pair": "GY58urLVuHm2M5g97DgPh8jLV29J2muc2NY7LXKjpoea",
 "liq": 1260.59,
 "vol24": 309381.95,
 "fake_now": true,
 "checked": 1797207759.364311,
-"graduated_ts": 1797186102
+"graduated_ts": 1797186102,
+"peak_usd": 146028.7372356307,
+"peak_checked": 1797208796.6657536
 },
 "3boZ6pc23JPiVTSyJVMd8zxfiB1xmfCcNDCfWHB9pump": {
 "max_seen_usd": 0,
@@ -38979,14 +39015,16 @@
 "graduated_ts": 1797186575
 },
 "AyUXzWBfebwSSdu4jw5ENQwhPC5qHu7cRARenL4bpump": {
-"max_seen_usd": 0,
+"max_seen_usd": 126025.46533063795,
 "fake": false,
 "pair": "DFqUogrkS9M9EYhrhLRVFUrSA82oMj9aqJyA7r5JHwLV",
 "liq": 13224.32,
 "vol24": 294121.04,
 "fake_now": true,
 "checked": 1797207759.3643227,
-"graduated_ts": 1797186778
+"graduated_ts": 1797186778,
+"peak_usd": 126025.46533063795,
+"peak_checked": 1797208805.864405
 },
 "F7geQG3AfT181HTRHSeL8AWckwdGMwv7Hh4unhe4pump": {
 "max_seen_usd": 0,
@@ -39289,14 +39327,16 @@
 "graduated_ts": 1797190231
 },
 "EoJycbQYommkCSDuTC8Jra9H8nxoSnNhujMrNmLpump": {
-"max_seen_usd": 0,
+"max_seen_usd": 119773.31560833374,
 "fake": false,
 "pair": "8ttK5ZgSBs1y2znp2vnbQBCZ6hvdQDYtxuM7z3ZuUWPT",
 "liq": 1278.25,
 "vol24": 305545.09,
 "fake_now": true,
 "checked": 1797207760.5562704,
-"graduated_ts": 1797190244
+"graduated_ts": 1797190244,
+"peak_usd": 119773.31560833374,
+"peak_checked": 1797208799.6861346
 },
 "GANih2QEc8MCPjDd69XdKxrWsgZ8kNdcrvCENoEUpump": {
 "max_seen_usd": 0,
@@ -39431,14 +39471,16 @@
 "graduated_ts": 1797191170
 },
 "39gKWMAKGXrVYw1EUGzjPtWcdQWTDuKrBasKYL7Tpump": {
-"max_seen_usd": 0,
+"max_seen_usd": 130302.85014036487,
 "fake": false,
 "pair": "DxjrULiGszC7wFsPxJ9amGrPqiCttKoxHCxdrQ3HCQuq",
 "liq": 1272.14,
 "vol24": 275707.6,
 "fake_now": true,
 "checked": 1797207760.556286,
-"graduated_ts": 1797191216
+"graduated_ts": 1797191216,
+"peak_usd": 130302.85014036487,
+"peak_checked": 1797208821.7729774
 },
 "C3K9BtiPQRHrkyuQhPeKtPuKRbN4Qhd8meKvWhiQpump": {
 "max_seen_usd": 0,
@@ -40989,14 +41031,16 @@
 "graduated_ts": 1797204180
 },
 "2K73bXAqbZpYTPnb3x5VRZ9XXb1QLeMA8ZFTYMPLpump": {
-"max_seen_usd": 0,
+"max_seen_usd": 101960.65337813381,
 "fake": false,
 "pair": "BT15aidBa85LoGDyxkPiVJTwSMRQF9neYNYWcScojS7d",
 "liq": 1251.68,
 "vol24": 262457.98,
 "fake_now": true,
 "checked": 1797207767.7847288,
-"graduated_ts": 1797204345
+"graduated_ts": 1797204345,
+"peak_usd": 101960.65337813381,
+"peak_checked": 1797208854.7885945
 },
 "6b7MwYk3LTXaxC6z5HGRxHwVE1MZ5owuC4ffBaQQpump": {
 "max_seen_usd": 0,
@@ -41286,5 +41330,91 @@
 "fake_now": true,
 "checked": 1797208403.3135707,
 "graduated_ts": 1797208053
+},
+"6AM5ENNUiLEp6nP7HwUf5DrxS34U7hJsb5o1LipEpump": {
+"max_seen_usd": 0,
+"fake": false,
+"pair": "5a8EX2AcDRT8dgaEXWDVXZCZyFXHxji3XHDkSv7zzEdp",
+"liq": 2.1,
+"vol24": 55.49,
+"fake_now": true,
+"checked": 1797208780.1335588,
+"graduated_ts": 1797208456
+},
+"7RbVVNLXUwvYanqyFCzgK6yBrhCAYmAHVw5LjMbjpump": {
+"max_seen_usd": 0,
+"fake": false,
+"pair": "9j4PdVS8qBJVbpkFL12zLq3xpxJyTfTUP9b7DdY99vip",
+"liq": 8188.97,
+"vol24": 41983.16,
+"fake_now": true,
+"checked": 1797208780.1335633,
+"graduated_ts": 1797208520
+},
+"6ZLsotxHW68ETfv6ZYjUNcTHBkDHYmvbJZZcUqgZpump": {
+"max_seen_usd": 0,
+"fake": false,
+"pair": "6yvNUJJ1M4f3bCGTtEhuZ34x42Q35GyFbdRbMonHK2eu",
+"liq": 2510.17,
+"vol24": 13271.62,
+"fake_now": true,
+"checked": 1797208780.1335661,
+"graduated_ts": 1797208534
+},
+"2REcVMHywKoucN6vo7TD5FQCM7Mqi5yBqgR5gdi2pump": {
+"max_seen_usd": 0,
+"fake": false,
+"pair": "Bqv2EaHxPAESuWEjxumQV1AAGhAArtkBwadQBig5REMe",
+"liq": 11247.06,
+"vol24": 17698.64,
+"fake_now": true,
+"checked": 1797208780.1335685,
+"graduated_ts": 1797208602
+},
+"68Vr1Huez2TjWceH78hrfB36UFoAShFuy1JhVNDSpump": {
+"max_seen_usd": 0,
+"fake": false,
+"pair": "Af2D6LqSiwZAJ8JeJadPTa3a1X29m3FbLrBSLuWnVnWf",
+"liq": 94.79,
+"vol24": 472.72,
+"fake_now": true,
+"checked": 1797208780.1335702,
+"graduated_ts": 1797208661
+},
+"2w1xL2RVYGCGVZvxfopUh3891QboGZ1fkgoyfav4pump": {
+"max_seen_usd": 0,
+"fake": false,
+"pair": "4PH8k5ETZwx2BR9SoNdNbgdyBC3nsuZYjuEyAvnX3W8W",
+"liq": 2446.22,
+"vol24": 13691.56,
+"fake_now": true,
+"checked": 1797208780.1335719,
+"graduated_ts": 1797208726
+},
+"9rRicNSToNc8oqLoULBmWX5Ryi7eZUMxueZT1po7pump": {
+"max_seen_usd": 0,
+"fake": false,
+"pair": "AofxfKj9SEvrsJuBMRV2FfmndDUQk9AQgKzaiCEoRLZi",
+"liq": 9505.45,
+"vol24": 1308.27,
+"fake_now": true,
+"checked": 1797208780.1335726,
+"graduated_ts": 1797208740
+},
+"HLNUbEBAJaktQGzwrfURbqKMGM5BPZpYekK912Nhpump": {
+"max_seen_usd": 0,
+"fake": false,
+"pair": "2WWqLow6FQi186b48roumcYUjPbhYRhPNrjLq4T7en8q",
+"liq": 6317.88,
+"vol24": 6.99,
+"fake_now": true,
+"checked": 1797208780.1335738,
+"graduated_ts": 1797208757
+},
+"BnTqQ5qNK5d1a7a2xN49ShPKFWpYwHRD3ZcoYZPwpump": {
+"max_seen_usd": 0,
+"fake": false,
+"checked": 1797208780.1335754,
+"graduated_ts": 1797208767
 }
 }
