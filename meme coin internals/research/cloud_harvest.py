@@ -157,6 +157,28 @@ GRADS = os.path.join(OUT, "graduates.jsonl")
 def index_graduations(rpc, days, deadline):
     """Page the migration account's history back `days` days; store non-failed signatures."""
     st_ = json.load(open(GRAD_INDEX)) if os.path.exists(GRAD_INDEX) else {"sigs": {}, "oldest": None, "done": False}
+    # 1) pick up NEW graduations since the last run (page from newest until we meet known signatures)
+    if st_["sigs"]:
+        before, added = None, 0
+        while time.time() < deadline:
+            p = {"limit": 1000}
+            if before:
+                p["before"] = before
+            res = rpc("getSignaturesForAddress", [MIGRATION_AUTH, p])
+            if not res:
+                break
+            known_hit = False
+            for x in res:
+                if x["signature"] in st_["sigs"]:
+                    known_hit = True
+                    continue
+                if not x.get("err") and x.get("blockTime"):
+                    st_["sigs"][x["signature"]] = x["blockTime"]
+                    added += 1
+            before = res[-1]["signature"]
+            if known_hit or len(res) < 1000:
+                break
+        log(f"new migration txs since last run: {added}")
     cutoff = time.time() - days * 86400
     oldest_ts = min(st_["sigs"].values()) if st_["sigs"] else None
     if st_["done"] and oldest_ts is not None and oldest_ts > cutoff + 3600:
