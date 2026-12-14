@@ -1,6 +1,6 @@
 # Price-path backtest — buy at graduation, minute-candle exits
 
-_Updated 2026-12-14 00:08 UTC_
+_Updated 2026-12-14 00:09 UTC_
 
 - Coins with price paths: **507** (21 boomers, 486 duds; weighted to the real mix)
 - Costs: 1.25% fee + 3% slippage per side; stop assumed to hit before target inside a candle
@@ -39,5 +39,12 @@ _Updated 2026-12-14 00:08 UTC_
 | early_max_buy_sol <= 0.793672 | ladder_2_5_trail40 | +27.6% (157) | -31.1% (89) |
 | early_uniq_buyers <= 6 | ladder_2_5_trail40 | +27.1% (155) | -30.3% (102) |
 | first_slot_sol >= 21.8666 | tp5_stop30_6h | +26.9% (41) | +9.2% (28) |
+
+## Forward test of the lead (coins graduating after 2026-12-14 00:00 UTC only)
+
+Rule: early unique buyers ≥ 12, buy at graduation, take profit 5×, stop −30%, exit after 6h.
+
+- Trades so far: **0** · average return per trade: **—**
+- Verdict threshold: ≥ 40 forward trades averaging above +10% per trade after costs.
 
 ## VERDICT: NO EDGE — nothing profitable on unseen coins after costs

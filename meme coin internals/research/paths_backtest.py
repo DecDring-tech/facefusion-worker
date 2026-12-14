@@ -188,6 +188,17 @@ def backtest():
         if b is not None and a > 0.10 and b > 0.10 and nb_ >= 30 and verdict.startswith("NO"):
             verdict = (f"PROMISING — filter `{flt}` + `{k}`: {100 * a:+.1f}%/trade on older coins, "
                        f"{100 * b:+.1f}%/trade on {nb_} unseen newer coins (after costs)")
+    # forward test of the lead found on 2026-12-14: only coins that graduated AFTER the rule was picked
+    FWD_START = 1797206400
+    fwd = [r for r in rows if r["grad_ts"] >= FWD_START and r.get("early_uniq_buyers", 0) >= 12]
+    fa, fn = ev(fwd, "tp5_stop30_6h") if fwd else (None, 0)
+    lines += ["", "## Forward test of the lead (coins graduating after 2026-12-14 00:00 UTC only)", "",
+              "Rule: early unique buyers ≥ 12, buy at graduation, take profit 5×, stop −30%, exit after 6h.", "",
+              f"- Trades so far: **{fn}** · average return per trade: **{'—' if fa is None else f'{100 * fa:+.1f}%'}**",
+              "- Verdict threshold: ≥ 40 forward trades averaging above +10% per trade after costs."]
+    if fa is not None and fn >= 40 and fa > 0.10:
+        verdict = (f"PROMISING — forward test: `early_uniq_buyers >= 12` + `tp5_stop30_6h` averaged "
+                   f"{100 * fa:+.1f}%/trade on {fn} coins that graduated after the rule was chosen")
     lines += ["", f"## VERDICT: {verdict}", ""]
     open(REPORT, "w").write("\n".join(lines))
     H.log("PATHS REPORT:", verdict)
