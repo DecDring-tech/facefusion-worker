@@ -95,7 +95,7 @@ def scan(minutes, rps):
         for m in r["mints"]:
             grads[m] = r["ts"]
     done = load_scan()
-    todo = sorted((m for m in grads if m not in done and time.time() - grads[m] > 17 * 3600),
+    todo = sorted((m for m in grads if m not in done and time.time() - grads[m] > 600),   # launch-block data is final right away
                   key=lambda m: grads[m])
     rpc = B.Rpc("https://api.mainnet-beta.solana.com", rps, extra=())   # PublicNode lacks old history: skip it
     deadline = time.time() + minutes * 60
@@ -124,7 +124,8 @@ def qualifying(scan_rows, thresh=THRESH):
 def paths(minutes):
     rows = load_scan()
     q = qualifying(rows, thresh=10)          # collect a wider band so nearby thresholds can be stress-tested
-    todo = [m for m in q if P._needs_path(m)]
+    # price paths need ~16.7h of candles after graduation, so only collect once a coin is 17h old
+    todo = [m for m in q if time.time() - q[m]["grad_ts"] > 17 * 3600 and P._needs_path(m)]
     todo.sort(key=lambda m: q[m]["grad_ts"])
     deadline = time.time() + minutes * 60
     n = 0
@@ -214,7 +215,10 @@ def evaluate():
     lines += ["", "## Forward test — new coins only (graduated after 2026-12-14 05:30 UTC)", "",
               f"- Trades: **{len(fwd)}** (need 40) · average return per trade: "
               f"**{'—' if not fwd else f'{100 * (st.mean(fwd) - 1):+.1f}%'}** · "
-              f"win rate: {'—' if not fwd else f'{100 * sum(x > 1 for x in fwd) / len(fwd):.0f}%'}"]
+              f"win rate: {'—' if not fwd else f'{100 * sum(x > 1 for x in fwd) / len(fwd):.0f}%'}",
+              f"- New coins checked so far: {sum(1 for r in rows.values() if r.get('grad_ts', 0) >= FWD)}; "
+              f"fit the pattern: {sum(1 for r in qualifying(rows, THRESH).values() if r['grad_ts'] >= FWD)} "
+              f"(each is priced once it is 17h old)"]
     if len(fwd) >= 40:
         fa = st.mean(fwd) - 1
         lines += ["", "## FORWARD VERDICT: " + ("PASSED" if fa > 0.10 else ("FAILED" if fa <= 0 else "INCONCLUSIVE")) +
