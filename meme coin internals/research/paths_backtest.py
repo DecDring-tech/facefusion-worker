@@ -76,6 +76,9 @@ def simulate(candles, tp, stop, trail, tmax_min):
     """Returns realised multiple on 1 unit invested (after fees/slippage). tp: list of (multiple, fraction)."""
     if len(candles) < 2:
         return None
+    entry_mcap = candles[0][4] * 1e9
+    if not (5000 <= entry_mcap <= 150000):       # broken first candle (graduation is ~$20-40k)
+        return None
     entry = candles[0][4] * (1 + SLIP) / (1 - FEE)
     left, got, peak = 1.0, 0.0, entry
     rungs = set()
@@ -88,15 +91,16 @@ def simulate(candles, tp, stop, trail, tmax_min):
         if trail and peak >= entry * 2 and lo <= peak * (1 - trail):
             got += left * peak * (1 - trail) * (1 - SLIP) * (1 - FEE) / entry
             return got
+        body_top = max(o, cl)                       # ignore one-candle wicks for profit-taking
         for i, (m, frac) in enumerate(tp):
-            if i not in rungs and hi >= entry * m:
+            if i not in rungs and body_top >= entry * m:
                 rungs.add(i)
                 sell = min(left, frac)
                 got += sell * m * (1 - SLIP) * (1 - FEE)
                 left -= sell
         if left <= 1e-9:
             return got
-        peak = max(peak, hi)
+        peak = max(peak, body_top)
         if (ts - t0) / 60 >= tmax_min:
             return got + left * cl * (1 - SLIP) * (1 - FEE) / entry
     return got + left * candles[-1][4] * (1 - SLIP) * (1 - FEE) / entry
@@ -114,6 +118,18 @@ STRATS = {
     "hold16h_stop50":      ([], 0.5, None, 960),
     "tp2_stop30_2h":       ([(2, 1.0)], 0.7, None, 120),
 }
+
+
+def _match(r, flt):
+    f, op, v = flt.split(" ")
+    v = float(v)
+    return r.get(f) is not None and (r[f] <= v if op == "<=" else r[f] >= v)
+
+
+def _ev_wo_best(sub, strat):
+    v = sorted([(r["res"][strat], r["w"]) for r in sub if r["res"][strat] is not None], reverse=True)[1:]
+    tw = sum(w for _, w in v)
+    return (sum(x * w for x, w in v) / tw - 1) if tw else -1
 
 
 def backtest():
@@ -185,7 +201,11 @@ def backtest():
     for a, flt, k, na, b, nb_ in best[:15]:
         lines.append(f"| {flt} | {k} | {100 * a:+.1f}% ({na}) | "
                      f"{'—' if b is None else f'{100 * b:+.1f}%'} ({nb_}) |")
-        if b is not None and a > 0.10 and b > 0.10 and nb_ >= 30 and verdict.startswith("NO"):
+        robust = False
+        if b is not None and a > 0.10 and b > 0.10 and nb_ >= 30:
+            sel_ = lambda rr, f_=flt: _match(rr, f_)
+            robust = all(_ev_wo_best([r for r in part if sel_(r)], k) > 0 for part in (train, test))
+        if robust and verdict.startswith("NO"):
             verdict = (f"PROMISING — filter `{flt}` + `{k}`: {100 * a:+.1f}%/trade on older coins, "
                        f"{100 * b:+.1f}%/trade on {nb_} unseen newer coins (after costs)")
     # forward test of the lead found on 2026-12-14: only coins that graduated AFTER the rule was picked
