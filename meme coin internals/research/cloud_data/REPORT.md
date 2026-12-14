@@ -1,36 +1,36 @@
 # Boomer research report
 
-_Updated 2026-12-14 22:31 UTC_
+_Updated 2026-12-14 23:31 UTC_
 
-- Coins studied: **1045** (errors: 1)
-- History mode: graduates — 121 boomers / 3796 duds labelled
+- Coins studied: **1066** (errors: 1)
+- History mode: graduates — 123 boomers / 3791 duds labelled
 - Boomer = peak ≥ $300,000 with real liquidity (fake caps excluded)
 - History pass: in progress
 
-### Entry at graduation (≈$23,096)
+### Entry at graduation (≈$22,809)
 
-- Studied coins: 713 (34 boomers); represents ~3,917 real coins
-- Base boomer rate: older coins 1.81% · newer coins 5.04%
-- Break-even hit rate (capturing half of a $300,000 move ≈ 6.5x): **15.4%**
+- Studied coins: 726 (34 boomers); represents ~3,914 real coins
+- Base boomer rate: older coins 1.84% · newer coins 5.12%
+- Break-even hit rate (capturing half of a $300,000 move ≈ 6.6x): **15.2%**
 
 | Rule (picked on older coins) | Older: hit rate (boomers) | Newer, unseen: hit rate (boomers / coins) | Beats break-even on unseen? |
 |---|---|---|---|
-| secs_to_grad >= 13770 | 10.02% (24) | 14.79% (6 / 28) | — |
-| curve_txs_to_grad >= 1933 | 7.99% (21) | 9.36% (12 / 86) | — |
-| txs_per_min <= 1.68844 | 8.92% (21) | 16.04% (6 / 26) | — |
-| early_secs <= 0 | 5.98% (14) | 5.04% (3 / 39) | — |
-| early_uniq_buyers >= 17 | 6.97% (21) | 11.08% (9 / 55) | — |
-| early_sell_ratio <= 0.153846 | 4.87% (32) | 7.56% (14 / 123) | — |
-| early_top1_pct >= 23.7414 | 5.98% (14) | 9.59% (10 / 70) | — |
-| early_top5_pct >= 39.2877 | 7.23% (21) | 10.47% (9 / 58) | — |
-| early_mcap_sol >= 131.508 | 7.37% (17) | 15.39% (6 / 27) | — |
-| dev_buy_sol >= 4.32691 | 6.61% (17) | 5.04% (6 / 78) | — |
-| dev_sold_early >= 1 | 2.44% (7) | 3.16% (2 / 41) | — |
-| first_slot_buys >= 4 | 5.80% (32) | 7.45% (11 / 98) | — |
-| first_slot_sol >= 22.0247 | 8.72% (21) | 12.39% (8 / 44) | — |
-| early_avg_buy_sol >= 2.81724 | 8.16% (21) | 13.37% (8 / 41) | — |
-| early_max_buy_sol >= 12.7433 | 8.92% (21) | 16.04% (9 / 39) | — |
-| launch_hour_utc >= 21 | 4.14% (14) | 3.83% (2 / 34) | — |
+| secs_to_grad >= 13770 | 10.36% (25) | 14.17% (6 / 30) | — |
+| curve_txs_to_grad >= 1933 | 7.93% (21) | 9.91% (12 / 84) | — |
+| txs_per_min <= 1.72902 | 9.01% (21) | 15.26% (6 / 28) | — |
+| early_secs <= 0 | 6.05% (14) | 5.36% (3 / 38) | — |
+| early_uniq_buyers >= 17 | 7.08% (21) | 10.82% (9 / 58) | — |
+| early_sell_ratio <= 0.153846 | 4.87% (32) | 7.82% (14 / 123) | — |
+| early_top1_pct >= 23.7414 | 5.92% (14) | 9.63% (10 / 72) | — |
+| early_top5_pct >= 39.2877 | 7.21% (21) | 10.44% (9 / 60) | — |
+| early_mcap_sol >= 139.5 | 7.63% (18) | 15.26% (6 / 28) | — |
+| dev_buy_sol >= 4.32691 | 6.56% (18) | 5.08% (6 / 80) | — |
+| dev_sold_early >= 1 | 2.48% (7) | 2.85% (2 / 47) | — |
+| first_slot_buys >= 4 | 5.95% (32) | 7.55% (11 / 100) | — |
+| first_slot_sol >= 22.0247 | 8.81% (21) | 12.49% (8 / 45) | — |
+| early_avg_buy_sol >= 2.81724 | 8.09% (21) | 13.80% (8 / 41) | — |
+| early_max_buy_sol >= 12.7433 | 8.81% (21) | 15.66% (9 / 41) | — |
+| launch_hour_utc >= 21 | 4.29% (14) | 3.85% (2 / 35) | — |
 
 Not enough data at $12,000 yet (0 coins, 0 boomers).
 
