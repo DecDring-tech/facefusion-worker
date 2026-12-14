@@ -1,24 +1,24 @@
 # Lead 2 — all-in test (every graduate checked, no sampling)
 
-_Updated 2026-12-14 21:55 UTC_
+_Updated 2026-12-14 22:40 UTC_
 
-- Graduates scanned: **5645** · qualifying (≥ 21.9 SOL in launch block, not scripted): **486** · with price paths: **453**
+- Graduates scanned: **5801** · qualifying (≥ 21.9 SOL in launch block, not scripted): **506** · with price paths: **456**
 - Rule: buy at graduation (never below first real trade), TP 3×, stop −50%, exit after 16h. Costs: 1.25% fee + slippage per side.
 
 | Test | Trades | Avg return/trade | Without top 3 trades | Win rate | First half / second half |
 |---|---|---|---|---|---|
-| **Main rule (3% slippage)** | 453 | +14.5% | +13.3% | 28% | +12.7% / +16.2% |
-| Slippage 5% | 453 | +10.5% | +9.4% | 27% | +7.2% / +13.8% |
-| Slippage 10% | 453 | +1.2% | +0.1% | 26% | -3.3% / +5.8% |
-| Threshold 15 SOL | 840 | +1.5% | +0.8% | 23% | -1.9% / +4.9% |
-| Threshold 18 SOL | 739 | +3.4% | +2.7% | 23% | +1.4% / +5.5% |
-| Threshold 25 SOL | 265 | +11.2% | +9.2% | 27% | +10.1% / +12.3% |
-| Threshold 30 SOL | 205 | +21.6% | +19.1% | 31% | +21.3% / +21.8% |
-| TP 2× stop −50% | 453 | +0.2% | -0.4% | 37% | +0.4% / -0.1% |
-| TP 4× stop −50% | 453 | +21.5% | +19.8% | 22% | +18.2% / +24.8% |
-| TP 3× stop −30% | 453 | +14.7% | +13.6% | 22% | +12.5% / +16.9% |
-| TP 3× stop −60% | 453 | +11.3% | +10.1% | 30% | +8.6% / +13.9% |
-| TP 3× 6h limit | 453 | +14.9% | +13.8% | 28% | +13.2% / +16.6% |
+| **Main rule (3% slippage)** | 456 | +14.6% | +13.4% | 28% | +12.1% / +17.0% |
+| Slippage 5% | 456 | +10.6% | +9.5% | 27% | +6.7% / +14.5% |
+| Slippage 10% | 456 | +1.4% | +0.3% | 26% | -3.8% / +6.5% |
+| Threshold 15 SOL | 846 | +2.0% | +1.3% | 23% | -1.7% / +5.6% |
+| Threshold 18 SOL | 745 | +3.9% | +3.2% | 24% | +1.5% / +6.4% |
+| Threshold 25 SOL | 268 | +11.4% | +9.4% | 27% | +11.0% / +11.9% |
+| Threshold 30 SOL | 208 | +21.7% | +19.2% | 31% | +22.2% / +21.1% |
+| TP 2× stop −50% | 456 | +0.1% | -0.5% | 37% | -0.1% / +0.3% |
+| TP 4× stop −50% | 456 | +21.0% | +19.3% | 22% | +17.6% / +24.5% |
+| TP 3× stop −30% | 456 | +14.9% | +13.7% | 22% | +12.1% / +17.7% |
+| TP 3× stop −60% | 456 | +11.4% | +10.2% | 30% | +9.1% / +13.6% |
+| TP 3× 6h limit | 456 | +15.0% | +13.9% | 29% | +12.6% / +17.4% |
 
 ## Day by day (main rule)
 
@@ -32,11 +32,11 @@ _Updated 2026-12-14 21:55 UTC_
 | 2026-12-11 | 51 | -5.2% |
 | 2026-12-12 | 71 | +16.3% |
 | 2026-12-13 | 65 | +24.8% |
-| 2026-12-14 | 17 | +18.3% |
+| 2026-12-14 | 20 | +19.7% |
 
 ## Forward test — new coins only (graduated after 2026-12-14 05:30 UTC)
 
-- Trades: **0** (need 40) · average return per trade: **—** · win rate: —
-- New coins checked so far: 251; fit the pattern: 19 (each is priced once it is 17h old)
+- Trades: **2** (need 40) · average return per trade: **+67.6%** · win rate: 50%
+- New coins checked so far: 407; fit the pattern: 39 (each is priced once it is 17h old)
 
-## VERDICT: NOT PROVEN — 453 trades, +14.5%/trade (needs ≥150 trades, > +10%/trade, > +5% without top 3, no losing day with ≥10 trades)
+## VERDICT: NOT PROVEN — 456 trades, +14.6%/trade (needs ≥150 trades, > +10%/trade, > +5% without top 3, no losing day with ≥10 trades)
