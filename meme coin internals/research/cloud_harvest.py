@@ -246,11 +246,20 @@ def resolve_graduates(rpc, index, deadline, days=None):
     return mints
 
 
-def label_mints(mints_ts, labels):
-    """DexScreener current cap/liquidity for every graduate (boomer = >= $300k genuine)."""
+def label_mints(mints_ts, labels, deadline=None):
+    """DexScreener current cap/liquidity for every graduate (boomer = >= $300k genuine).
+    Young coins are re-checked every 6h, coins older than 2 days every 24h; stops at `deadline`."""
     s = requests.Session()
-    todo = [m for m in mints_ts if time.time() - labels.get(m, {}).get("checked", 0) > 6 * 3600]
+    now = time.time()
+
+    def due(m):
+        age = now - mints_ts[m]
+        every = 6 * 3600 if age < 2 * 86400 else 24 * 3600
+        return now - labels.get(m, {}).get("checked", 0) > every
+    todo = sorted((m for m in mints_ts if due(m)), key=lambda m: -mints_ts[m])   # newest first
     for i in range(0, len(todo), 30):
+        if deadline and time.time() > deadline:
+            break
         chunk = todo[i:i + 30]
         try:
             pairs = s.get("https://api.dexscreener.com/tokens/v1/solana/" + ",".join(chunk), timeout=20).json()
@@ -485,7 +494,7 @@ def main():
     index = index_graduations(rpc, a.history_days, deadline - 2 * 60)
     rmin = a.resolve_minutes if a.resolve_minutes is not None else a.minutes * 0.45
     grads = resolve_graduates(rpc, index, min(deadline - 2 * 60, time.time() + rmin * 60), a.history_days)
-    labels = label_mints(grads, labels)
+    labels = label_mints(grads, labels, deadline=time.time() + 2.5 * 60)
     if a.peak_minutes > 0:
         labels = peak_labels(labels, min(deadline - 60, time.time() + a.peak_minutes * 60))
     old = {m: ts for m, ts in grads.items() if time.time() - ts > 12 * 3600}
