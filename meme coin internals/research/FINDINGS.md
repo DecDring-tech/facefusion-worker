@@ -82,3 +82,16 @@ Realistic results (buy at graduation, minute candles, 1.25% fee + 3% slippage pe
   coins (n=51), +18.5% on newer unseen coins (n=35)**, still positive without the single best trade. ~900 combos
   were tried, so it may be chance; it also means buying alongside insiders. Forward-testing from 2026-12-14 05:30 UTC
   (needs ≥ 40 new trades averaging > +10%).
+
+## 2026-12-14 19:40 — lead 2, full historical test (every graduate Dec 6–13, no sampling)
+
+- 5,321 graduates scanned; 459 had ≥ 21.9 SOL bought in the launch block (not scripted); 426 with clean price paths.
+- Rule (buy at graduation, never below first trade; sell at 3×; stop −50%; 16h limit; 1.25% fee + 3% slippage/side):
+  **+13.1% per trade**, +11.8% without the top 3 trades, 27% of trades win. 95% range roughly +1% to +25% (earlier calc).
+- Stress tests: 5% slippage +9.1%; **10% slippage −0.4% (edge gone)**; TP 4× +18.3%; stop −30% +14.1%; 6h limit +13.5%.
+- Dose–response: launch-block buying ≥15 SOL −0.6%, ≥18 +2.0%, ≥21.9 +13.1%, ≥25 +10.2%, **≥30 SOL +20.1% (n=196,
+  +19.5% / +20.7% halves)**.
+- Day by day: 6 of 8 days positive (Dec 6 −12% on 12 trades, Dec 11 −5% on 51 trades).
+- Status: strongest result of the whole project but **not proven**. Main risks: data-mined (~900 combos tried), thin
+  margin vs real slippage when buying in the first seconds after graduation, short 8-day period. Deciding test: new
+  coins graduating after 2026-12-14 05:30 UTC (need ≥ 40 trades averaging > +10%).
