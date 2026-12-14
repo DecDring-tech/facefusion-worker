@@ -474,6 +474,10 @@ def main():
     import hashlib
     duds.sort(key=lambda m: hashlib.sha1(m.encode()).hexdigest())   # stable random sample as the list grows
     dud_sample = duds[:max(a.dud_sample, int(len(boomers) * a.duds_per_boomer))]
+    # forward test: study EVERY graduate after the lead rule was chosen (not a sample)
+    FWD_START = 1797206400
+    fwd = [m for m in duds if grads.get(m, 0) >= FWD_START and m not in dud_sample]
+    dud_sample = dud_sample + fwd
     queue = [m for m in boomers if m not in studies] + [m for m in dud_sample if m not in studies]
     out_path = STUDIES
     if a.worker:
