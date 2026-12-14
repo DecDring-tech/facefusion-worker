@@ -191,7 +191,8 @@ def backtest():
     # forward test of the lead found on 2026-12-14: only coins that graduated AFTER the rule was picked
     FWD_START = 1797206400
     fwd = [r for r in rows if r["grad_ts"] >= FWD_START and r.get("early_uniq_buyers", 0) >= 12]
-    fa, fn = ev(fwd, "tp5_stop30_6h") if fwd else (None, 0)
+    fres = [r["res"]["tp5_stop30_6h"] for r in fwd if r["res"]["tp5_stop30_6h"] is not None]
+    fa, fn = (sum(fres) / len(fres) - 1, len(fres)) if fres else (None, 0)   # every forward coin studied: no weights
     lines += ["", "## Forward test of the lead (coins graduating after 2026-12-14 00:00 UTC only)", "",
               "Rule: early unique buyers ≥ 12, buy at graduation, take profit 5×, stop −30%, exit after 6h.", "",
               f"- Trades so far: **{fn}** · average return per trade: **{'—' if fa is None else f'{100 * fa:+.1f}%'}**",
