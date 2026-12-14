@@ -1,8 +1,8 @@
 # Lead 2 — all-in test (every graduate checked, no sampling)
 
-_Updated 2026-12-14 21:47 UTC_
+_Updated 2026-12-14 21:55 UTC_
 
-- Graduates scanned: **5477** · qualifying (≥ 21.9 SOL in launch block, not scripted): **474** · with price paths: **453**
+- Graduates scanned: **5645** · qualifying (≥ 21.9 SOL in launch block, not scripted): **486** · with price paths: **453**
 - Rule: buy at graduation (never below first real trade), TP 3×, stop −50%, exit after 16h. Costs: 1.25% fee + slippage per side.
 
 | Test | Trades | Avg return/trade | Without top 3 trades | Win rate | First half / second half |
@@ -37,6 +37,6 @@ _Updated 2026-12-14 21:47 UTC_
 ## Forward test — new coins only (graduated after 2026-12-14 05:30 UTC)
 
 - Trades: **0** (need 40) · average return per trade: **—** · win rate: —
-- New coins checked so far: 83; fit the pattern: 7 (each is priced once it is 17h old)
+- New coins checked so far: 251; fit the pattern: 19 (each is priced once it is 17h old)
 
 ## VERDICT: NOT PROVEN — 453 trades, +14.5%/trade (needs ≥150 trades, > +10%/trade, > +5% without top 3, no losing day with ≥10 trades)
