@@ -34,7 +34,7 @@ class Rpc:
     """Round-robins across several free endpoints; on 429/error tries the next one.
     PublicNode is fast but keeps only ~1 day of history; the main endpoint has full history."""
 
-    def __init__(self, url, rps, extra=("https://solana-rpc.publicnode.com",)):
+    def __init__(self, url, rps, extra=()):   # PublicNode was slow + lacks old history; main endpoint only
         self.urls = [url] + [u for u in extra if u != url]
         self.gap = 1 / rps
         self.last = {u: 0 for u in self.urls}

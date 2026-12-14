@@ -1,0 +1,228 @@
+"""All-in test of lead 2: heavy first-block buying -> buy at graduation, TP 3x, stop -50%, 16h limit.
+
+Instead of a weighted sample, this checks EVERY resolved graduate (cloud_data/graduates.jsonl):
+  scan:     page each coin's bonding-curve history, find its launch slot, sum the SOL bought in that slot
+            (cheap: only transactions in the launch slot are opened)        -> cloud_data/lead2_scan.jsonl
+  paths:    minute candles (canonical pump.fun pool) for every qualifying coin -> cloud_data/paths/
+  evaluate: the rule on ALL qualifying coins (no weights), plus stress tests: nearby thresholds, other exits,
+            5% / 10% slippage, day-by-day, top-3 trades removed            -> cloud_data/LEAD2_REPORT.md
+Run:  python lead2_test.py scan --minutes 9 | paths --minutes 7 | evaluate
+"""
+import argparse
+import json
+import os
+import statistics as st
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import boomer_study as B  # noqa: E402
+import cloud_harvest as H  # noqa: E402
+import paths_backtest as P  # noqa: E402
+from solders.pubkey import Pubkey  # noqa: E402
+
+SCAN = os.path.join(H.OUT, "lead2_scan.jsonl")
+REPORT = os.path.join(H.OUT, "LEAD2_REPORT.md")
+THRESH = 21.8568
+
+
+def load_scan():
+    out = {}
+    if os.path.exists(SCAN):
+        for line in open(SCAN):
+            try:
+                r = json.loads(line)
+                if r.get("error") in ("tx fetch failed", "rpc failed"):
+                    continue                                  # retry later
+                out[r["mint"]] = r
+            except ValueError:
+                pass
+    return out
+
+
+def scan_one(rpc, mint, grad_ts, max_pages=300):
+    curve, _ = Pubkey.find_program_address([b"bonding-curve", bytes(Pubkey.from_string(mint))], B.PUMP)
+    sigs, before, pages = [], None, 0
+    while pages < max_pages:
+        p = {"limit": 1000}
+        if before:
+            p["before"] = before
+        r = rpc("getSignaturesForAddress", [str(curve), p])
+        pages += 1
+        if r is None:
+            return {"mint": mint, "error": "rpc failed"}
+        if not r:
+            break
+        sigs += r
+        before = r[-1]["signature"]
+        if len(r) < 1000:
+            break
+    ok = [x for x in sigs[::-1] if not x.get("err") and x.get("blockTime")]
+    if not ok:
+        return {"mint": mint, "error": "no curve txs"}
+    launch_slot, launch_ts = ok[0]["slot"], ok[0]["blockTime"]
+    first = [x for x in ok if x["slot"] == launch_slot]
+    pre = [x for x in ok if x["blockTime"] <= grad_ts]
+    row = {"mint": mint, "grad_ts": grad_ts, "launch_ts": launch_ts, "secs_to_grad": grad_ts - launch_ts,
+           "curve_txs_to_grad": len(pre), "first_slot_txs": len(first), "complete_history": pages < max_pages}
+    sol, dev, creator, fails = 0.0, 0.0, None, 0
+    for x in first[:40]:
+        tx = rpc("getTransaction", [x["signature"], {"encoding": "json", "maxSupportedTransactionVersion": 1}])
+        if not tx:
+            fails += 1
+            continue
+        for e in B.trade_events(tx):
+            if e["mint"] != mint:
+                continue
+            if creator is None:
+                creator = e["user"]
+                if abs((e["vs"] - e["sol"] * 1e9) - 30e9) > 3e9:
+                    row["skip"] = "non-SOL quote"
+            if e["buy"]:
+                sol += e["sol"]
+                if e["user"] == creator:
+                    dev += e["sol"]
+    if fails and fails >= len(first[:40]) / 2:
+        return {"mint": mint, "error": "tx fetch failed"}
+    row.update({"first_slot_sol": sol, "dev_buy_sol": dev})
+    return row
+
+
+def scan(minutes, rps):
+    grads = {}
+    for r in H.load_grads().values():
+        for m in r["mints"]:
+            grads[m] = r["ts"]
+    done = load_scan()
+    todo = sorted((m for m in grads if m not in done and time.time() - grads[m] > 17 * 3600),
+                  key=lambda m: grads[m])
+    rpc = B.Rpc("https://api.mainnet-beta.solana.com", rps, extra=())   # PublicNode lacks old history: skip it
+    deadline = time.time() + minutes * 60
+    n = q = 0
+    for m in todo:
+        if time.time() > deadline:
+            break
+        try:
+            row = scan_one(rpc, m, grads[m])
+        except Exception as e:  # noqa: BLE001
+            row = {"mint": m, "error": repr(e)[:120]}
+        with open(SCAN, "a") as f:
+            f.write(json.dumps(row) + "\n")
+        n += 1
+        q += int(row.get("first_slot_sol", 0) >= THRESH)
+    H.log(f"lead2 scan: {n} coins this run ({q} qualify); scanned total {len(load_scan())}, "
+          f"{len(todo) - n} left (of {len(grads)} graduates)")
+
+
+def qualifying(scan_rows, thresh=THRESH):
+    return {m: r for m, r in scan_rows.items()
+            if "error" not in r and not r.get("skip") and r.get("first_slot_sol", 0) >= thresh
+            and r.get("dev_buy_sol", 0) < 50 and r.get("secs_to_grad", 0) <= 7 * 86400}
+
+
+def paths(minutes):
+    rows = load_scan()
+    q = qualifying(rows, thresh=10)          # collect a wider band so nearby thresholds can be stress-tested
+    todo = [m for m in q if P._needs_path(m)]
+    todo.sort(key=lambda m: q[m]["grad_ts"])
+    deadline = time.time() + minutes * 60
+    n = 0
+    os.makedirs(P.PATHS, exist_ok=True)
+    for m in todo:
+        if time.time() > deadline:
+            break
+        pool = P.canonical_pool(m)
+        g = q[m]["grad_ts"]
+        d = H.gt_get(f"/networks/solana/pools/{pool}/ohlcv/minute", aggregate=1, limit=1000,
+                     currency="usd", before_timestamp=int(g) + 1000 * 60)
+        candles = ((d.get("data") or {}).get("attributes") or {}).get("ohlcv_list") or []
+        candles = sorted(c for c in candles if c[0] >= g - 120)
+        json.dump({"mint": m, "grad_ts": g, "pool": pool, "candles": candles},
+                  open(os.path.join(P.PATHS, m + ".json"), "w"))
+        n += 1
+    H.log(f"lead2 paths: {n} collected ({len(todo) - n} left)")
+
+
+def evaluate():
+    rows = load_scan()
+    sol_usd = 57.0
+    entry_px = H.GRAD_MCAP_SOL * sol_usd / 1e9
+
+    def results(thresh, tp, stop, tmax, slip):
+        old = P.SLIP
+        P.SLIP = slip
+        out = []
+        for m, r in qualifying(rows, thresh).items():
+            f = os.path.join(P.PATHS, m + ".json")
+            if not os.path.exists(f):
+                continue
+            p = json.load(open(f))
+            if not p.get("pool") or len(p["candles"]) < 5:
+                continue
+            x = P.simulate(p["candles"], tp, stop, None, tmax, entry_px=entry_px)
+            if x is not None:
+                out.append((r["grad_ts"], x, m))
+        P.SLIP = old
+        return sorted(out)
+
+    def line(label, res):
+        if not res:
+            return f"| {label} | 0 | — | — | — | — |"
+        xs = [x for _, x, _ in res]
+        avg = st.mean(xs) - 1
+        wo3 = (st.mean(sorted(xs)[:-3]) - 1) if len(xs) > 5 else float("nan")
+        win = sum(x > 1 for x in xs) / len(xs)
+        half = len(res) // 2
+        a1 = st.mean(xs[:half]) - 1 if half else float("nan")
+        a2 = st.mean(xs[half:]) - 1 if half else float("nan")
+        return (f"| {label} | {len(xs)} | {100 * avg:+.1f}% | {100 * wo3:+.1f}% | {100 * win:.0f}% | "
+                f"{100 * a1:+.1f}% / {100 * a2:+.1f}% |")
+
+    scanned = sum(1 for r in rows.values() if "error" not in r)
+    base = results(THRESH, [(3, 1.0)], 0.5, 960, 0.03)
+    lines = ["# Lead 2 — all-in test (every graduate checked, no sampling)", "",
+             f"_Updated {time.strftime('%Y-%m-%d %H:%M', time.gmtime())} UTC_", "",
+             f"- Graduates scanned: **{scanned}** · qualifying (≥ {THRESH:.1f} SOL in launch block, not scripted): "
+             f"**{len(qualifying(rows))}** · with price paths: **{len(base)}**",
+             "- Rule: buy at graduation (never below first real trade), TP 3×, stop −50%, exit after 16h. "
+             "Costs: 1.25% fee + slippage per side.", "",
+             "| Test | Trades | Avg return/trade | Without top 3 trades | Win rate | First half / second half |",
+             "|---|---|---|---|---|---|",
+             line("**Main rule (3% slippage)**", base),
+             line("Slippage 5%", results(THRESH, [(3, 1.0)], 0.5, 960, 0.05)),
+             line("Slippage 10%", results(THRESH, [(3, 1.0)], 0.5, 960, 0.10)),
+             line("Threshold 15 SOL", results(15, [(3, 1.0)], 0.5, 960, 0.03)),
+             line("Threshold 18 SOL", results(18, [(3, 1.0)], 0.5, 960, 0.03)),
+             line("Threshold 25 SOL", results(25, [(3, 1.0)], 0.5, 960, 0.03)),
+             line("Threshold 30 SOL", results(30, [(3, 1.0)], 0.5, 960, 0.03)),
+             line("TP 2× stop −50%", results(THRESH, [(2, 1.0)], 0.5, 960, 0.03)),
+             line("TP 4× stop −50%", results(THRESH, [(4, 1.0)], 0.5, 960, 0.03)),
+             line("TP 3× stop −30%", results(THRESH, [(3, 1.0)], 0.7, 960, 0.03)),
+             line("TP 3× stop −60%", results(THRESH, [(3, 1.0)], 0.4, 960, 0.03)),
+             line("TP 3× 6h limit", results(THRESH, [(3, 1.0)], 0.5, 360, 0.03))]
+    # day by day
+    by_day = {}
+    for ts, x, _ in base:
+        by_day.setdefault(time.strftime("%Y-%m-%d", time.gmtime(ts)), []).append(x)
+    lines += ["", "## Day by day (main rule)", "", "| Day (graduation, UTC) | Trades | Avg return/trade |", "|---|---|---|"]
+    for d in sorted(by_day):
+        lines.append(f"| {d} | {len(by_day[d])} | {100 * (st.mean(by_day[d]) - 1):+.1f}% |")
+    xs = [x for _, x, _ in base]
+    passed = (len(xs) >= 150 and st.mean(xs) - 1 > 0.10 and len(xs) > 5 and st.mean(sorted(xs)[:-3]) - 1 > 0.05
+              and all(st.mean(v) - 1 > -0.05 for v in by_day.values() if len(v) >= 10))
+    lines += ["", "## VERDICT: " + ("PASSES ALL-IN TEST — " if passed else "NOT PROVEN — ") +
+              (f"{len(xs)} trades, {100 * (st.mean(xs) - 1):+.1f}%/trade" if xs else "no trades yet") +
+              (" (needs ≥150 trades, > +10%/trade, > +5% without top 3, no losing day with ≥10 trades)"
+               if not passed else ""), ""]
+    open(REPORT, "w").write("\n".join(lines))
+    H.log("LEAD2:", lines[-2])
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("cmd", choices=["scan", "paths", "evaluate"])
+    ap.add_argument("--minutes", type=float, default=9)
+    ap.add_argument("--rps", type=float, default=6)
+    a = ap.parse_args()
+    {"scan": lambda: scan(a.minutes, a.rps), "paths": lambda: paths(a.minutes), "evaluate": evaluate}[a.cmd]()
