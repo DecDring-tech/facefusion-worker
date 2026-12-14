@@ -179,6 +179,7 @@ def index_graduations(rpc, days, deadline):
             if known_hit or len(res) < 1000:
                 break
         log(f"new migration txs since last run: {added}")
+        json.dump(st_, open(GRAD_INDEX, "w"))
     cutoff = time.time() - days * 86400
     oldest_ts = min(st_["sigs"].values()) if st_["sigs"] else None
     if st_["done"] and oldest_ts is not None and oldest_ts > cutoff + 3600:
