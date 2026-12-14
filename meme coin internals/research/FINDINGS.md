@@ -68,3 +68,17 @@ make the "cut duds fast, ride boomers" plan positive. Validating such a filter n
   samples are small; many rules were tried, so it may be luck. Being tested forward as new days of data arrive.
 - Rules that looked best on older coins (+30% to +99%/trade) all lost on newer coins (−16% to −37%): driven by a few
   large winners, i.e. overfitting.
+
+## 2026-12-14 05:30 — after fixing the price-path simulator
+
+Bugs found and fixed (each had produced a fake "PROMISING"): one-candle wick spikes on tiny pools counted as
+profits; junk copy pools used for dead coins (now the canonical pump.fun PumpSwap pool, derived from the mint);
+old coins migrating long after launch treated as fresh graduates; buying below the first real trade; stops filled
+at the stop level instead of the gap price.
+
+Realistic results (buy at graduation, minute candles, 1.25% fee + 3% slippage per side):
+- **Buying every fresh graduate loses ~50–75% per trade**: most collapse within the first minute after graduation.
+- **Lead 2:** ≥ 21.9 SOL bought in the launch block (heavy bundling), TP 3×, stop −50%: **+22.3%/trade on older
+  coins (n=51), +18.5% on newer unseen coins (n=35)**, still positive without the single best trade. ~900 combos
+  were tried, so it may be chance; it also means buying alongside insiders. Forward-testing from 2026-12-14 05:30 UTC
+  (needs ≥ 40 new trades averaging > +10%).

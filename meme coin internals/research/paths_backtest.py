@@ -91,19 +91,24 @@ def simulate(candles, tp, stop, trail, tmax_min, entry_px=None):
     if len(candles) < 2:
         return None
     base = entry_px or candles[0][4]
-    if not (base / 1000 <= candles[0][4] <= base * 1000):   # price data from a broken/junk pool
+    if candles[0][1] > base * 3:                # already trading far above graduation: an old coin, not a fresh graduate
         return None
+    if entry_px:
+        base = max(base, candles[0][1])         # you can't buy below the first real trade after graduation
     entry = base * (1 + SLIP) / (1 - FEE)       # buy AT graduation price; a first-minute crash counts as a loss
     left, got, peak = 1.0, 0.0, entry
     rungs = set()
     t0 = candles[0][0]
-    for c in candles[1:]:
+    for c in (candles if entry_px else candles[1:]):
         ts, o, hi, lo, cl = c[0], c[1], c[2], c[3], c[4]
-        if stop and lo <= entry * stop:                       # stop first (conservative)
-            got += left * entry * stop * (1 - SLIP) * (1 - FEE) / entry
+        if stop and lo <= entry * stop:                       # stop first (conservative); gaps fill at the open
+            fill = min(entry * stop, o) if o < entry * stop else entry * stop
+            got += left * fill * (1 - SLIP) * (1 - FEE) / entry
             return got
         if trail and peak >= entry * 2 and lo <= peak * (1 - trail):
-            got += left * peak * (1 - trail) * (1 - SLIP) * (1 - FEE) / entry
+            lvl = peak * (1 - trail)
+            fill = o if o < lvl else lvl
+            got += left * fill * (1 - SLIP) * (1 - FEE) / entry
             return got
         body_top = max(o, cl)                       # ignore one-candle wicks for profit-taking
         for i, (m, frac) in enumerate(tp):
@@ -161,6 +166,8 @@ def backtest():
         if not p.get("pool"):
             continue                                  # old path from a possibly-junk pool: wait for re-collection
         row["entry_px"] = H.GRAD_MCAP_SOL * (s[m].get("sol_usd") or 57.0) / 1e9
+        if s[m]["lite"].get("secs_to_grad", 0) > 7 * 86400:
+            continue                                  # launched long ago: not a fresh graduate
         row["boomer"] = int(lab.get("max_seen_usd", 0) >= 3e5 and not lab.get("fake"))
         rows.append(row)
     rows.sort(key=lambda r: r["grad_ts"])
@@ -237,6 +244,19 @@ def backtest():
               "Rule: early unique buyers ≥ 12, buy at graduation, take profit 5×, stop −30%, exit after 6h.", "",
               f"- Trades so far: **{fn}** · average return per trade: **{'—' if fa is None else f'{100 * fa:+.1f}%'}**",
               "- Verdict threshold: ≥ 40 forward trades averaging above +10% per trade after costs."]
+    # lead 2 (found 2026-12-14 05:30 after all realism fixes): heavy first-block buying, TP 3x, stop -50%
+    FWD2 = 1797226200
+    fwd2 = [r for r in rows if r["grad_ts"] >= FWD2 and r.get("first_slot_sol", 0) >= 21.8568]
+    f2 = [r["res"]["tp3_all_stop50"] for r in fwd2 if r["res"]["tp3_all_stop50"] is not None]
+    fa2, fn2 = (sum(f2) / len(f2) - 1, len(f2)) if f2 else (None, 0)
+    lines += ["", "## Forward test of lead 2 (coins graduating after 2026-12-14 05:30 UTC only)", "",
+              "Rule: ≥ 21.9 SOL bought in the launch block, buy at graduation (never below the first real trade), "
+              "take profit 3×, stop −50%, exit after 16h.", "",
+              f"- Trades so far: **{fn2}** · average return per trade: **{'—' if fa2 is None else f'{100 * fa2:+.1f}%'}**",
+              "- Verdict threshold: ≥ 40 forward trades averaging above +10% per trade after costs."]
+    if fa2 is not None and fn2 >= 40 and fa2 > 0.10:
+        verdict = (f"CONFIRMED FORWARD — lead 2 averaged {100 * fa2:+.1f}%/trade on {fn2} coins that graduated "
+                   f"after the rule was chosen")
     if fa is not None and fn >= 40 and fa > 0.10:
         verdict = (f"PROMISING — forward test: `early_uniq_buyers >= 12` + `tp5_stop30_6h` averaged "
                    f"{100 * fa:+.1f}%/trade on {fn} coins that graduated after the rule was chosen")
