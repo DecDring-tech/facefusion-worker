@@ -208,6 +208,17 @@ def evaluate():
     lines += ["", "## Day by day (main rule)", "", "| Day (graduation, UTC) | Trades | Avg return/trade |", "|---|---|---|"]
     for d in sorted(by_day):
         lines.append(f"| {d} | {len(by_day[d])} | {100 * (st.mean(by_day[d]) - 1):+.1f}% |")
+    # forward test: ONLY coins that graduated after the rule was chosen (2026-12-14 05:30 UTC)
+    FWD = 1797226200
+    fwd = [x for ts, x, _ in base if ts >= FWD]
+    lines += ["", "## Forward test — new coins only (graduated after 2026-12-14 05:30 UTC)", "",
+              f"- Trades: **{len(fwd)}** (need 40) · average return per trade: "
+              f"**{'—' if not fwd else f'{100 * (st.mean(fwd) - 1):+.1f}%'}** · "
+              f"win rate: {'—' if not fwd else f'{100 * sum(x > 1 for x in fwd) / len(fwd):.0f}%'}"]
+    if len(fwd) >= 40:
+        fa = st.mean(fwd) - 1
+        lines += ["", "## FORWARD VERDICT: " + ("PASSED" if fa > 0.10 else ("FAILED" if fa <= 0 else "INCONCLUSIVE")) +
+                  f" — {len(fwd)} new coins, {100 * fa:+.1f}% per trade"]
     xs = [x for _, x, _ in base]
     passed = (len(xs) >= 150 and st.mean(xs) - 1 > 0.10 and len(xs) > 5 and st.mean(sorted(xs)[:-3]) - 1 > 0.05
               and all(st.mean(v) - 1 > -0.05 for v in by_day.values() if len(v) >= 10))

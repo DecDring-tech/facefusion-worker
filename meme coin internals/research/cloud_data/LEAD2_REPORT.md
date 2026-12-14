@@ -33,4 +33,8 @@ _Updated 2026-12-14 16:49 UTC_
 | 2026-12-12 | 71 | +16.3% |
 | 2026-12-13 | 9 | +1.1% |
 
+## Forward test — new coins only (graduated after 2026-12-14 05:30 UTC)
+
+- Trades: **0** (need 40) · average return per trade: **—** · win rate: —
+
 ## VERDICT: NOT PROVEN — 380 trades, +12.2%/trade (needs ≥150 trades, > +10%/trade, > +5% without top 3, no losing day with ≥10 trades)
