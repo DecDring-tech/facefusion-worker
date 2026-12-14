@@ -177,7 +177,8 @@ def backtest():
     for k in STRATS:
         a, na = ev(train, k)
         b, nb_ = ev(test, k)
-        lines.append(f"| {k} | {100 * a:+.1f}% (n={na}) | {100 * b:+.1f}% (n={nb_}) |")
+        lines.append(f"| {k} | {'—' if a is None else f'{100 * a:+.1f}%'} (n={na}) | "
+                     f"{'—' if b is None else f'{100 * b:+.1f}%'} (n={nb_}) |")
     # filters: thresholds on key features, chosen on train by EV, checked on test
     feats = ["secs_to_grad", "curve_txs_to_grad", "early_uniq_buyers", "txs_per_min", "early_top1_pct",
              "first_slot_sol", "early_max_buy_sol", "early_sell_ratio", "dev_buy_sol"]
@@ -191,6 +192,8 @@ def backtest():
             if len(tr) < 25:
                 continue
             a, na = ev(tr, k)
+            if a is None:
+                continue
             te = [r for r in test if sel(r)]
             b, nb_ = ev(te, k) if te else (None, 0)
             best.append((a, f"{f} {op} {v:g}", k, na, b, nb_))
