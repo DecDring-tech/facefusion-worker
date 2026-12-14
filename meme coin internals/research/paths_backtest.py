@@ -34,6 +34,29 @@ SCRIPTED = lambda li: (li.get("secs_to_grad", 999) <= 5 and li.get("early_top1_p
     li.get("dev_buy_sol", 0) >= 50
 
 
+def canonical_pool(mint):
+    """The PumpSwap pool pump.fun itself creates at graduation (scammers add junk pools for the same coin)."""
+    import struct
+    from solders.pubkey import Pubkey
+    pump = Pubkey.from_string("6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P")
+    amm = Pubkey.from_string("pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA")
+    wsol = Pubkey.from_string("So11111111111111111111111111111111111111112")
+    m = Pubkey.from_string(mint)
+    auth, _ = Pubkey.find_program_address([b"pool-authority", bytes(m)], pump)
+    pool, _ = Pubkey.find_program_address([b"pool", struct.pack("<H", 0), bytes(auth), bytes(m), bytes(wsol)], amm)
+    return str(pool)
+
+
+def _needs_path(m):
+    f = os.path.join(PATHS, m + ".json")
+    if not os.path.exists(f):
+        return True
+    try:
+        return json.load(open(f)).get("pool") != canonical_pool(m)
+    except Exception:  # noqa: BLE001
+        return True
+
+
 def studied():
     s = H.load_studies()
     return {m: r for m, r in s.items() if r.get("lite") and not SCRIPTED(r["lite"])}
@@ -43,9 +66,7 @@ def collect(minutes):
     os.makedirs(PATHS, exist_ok=True)
     labels = json.load(open(H.LABELS)) if os.path.exists(H.LABELS) else {}
     s = studied()
-    todo = [m for m, r in s.items() if m in labels
-            and not os.path.exists(os.path.join(PATHS, m + ".json"))
-            and time.time() - r["grad_ts"] > 17 * 3600]
+    todo = [m for m, r in s.items() if m in labels and time.time() - r["grad_ts"] > 17 * 3600 and _needs_path(m)]
     # boomers first so the important paths arrive early
     todo.sort(key=lambda m: -labels[m].get("max_seen_usd", 0))
     deadline = time.time() + minutes * 60
@@ -54,32 +75,25 @@ def collect(minutes):
         if time.time() > deadline:
             break
         r, lab = s[m], labels[m]
-        if not lab.get("pair"):                 # dead coins drop off DexScreener: find the pool via GeckoTerminal
-            tp = H.gt_get(f"/networks/solana/tokens/{m}/pools", page=1)
-            pools = [p_ for p_ in tp.get("data", []) if (p_.get("relationships", {}).get("dex", {})
-                                                          .get("data", {}).get("id") == "pumpswap")]
-            if not pools:
-                json.dump({"mint": m, "grad_ts": r["grad_ts"], "candles": [], "note": "no pool found"},
-                          open(os.path.join(PATHS, m + ".json"), "w"))
-                continue
-            lab["pair"] = pools[0]["attributes"]["address"]
-        d = H.gt_get(f"/networks/solana/pools/{lab['pair']}/ohlcv/minute", aggregate=1, limit=1000,
+        pool = canonical_pool(m)
+        d = H.gt_get(f"/networks/solana/pools/{pool}/ohlcv/minute", aggregate=1, limit=1000,
                      currency="usd", before_timestamp=int(r["grad_ts"]) + 1000 * 60)
         candles = ((d.get("data") or {}).get("attributes") or {}).get("ohlcv_list") or []
         candles = sorted(c for c in candles if c[0] >= r["grad_ts"] - 120)
-        json.dump({"mint": m, "grad_ts": r["grad_ts"], "candles": candles}, open(os.path.join(PATHS, m + ".json"), "w"))
+        json.dump({"mint": m, "grad_ts": r["grad_ts"], "pool": pool, "candles": candles},
+                  open(os.path.join(PATHS, m + ".json"), "w"))
         n += 1
     H.log(f"paths collected this run: {n} ({len(todo) - n} left)")
 
 
-def simulate(candles, tp, stop, trail, tmax_min):
+def simulate(candles, tp, stop, trail, tmax_min, entry_px=None):
     """Returns realised multiple on 1 unit invested (after fees/slippage). tp: list of (multiple, fraction)."""
     if len(candles) < 2:
         return None
-    entry_mcap = candles[0][4] * 1e9
-    if not (5000 <= entry_mcap <= 150000):       # broken first candle (graduation is ~$20-40k)
+    base = entry_px or candles[0][4]
+    if not (base / 1000 <= candles[0][4] <= base * 1000):   # price data from a broken/junk pool
         return None
-    entry = candles[0][4] * (1 + SLIP) / (1 - FEE)
+    entry = base * (1 + SLIP) / (1 - FEE)       # buy AT graduation price; a first-minute crash counts as a loss
     left, got, peak = 1.0, 0.0, entry
     rungs = set()
     t0 = candles[0][0]
@@ -144,6 +158,9 @@ def backtest():
         lab = labels.get(m, {})
         row = dict(s[m]["lite"])
         row["mint"], row["grad_ts"], row["candles"] = m, p["grad_ts"], p["candles"]
+        if not p.get("pool"):
+            continue                                  # old path from a possibly-junk pool: wait for re-collection
+        row["entry_px"] = H.GRAD_MCAP_SOL * (s[m].get("sol_usd") or 57.0) / 1e9
         row["boomer"] = int(lab.get("max_seen_usd", 0) >= 3e5 and not lab.get("fake"))
         rows.append(row)
     rows.sort(key=lambda r: r["grad_ts"])
@@ -159,7 +176,7 @@ def backtest():
     for r in rows:
         r["w"] = (b_lab / nb if nb else 1) if r["boomer"] else (d_lab / nd if nd else 1)
     for r in rows:
-        r["res"] = {k: simulate(r["candles"], *v) for k, v in STRATS.items()}
+        r["res"] = {k: simulate(r["candles"], *v, entry_px=r.get("entry_px")) for k, v in STRATS.items()}
     cut = int(len(rows) * 0.6)
     train, test = rows[:cut], rows[cut:]
 
