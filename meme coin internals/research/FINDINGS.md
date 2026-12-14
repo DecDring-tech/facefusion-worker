@@ -56,3 +56,15 @@ make the "cut duds fast, ride boomers" plan positive. Validating such a filter n
 - **Verdict: NO EDGE.** Do not trade the bot with real money. Keep its scripted-launch filter.
 - Caveats: labels use current (not peak) market cap; ~78 coins failed to decode — some real boomers are likely missed,
   but not enough to close a ~50× gap.
+
+## 2026-12-14 — price-path backtest (7 days of graduates, 507 coins with minute candles)
+
+- Buying every pump.fun graduate at graduation loses money with every exit rule tested: roughly −7% to −23% per
+  trade after 1.25% fees + 3% slippage per side.
+- Launch-feature signals that make boomers 3–5× more likely (slow graduation ≥48 min, ≥1,500 curve trades, ≥10
+  early buyers) do **not** turn profitable once real exits and costs are simulated — except one lead:
+- **Lead (not proven):** early unique buyers ≥ 12, buy at graduation, take profit 5×, stop −30%, exit after 6h:
+  +2.3%/trade on older coins (n=84), +17.3%/trade on newer unseen coins (n=47). Older-period result ≈ break-even and
+  samples are small; many rules were tried, so it may be luck. Being tested forward as new days of data arrive.
+- Rules that looked best on older coins (+30% to +99%/trade) all lost on newer coins (−16% to −37%): driven by a few
+  large winners, i.e. overfitting.
