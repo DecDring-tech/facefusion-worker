@@ -97,7 +97,7 @@ class GraduationFeed:
             try:
                 res = await e.chain.rpc("getSignaturesForAddress",
                                         [MIGRATION_AUTH, {"limit": 25, "commitment": "confirmed"}])
-                e.feed_status = "watching graduations (every 1s)"
+                e.feed_status = f"watching graduations (every {e.s.get('grad_poll_seconds', 4):g}s)"
                 for x in res or []:
                     sig = x["signature"]
                     if sig in self.seen_sigs:
@@ -119,7 +119,9 @@ class GraduationFeed:
             except Exception as ex:  # noqa: BLE001
                 e.feed_status = f"retrying ({ex.__class__.__name__})"
                 await asyncio.sleep(3)
-            await asyncio.sleep(1)
+            # Helius FREE plan = 1M requests/month: checking every 4s keeps the whole bot under it
+            # (every 1s alone would be ~2.6M/month). On the $49 Developer plan set grad_poll_seconds to 1.
+            await asyncio.sleep(float(e.s.get("grad_poll_seconds", 4)))
 
     async def _check(self, sig, ts):
         e, s = self.e, self.e.s

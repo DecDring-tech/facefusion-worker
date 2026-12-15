@@ -5,6 +5,7 @@
   "grad_take_profit_multiple": 3.0,
   "grad_stop_multiple": 0.5,
   "grad_max_hold_hours": 16,
+  "grad_poll_seconds": 4,
   "paper_starting_balance_sol": 10.0,
   "buy_amount_sol": 0.5,
   "max_open_positions": 30,
