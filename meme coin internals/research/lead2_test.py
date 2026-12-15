@@ -136,7 +136,11 @@ def paths(minutes, scope="all"):
         # price paths need ~16.7h of candles after graduation, so only collect once a coin is 17h old
         todo = [m for m in q if time.time() - q[m]["grad_ts"] > 17 * 3600 and P._needs_path(m)
                 and (scope == "all" or (scope == "old") == (q[m]["grad_ts"] < UNSEEN_BEFORE))]
-        todo.sort(key=lambda m: -q[m]["grad_ts"])    # newest first: new coins, then backwards through older ones
+        # new coins first (newest first); older coins in a fixed RANDOM order, so whatever gets priced is a fair
+        # spread across every day rather than only the most recent days
+        import hashlib
+        todo.sort(key=lambda m: (0, -q[m]["grad_ts"]) if q[m]["grad_ts"] >= UNSEEN_BEFORE
+                  else (1, hashlib.sha1(m.encode()).hexdigest()))
         left = len(todo)
         if not todo:
             time.sleep(20)
@@ -240,6 +244,16 @@ def evaluate():
         fa = st.mean(fwd) - 1
         lines += ["", "## FORWARD VERDICT: " + ("PASSED" if fa > 0.10 else ("FAILED" if fa <= 0 else "INCONCLUSIVE")) +
                   f" — {len(fwd)} new coins, {100 * fa:+.1f}% per trade"]
+    # honesty check: coins that fit but could not be scored (no price data / already >3x at the first price)
+    unscored = 0
+    for m, r in qualifying(rows, THRESH).items():
+        f = os.path.join(P.PATHS, m + ".json")
+        if os.path.exists(f) and m not in {mm for _, _, mm in base}:
+            unscored += 1
+    if base:
+        wc = [x for _, x, _ in base] + [0.48] * unscored
+        lines += ["", f"- Worst case: counting the {unscored} coins that fit but could not be priced as full stop-losses, "
+                      f"the main rule averages **{100 * (st.mean(wc) - 1):+.1f}%** per trade over {len(wc)} trades."]
     # unseen older coins: graduated BEFORE the period used to choose the rule -> an honest test available now
     uns = [x for ts, x, _ in base if ts < UNSEEN_BEFORE]
     lines += ["", "## Older-coins test — coins never used to choose the rule (graduated before 2026-12-06 13:40 UTC)", ""]
