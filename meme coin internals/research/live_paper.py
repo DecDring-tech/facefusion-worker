@@ -117,8 +117,14 @@ def handle_grad(rpc, jup, s, sig, ts):
     tx = rpc("getTransaction", [sig, {"encoding": "json", "maxSupportedTransactionVersion": 1, "commitment": "confirmed"}])
     if not tx:
         return
-    mints = sorted({b["mint"] for b in (tx["meta"].get("postTokenBalances") or []) if b["mint"].endswith("pump")})
+    # every migration sends 2 txs; and newer coins don't always end in "pump" -> take any non-SOL mint, once
+    mints = sorted({b["mint"] for b in (tx["meta"].get("postTokenBalances") or []) if b["mint"] != SOL})
+    done = s.setdefault("seen_mints", [])
     for m in mints:
+        if m in done:
+            continue
+        done.append(m)
+        del done[:-3000]
         s["checked"] += 1
         row = L.scan_one(rpc, m, ts)
         ok = ("error" not in row and not row.get("skip") and row.get("first_slot_sol", 0) >= L.THRESH
