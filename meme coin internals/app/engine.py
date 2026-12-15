@@ -56,6 +56,7 @@ class Engine:
     def __init__(self, settings, keypair, api_keys, key_error=None):
         self.s = settings
         self.keypair = keypair
+        self.key_error = key_error
         self.api_keys = api_keys
         self.chain = ch.Chain(api_keys.get("helius"), settings["rpc_requests_per_second_public"],
                               settings["rpc_requests_per_second_helius"])
@@ -111,10 +112,13 @@ class Engine:
             self.day, self.day_pnl = today, 0.0
 
     def live_ready(self):
+        if not self.keypair and self.key_error:
+            return False, f"Wallet key problem: {self.key_error}"
         if not self.keypair:
-            return False, "No wallet secret key in keys/wallet secret key.txt"
+            return False, ("Live needs your bot wallet's secret key: paste it after PHANTOM_SECRET_KEY= in "
+                           "keys/wallet secret key.txt, save, then restart the bot.")
         if not self.api_keys.get("helius"):
-            return False, "Live mode needs HELIUS_API_KEY in keys/api keys required.txt"
+            return False, "Live needs HELIUS_API_KEY in keys/api keys required.txt (then restart the bot)."
         return True, None
 
     def balance(self):
@@ -205,7 +209,7 @@ class Engine:
             "total_pnl": {k: round(v, 4) for k, v in self.total_pnl.items()},
             "win_rate": round(100 * wins / (wins + losses), 1) if wins + losses else None,
             "stats": dict(self.stats), "feed": self.feed_status, "rpc": self.chain.rpc_name,
-            "sol_usd": self.chain.sol_usd, "live_ready": self.live_ready()[0],
+            "sol_usd": self.chain.sol_usd, "live_ready": self.live_ready()[0], "live_why": self.live_ready()[1],
             "strategy": self.s.get("strategy", "early"),
             "research": ({"recorded": self.recorder.stats.get("finished", 0),
                           "tracking": len(self.recorder.tokens)} if self.recorder else None),

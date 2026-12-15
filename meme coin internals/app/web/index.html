@@ -27,6 +27,8 @@
   .seg { display:inline-flex; background:var(--panel2); border:1px solid var(--line); border-radius:8px; padding:3px; }
   .seg button { background:transparent; color:var(--mute); border:0; padding:7px 14px; border-radius:6px; font-weight:600; cursor:pointer; }
   .seg button.on { background:var(--blue); color:#fff; } .seg button.on.live { background:var(--red); }
+  .seg button.off { opacity:.45; }
+  .note { font-size:12px; color:var(--amber); max-width:340px; }
   .btn { border:0; border-radius:8px; padding:10px 20px; font-weight:700; cursor:pointer; font-size:14px; }
   .b-start { background:var(--green); color:#052e14; padding:10px 34px; }
   .b-stop { background:var(--panel2); color:var(--text); border:1px solid var(--line); }
@@ -77,6 +79,7 @@
     <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
       <div class="seg" id="modeSeg"><button data-mode="paper" class="on">Paper</button><button data-mode="live">Live</button></div>
       <label class="mute" id="confirmWrap" style="display:none;font-size:12px"><input type="checkbox" id="confirmLive"> I understand live trading can lose all the SOL in this wallet</label>
+      <span class="note" id="modeNote"></span>
       <button class="btn b-start" id="startBtn">Start</button>
       <button class="btn b-stop" id="stopBtn">Stop buying</button>
       <button class="btn b-sell" id="sellAllBtn">Sell all &amp; stop</button>
@@ -160,11 +163,17 @@ $("logToggle").onclick = () => { const l = $("log"); const on = l.style.display 
   l.style.display = on ? "block" : "none"; $("logToggle").textContent = on ? "Hide activity log" : "Show activity log"; };
 document.querySelectorAll("#modeSeg button").forEach(b => b.onclick = async () => {
   const mode = b.dataset.mode;
+  $("modeNote").textContent = "";
   if (mode === "live") {
+    if (state && !state.live_ready) {
+      $("modeNote").textContent = state.live_why || "Live needs a wallet key in keys/wallet secret key.txt — then restart the bot.";
+      return;
+    }
     $("confirmWrap").style.display = "inline";
-    if (!$("confirmLive").checked) { $("msg").textContent = "Tick the confirmation box, then click Live again."; return; }
+    if (!$("confirmLive").checked) { $("modeNote").textContent = "Tick the box, then click Live again."; return; }
   }
-  await post("/api/mode", {mode, confirmed: $("confirmLive").checked});
+  const j = await post("/api/mode", {mode, confirmed: $("confirmLive").checked});
+  $("modeNote").textContent = j.ok ? (mode === "live" ? "LIVE mode on — press Start to trade with real SOL." : "Paper mode on.") : (j.error || "");
 });
 
 function fillSettings(st) {
@@ -210,7 +219,8 @@ function render(s) {
   $("conn").textContent = `${s.feed} · ${s.rpc}`;
   $("modeBadge").textContent = s.mode.toUpperCase(); $("modeBadge").className = "pill " + (s.mode === "live" ? "p-live" : "p-paper");
   $("runBadge").textContent = s.running ? "RUNNING" : "STOPPED"; $("runBadge").className = "pill " + (s.running ? "p-run" : "p-stop");
-  document.querySelectorAll("#modeSeg button").forEach(b => { b.classList.toggle("on", b.dataset.mode === s.mode); b.classList.toggle("live", b.dataset.mode === "live"); });
+  document.querySelectorAll("#modeSeg button").forEach(b => { b.classList.toggle("on", b.dataset.mode === s.mode); b.classList.toggle("live", b.dataset.mode === "live");
+    if (b.dataset.mode === "live") { b.classList.toggle("off", !s.live_ready); b.title = s.live_ready ? "Trade with real SOL" : (s.live_why || ""); } });
   $("wallet").innerHTML = s.wallet ? `Wallet <b>${esc(s.wallet)}</b>` : "No wallet key yet — Paper mode only";
   $("walletSol").textContent = s.wallet_sol !== null && s.wallet_sol !== undefined ? `Real balance ${fmt(s.wallet_sol)} SOL ${gbp(s.wallet_sol)}` : "";
   $("bal").textContent = fmt(s.balance, 3) + " SOL"; $("balG").textContent = gbp(s.balance);
