@@ -95,3 +95,16 @@ Realistic results (buy at graduation, minute candles, 1.25% fee + 3% slippage pe
 - Status: strongest result of the whole project but **not proven**. Main risks: data-mined (~900 combos tried), thin
   margin vs real slippage when buying in the first seconds after graduation, short 8-day period. Deciding test: new
   coins graduating after 2026-12-14 05:30 UTC (need ≥ 40 trades averaging > +10%).
+
+## 2026-12-15 10:05 UTC — lead 2 passes the older-coins test (fast backfill)
+
+- New `backfill.py`: many threads, one rate limit per RPC method; ~55 coins/min (vs ~15 before). Coins graduated
+  before 2026-12-06 13:40 UTC were never used to choose the rule, so they are an honest out-of-sample test with
+  full price history available immediately (prices fetched in SOL so the SOL/$ rate can't distort entries).
+- Older unseen coins: **211 trades, +21.7%/trade, +19.3% without best 3, 31% win rate** (95% CI on first 124:
+  +1% to +39%). Days: Dec 3 −7% (16), Dec 4 +34% (105), Dec 5 −10% (58), Dec 6 +53% (32).
+  Positive at thresholds 15/18/25/30 SOL; +10.5% at 10% slippage (first 124).
+- New coins (forward): 21 trades, +19.5%/trade so far (need 40).
+- Rule-picking period (Dec 6–13): ~475 trades, +14.6%.
+- Caveats: losing days happen (−10% days); every trade is binary (≈ +187% or ≈ −52%); edge shrinks fast with
+  worse fills (all-period +4.3% at 10% slippage). Bet size is limited by small pools.
