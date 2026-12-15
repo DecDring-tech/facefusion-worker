@@ -24,6 +24,10 @@ import cloud_harvest as H  # noqa: E402
 import lead2_test as L  # noqa: E402
 
 URL = "https://api.mainnet-beta.solana.com"
+TAG = os.environ.get("BACKFILL_TAG", "").strip()   # set in a parallel worker session: it writes its own files
+GRADS_OUT = os.path.join(H.OUT, f"graduates_{TAG}.jsonl") if TAG else H.GRADS
+SCAN_OUT = os.path.join(H.OUT, f"lead2_scan_{TAG}.jsonl") if TAG else L.SCAN
+INDEX = os.path.join(H.OUT, f"grad_index_{TAG}.json") if TAG else H.GRAD_INDEX
 UNSEEN_BEFORE = 1796564400          # 2026-12-06 13:40 UTC: everything earlier was never looked at
 
 
@@ -88,7 +92,7 @@ class FastRpc:
 
 def index_back(rpc, days, deadline):
     """Extend the migration-signature index back `days` days (stored in the shared grad index)."""
-    st_ = json.load(open(H.GRAD_INDEX))
+    st_ = json.load(open(INDEX if os.path.exists(INDEX) else H.GRAD_INDEX))
     cutoff = time.time() - days * 86400
     before = st_.get("oldest_back") or min(st_["sigs"], key=st_["sigs"].get)
     added = 0
@@ -106,7 +110,7 @@ def index_back(rpc, days, deadline):
         st_["oldest_back"] = before
         if len(res) < 1000:
             break
-    json.dump(st_, open(H.GRAD_INDEX, "w"))
+    json.dump(st_, open(INDEX, "w"))
     H.log(f"backfill index: +{added} migration txs; oldest now "
           f"{time.strftime('%Y-%m-%d %H:%M', time.gmtime(min(st_['sigs'].values())))} UTC")
     return st_
@@ -124,9 +128,9 @@ def work(rpc, sig, ts, lock):
         except Exception as e:  # noqa: BLE001
             rows.append({"mint": m, "error": repr(e)[:120]})
     with lock:
-        with open(H.GRADS, "a", encoding="utf-8") as f:
+        with open(GRADS_OUT, "a", encoding="utf-8") as f:
             f.write(json.dumps({"sig": sig, "ts": ts, "mints": mints}) + "\n")
-        with open(L.SCAN, "a") as f:
+        with open(SCAN_OUT, "a") as f:
             for r in rows:
                 f.write(json.dumps(r) + "\n")
     return len(rows), sum(1 for r in rows if r.get("first_slot_sol", 0) >= L.THRESH)

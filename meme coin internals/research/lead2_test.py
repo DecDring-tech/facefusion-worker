@@ -29,16 +29,19 @@ UNSEEN_BEFORE = 1796564400   # 2026-12-06 13:40 UTC: coins before this were neve
 
 
 def load_scan():
+    import glob
     out = {}
-    if os.path.exists(SCAN):
-        for line in open(SCAN):
-            try:
-                r = json.loads(line)
-                if r.get("error") in ("tx fetch failed", "rpc failed"):
-                    continue                                  # retry later
-                out[r["mint"]] = r
-            except ValueError:
-                pass
+    for path in [SCAN] + sorted(glob.glob(os.path.join(H.OUT, "lead2_scan_*.jsonl"))):
+        if not os.path.exists(path):
+            continue
+        for line in open(path):
+                try:
+                    r = json.loads(line)
+                    if r.get("error") in ("tx fetch failed", "rpc failed"):
+                        continue                                  # retry later
+                    out[r["mint"]] = r
+                except ValueError:
+                    pass
     return out
 
 
@@ -122,7 +125,7 @@ def qualifying(scan_rows, thresh=THRESH):
             and r.get("dev_buy_sol", 0) < 50 and r.get("secs_to_grad", 0) <= 7 * 86400}
 
 
-def paths(minutes):
+def paths(minutes, scope="all"):
     """Keeps going until the deadline, re-reading the scan so it keeps up with a scan/backfill running alongside."""
     deadline = time.time() + minutes * 60
     n, left = 0, 0
@@ -131,7 +134,8 @@ def paths(minutes):
         rows = load_scan()
         q = qualifying(rows, thresh=15)          # a wider band so nearby thresholds (15-30) can be stress-tested
         # price paths need ~16.7h of candles after graduation, so only collect once a coin is 17h old
-        todo = [m for m in q if time.time() - q[m]["grad_ts"] > 17 * 3600 and P._needs_path(m)]
+        todo = [m for m in q if time.time() - q[m]["grad_ts"] > 17 * 3600 and P._needs_path(m)
+                and (scope == "all" or (scope == "old") == (q[m]["grad_ts"] < UNSEEN_BEFORE))]
         todo.sort(key=lambda m: -q[m]["grad_ts"])    # newest first: new coins, then backwards through older ones
         left = len(todo)
         if not todo:
@@ -271,5 +275,7 @@ if __name__ == "__main__":
     ap.add_argument("cmd", choices=["scan", "paths", "evaluate"])
     ap.add_argument("--minutes", type=float, default=9)
     ap.add_argument("--rps", type=float, default=6)
+    ap.add_argument("--scope", choices=["all", "new", "old"], default="all",
+                    help="paths: only newer coins, only older (pre-rule) coins, or all")
     a = ap.parse_args()
-    {"scan": lambda: scan(a.minutes, a.rps), "paths": lambda: paths(a.minutes), "evaluate": evaluate}[a.cmd]()
+    {"scan": lambda: scan(a.minutes, a.rps), "paths": lambda: paths(a.minutes, a.scope), "evaluate": evaluate}[a.cmd]()

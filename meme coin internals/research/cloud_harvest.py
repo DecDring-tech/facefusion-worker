@@ -208,9 +208,13 @@ def index_graduations(rpc, days, deadline):
 
 
 def load_grads():
+    """Main graduates file plus any worker files (graduates_<tag>.jsonl written by a parallel backfill worker)."""
+    import glob
     g = {}
-    if os.path.exists(GRADS):
-        for line in open(GRADS, encoding="utf-8"):
+    for path in [GRADS] + sorted(glob.glob(os.path.join(OUT, "graduates_*.jsonl"))):
+        if not os.path.exists(path):
+            continue
+        for line in open(path, encoding="utf-8"):
             try:
                 r = json.loads(line)
                 g[r["sig"]] = r
