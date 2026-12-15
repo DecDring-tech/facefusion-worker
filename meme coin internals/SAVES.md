@@ -4,9 +4,9 @@ Each save is a frozen point we can always go back to. Later saves are separate c
 
 ## Save 1 — "Graduation bot" (lead 2) · frozen 2026-12-15 20:00 UTC
 
-- **Git:** tag `save-1` (commit `f235651`) on branch `claude/meme-coins-knowledge-vault-56pq48`.
+- **Git:** commit `f2356513b9b38ccea4896a3a6b365359c020f7e8` on branch `claude/meme-coins-knowledge-vault-56pq48`.
   To get it back exactly: download
-  `https://github.com/DecDring-tech/facefusion-worker/archive/refs/tags/save-1.zip`.
+  `https://github.com/DecDring-tech/facefusion-worker/archive/f2356513b9b38ccea4896a3a6b365359c020f7e8.zip`.
 - **Where it runs:** your desktop `C:\MemeBot\meme coin internals\` and the pen drive copy (`<pen>:\MemeBot\`).
   Keep those as Save 1 — Save 2 lives in its own folder and never overwrites them.
 - **What it does:** watches every pump.fun graduation; buys when ≥ 21.8568 SOL was bought in the coin's very first
