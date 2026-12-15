@@ -190,17 +190,18 @@ $("saveSet").onclick = async () => {
   $("msg").textContent = j.ok ? "Settings saved." : (j.error || "Error");
 };
 
-function showChart(mint, sym) {
+const where = x => x.pool || x.mint;     // chart the PumpSwap pool the coin really trades in after graduating
+function showChart(mint, sym, pool) {
   if (!mint || mint === chartMint) return;
   chartMint = mint;
   $("chartName").textContent = sym ? "· " + sym : "";
-  const src = `https://dexscreener.com/solana/${encodeURIComponent(mint)}?embed=1&theme=dark&chartTheme=dark&trades=0&info=0&tabs=0&loadChartSettings=0&chartLeftToolbar=0&interval=1`;
+  const src = `https://dexscreener.com/solana/${encodeURIComponent(pool || mint)}?embed=1&theme=dark&chartTheme=dark&trades=0&info=0&tabs=0&loadChartSettings=0&chartLeftToolbar=0&interval=1`;
   $("chartbox").innerHTML = `<iframe src="${src}" title="chart" loading="lazy"></iframe>`;
   document.querySelectorAll("#tabs .tab").forEach(t => t.classList.toggle("on", t.dataset.mint === mint));
 }
 document.addEventListener("click", e => {
   const el = e.target.closest("[data-mint]");
-  if (el && !e.target.closest("a")) { userPicked = true; showChart(el.dataset.mint, el.dataset.sym); render(state); }
+  if (el && !e.target.closest("a")) { userPicked = true; showChart(el.dataset.mint, el.dataset.sym, el.dataset.pool); render(state); }
 });
 
 function bar(p) {   // where the value sits between the cut-loss line and the take-profit target
@@ -237,12 +238,12 @@ function render(s) {
   const opens = s.positions, recent = s.closed;
   if (!userPicked || !chartMint) {
     const pick = opens.length ? opens[opens.length - 1] : (recent.length ? recent[0] : null);
-    if (pick) showChart(pick.mint, pick.symbol);
+    if (pick) showChart(pick.mint, pick.symbol, pick.pool);
   }
-  $("tabs").innerHTML = opens.map(p => `<span class="tab ${p.mint === chartMint ? "on" : ""}" data-mint="${esc(p.mint)}" data-sym="${esc(p.symbol)}">${esc(p.symbol)} ${pct(p.pnl_pct)}</span>`).join("");
+  $("tabs").innerHTML = opens.map(p => `<span class="tab ${p.mint === chartMint ? "on" : ""}" data-mint="${esc(p.mint)}" data-sym="${esc(p.symbol)}" data-pool="${esc(p.pool || "")}">${esc(p.symbol)} ${pct(p.pnl_pct)}</span>`).join("");
 
-  $("positions").innerHTML = opens.length ? opens.map(p => `<tr data-mint="${esc(p.mint)}" data-sym="${esc(p.symbol)}" class="${p.mint === chartMint ? "sel" : ""}">
-      <td><b>${esc(p.symbol)}</b> <a href="https://dexscreener.com/solana/${esc(p.mint)}" target="_blank" rel="noopener">↗</a></td>
+  $("positions").innerHTML = opens.length ? opens.map(p => `<tr data-mint="${esc(p.mint)}" data-sym="${esc(p.symbol)}" data-pool="${esc(p.pool || "")}" class="${p.mint === chartMint ? "sel" : ""}">
+      <td><b>${esc(p.symbol)}</b> <a href="https://dexscreener.com/solana/${esc(where(p))}" target="_blank" rel="noopener">↗</a></td>
       <td>${esc(p.opened)}</td><td>${usd(p.entry_mcap_usd)}</td><td>${usd(p.mcap_usd)}</td>
       <td>${fmt(p.cost_sol, 3)}</td><td>${fmt(p.value_sol, 3)}</td>
       <td class="${sgn(p.pnl_sol)}">${p.pnl_sol > 0 ? "+" : ""}${fmt(p.pnl_sol, 3)} SOL · ${pct(p.pnl_pct)}</td>
@@ -252,9 +253,9 @@ function render(s) {
 
   const tot = recent.reduce((a, c) => a + (c.pnl_sol || 0), 0), wins = recent.filter(c => c.pnl_sol > 0).length;
   $("closedSum").textContent = recent.length ? `${recent.length} trades · ${wins} won · ${tot > 0 ? "+" : ""}${tot.toFixed(3)} SOL ${gbp(tot)}` : "";
-  $("closed").innerHTML = recent.length ? recent.map(c => `<tr data-mint="${esc(c.mint)}" data-sym="${esc(c.symbol)}" class="${c.mint === chartMint ? "sel" : ""}">
+  $("closed").innerHTML = recent.length ? recent.map(c => `<tr data-mint="${esc(c.mint)}" data-sym="${esc(c.symbol)}" data-pool="${esc(c.pool || "")}" class="${c.mint === chartMint ? "sel" : ""}">
       <td>${esc(c.opened || "")}</td><td>${esc(c.time)}</td>
-      <td><b>${esc(c.symbol)}</b> <a href="https://dexscreener.com/solana/${esc(c.mint)}" target="_blank" rel="noopener">↗</a></td>
+      <td><b>${esc(c.symbol)}</b> <a href="https://dexscreener.com/solana/${esc(where(c))}" target="_blank" rel="noopener">↗</a></td>
       <td>${c.held_min ?? "—"}m</td><td>${usd(c.entry_mcap_usd)}</td><td>${usd(c.exit_mcap_usd)}</td>
       <td>${fmt(c.cost_sol, 3)}</td><td>${fmt(c.got_sol, 3)}</td>
       <td class="${sgn(c.pnl_sol)}">${c.pnl_sol > 0 ? "+" : ""}${fmt(c.pnl_sol, 3)} SOL${c.pnl_pct !== undefined ? " · " + pct(c.pnl_pct) : ""}</td>

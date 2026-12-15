@@ -70,8 +70,15 @@ class Engine:
         self.closed_path = os.path.join(DATA_DIR, "closed_trades.jsonl")   # history survives restarts
         if os.path.exists(self.closed_path):
             try:
+                from graduation import canonical_pool
                 for line in open(self.closed_path, encoding="utf-8").readlines()[-500:]:
-                    self.closed.appendleft(json.loads(line))
+                    c = json.loads(line)
+                    if not c.get("pool") and str(c.get("mint", "")).endswith("pump"):
+                        try:
+                            c["pool"] = canonical_pool(c["mint"])
+                        except Exception:  # noqa: BLE001
+                            pass
+                    self.closed.appendleft(c)
             except (OSError, ValueError):
                 pass
         self.log_lines = deque(maxlen=300)
@@ -215,7 +222,7 @@ class Engine:
                           "tracking": len(self.recorder.tokens)} if self.recorder else None),
             "settings": {k: self.s.get(k) for k in self.EDITABLE},
             "positions": [{
-                "symbol": p["symbol"], "mint": p["mint"], "multiple": round(p["multiple"], 2),
+                "symbol": p["symbol"], "mint": p["mint"], "pool": p.get("pool"), "multiple": round(p["multiple"], 2),
                 "peak": round(p["peak"], 2), "value_sol": round(p["value_sol"], 4),
                 "cost_sol": round(p["cost_sol"], 4), "realized_sol": round(p["realized_sol"], 4),
                 "pnl_sol": round(p["value_sol"] + p["realized_sol"] - p["cost_sol"], 4),
@@ -476,6 +483,11 @@ class Engine:
             "why": f"{lb['launch_sol']:.0f} SOL bought in launch block",
         }
         try:
+            from graduation import canonical_pool
+            self.positions[mint]["pool"] = canonical_pool(mint)
+        except Exception:  # noqa: BLE001
+            pass
+        try:
             mc, real_sym = await self.chain.dex_token(mint)
             if real_sym:
                 self.positions[mint]["symbol"] = sym = real_sym
@@ -512,6 +524,9 @@ class Engine:
             p["graduated"] = True
             self.log(f"🎓 {p['symbol']} graduated to a DEX. Pricing via Jupiter now.")
         value = await self.chain.jup_sell_value_sol(p["mint"], p["tokens_left"])
+        if p.get("strategy") == "graduation" and p["tokens_left"]:
+            # market cap from the bot's own live price (same number the profit/loss uses; websites lag)
+            return value, (value / (p["tokens_left"] / 10 ** ch.TOKEN_DECIMALS)) * ch.TOTAL_SUPPLY * sol_usd
         mcap = p["mcap_usd"]
         if time.time() - p.get("mcap_at", 0) > 15:
             mcap = await self.chain.dex_mcap_usd(p["mint"]) or mcap
@@ -608,7 +623,7 @@ class Engine:
         self.day_pnl += pnl
         self.total_pnl[self.mode] += pnl
         self.stats["wins" if pnl > 0 else "losses"] += 1
-        self.closed.appendleft({"time": now_iso()[11:], "symbol": p["symbol"], "mint": p["mint"],
+        self.closed.appendleft({"time": now_iso()[11:], "symbol": p["symbol"], "mint": p["mint"], "pool": p.get("pool"),
                                 "pnl_sol": round(pnl, 4), "x": round(p["realized_sol"] / p["cost_sol"], 2),
                                 "peak": round(p["peak"], 2), "mode": self.mode,
                                 "opened": datetime.fromtimestamp(p["opened"]).strftime("%H:%M:%S"),

@@ -22,6 +22,17 @@ PUMP = Pubkey.from_string("6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P")
 SOL = "So11111111111111111111111111111111111111112"
 
 
+def canonical_pool(mint):
+    """The PumpSwap pool pump.fun creates at graduation — where the coin really trades afterwards."""
+    import struct
+    amm = Pubkey.from_string("pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA")
+    m = Pubkey.from_string(mint)
+    auth, _ = Pubkey.find_program_address([b"pool-authority", bytes(m)], PUMP)
+    pool, _ = Pubkey.find_program_address([b"pool", struct.pack("<H", 0), bytes(auth), bytes(m),
+                                           bytes(Pubkey.from_string(SOL))], amm)
+    return str(pool)
+
+
 async def launch_block(chain, mint, max_pages=300):   # same depth as the tested scan
     """SOL bought in the launch block of `mint`, and how much of it was the creator's own buy."""
     import boomer_study as B                     # trade-event decoder shared with the research scripts

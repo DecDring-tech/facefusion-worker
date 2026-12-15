@@ -162,15 +162,17 @@ def check_positions(jup, s, now):
             continue
         p["t_chk"] = now
         vals = {}
+        lead = "1.0" if "1.0" in p["bag"] else sorted(p["bag"], key=float)[0]   # bag that decides exits
         for k, raw in p["bag"].items():
-            if k != "1.0" and now - p["t_buy"] < TMAX:
-                continue                      # only the 1 SOL bag decides exits; others are valued at exit
+            if k != lead and now - p["t_buy"] < TMAX:
+                continue                      # other bags are valued at exit
             out, _ = jup.quote(m, SOL, raw)
             vals[k] = out
-        v1 = vals.get("1.0")
+        v1 = vals.get(lead)
         if v1 is None:
             continue
-        x = (v1 / 1e9 - TIP_SOL) / (1.0 + TIP_SOL)
+        kk = float(lead)
+        x = (v1 / 1e9 - TIP_SOL) / (kk + TIP_SOL)
         p["last_x"] = x
         why = None
         if x >= TP:
