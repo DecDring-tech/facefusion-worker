@@ -76,6 +76,9 @@ def make_handler(engine):
             if self.path == "/api/sell_all":
                 engine.cmd_sell_all()
                 return self._json({"ok": True})
+            if self.path == "/api/settings":
+                ok, err = engine.cmd_settings(data)
+                return self._json({"ok": ok, "error": err})
             if self.path == "/api/mode":
                 ok, err = engine.cmd_set_mode(data.get("mode", "paper"), bool(data.get("confirmed")))
                 return self._json({"ok": ok, "error": err})

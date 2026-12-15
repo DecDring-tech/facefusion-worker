@@ -138,13 +138,20 @@ class Chain:
         return int(q["outAmount"])
 
     async def dex_mcap_usd(self, mint):
+        mc, _ = await self.dex_token(mint)
+        return mc
+
+    async def dex_token(self, mint):
+        """(market cap USD, symbol) from DexScreener, or (None, None)."""
         try:
             j = await self.http_get_json(DEX_TOKENS + mint)
             pairs = j.get("pairs") or []
             caps = [p.get("marketCap") or p.get("fdv") or 0 for p in pairs]
-            return max(caps) if caps else None
+            sym = next(((p.get("baseToken") or {}).get("symbol") for p in pairs
+                        if (p.get("baseToken") or {}).get("address") == mint), None)
+            return (max(caps) if caps else None), sym
         except Exception:  # noqa: BLE001
-            return None
+            return None, None
 
     # ---------- live trading (signs locally, key never leaves this machine) ----------
     async def trade_local(self, keypair, action, mint, amount, denominated_in_sol,

@@ -65,7 +65,14 @@ class Engine:
         self.paper_balance = float(settings["paper_starting_balance_sol"])
         self.wallet_sol = None
         self.positions = {}
-        self.closed = deque(maxlen=200)
+        self.closed = deque(maxlen=500)
+        self.closed_path = os.path.join(DATA_DIR, "closed_trades.jsonl")   # history survives restarts
+        if os.path.exists(self.closed_path):
+            try:
+                for line in open(self.closed_path, encoding="utf-8").readlines()[-500:]:
+                    self.closed.appendleft(json.loads(line))
+            except (OSError, ValueError):
+                pass
         self.log_lines = deque(maxlen=300)
         self.day = datetime.now(timezone.utc).date()
         self.day_pnl = 0.0
@@ -141,6 +148,45 @@ class Engine:
         self.log(f"Mode set to {mode.upper()}. Press Start to begin.")
         return True, None
 
+    EDITABLE = {  # key: (min, max, cast)
+        "paper_starting_balance_sol": (0.1, 100000, float), "buy_amount_sol": (0.01, 50, float),
+        "max_open_positions": (1, 100, int), "daily_loss_limit_sol": (0.01, 10000, float),
+        "grad_take_profit_multiple": (1.2, 50, float), "grad_stop_multiple": (0.05, 0.95, float),
+        "grad_max_hold_hours": (0.5, 72, float),
+    }
+
+    def cmd_settings(self, data):
+        """Change money settings from the control page; saved to settings.local.json (never committed)."""
+        changed = {}
+        for k, (lo, hi, cast) in self.EDITABLE.items():
+            if k not in data or data[k] in ("", None):
+                continue
+            try:
+                v = cast(float(data[k]))
+            except (TypeError, ValueError):
+                return False, f"{k}: not a number"
+            if not lo <= v <= hi:
+                return False, f"{k} must be between {lo} and {hi}"
+            changed[k] = v
+        if "paper_starting_balance_sol" in changed and changed["paper_starting_balance_sol"] != self.s.get(
+                "paper_starting_balance_sol"):
+            if self.positions and self.mode == "paper":
+                return False, "Close open paper positions before changing the practice balance."
+            self.paper_balance = changed["paper_starting_balance_sol"]
+            self.total_pnl["paper"] = 0.0
+        self.s.update(changed)
+        local = os.path.join(HERE, "settings.local.json")
+        try:
+            cur = json.load(open(local, encoding="utf-8")) if os.path.exists(local) else {}
+        except ValueError:
+            cur = {}
+        cur.update(changed)
+        with open(local, "w", encoding="utf-8") as f:
+            json.dump(cur, f, indent=2)
+        if changed:
+            self.log("⚙️ Settings saved: " + ", ".join(f"{k}={v}" for k, v in changed.items()))
+        return True, None
+
     def cmd_sell_all(self):
         if self.loop:
             for mint in list(self.positions):
@@ -163,12 +209,22 @@ class Engine:
             "strategy": self.s.get("strategy", "early"),
             "research": ({"recorded": self.recorder.stats.get("finished", 0),
                           "tracking": len(self.recorder.tokens)} if self.recorder else None),
+            "settings": {k: self.s.get(k) for k in self.EDITABLE},
             "positions": [{
                 "symbol": p["symbol"], "mint": p["mint"], "multiple": round(p["multiple"], 2),
                 "peak": round(p["peak"], 2), "value_sol": round(p["value_sol"], 4),
                 "cost_sol": round(p["cost_sol"], 4), "realized_sol": round(p["realized_sol"], 4),
-                "mcap_usd": round(p["mcap_usd"] or 0), "graduated": p["graduated"],
+                "pnl_sol": round(p["value_sol"] + p["realized_sol"] - p["cost_sol"], 4),
+                "pnl_pct": round(100 * ((p["value_sol"] + p["realized_sol"]) / p["cost_sol"] - 1), 1)
+                if p["cost_sol"] else 0,
+                "mcap_usd": round(p["mcap_usd"] or 0), "entry_mcap_usd": round(p.get("entry_mcap_usd") or 0),
+                "graduated": p["graduated"], "opened": datetime.fromtimestamp(p["opened"]).strftime("%H:%M:%S"),
                 "age_min": round((time.time() - p["opened"]) / 60, 1),
+                "tp_value": round(p["cost_sol"] * self.s.get("grad_take_profit_multiple", 3), 4),
+                "stop_value": round(p["cost_sol"] * self.s.get("grad_stop_multiple", 0.5), 4),
+                "left_h": round(max(0, self.s.get("grad_max_hold_hours", 16) - (time.time() - p["opened"]) / 3600), 1)
+                if p.get("strategy") == "graduation" else None,
+                "why": p.get("why", ""),
                 "left_pct": round(100 * p["tokens_left"] / p["tokens_orig"]) if p["tokens_orig"] else 0,
             } for p in self.positions.values()],
             "closed": list(self.closed)[:40],
@@ -412,7 +468,15 @@ class Engine:
             "cost_sol": cost, "tokens_orig": tokens, "tokens_left": tokens, "realized_sol": 0.0,
             "entry_price": cost / tokens, "multiple": 1.0, "peak": 1.0, "value_sol": s["buy_amount_sol"],
             "rungs_done": set(), "graduated": True, "mcap_usd": 411 * sol_usd, "fails": 0,
+            "entry_mcap_usd": (s["buy_amount_sol"] / (tokens / 10 ** ch.TOKEN_DECIMALS)) * ch.TOTAL_SUPPLY * sol_usd,
+            "why": f"{lb['launch_sol']:.0f} SOL bought in launch block",
         }
+        try:
+            mc, real_sym = await self.chain.dex_token(mint)
+            if real_sym:
+                self.positions[mint]["symbol"] = sym = real_sym
+        except Exception:  # noqa: BLE001
+            pass
         self.stats["bought"] += 1
         self.trade_log.write({"time": now_iso(), "mode": self.mode, "mint": mint, "symbol": sym, "side": "BUY",
                               "reason": f"graduation, launch block {lb['launch_sol']:.1f} SOL", "sol": round(cost, 5),
@@ -523,6 +587,7 @@ class Engine:
             amount = p["tokens_left"] - left
         p["tokens_left"] -= amount
         p["realized_sol"] += got
+        p["exit_reason"] = reason
         self.trade_log.write({"time": now_iso(), "mode": self.mode, "mint": mint, "symbol": p["symbol"],
                               "side": "SELL", "reason": reason, "sol": round(got, 5), "tokens": amount,
                               "multiple": round(p["multiple"], 3), "mcap_usd": round(p["mcap_usd"] or 0),
@@ -541,7 +606,20 @@ class Engine:
         self.stats["wins" if pnl > 0 else "losses"] += 1
         self.closed.appendleft({"time": now_iso()[11:], "symbol": p["symbol"], "mint": p["mint"],
                                 "pnl_sol": round(pnl, 4), "x": round(p["realized_sol"] / p["cost_sol"], 2),
-                                "peak": round(p["peak"], 2), "mode": self.mode})
+                                "peak": round(p["peak"], 2), "mode": self.mode,
+                                "opened": datetime.fromtimestamp(p["opened"]).strftime("%H:%M:%S"),
+                                "held_min": round((time.time() - p["opened"]) / 60),
+                                "cost_sol": round(p["cost_sol"], 4), "got_sol": round(p["realized_sol"], 4),
+                                "pnl_pct": round(100 * (p["realized_sol"] / p["cost_sol"] - 1), 1),
+                                "entry_mcap_usd": round(p.get("entry_mcap_usd") or 0),
+                                "exit_mcap_usd": round(p.get("mcap_usd") or 0),
+                                "reason": p.get("exit_reason", "")})
+        try:
+            os.makedirs(DATA_DIR, exist_ok=True)
+            with open(self.closed_path, "a", encoding="utf-8") as f:
+                f.write(json.dumps({**self.closed[0], "date": now_iso()[:10]}) + "\n")
+        except OSError:
+            pass
         self.trade_log.write({"time": now_iso(), "mode": self.mode, "mint": mint, "symbol": p["symbol"],
                               "side": "CLOSED", "reason": "position closed", "sol": round(p["realized_sol"], 5),
                               "pnl_sol": round(pnl, 5), "multiple": round(p["realized_sol"] / p["cost_sol"], 3)})

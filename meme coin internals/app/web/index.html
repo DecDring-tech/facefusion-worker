@@ -39,6 +39,13 @@
   a { color:var(--blue); text-decoration:none; }
   .addr { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:13px; }
   #msg { color:var(--amber); min-height:1em; }
+  .set { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; align-items:end; }
+  .set label { display:flex; flex-direction:column; gap:4px; color:var(--mute); font-size:12px; }
+  .set input { background:#0d1117; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:8px; font-size:15px; }
+  .set .gbp { color:var(--mute); font-size:11px; min-height:1em; }
+  .save { background:var(--blue); color:#021; padding:10px 18px; }
+  .scroll { overflow-x:auto; }
+  details summary { cursor:pointer; color:var(--mute); }
 </style>
 </head>
 <body>
@@ -74,31 +81,46 @@
   </div>
   <div id="msg"></div>
 
+  <div class="card">
+    <div class="row" style="justify-content:space-between"><b>Money settings</b>
+      <span class="mute">Saved on this computer. Bet size applies to the next buy.</span></div>
+    <div class="set" style="margin-top:10px">
+      <label>Practice balance (SOL) <input id="s_bal" type="number" step="0.1" min="0.1"><span class="gbp" id="g_bal"></span></label>
+      <label>Amount per coin (SOL) <input id="s_buy" type="number" step="0.01" min="0.01"><span class="gbp" id="g_buy"></span></label>
+      <label>Max coins at once <input id="s_max" type="number" step="1" min="1"><span class="gbp">open positions</span></label>
+      <label>Stop buying for the day after losing (SOL) <input id="s_loss" type="number" step="0.1" min="0.01"><span class="gbp" id="g_loss"></span></label>
+      <label>Sell all at (× what you paid) <input id="s_tp" type="number" step="0.1" min="1.2"><span class="gbp">tested: 3</span></label>
+      <label>Cut losses at (× what you paid) <input id="s_sl" type="number" step="0.05" min="0.05" max="0.95"><span class="gbp">tested: 0.5 (= −50%)</span></label>
+      <label>Sell after (hours) <input id="s_h" type="number" step="0.5" min="0.5"><span class="gbp">tested: 16</span></label>
+      <button class="save" id="saveSet">Save settings</button>
+    </div>
+  </div>
+
   <div class="stats">
     <div class="card stat"><div class="k">Balance (SOL)</div><div class="v" id="bal">—</div></div>
     <div class="card stat"><div class="k">Today P&amp;L</div><div class="v" id="day">—</div></div>
     <div class="card stat"><div class="k">Total P&amp;L (this mode)</div><div class="v" id="tot">—</div></div>
     <div class="card stat"><div class="k">Win rate</div><div class="v" id="wr">—</div></div>
-    <div class="card stat"><div class="k">Launches seen</div><div class="v" id="seen">—</div></div>
-    <div class="card stat"><div class="k">Passed filters / bought</div><div class="v" id="funnel">—</div></div>
+    <div class="card stat"><div class="k">Coins checked</div><div class="v" id="seen">—</div></div>
+    <div class="card stat"><div class="k">Fit the pattern / bought</div><div class="v" id="funnel">—</div></div>
   </div>
 
   <div class="card">
     <div class="row" style="justify-content:space-between"><b>Open positions</b><span class="mute" id="solusd"></span></div>
-    <table><thead><tr><th>Coin</th><th>Now</th><th>Peak</th><th>Value</th><th>Cost</th><th>Banked</th><th>Left</th><th>Mcap</th><th>Age</th></tr></thead>
-      <tbody id="positions"><tr><td colspan="9" class="mute">None yet.</td></tr></tbody></table>
+    <div class="scroll"><table><thead><tr><th>Coin</th><th>Bought at</th><th>Entry mcap</th><th>Mcap now</th><th>Paid (SOL)</th>
+      <th>Worth now</th><th>Profit / loss</th><th>Now</th><th>Highest</th><th>Sells at (target)</th><th>Cut loss at</th><th>Time left</th><th>Why it bought</th></tr></thead>
+      <tbody id="positions"><tr><td colspan="13" class="mute">None yet.</td></tr></tbody></table></div>
   </div>
 
-  <div class="grid2">
-    <div class="card">
-      <b>Closed trades</b>
-      <table><thead><tr><th>Time</th><th>Coin</th><th>Result</th><th>P&amp;L (SOL)</th><th>Peak</th><th>Mode</th></tr></thead>
-        <tbody id="closed"><tr><td colspan="6" class="mute">None yet.</td></tr></tbody></table>
-    </div>
-    <div class="card">
-      <b>Live log</b>
-      <div class="log" id="log"></div>
-    </div>
+  <div class="card">
+    <div class="row" style="justify-content:space-between"><b>Closed trades</b><span class="mute" id="closedSum"></span></div>
+    <div class="scroll"><table><thead><tr><th>Bought</th><th>Sold</th><th>Coin</th><th>Held</th><th>Entry mcap</th><th>Exit mcap</th>
+      <th>Paid</th><th>Got back</th><th>Profit / loss</th><th>Highest</th><th>Why it sold</th><th>Mode</th></tr></thead>
+      <tbody id="closed"><tr><td colspan="12" class="mute">None yet.</td></tr></tbody></table></div>
+  </div>
+
+  <div class="card">
+    <details><summary>Live log (what the bot is doing)</summary><div class="log" id="log" style="margin-top:8px"></div></details>
   </div>
 
   <div class="card warn mute">
@@ -132,6 +154,27 @@ document.querySelectorAll("#modeSeg button").forEach(b => b.onclick = async () =
   await post("/api/mode", {mode, confirmed: $("confirmLive").checked});
 });
 
+let setLoaded = false;
+const gbp = sol => state && state.sol_usd ? "≈ £" + Math.round(sol * state.sol_usd * 0.79).toLocaleString() : "";
+function fillSettings(st) {
+  $("s_bal").value = st.paper_starting_balance_sol; $("s_buy").value = st.buy_amount_sol;
+  $("s_max").value = st.max_open_positions; $("s_loss").value = st.daily_loss_limit_sol;
+  $("s_tp").value = st.grad_take_profit_multiple; $("s_sl").value = st.grad_stop_multiple; $("s_h").value = st.grad_max_hold_hours;
+}
+function showGbp() {
+  $("g_bal").textContent = gbp(+$("s_bal").value); $("g_buy").textContent = gbp(+$("s_buy").value);
+  $("g_loss").textContent = gbp(+$("s_loss").value);
+}
+["s_bal","s_buy","s_loss"].forEach(id => $(id).oninput = showGbp);
+$("saveSet").onclick = async () => {
+  const j = await post("/api/settings", {paper_starting_balance_sol: $("s_bal").value, buy_amount_sol: $("s_buy").value,
+    max_open_positions: $("s_max").value, daily_loss_limit_sol: $("s_loss").value,
+    grad_take_profit_multiple: $("s_tp").value, grad_stop_multiple: $("s_sl").value, grad_max_hold_hours: $("s_h").value});
+  $("msg").textContent = j.ok ? "✅ Settings saved." : (j.error || "Error");
+};
+const pct = n => (n > 0 ? "+" : "") + Number(n).toFixed(1) + "%";
+const link = (mint, sym) => `<a href="https://dexscreener.com/solana/${esc(mint)}" target="_blank" rel="noopener">${esc(sym)}</a>`;
+
 function render(s) {
   state = s;
   $("conn").textContent = `feed: ${s.feed} · ${s.rpc}` +
@@ -153,16 +196,24 @@ function render(s) {
   $("seen").textContent = s.stats.seen.toLocaleString();
   $("funnel").textContent = `${s.stats.passed_entry} / ${s.stats.bought}`;
   $("solusd").textContent = s.sol_usd ? `SOL ≈ $${s.sol_usd.toFixed(2)}` : "";
+  if (!setLoaded && s.settings) { fillSettings(s.settings); setLoaded = true; showGbp(); }
   $("positions").innerHTML = s.positions.length ? s.positions.map(p => `<tr>
-      <td><a href="https://dexscreener.com/solana/${esc(p.mint)}" target="_blank" rel="noopener">${esc(p.symbol)}</a>${p.graduated ? " 🎓" : ""}</td>
+      <td>${link(p.mint, p.symbol)}</td><td>${esc(p.opened)}</td><td>${usd(p.entry_mcap_usd)}</td><td>${usd(p.mcap_usd)}</td>
+      <td>${fmt(p.cost_sol, 3)}</td><td>${fmt(p.value_sol, 3)}</td>
+      <td class="${sgn(p.pnl_sol)}">${p.pnl_sol > 0 ? "+" : ""}${fmt(p.pnl_sol, 3)} SOL (${pct(p.pnl_pct)})</td>
       <td class="${sgn(p.multiple - 1)}">${p.multiple}x</td><td>${p.peak}x</td>
-      <td>${fmt(p.value_sol)}</td><td>${fmt(p.cost_sol)}</td><td>${fmt(p.realized_sol)}</td>
-      <td>${p.left_pct}%</td><td>${usd(p.mcap_usd)}</td><td>${p.age_min}m</td></tr>`).join("")
-    : `<tr><td colspan="9" class="mute">None yet.</td></tr>`;
-  $("closed").innerHTML = s.closed.length ? s.closed.map(c => `<tr><td>${esc(c.time)}</td>
-      <td><a href="https://dexscreener.com/solana/${esc(c.mint)}" target="_blank" rel="noopener">${esc(c.symbol)}</a></td>
-      <td>${c.x}x</td><td class="${sgn(c.pnl_sol)}">${fmt(c.pnl_sol)}</td><td>${c.peak}x</td><td>${esc(c.mode)}</td></tr>`).join("")
-    : `<tr><td colspan="6" class="mute">None yet.</td></tr>`;
+      <td>${fmt(p.tp_value, 3)} SOL</td><td>${fmt(p.stop_value, 3)} SOL</td>
+      <td>${p.left_h === null ? p.age_min + "m old" : p.left_h + "h"}</td><td class="mute">${esc(p.why)}</td></tr>`).join("")
+    : `<tr><td colspan="13" class="mute">None yet — it buys only when a coin fits the pattern (a few per hour on busy days, fewer on quiet days).</td></tr>`;
+  const cl = s.closed;
+  const tot = cl.reduce((a, c) => a + (c.pnl_sol || 0), 0), wins = cl.filter(c => c.pnl_sol > 0).length;
+  $("closedSum").textContent = cl.length ? `${cl.length} trades · ${wins} won · total ${tot > 0 ? "+" : ""}${tot.toFixed(3)} SOL ${gbp(tot)}` : "";
+  $("closed").innerHTML = cl.length ? cl.map(c => `<tr><td>${esc(c.opened || "")}</td><td>${esc(c.time)}</td>
+      <td>${link(c.mint, c.symbol)}</td><td>${c.held_min ?? "—"}m</td><td>${usd(c.entry_mcap_usd)}</td><td>${usd(c.exit_mcap_usd)}</td>
+      <td>${fmt(c.cost_sol, 3)}</td><td>${fmt(c.got_sol, 3)}</td>
+      <td class="${sgn(c.pnl_sol)}">${c.pnl_sol > 0 ? "+" : ""}${fmt(c.pnl_sol, 3)} SOL${c.pnl_pct !== undefined ? " (" + pct(c.pnl_pct) + ")" : ""}</td>
+      <td>${c.peak}x</td><td class="mute">${esc(c.reason || "")}</td><td>${esc(c.mode)}</td></tr>`).join("")
+    : `<tr><td colspan="12" class="mute">None yet.</td></tr>`;
   $("log").textContent = s.log.join("\n");
 }
 
