@@ -125,3 +125,18 @@ minute's close (capped at 3x), minus pool price impact for a 0.5 SOL bag (pool ~
 Median fill 3.0x, worst 10% 2.78x, worst single 0.04x (rugged within the minute).
 Everything combined (slow 3x sells + pool impact + live-measured stop fills of -57% + 0.004 SOL tips):
 **+11.1% per trade over 1,120 trades.**
+
+## 2026-12-15 20:10 UTC — MAJOR CORRECTION: the lead-2 edge was a testing artifact
+
+Prompted by live trade 8MXutE (-94%, launch block exactly 85 SOL, bought 11 s after graduation at +148% vs
+graduation price). Split all 2,535 priced qualifying trades:
+- "85 SOL" coins (whole curve bought in the launch block, graduate in the SAME second, creator buys 0):
+  1,127 trades, as tested +91.5%/trade, 60% win. Their price moves a median 2.65x within the first MINUTE.
+  The simulator bought at that minute's open (or graduation price) — impossible in reality (we buy 10-25 s in,
+  after the jump). Buying at the first minute's close instead: **-17.4%/trade, 15% win**.
+- All other qualifying coins: 1,408 trades, **-7.3%/trade as tested** (first-minute move ~1.02x, so entry timing
+  barely matters): Nov -17%, Dec 1-6 -2%, Dec 6-14 +1%, new coins (47) +10%.
+- Everything combined with the realistic entry: **-15.5%/trade over 2,535 trades.**
+Conclusion: lead 2 has NO proven edge. The earlier "+11-30%/trade" figures were inflated by the 85-SOL artifact.
+The live practice trader's +45% over 14 trades (5 wins, none of them 85-SOL coins) is a small sample and may be luck.
+Next: exclude instant-graduation coins; keep measuring the remaining coins live; do not use real money.
