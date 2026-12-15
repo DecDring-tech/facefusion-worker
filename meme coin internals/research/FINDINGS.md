@@ -117,3 +117,11 @@ exits fill at about -55..-60% instead of -52%; tips ~0.004 SOL per round trip. A
   new +39.2%; bootstrap P(<=0) ~0%) · stops -62%: +10.0% · stops -62% AND 3x exits only 2.6x: +2.2%.
 - Days (real costs): 15 of 19 profitable; avg ~+7.4 bets/day; worst -8.4 bets, best +31.8 bets.
 - Remaining unknown: what the 3x take-profit sells really fill at. Live trades must hit 3x a few times to measure.
+
+## 2026-12-15 13:00 UTC — take-profit fills checked (the last open question)
+
+"Slow bot" test on all 334 trades that hit 3x: sell one full minute AFTER the price first reached 3x, at that
+minute's close (capped at 3x), minus pool price impact for a 0.5 SOL bag (pool ~85·√k SOL at k×), minus costs.
+Median fill 3.0x, worst 10% 2.78x, worst single 0.04x (rugged within the minute).
+Everything combined (slow 3x sells + pool impact + live-measured stop fills of -57% + 0.004 SOL tips):
+**+11.1% per trade over 1,120 trades.**
