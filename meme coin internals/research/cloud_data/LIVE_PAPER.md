@@ -1,6 +1,6 @@
 # Live practice trading — lead 2 (real coins, real live prices, fake money)
 
-_Updated 2026-12-15 10:59:55 UTC · running since 2026-12-15 10:15 UTC_
+_Updated 2026-12-15 11:01:57 UTC · running since 2026-12-15 10:15 UTC_
 
 - Graduations checked live: **28** · fit the pattern: **3** · open now: **1** · closed: **2** · fits we could not quote: 0
 - Costs included: real Jupiter quotes (pool fee + price impact) + 0.002 SOL tip per transaction.
