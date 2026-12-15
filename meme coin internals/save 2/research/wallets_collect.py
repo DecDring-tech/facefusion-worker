@@ -23,7 +23,7 @@ from solders.pubkey import Pubkey                       # noqa: E402
 
 OUT_DIR = os.path.join(HERE, "data")
 OUT = os.path.join(OUT_DIR, "early_buyers_0.jsonl")          # set per worker part in main()
-EARLY_TXS = 30
+EARLY_TXS = 12          # launch block + the earliest buyers (keeps it to ~13 calls per coin)
 
 
 def done_set():
