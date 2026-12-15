@@ -1,8 +1,8 @@
 # Lead 2 — all-in test (every graduate checked, no sampling)
 
-_Updated 2026-12-15 10:43 UTC_
+_Updated 2026-12-15 11:00 UTC_
 
-- Graduates scanned: **8606** · qualifying (≥ 21.9 SOL in launch block, not scripted): **842** · with price paths: **773**
+- Graduates scanned: **8607** · qualifying (≥ 21.9 SOL in launch block, not scripted): **842** · with price paths: **773**
 - Rule: buy at graduation (never below first real trade), TP 3×, stop −50%, exit after 16h. Costs: 1.25% fee + slippage per side.
 
 | Test | Trades | Avg return/trade | Without top 3 trades | Win rate | First half / second half |
@@ -10,8 +10,8 @@ _Updated 2026-12-15 10:43 UTC_
 | **Main rule (3% slippage)** | 773 | +16.5% | +15.8% | 29% | +14.4% / +18.6% |
 | Slippage 5% | 773 | +12.8% | +12.1% | 28% | +9.5% / +16.1% |
 | Slippage 10% | 773 | +4.2% | +3.6% | 27% | +0.8% / +7.6% |
-| Threshold 15 SOL | 1354 | +6.9% | +6.5% | 25% | +8.6% / +5.2% |
-| Threshold 18 SOL | 1213 | +9.2% | +8.8% | 26% | +9.3% / +9.1% |
+| Threshold 15 SOL | 1355 | +6.8% | +6.4% | 25% | +8.6% / +5.1% |
+| Threshold 18 SOL | 1214 | +9.2% | +8.7% | 26% | +9.2% / +9.1% |
 | Threshold 25 SOL | 446 | +17.4% | +16.2% | 30% | +20.8% / +14.0% |
 | Threshold 30 SOL | 354 | +27.2% | +25.8% | 34% | +28.7% / +25.7% |
 | TP 2× stop −50% | 773 | +2.7% | +2.3% | 38% | +5.0% / +0.4% |
@@ -40,7 +40,7 @@ _Updated 2026-12-15 10:43 UTC_
 ## Forward test — new coins only (graduated after 2026-12-14 05:30 UTC)
 
 - Trades: **29** (need 40) · average return per trade: **+41.0%** · win rate: 41%
-- New coins checked so far: 721; fit the pattern: 73 (each is priced once it is 17h old)
+- New coins checked so far: 722; fit the pattern: 73 (each is priced once it is 17h old)
 
 ## Older-coins test — coins never used to choose the rule (graduated before 2026-12-06 13:40 UTC)
 
