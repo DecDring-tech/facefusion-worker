@@ -108,3 +108,12 @@ Realistic results (buy at graduation, minute candles, 1.25% fee + 3% slippage pe
 - Rule-picking period (Dec 6–13): ~475 trades, +14.6%.
 - Caveats: losing days happen (−10% days); every trade is binary (≈ +187% or ≈ −52%); edge shrinks fast with
   worse fills (all-period +4.3% at 10% slippage). Bet size is limited by small pools.
+
+## 2026-12-15 12:45 UTC — real-cost check on all 1,043 priced trades
+
+Live practice trades showed: entries ~16% BELOW graduation price (coins dip right after graduating); stop-loss
+exits fill at about -55..-60% instead of -52%; tips ~0.004 SOL per round trip. Applied to every priced trade:
+- as tested: +17.7%/trade · real costs (stops -57%, tips): **+13.5%** (studied +10.3%, older unseen +14.4%,
+  new +39.2%; bootstrap P(<=0) ~0%) · stops -62%: +10.0% · stops -62% AND 3x exits only 2.6x: +2.2%.
+- Days (real costs): 15 of 19 profitable; avg ~+7.4 bets/day; worst -8.4 bets, best +31.8 bets.
+- Remaining unknown: what the 3x take-profit sells really fill at. Live trades must hit 3x a few times to measure.
