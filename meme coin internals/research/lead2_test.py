@@ -25,6 +25,7 @@ from solders.pubkey import Pubkey  # noqa: E402
 SCAN = os.path.join(H.OUT, "lead2_scan.jsonl")
 REPORT = os.path.join(H.OUT, "LEAD2_REPORT.md")
 THRESH = 21.8568
+UNSEEN_BEFORE = 1796564400   # 2026-12-06 13:40 UTC: coins before this were never used to choose the rule
 
 
 def load_scan():
@@ -123,10 +124,10 @@ def qualifying(scan_rows, thresh=THRESH):
 
 def paths(minutes):
     rows = load_scan()
-    q = qualifying(rows, thresh=10)          # collect a wider band so nearby thresholds can be stress-tested
+    q = qualifying(rows, thresh=15)          # a wider band so nearby thresholds (15-30) can be stress-tested
     # price paths need ~16.7h of candles after graduation, so only collect once a coin is 17h old
     todo = [m for m in q if time.time() - q[m]["grad_ts"] > 17 * 3600 and P._needs_path(m)]
-    todo.sort(key=lambda m: q[m]["grad_ts"])
+    todo.sort(key=lambda m: -q[m]["grad_ts"])    # newest first: new coins, then backwards through older ones
     deadline = time.time() + minutes * 60
     n = 0
     os.makedirs(P.PATHS, exist_ok=True)
@@ -135,11 +136,13 @@ def paths(minutes):
             break
         pool = P.canonical_pool(m)
         g = q[m]["grad_ts"]
+        # older coins: prices in SOL (the SOL/$ rate moved over the weeks; graduation is always ~411 SOL cap)
+        unit = "sol" if g < UNSEEN_BEFORE else "usd"
         d = H.gt_get(f"/networks/solana/pools/{pool}/ohlcv/minute", aggregate=1, limit=1000,
-                     currency="usd", before_timestamp=int(g) + 1000 * 60)
+                     currency="token" if unit == "sol" else "usd", before_timestamp=int(g) + 1000 * 60)
         candles = ((d.get("data") or {}).get("attributes") or {}).get("ohlcv_list") or []
         candles = sorted(c for c in candles if c[0] >= g - 120)
-        json.dump({"mint": m, "grad_ts": g, "pool": pool, "candles": candles},
+        json.dump({"mint": m, "grad_ts": g, "pool": pool, "candles": candles, "unit": unit},
                   open(os.path.join(P.PATHS, m + ".json"), "w"))
         n += 1
     H.log(f"lead2 paths: {n} collected ({len(todo) - n} left)")
@@ -161,7 +164,8 @@ def evaluate():
             p = json.load(open(f))
             if not p.get("pool") or len(p["candles"]) < 5:
                 continue
-            x = P.simulate(p["candles"], tp, stop, None, tmax, entry_px=entry_px)
+            x = P.simulate(p["candles"], tp, stop, None, tmax,
+                           entry_px=H.GRAD_MCAP_SOL / 1e9 if p.get("unit") == "sol" else entry_px)
             if x is not None:
                 out.append((r["grad_ts"], x, m))
         P.SLIP = old
@@ -223,7 +227,26 @@ def evaluate():
         fa = st.mean(fwd) - 1
         lines += ["", "## FORWARD VERDICT: " + ("PASSED" if fa > 0.10 else ("FAILED" if fa <= 0 else "INCONCLUSIVE")) +
                   f" — {len(fwd)} new coins, {100 * fa:+.1f}% per trade"]
-    xs = [x for _, x, _ in base]
+    # unseen older coins: graduated BEFORE the period used to choose the rule -> an honest test available now
+    uns = [x for ts, x, _ in base if ts < UNSEEN_BEFORE]
+    lines += ["", "## Older-coins test — coins never used to choose the rule (graduated before 2026-12-06 13:40 UTC)", ""]
+    if uns:
+        ua = st.mean(uns) - 1
+        uw = (st.mean(sorted(uns)[:-3]) - 1) if len(uns) > 5 else float("nan")
+        uday = {}
+        for ts, x, _ in base:
+            if ts < UNSEEN_BEFORE:
+                uday.setdefault(time.strftime("%Y-%m-%d", time.gmtime(ts)), []).append(x)
+        lines += [f"- Trades: **{len(uns)}** · average per trade: **{100 * ua:+.1f}%** · without best 3: {100 * uw:+.1f}% · "
+                  f"win rate: {100 * sum(x > 1 for x in uns) / len(uns):.0f}%",
+                  "- Days: " + ", ".join(f"{d[5:]} {100 * (st.mean(v) - 1):+.0f}% ({len(v)})" for d, v in sorted(uday.items()))]
+        if len(uns) >= 100:
+            lines += ["", "## OLDER-COINS VERDICT: " + ("PASSED" if ua > 0.10 and uw > 0.05 else
+                                                       ("FAILED" if ua <= 0 else "INCONCLUSIVE")) +
+                      f" — {len(uns)} unseen coins, {100 * ua:+.1f}% per trade"]
+    else:
+        lines += ["- Trades: **0** so far"]
+    xs = [x for ts, x, _ in base if ts >= UNSEEN_BEFORE]
     passed = (len(xs) >= 150 and st.mean(xs) - 1 > 0.10 and len(xs) > 5 and st.mean(sorted(xs)[:-3]) - 1 > 0.05
               and all(st.mean(v) - 1 > -0.05 for v in by_day.values() if len(v) >= 10))
     lines += ["", "## VERDICT: " + ("PASSES ALL-IN TEST — " if passed else "NOT PROVEN — ") +
