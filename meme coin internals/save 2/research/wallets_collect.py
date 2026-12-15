@@ -37,7 +37,7 @@ def done_set():
     return s
 
 
-def early_buyers(rpc, mint, max_pages=60):
+def early_buyers(rpc, mint, max_pages=8):          # coins with >8k pre-graduation trades are skipped (too slow)
     curve, _ = Pubkey.find_program_address([b"bonding-curve", bytes(Pubkey.from_string(mint))], B.PUMP)
     sigs, before = [], None
     for _ in range(max_pages):
