@@ -1,0 +1,4 @@
+websockets>=13
+solders>=0.21
+base58>=2.1
+requests>=2.31
