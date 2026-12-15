@@ -26,10 +26,10 @@ import sys
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PATHS = os.path.join(HERE, "data", "paths")
-REPORT = os.path.join(HERE, "data", "FINDER_REPORT.md")
+PATHS = os.environ.get("FINDER_PATHS") or os.path.join(HERE, "data", "paths")
+REPORT = os.environ.get("FINDER_REPORT") or os.path.join(HERE, "data", "FINDER_REPORT.md")
 GRAD_PX = 411 / 1e9          # SOL per token at graduation (~411 SOL market cap)
-FEE, SLIP = 0.0125, 0.03
+FEE, SLIP = 0.0125, float(os.environ.get("FINDER_SLIP", "0.03"))
 MAX_MIN = 960                # look at the first 16 hours after graduation
 
 
@@ -140,17 +140,55 @@ def score(xs):
             "wo3": (st.mean(s[:-3]) - 1) if len(xs) > 10 else float("nan")}
 
 
+def launch_features():
+    """What we know about each coin's LAUNCH (from Save 1's scan files, read-only)."""
+    feats = {}
+    for f in glob.glob(os.path.join(HERE, "..", "..", "research", "cloud_data", "lead2_scan*.jsonl")):
+        for line in open(f):
+            try:
+                r = json.loads(line)
+            except ValueError:
+                continue
+            if "error" in r or r.get("skip") or "first_slot_sol" not in r:
+                continue
+            feats[r["mint"]] = r
+    return feats
+
+
+FILTERS = [
+    ("any coin", lambda r: True),
+    ("launch block < 5 SOL", lambda r: r and r["first_slot_sol"] < 5),
+    ("launch block 5-22 SOL", lambda r: r and 5 <= r["first_slot_sol"] < 21.8568),
+    ("launch block 22-84 SOL", lambda r: r and 21.8568 <= r["first_slot_sol"] < 84),
+    ("instant graduation (85 SOL)", lambda r: r and r["first_slot_sol"] >= 84),
+    ("graduated < 2 min after launch", lambda r: r and r["secs_to_grad"] < 120),
+    ("graduated 2-30 min after launch", lambda r: r and 120 <= r["secs_to_grad"] < 1800),
+    ("graduated 30 min - 1 day after launch", lambda r: r and 1800 <= r["secs_to_grad"] < 86400),
+    ("graduated > 1 day after launch", lambda r: r and r["secs_to_grad"] >= 86400),
+    ("< 200 trades before graduating", lambda r: r and r.get("curve_txs_to_grad", 0) < 200),
+    ("200-1000 trades before graduating", lambda r: r and 200 <= r.get("curve_txs_to_grad", 0) < 1000),
+    ("1000+ trades before graduating", lambda r: r and r.get("curve_txs_to_grad", 0) >= 1000),
+]
+
+
 def main():
     t0 = time.time()
     coins = load()
+    feats = launch_features()
+    for c in coins:
+        c["f"] = feats.get(c["mint"])
     n = len(coins)
     split = {"TRAIN": coins[: n // 2], "CHECK": coins[n // 2: 3 * n // 4], "FINAL": coins[3 * n // 4:]}
     results = []                                   # (name, {part: [returns]})
     for sig, sname in signals():
-        entries = {part: [(c["m"], entry_minute(c["m"], sig)) for c in cs] for part, cs in split.items()}
-        for tp, sl, h in EXITS:
-            r = {part: [exit_return(m, e, tp, sl, h) for m, e in lst if e is not None] for part, lst in entries.items()}
-            results.append((f"{sname} | sell at {tp}x, or {int(round((1-sl)*100))}% loss, or after {h}m", r))
+        entries = {part: [(c["m"], c["f"], entry_minute(c["m"], sig)) for c in cs] for part, cs in split.items()}
+        for fname, flt in FILTERS:
+            sub = {part: [(m, e) for m, fr, e in lst if e is not None and flt(fr)] for part, lst in entries.items()}
+            if len(sub["TRAIN"]) < 30:
+                continue
+            for tp, sl, h in EXITS:
+                r = {part: [exit_return(m, e, tp, sl, h) for m, e in lst] for part, lst in sub.items()}
+                results.append((f"{fname} · {sname} | sell at {tp}x, or {int(round((1-sl)*100))}% loss, or after {h}m", r))
     results.sort(key=lambda x: -(score(x[1]["TRAIN"])["avg"] if score(x[1]["TRAIN"]) and score(x[1]["TRAIN"])["n"] >= 30 else -9))
     fmt = lambda s: "—" if not s else f"{s['n']} · {100*s['avg']:+.1f}% · {100*s['win']:.0f}%"
     lines = ["# Save 2 — crack finder report", "",
@@ -159,7 +197,7 @@ def main():
              f"costs {FEE*100:.2f}% fee + {SLIP*100:.0f}% slippage each way · {len(results)} rules_", "",
              "Ranked on TRAIN only. Passes CHECK = avg > +5%/trade with ≥ 20 trades. FINAL shown only for CHECK passes.", "",
              "| # | Rule | TRAIN n · avg · win | CHECK n · avg · win | FINAL n · avg · win | verdict |", "|---|---|---|---|---|---|"]
-    top = results[:40] + [r for r in results if r[0].startswith("baseline")][:2]
+    top = results[:40] + [r for r in results if r[0].startswith("any coin · baseline")][:2]
     passes = 0
     for i, (name, r) in enumerate(top):
         s_tr, s_ck = score(r["TRAIN"]), score(r["CHECK"])
@@ -172,7 +210,7 @@ def main():
     os.makedirs(os.path.dirname(REPORT), exist_ok=True)
     open(REPORT, "w").write("\n".join(lines))
     print("\n".join(lines[:4]))
-    print("\n".join(l for l in lines if l.startswith("| 1 ") or l.startswith("| 2 ") or l.startswith("| 3 ") or "PASSES ALL" in l or "baseline" in l))
+    print("\n".join(l for l in lines if l.startswith("| 1 ") or l.startswith("| 2 ") or l.startswith("| 3 ") or "PASSES ALL" in l or "any coin · baseline" in l))
     print(lines[-3])
 
 

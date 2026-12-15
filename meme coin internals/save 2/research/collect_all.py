@@ -15,6 +15,23 @@ import paths_backtest as P
 OUT = os.path.join(HERE, "data", "paths")
 
 
+def gt_get(path, **params):
+    """GeckoTerminal at its free limit (~30 calls/min)."""
+    import requests
+    for i in range(6):
+        try:
+            r = requests.get("https://api.geckoterminal.com/api/v2" + path, params=params, timeout=25,
+                             headers={"Accept": "application/json"})
+            if r.status_code == 429:
+                time.sleep(15 + 10 * i)
+                continue
+            time.sleep(2.05)
+            return r.json()
+        except Exception:  # noqa: BLE001
+            time.sleep(5)
+    return {}
+
+
 def main(minutes):
     os.makedirs(OUT, exist_ok=True)
     grads = {}
@@ -42,7 +59,7 @@ def main(minutes):
                     continue
             except ValueError:
                 pass
-        d = H.gt_get(f"/networks/solana/pools/{pool}/ohlcv/minute", aggregate=1, limit=1000,
+        d = gt_get(f"/networks/solana/pools/{pool}/ohlcv/minute", aggregate=1, limit=1000,
                      currency="token", before_timestamp=int(g) + 1000 * 60)
         if not d:
             continue
