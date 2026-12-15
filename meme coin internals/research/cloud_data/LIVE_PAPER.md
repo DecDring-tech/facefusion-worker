@@ -1,22 +1,23 @@
 # Live practice trading — lead 2 (real coins, real live prices, fake money)
 
-_Updated 2026-12-15 19:33:37 UTC · running since 2026-12-15 10:15 UTC_
+_Updated 2026-12-15 19:47:01 UTC · running since 2026-12-15 10:15 UTC_
 
-- Graduations checked live: **328** · fit the pattern: **21** · open now: **7** · closed: **14** · fits we could not quote: 0
+- Graduations checked live: **331** · fit the pattern: **21** · open now: **6** · closed: **15** · fits we could not quote: 0
 - Costs included: real Jupiter quotes (pool fee + price impact) + 0.002 SOL tip per transaction.
 
 - Price we actually got vs graduation price: median **+8.9%** (backtest assumed about +4% incl. costs) · median delay after graduation: 18s
 
 | Bet size | Closed trades | Avg return/trade (after all costs) | Win rate | Total profit (SOL) |
 |---|---|---|---|---|
-| 0.5 SOL | 13 | +43.2% | 38% | +2.81 |
-| 1.0 SOL | 13 | +44.7% | 38% | +5.81 |
-| 3.0 SOL | 14 | +24.5% | 36% | +10.30 |
+| 0.5 SOL | 14 | +33.4% | 36% | +2.34 |
+| 1.0 SOL | 14 | +34.8% | 36% | +4.87 |
+| 3.0 SOL | 15 | +16.6% | 33% | +7.49 |
 
 ## Closed trades
 
 | Coin | Bought (UTC) | Exit | Held | Return @1 SOL |
 |---|---|---|---|---|
+| 8MXutEfR | 12-15 19:16 | stop -50% | 26 min | -94% |
 | 5daLHE4n | 12-15 18:59 | stop -50% | 5 min | -86% |
 | 9gAyPNW1 | 12-15 18:05 | take profit 3x | 59 min | +209% |
 | 52TRQhou | 12-15 18:38 | stop -50% | 3 min | -90% |
@@ -36,10 +37,9 @@ _Updated 2026-12-15 19:33:37 UTC · running since 2026-12-15 10:15 UTC_
 
 | Coin | Bought (UTC) | Now (x of cost, 1 SOL bag) |
 |---|---|---|
-| CV8u678L | 12-15 10:57 | 0.80x |
-| H8jLA4dh | 12-15 13:59 | 0.80x |
-| akpCqd2t | 12-15 14:57 | 1.07x |
-| HKzqchyH | 12-15 15:22 | 1.06x |
-| FkpP5Zot | 12-15 17:47 | 1.52x |
-| HGwcDVWv | 12-15 17:57 | 1.42x |
-| 8MXutEfR | 12-15 19:16 | 0.93x |
+| CV8u678L | 12-15 10:57 | 0.77x |
+| H8jLA4dh | 12-15 13:59 | 0.82x |
+| akpCqd2t | 12-15 14:57 | 1.09x |
+| HKzqchyH | 12-15 15:22 | 1.02x |
+| FkpP5Zot | 12-15 17:47 | 1.84x |
+| HGwcDVWv | 12-15 17:57 | 1.37x |
