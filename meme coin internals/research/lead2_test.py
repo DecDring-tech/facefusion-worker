@@ -123,29 +123,38 @@ def qualifying(scan_rows, thresh=THRESH):
 
 
 def paths(minutes):
-    rows = load_scan()
-    q = qualifying(rows, thresh=15)          # a wider band so nearby thresholds (15-30) can be stress-tested
-    # price paths need ~16.7h of candles after graduation, so only collect once a coin is 17h old
-    todo = [m for m in q if time.time() - q[m]["grad_ts"] > 17 * 3600 and P._needs_path(m)]
-    todo.sort(key=lambda m: -q[m]["grad_ts"])    # newest first: new coins, then backwards through older ones
+    """Keeps going until the deadline, re-reading the scan so it keeps up with a scan/backfill running alongside."""
     deadline = time.time() + minutes * 60
-    n = 0
+    n, left = 0, 0
     os.makedirs(P.PATHS, exist_ok=True)
-    for m in todo:
-        if time.time() > deadline:
-            break
-        pool = P.canonical_pool(m)
-        g = q[m]["grad_ts"]
-        # older coins: prices in SOL (the SOL/$ rate moved over the weeks; graduation is always ~411 SOL cap)
-        unit = "sol" if g < UNSEEN_BEFORE else "usd"
-        d = H.gt_get(f"/networks/solana/pools/{pool}/ohlcv/minute", aggregate=1, limit=1000,
-                     currency="token" if unit == "sol" else "usd", before_timestamp=int(g) + 1000 * 60)
-        candles = ((d.get("data") or {}).get("attributes") or {}).get("ohlcv_list") or []
-        candles = sorted(c for c in candles if c[0] >= g - 120)
-        json.dump({"mint": m, "grad_ts": g, "pool": pool, "candles": candles, "unit": unit},
-                  open(os.path.join(P.PATHS, m + ".json"), "w"))
-        n += 1
-    H.log(f"lead2 paths: {n} collected ({len(todo) - n} left)")
+    while time.time() < deadline:
+        rows = load_scan()
+        q = qualifying(rows, thresh=15)          # a wider band so nearby thresholds (15-30) can be stress-tested
+        # price paths need ~16.7h of candles after graduation, so only collect once a coin is 17h old
+        todo = [m for m in q if time.time() - q[m]["grad_ts"] > 17 * 3600 and P._needs_path(m)]
+        todo.sort(key=lambda m: -q[m]["grad_ts"])    # newest first: new coins, then backwards through older ones
+        left = len(todo)
+        if not todo:
+            time.sleep(20)
+            continue
+        for m in todo[:20]:
+            if time.time() > deadline:
+                break
+            pool = P.canonical_pool(m)
+            g = q[m]["grad_ts"]
+            # older coins: prices in SOL (the SOL/$ rate moved over the weeks; graduation is always ~411 SOL cap)
+            unit = "sol" if g < UNSEEN_BEFORE else "usd"
+            d = H.gt_get(f"/networks/solana/pools/{pool}/ohlcv/minute", aggregate=1, limit=1000,
+                         currency="token" if unit == "sol" else "usd", before_timestamp=int(g) + 1000 * 60)
+            if not d:
+                continue                              # rate-limited: try this coin again later, don't store a blank
+            candles = ((d.get("data") or {}).get("attributes") or {}).get("ohlcv_list") or []
+            candles = sorted(c for c in candles if c[0] >= g - 120)
+            json.dump({"mint": m, "grad_ts": g, "pool": pool, "candles": candles, "unit": unit},
+                      open(os.path.join(P.PATHS, m + ".json"), "w"))
+            n += 1
+            left -= 1
+    H.log(f"lead2 paths: {n} collected ({left} left)")
 
 
 def evaluate():
