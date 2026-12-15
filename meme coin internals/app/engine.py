@@ -86,7 +86,8 @@ class Engine:
         self.day_pnl = 0.0
         self.total_pnl = {"paper": 0.0, "live": 0.0}
         self.stats = {"seen": 0, "passed_creation": 0, "evaluated": 0, "passed_entry": 0,
-                      "bought": 0, "skipped_busy": 0, "wins": 0, "losses": 0}
+                      "bought": 0, "skipped_busy": 0, "wins": 0, "losses": 0,
+                      "missed_unreadable": 0, "fit_too_late": 0}
         self.pending_evals = 0
         self._rebuild_totals()
         self.recorder = None

@@ -92,7 +92,7 @@
     <div class="panel kpi"><div class="k">Today</div><div class="v" id="day">—</div><div class="s" id="dayG"></div></div>
     <div class="panel kpi"><div class="k">Total profit</div><div class="v" id="tot">—</div><div class="s" id="totG"></div></div>
     <div class="panel kpi"><div class="k">Win rate</div><div class="v" id="wr">—</div><div class="s" id="wrS"></div></div>
-    <div class="panel kpi"><div class="k">Coins checked</div><div class="v" id="seen">—</div><div class="s">leaving pump.fun</div></div>
+    <div class="panel kpi"><div class="k">Coins checked</div><div class="v" id="seen">—</div><div class="s" id="missS">since the bot started</div></div>
     <div class="panel kpi"><div class="k">Fit / bought</div><div class="v" id="funnel">—</div><div class="s">heavy launch buying</div></div>
   </div>
 
@@ -230,6 +230,8 @@ function render(s) {
   $("wr").textContent = s.win_rate === null ? "—" : s.win_rate + "%";
   $("wrS").textContent = `${s.stats.wins} won · ${s.stats.losses} lost`;
   $("seen").textContent = s.stats.seen.toLocaleString();
+  const miss = (s.stats.missed_unreadable || 0), late = (s.stats.fit_too_late || 0);
+  $("missS").innerHTML = (miss || late) ? `<span style="color:var(--amber)">missed ${miss} · fit but too late ${late}</span>` : "missed 0 · since the bot started";
   $("funnel").textContent = `${s.stats.passed_creation} / ${s.stats.bought}`;
   $("solusd").textContent = s.sol_usd ? `SOL ≈ $${s.sol_usd.toFixed(2)}` : "";
   if (!setLoaded && s.settings) { fillSettings(s.settings); setLoaded = true; showGbp(); }

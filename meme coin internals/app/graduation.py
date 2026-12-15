@@ -136,6 +136,8 @@ class GraduationFeed:
                 await asyncio.sleep(1 + attempt)
             if not tx:
                 self.missed += 1
+                e.stats["missed_unreadable"] += 1
+                e.log(f"⚠️ Couldn't read a graduation transaction after 8 tries — that coin was missed ({sig[:8]}…)")
                 return
             # exactly the tested population: pump.fun coins (address ends in "pump"); others were never tested
             mints = sorted({b["mint"] for b in (tx["meta"].get("postTokenBalances") or []) if b["mint"].endswith("pump")})
@@ -171,6 +173,7 @@ class GraduationFeed:
                     continue
                 e.stats["passed_creation"] += 1
                 if time.time() - ts > 120:
+                    e.stats["fit_too_late"] += 1
                     e.launch_log.write({**row, "decision": "pass-no-buy", "reason": "fit, but checked too late to buy"})
                     e.log(f"· {mint[:6]}… fits the pattern but was checked {time.time() - ts:.0f}s after graduating — too late, skipped")
                     continue
