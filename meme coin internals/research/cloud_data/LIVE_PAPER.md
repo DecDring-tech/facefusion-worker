@@ -1,22 +1,23 @@
 # Live practice trading — lead 2 (real coins, real live prices, fake money)
 
-_Updated 2026-12-15 18:10:05 UTC · running since 2026-12-15 10:15 UTC_
+_Updated 2026-12-15 18:34:40 UTC · running since 2026-12-15 10:15 UTC_
 
-- Graduations checked live: **263** · fit the pattern: **18** · open now: **8** · closed: **10** · fits we could not quote: 0
+- Graduations checked live: **278** · fit the pattern: **18** · open now: **7** · closed: **11** · fits we could not quote: 0
 - Costs included: real Jupiter quotes (pool fee + price impact) + 0.002 SOL tip per transaction.
 
 - Price we actually got vs graduation price: median **+12.1%** (backtest assumed about +4% incl. costs) · median delay after graduation: 18s
 
 | Bet size | Closed trades | Avg return/trade (after all costs) | Win rate | Total profit (SOL) |
 |---|---|---|---|---|
-| 0.5 SOL | 9 | +17.4% | 33% | +0.78 |
-| 1.0 SOL | 9 | +22.2% | 33% | +2.00 |
-| 3.0 SOL | 10 | -0.2% | 30% | -0.07 |
+| 0.5 SOL | 10 | +52.6% | 40% | +2.63 |
+| 1.0 SOL | 10 | +54.9% | 40% | +5.49 |
+| 3.0 SOL | 11 | +30.3% | 36% | +9.99 |
 
 ## Closed trades
 
 | Coin | Bought (UTC) | Exit | Held | Return @1 SOL |
 |---|---|---|---|---|
+| AhkqDUmm | 12-15 18:01 | take profit 3x | 13 min | +349% |
 | 2n7AirUK | 12-15 17:41 | stop -50% | 6 min | -95% |
 | 2d4fEzEM | 12-15 16:55 | take profit 3x | 12 min | +236% |
 | QBCbPv1R | 12-15 16:38 | take profit 3x | 14 min | +201% |
@@ -33,10 +34,9 @@ _Updated 2026-12-15 18:10:05 UTC · running since 2026-12-15 10:15 UTC_
 | Coin | Bought (UTC) | Now (x of cost, 1 SOL bag) |
 |---|---|---|
 | CV8u678L | 12-15 10:57 | 0.81x |
-| H8jLA4dh | 12-15 13:59 | 0.75x |
-| akpCqd2t | 12-15 14:57 | 1.11x |
-| HKzqchyH | 12-15 15:22 | 1.09x |
-| FkpP5Zot | 12-15 17:47 | 1.83x |
-| HGwcDVWv | 12-15 17:57 | 1.07x |
-| AhkqDUmm | 12-15 18:01 | 0.55x |
-| 9gAyPNW1 | 12-15 18:05 | 1.10x |
+| H8jLA4dh | 12-15 13:59 | 0.79x |
+| akpCqd2t | 12-15 14:57 | 1.09x |
+| HKzqchyH | 12-15 15:22 | 1.13x |
+| FkpP5Zot | 12-15 17:47 | 1.89x |
+| HGwcDVWv | 12-15 17:57 | 1.29x |
+| 9gAyPNW1 | 12-15 18:05 | 2.10x |
