@@ -1,22 +1,24 @@
 # Live practice trading — lead 2 (real coins, real live prices, fake money)
 
-_Updated 2026-12-15 18:43:12 UTC · running since 2026-12-15 10:15 UTC_
+_Updated 2026-12-15 19:16:28 UTC · running since 2026-12-15 10:15 UTC_
 
-- Graduations checked live: **285** · fit the pattern: **19** · open now: **7** · closed: **12** · fits we could not quote: 0
+- Graduations checked live: **306** · fit the pattern: **21** · open now: **7** · closed: **14** · fits we could not quote: 0
 - Costs included: real Jupiter quotes (pool fee + price impact) + 0.002 SOL tip per transaction.
 
 - Price we actually got vs graduation price: median **+8.9%** (backtest assumed about +4% incl. costs) · median delay after graduation: 18s
 
 | Bet size | Closed trades | Avg return/trade (after all costs) | Win rate | Total profit (SOL) |
 |---|---|---|---|---|
-| 0.5 SOL | 11 | +39.5% | 36% | +2.17 |
-| 1.0 SOL | 11 | +41.7% | 36% | +4.58 |
-| 3.0 SOL | 12 | +20.2% | 33% | +7.26 |
+| 0.5 SOL | 13 | +43.2% | 38% | +2.81 |
+| 1.0 SOL | 13 | +44.7% | 38% | +5.81 |
+| 3.0 SOL | 14 | +24.5% | 36% | +10.30 |
 
 ## Closed trades
 
 | Coin | Bought (UTC) | Exit | Held | Return @1 SOL |
 |---|---|---|---|---|
+| 5daLHE4n | 12-15 18:59 | stop -50% | 5 min | -86% |
+| 9gAyPNW1 | 12-15 18:05 | take profit 3x | 59 min | +209% |
 | 52TRQhou | 12-15 18:38 | stop -50% | 3 min | -90% |
 | AhkqDUmm | 12-15 18:01 | take profit 3x | 13 min | +349% |
 | 2n7AirUK | 12-15 17:41 | stop -50% | 6 min | -95% |
@@ -35,9 +37,9 @@ _Updated 2026-12-15 18:43:12 UTC · running since 2026-12-15 10:15 UTC_
 | Coin | Bought (UTC) | Now (x of cost, 1 SOL bag) |
 |---|---|---|
 | CV8u678L | 12-15 10:57 | 0.81x |
-| H8jLA4dh | 12-15 13:59 | 0.78x |
+| H8jLA4dh | 12-15 13:59 | 0.79x |
 | akpCqd2t | 12-15 14:57 | 1.08x |
-| HKzqchyH | 12-15 15:22 | 1.12x |
-| FkpP5Zot | 12-15 17:47 | 0.99x |
-| HGwcDVWv | 12-15 17:57 | 1.31x |
-| 9gAyPNW1 | 12-15 18:05 | 2.19x |
+| HKzqchyH | 12-15 15:22 | 1.37x |
+| FkpP5Zot | 12-15 17:47 | 1.66x |
+| HGwcDVWv | 12-15 17:57 | 1.35x |
+| 8MXutEfR | 12-15 19:16 | 0.96x |
