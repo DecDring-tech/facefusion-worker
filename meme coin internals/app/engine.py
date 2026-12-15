@@ -1,6 +1,11 @@
 """The trading engine.
 
-Flow for every new pump.fun launch:
+Two strategies (settings.json "strategy"):
+  "graduation" (default, the one that tested profitable — see graduation.py):
+     buy coins at graduation when >= 21.9 SOL was bought in their launch block; sell at 3x / -50% / 16h.
+  "early" (the original experiment below, NOT proven):
+
+Flow for every new pump.fun launch (early strategy):
   1. Creation filter  (dev buy size, dev %, mayhem mode, name/symbol)
   2. Wait entry_delay_seconds (default 10s)
   3. Entry filter     (still on curve, real buying: tx count, market-cap growth
@@ -87,6 +92,9 @@ class Engine:
             self.log("Tip: add a free HELIUS_API_KEY in keys/api keys required.txt for speed and reliability.")
 
     # ------------------------------------------------------------------ util
+    def now(self):
+        return now_iso()
+
     def log(self, msg):
         self.log_lines.appendleft(f"{datetime.now().strftime('%H:%M:%S')}  {msg}")
 
@@ -109,7 +117,9 @@ class Engine:
     # (called from the web-server thread)
     def cmd_start(self):
         self.running = True
-        self.log(f"▶️ STARTED in {self.mode.upper()} mode. Watching new launches…")
+        what = ("graduations (buying coins with heavy launch-block buying; sell 3x / -50% / 16h)"
+                if self.s.get("strategy") == "graduation" else "new launches")
+        self.log(f"▶️ STARTED in {self.mode.upper()} mode. Watching {what}…")
 
     def cmd_stop(self):
         self.running = False
@@ -150,6 +160,7 @@ class Engine:
             "win_rate": round(100 * wins / (wins + losses), 1) if wins + losses else None,
             "stats": dict(self.stats), "feed": self.feed_status, "rpc": self.chain.rpc_name,
             "sol_usd": self.chain.sol_usd, "live_ready": self.live_ready()[0],
+            "strategy": self.s.get("strategy", "early"),
             "research": ({"recorded": self.recorder.stats.get("finished", 0),
                           "tracking": len(self.recorder.tokens)} if self.recorder else None),
             "positions": [{
@@ -167,7 +178,13 @@ class Engine:
     # ------------------------------------------------------------------ run
     async def run(self):
         self.loop = asyncio.get_running_loop()
-        await asyncio.gather(self._feed(), self._manage_loop(), self._wallet_loop())
+        if self.s.get("strategy") == "graduation":
+            from graduation import GraduationFeed
+            self.log("Strategy: GRADUATION (tested: +15–19% per trade on past coins, most trades lose, "
+                     "a third hit 3x). Practice in PAPER mode first.")
+            await asyncio.gather(GraduationFeed(self).run(), self._manage_loop(), self._wallet_loop())
+        else:
+            await asyncio.gather(self._feed(), self._manage_loop(), self._wallet_loop())
 
     async def _wallet_loop(self):
         while True:
@@ -352,6 +369,57 @@ class Engine:
                               "multiple": 1.0, "mcap_usd": round(mc_now * sol_usd), "signature": sig})
         self.log(f"🟢 BUY {sym} for {s['buy_amount_sol']} SOL at ~${mc_now * sol_usd:,.0f} mcap ({self.mode}).")
 
+    async def _grad_buy(self, mint, lb):
+        """Buy a graduated coin (paper: real Jupiter quote; live: real transaction signed on this computer)."""
+        s = self.s
+        sym = mint[:6]
+        cost = s["buy_amount_sol"] + s["priority_fee_sol"]
+        sig = ""
+        if self.mode == "paper":
+            tokens = 0
+            for _ in range(4):                    # a brand-new pool can take a few seconds to be quotable
+                try:
+                    tokens = await self.chain.jup_buy_tokens(mint, s["buy_amount_sol"])
+                    break
+                except Exception:  # noqa: BLE001
+                    await asyncio.sleep(3)
+            if not tokens:
+                self.log(f"· {sym}: no price quote yet, skipped")
+                return
+            self.paper_balance -= cost
+        else:
+            try:
+                sig = await self.chain.trade_local(self.keypair, "buy", mint, s["buy_amount_sol"], True,
+                                                   s["slippage_pct"], s["priority_fee_sol"])
+                ok, err = await self.chain.confirm(sig)
+            except Exception as ex:  # noqa: BLE001
+                ok, err = False, str(ex)[:120]
+            if not ok:
+                self.log(f"❌ Live buy {sym} failed: {err}")
+                return
+            tokens = 0
+            for _ in range(5):
+                tokens = await self.chain.token_balance_raw(str(self.keypair.pubkey()), mint)
+                if tokens:
+                    break
+                await asyncio.sleep(1.5)
+            if not tokens:
+                self.log(f"❌ Live buy {sym}: confirmed but no tokens found.")
+                return
+        sol_usd = await self.chain.sol_price_usd()
+        self.positions[mint] = {
+            "mint": mint, "symbol": sym, "curve_key": None, "opened": time.time(), "strategy": "graduation",
+            "cost_sol": cost, "tokens_orig": tokens, "tokens_left": tokens, "realized_sol": 0.0,
+            "entry_price": cost / tokens, "multiple": 1.0, "peak": 1.0, "value_sol": s["buy_amount_sol"],
+            "rungs_done": set(), "graduated": True, "mcap_usd": 411 * sol_usd, "fails": 0,
+        }
+        self.stats["bought"] += 1
+        self.trade_log.write({"time": now_iso(), "mode": self.mode, "mint": mint, "symbol": sym, "side": "BUY",
+                              "reason": f"graduation, launch block {lb['launch_sol']:.1f} SOL", "sol": round(cost, 5),
+                              "tokens": tokens, "multiple": 1.0, "signature": sig})
+        self.log(f"🟢 BUY {sym}… for {s['buy_amount_sol']} SOL at graduation "
+                 f"(launch block {lb['launch_sol']:.0f} SOL) ({self.mode}).")
+
     async def _manage_loop(self):
         while True:
             for mint in list(self.positions):
@@ -391,6 +459,15 @@ class Engine:
         p["multiple"] = price_now / p["entry_price"] if p["entry_price"] else 0
         p["peak"] = max(p["peak"], p["multiple"])
         mult = p["multiple"]
+
+        if p.get("strategy") == "graduation":
+            if mult >= s["grad_take_profit_multiple"]:
+                return await self._sell(mint, None, f"take profit at {mult:.2f}x")
+            if mult <= s["grad_stop_multiple"]:
+                return await self._sell(mint, None, f"stop at {mult:.2f}x")
+            if time.time() - p["opened"] >= s["grad_max_hold_hours"] * 3600:
+                return await self._sell(mint, None, f"time limit ({mult:.2f}x after {s['grad_max_hold_hours']}h)")
+            return
 
         if mult <= s["stop_loss_multiple"]:
             return await self._sell(mint, None, f"stop loss at {mult:.2f}x")

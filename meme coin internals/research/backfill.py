@@ -28,10 +28,16 @@ UNSEEN_BEFORE = 1796564400          # 2026-12-06 13:40 UTC: everything earlier w
 
 
 class FastRpc:
-    """Thread-safe: one pacing slot per method, so getTransaction and getSignaturesForAddress run side by side."""
+    """Thread-safe. Each endpoint has its own pacing per method; calls go to whichever endpoint is free soonest.
+    Public RPC: ~4 req/s per method. If HELIUS_API_KEY is set, Helius is added (HELIUS_RPS, default 9 req/s total)."""
 
     def __init__(self, rps):
-        self.gap = 1 / rps
+        self.eps = [{"url": URL, "gap": 1 / rps, "per_method": True}]
+        key = os.environ.get("HELIUS_API_KEY", "").strip()
+        if key:
+            hr = float(os.environ.get("HELIUS_RPS", "9"))
+            self.eps.append({"url": f"https://mainnet.helius-rpc.com/?api-key={key}", "gap": 1 / hr,
+                             "per_method": False})
         self.next = {}
         self.lock = threading.Lock()
         self.local = threading.local()
@@ -46,22 +52,29 @@ class FastRpc:
     def _slot(self, method):
         with self.lock:
             now = time.time()
-            t = max(now, self.next.get(method, 0))
-            self.next[method] = t + self.gap
+            best = None
+            for i, ep in enumerate(self.eps):
+                k = (i, method if ep["per_method"] else "*")
+                t = max(now, self.next.get(k, 0))
+                if best is None or t < best[0]:
+                    best = (t, i, k)
+            t, i, k = best
+            self.next[k] = t + self.eps[i]["gap"]
         if t > now:
             time.sleep(t - now)
+        return i, k
 
     def __call__(self, method, params):
         for attempt in range(8):
-            self._slot(method)
+            i, k = self._slot(method)
             try:
-                r = self._sess().post(URL, json={"jsonrpc": "2.0", "id": 1, "method": method, "params": params},
-                                      timeout=30)
+                r = self._sess().post(self.eps[i]["url"], timeout=30,
+                                      json={"jsonrpc": "2.0", "id": 1, "method": method, "params": params})
                 self.calls += 1
                 if r.status_code == 429:
                     self.r429 += 1
-                    with self.lock:                      # back off everyone on this method
-                        self.next[method] = max(self.next.get(method, 0), time.time() + 1.0 + attempt)
+                    with self.lock:                      # back off this endpoint/method
+                        self.next[k] = max(self.next.get(k, 0), time.time() + 1.0 + attempt)
                     continue
                 j = r.json()
                 if "error" in j or (j.get("result") is None and method == "getTransaction"):

@@ -131,6 +131,12 @@ class Chain:
                                                  "amount": str(int(raw_tokens)), "slippageBps": "500"})
         return int(q["outAmount"]) / LAMPORTS
 
+    async def jup_buy_tokens(self, mint, sol_in):
+        """Raw tokens you'd get buying with sol_in SOL right now (real quote: pool fee + price impact)."""
+        q = await self.http_get_json(JUP_QUOTE, {"inputMint": SOL_MINT, "outputMint": mint,
+                                                 "amount": str(int(sol_in * LAMPORTS)), "slippageBps": "2000"})
+        return int(q["outAmount"])
+
     async def dex_mcap_usd(self, mint):
         try:
             j = await self.http_get_json(DEX_TOKENS + mint)
