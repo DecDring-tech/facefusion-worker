@@ -88,6 +88,7 @@ class Engine:
         self.stats = {"seen": 0, "passed_creation": 0, "evaluated": 0, "passed_entry": 0,
                       "bought": 0, "skipped_busy": 0, "wins": 0, "losses": 0}
         self.pending_evals = 0
+        self._rebuild_totals()
         self.recorder = None
         self.feed_status = "not connected"
         self.launch_log = CsvLog("launches.csv", [
@@ -107,6 +108,31 @@ class Engine:
             self.log("Tip: add a free HELIUS_API_KEY in keys/api keys required.txt for speed and reliability.")
 
     # ------------------------------------------------------------------ util
+    def _rebuild_totals(self):
+        """Wins, losses, today's and total profit, and the practice balance — rebuilt from the saved trade
+        history so they survive restarts."""
+        reset_at = float(self.s.get("paper_reset_at") or 0)
+        today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        self.stats["wins"] = self.stats["losses"] = 0
+        self.total_pnl = {"paper": 0.0, "live": 0.0}
+        self.day_pnl = 0.0
+        for c in self.closed:
+            ts = c.get("ts")
+            if ts is None:
+                try:
+                    ts = datetime.strptime(f"{c.get('date')} {c.get('time')}", "%Y-%m-%d %H:%M:%S").replace(
+                        tzinfo=timezone.utc).timestamp()
+                except (TypeError, ValueError):
+                    ts = 0
+            mode, pnl = c.get("mode", "paper"), float(c.get("pnl_sol") or 0)
+            if mode == "paper" and ts < reset_at:
+                continue                     # before the practice balance was last reset
+            self.stats["wins" if pnl > 0 else "losses"] += 1
+            self.total_pnl[mode] = self.total_pnl.get(mode, 0.0) + pnl
+            if c.get("date") == today or (ts and datetime.fromtimestamp(ts, timezone.utc).strftime("%Y-%m-%d") == today):
+                self.day_pnl += pnl
+        self.paper_balance = float(self.s["paper_starting_balance_sol"]) + self.total_pnl["paper"]
+
     def now(self):
         return now_iso()
 
@@ -185,6 +211,7 @@ class Engine:
                 return False, "Close open paper positions before changing the practice balance."
             self.paper_balance = changed["paper_starting_balance_sol"]
             self.total_pnl["paper"] = 0.0
+            changed["paper_reset_at"] = time.time()     # practice results count from here
         self.s.update(changed)
         local = os.path.join(HERE, "settings.local.json")
         try:
@@ -623,7 +650,7 @@ class Engine:
         self.day_pnl += pnl
         self.total_pnl[self.mode] += pnl
         self.stats["wins" if pnl > 0 else "losses"] += 1
-        self.closed.appendleft({"time": now_iso()[11:], "symbol": p["symbol"], "mint": p["mint"], "pool": p.get("pool"),
+        self.closed.appendleft({"time": now_iso()[11:], "ts": time.time(), "symbol": p["symbol"], "mint": p["mint"], "pool": p.get("pool"),
                                 "pnl_sol": round(pnl, 4), "x": round(p["realized_sol"] / p["cost_sol"], 2),
                                 "peak": round(p["peak"], 2), "mode": self.mode,
                                 "opened": datetime.fromtimestamp(p["opened"]).strftime("%H:%M:%S"),
