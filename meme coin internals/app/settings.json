@@ -1,7 +1,7 @@
 {
-  "_read_me": "Strategy settings. 'graduation' is the strategy that tested profitable on past coins (buy at graduation when >= 21.9 SOL was bought in the launch block; sell at 3x, -50% or after 16h). 'early' is the original, unproven experiment. Always run PAPER mode first. To change settings without touching this file, copy it to settings.local.json and edit that.",
+  "_read_me": "Strategy settings. 'graduation' is the strategy that tested profitable on past coins (buy at graduation when >= 21.8568 SOL (exactly the tested threshold) was bought in the launch block; sell at 3x, -50% or after 16h). 'early' is the original, unproven experiment. Always run PAPER mode first. To change settings without touching this file, copy it to settings.local.json and edit that.",
   "strategy": "graduation",
-  "grad_min_launch_block_sol": 21.9,
+  "grad_min_launch_block_sol": 21.8568,
   "grad_take_profit_multiple": 3.0,
   "grad_stop_multiple": 0.5,
   "grad_max_hold_hours": 16,

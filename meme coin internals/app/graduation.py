@@ -1,7 +1,7 @@
 """Graduation strategy ("lead 2") — the one that tested profitable.
 
 Rule: when a pump.fun coin graduates (moves to its PumpSwap pool), look at how much SOL was bought in the very
-first block of its launch. If it was >= 21.9 SOL (and the creator alone didn't buy >= 50 SOL, which is the
+first block of its launch. If it was >= 21.8568 SOL (and the creator alone didn't buy >= 50 SOL, which is the
 scripted fake-cap template), buy right away. Sell everything at 3x, or at -50%, or after 16 hours.
 
 Tested: ~475 coins it was found on (+15%/trade), 233 older coins it had never seen (+19%/trade),
@@ -22,7 +22,7 @@ PUMP = Pubkey.from_string("6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P")
 SOL = "So11111111111111111111111111111111111111112"
 
 
-async def launch_block(chain, mint, max_pages=30):
+async def launch_block(chain, mint, max_pages=300):   # same depth as the tested scan
     """SOL bought in the launch block of `mint`, and how much of it was the creator's own buy."""
     import boomer_study as B                     # trade-event decoder shared with the research scripts
     curve, _ = Pubkey.find_program_address([b"bonding-curve", bytes(Pubkey.from_string(mint))], PUMP)
@@ -45,11 +45,12 @@ async def launch_block(chain, mint, max_pages=30):
         return None
     slot, launch_ts = ok[0]["slot"], ok[0]["blockTime"]
     first = [x for x in ok if x["slot"] == slot][:40]
-    sol, dev, creator, skip = 0.0, 0.0, None, None
+    sol, dev, creator, skip, fails = 0.0, 0.0, None, None, 0
     for x in first:
         tx = await chain.rpc("getTransaction", [x["signature"], {"encoding": "json",
                                                                  "maxSupportedTransactionVersion": 1}])
         if not tx:
+            fails += 1
             continue
         for e in B.trade_events(tx):
             if e["mint"] != mint:
@@ -62,6 +63,8 @@ async def launch_block(chain, mint, max_pages=30):
                 sol += e["sol"]
                 if e["user"] == creator:
                     dev += e["sol"]
+    if fails and fails >= len(first) / 2:
+        return None                              # same rule as the test: too many unreadable launch txs -> skip
     return {"launch_sol": sol, "dev_sol": dev, "launch_ts": launch_ts, "skip": skip}
 
 
@@ -74,6 +77,8 @@ class GraduationFeed:
         self.seen_mints = set()
         self.primed = False
         self.busy = 0
+        self.backlog = []          # graduations waiting for a free checker (never silently dropped)
+        self.missed = 0
 
     async def run(self):
         e = self.e
@@ -90,12 +95,14 @@ class GraduationFeed:
                     if not self.primed or x.get("err"):
                         continue
                     ts = x.get("blockTime") or time.time()
-                    if time.time() - ts > 120:
+                    if time.time() - ts > 300:
                         continue
-                    if self.busy < 4:
-                        self.busy += 1
-                        asyncio.get_running_loop().create_task(self._check(sig, ts))
+                    self.backlog.append((sig, ts))
                 self.primed = True
+                while self.backlog and self.busy < 6:
+                    sig, ts = self.backlog.pop(0)
+                    self.busy += 1
+                    asyncio.get_running_loop().create_task(self._check(sig, ts))
                 if len(self.seen_sigs) > 5000:
                     self.seen_sigs = set(list(self.seen_sigs)[-2000:])
             except Exception as ex:  # noqa: BLE001
@@ -106,18 +113,34 @@ class GraduationFeed:
     async def _check(self, sig, ts):
         e, s = self.e, self.e.s
         try:
-            tx = await e.chain.rpc("getTransaction", [sig, {"encoding": "json", "commitment": "confirmed",
-                                                            "maxSupportedTransactionVersion": 1}])
+            tx = None
+            for attempt in range(8):        # a brand-new transaction can take a few seconds to be readable
+                try:
+                    tx = await e.chain.rpc("getTransaction", [sig, {"encoding": "json", "commitment": "confirmed",
+                                                                    "maxSupportedTransactionVersion": 1}])
+                except Exception:  # noqa: BLE001
+                    tx = None
+                if tx:
+                    break
+                await asyncio.sleep(1 + attempt)
             if not tx:
+                self.missed += 1
                 return
-            mints = sorted({b["mint"] for b in (tx["meta"].get("postTokenBalances") or []) if b["mint"] != SOL})
+            # exactly the tested population: pump.fun coins (address ends in "pump"); others were never tested
+            mints = sorted({b["mint"] for b in (tx["meta"].get("postTokenBalances") or []) if b["mint"].endswith("pump")})
             for mint in mints:
                 if mint in self.seen_mints:
                     continue
                 self.seen_mints.add(mint)
                 e.stats["seen"] += 1
                 row = {"time": e.now(), "mint": mint, "stage": "graduation"}
-                lb = await launch_block(e.chain, mint)
+                lb = None
+                for attempt in range(3):
+                    try:
+                        lb = await launch_block(e.chain, mint)
+                        break
+                    except Exception:  # noqa: BLE001
+                        await asyncio.sleep(2)
                 if not lb:
                     e.launch_log.write({**row, "decision": "skip", "reason": "launch not found quickly"})
                     continue
@@ -136,6 +159,10 @@ class GraduationFeed:
                     e.launch_log.write({**row, "decision": "reject", "reason": reason})
                     continue
                 e.stats["passed_creation"] += 1
+                if time.time() - ts > 120:
+                    e.launch_log.write({**row, "decision": "pass-no-buy", "reason": "fit, but checked too late to buy"})
+                    e.log(f"· {mint[:6]}… fits the pattern but was checked {time.time() - ts:.0f}s after graduating — too late, skipped")
+                    continue
                 ok, why = e._can_open()
                 if not ok:
                     e.launch_log.write({**row, "decision": "pass-no-buy", "reason": why})

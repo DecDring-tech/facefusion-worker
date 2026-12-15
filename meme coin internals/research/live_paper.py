@@ -118,7 +118,7 @@ def handle_grad(rpc, jup, s, sig, ts):
     if not tx:
         return
     # every migration sends 2 txs; and newer coins don't always end in "pump" -> take any non-SOL mint, once
-    mints = sorted({b["mint"] for b in (tx["meta"].get("postTokenBalances") or []) if b["mint"] != SOL})
+    mints = sorted({b["mint"] for b in (tx["meta"].get("postTokenBalances") or []) if b["mint"].endswith("pump")})
     done = s.setdefault("seen_mints", [])
     for m in mints:
         if m in done:
