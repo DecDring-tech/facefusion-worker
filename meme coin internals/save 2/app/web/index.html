@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meme Coin Internals</title>
+<style>
+  :root { --bg:#0b0d10; --panel:#12151a; --panel2:#171b21; --line:#232932; --text:#e8ecf1; --mute:#8a94a3;
+          --green:#22c55e; --red:#ef4444; --amber:#f59e0b; --blue:#3b82f6; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  .top { display:flex; align-items:center; justify-content:space-between; padding:14px 28px; border-bottom:1px solid var(--line);
+         background:var(--panel); position:sticky; top:0; z-index:5; gap:12px; flex-wrap:wrap; }
+  .brand { font-weight:700; font-size:16px; letter-spacing:.01em; }
+  .pill { display:inline-block; padding:3px 10px; border-radius:999px; font-size:11px; font-weight:700; letter-spacing:.06em; margin-left:8px; }
+  .p-paper { background:rgba(59,130,246,.15); color:#93c5fd; } .p-live { background:rgba(239,68,68,.15); color:#fca5a5; }
+  .p-run { background:rgba(34,197,94,.15); color:#86efac; } .p-stop { background:#1f242c; color:var(--mute); }
+  .conn { color:var(--mute); font-size:12px; }
+  .wrap { max-width:1440px; margin:0 auto; padding:20px 28px 40px; display:grid; gap:16px; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px 18px; }
+  .ttl { font-size:12px; font-weight:600; color:var(--mute); text-transform:uppercase; letter-spacing:.08em; margin-bottom:10px;
+         display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .ttl .sub { text-transform:none; letter-spacing:0; font-weight:500; }
+  .controls { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+  .wallet { font-family:ui-monospace,Consolas,monospace; font-size:12px; color:var(--mute); }
+  .wallet b { color:var(--text); font-weight:600; }
+  .seg { display:inline-flex; background:var(--panel2); border:1px solid var(--line); border-radius:8px; padding:3px; }
+  .seg button { background:transparent; color:var(--mute); border:0; padding:7px 14px; border-radius:6px; font-weight:600; cursor:pointer; }
+  .seg button.on { background:var(--blue); color:#fff; } .seg button.on.live { background:var(--red); }
+  .seg button.off { opacity:.45; }
+  .note { font-size:12px; color:var(--amber); max-width:340px; }
+  .btn { border:0; border-radius:8px; padding:10px 20px; font-weight:700; cursor:pointer; font-size:14px; }
+  .b-start { background:var(--green); color:#052e14; padding:10px 34px; }
+  .b-stop { background:var(--panel2); color:var(--text); border:1px solid var(--line); }
+  .b-sell { background:transparent; color:#fca5a5; border:1px solid rgba(239,68,68,.5); }
+  .b-save { background:var(--blue); color:#fff; width:100%; margin-top:4px; }
+  .kpis { display:grid; grid-template-columns:repeat(6,1fr); gap:12px; }
+  @media (max-width:1100px){ .kpis { grid-template-columns:repeat(3,1fr);} }
+  .kpi .k { font-size:11px; color:var(--mute); text-transform:uppercase; letter-spacing:.08em; }
+  .kpi .v { font-size:24px; font-weight:700; margin-top:6px; font-variant-numeric:tabular-nums; }
+  .kpi .s { font-size:12px; color:var(--mute); margin-top:2px; min-height:1em; }
+  .main { display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:16px; }
+  @media (max-width:1100px){ .main { grid-template-columns:1fr; } }
+  .chartbox { height:540px; border-radius:10px; overflow:hidden; background:var(--panel2); border:1px solid var(--line); position:relative; }
+  .chartbox iframe { width:100%; height:100%; border:0; }
+  .empty { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--mute); text-align:center; padding:30px; }
+  .tabs { display:flex; gap:6px; flex-wrap:wrap; }
+  .tab { background:var(--panel2); border:1px solid var(--line); color:var(--mute); border-radius:6px; padding:4px 10px; font-size:12px; cursor:pointer; font-weight:600; }
+  .tab.on { color:var(--text); border-color:var(--blue); }
+  .form { display:grid; gap:10px; }
+  .form label { display:grid; gap:4px; font-size:12px; color:var(--mute); }
+  .form input { width:100%; min-width:0; background:var(--panel2); color:var(--text); border:1px solid var(--line); border-radius:7px; padding:8px 10px; font-size:14px; }
+  .form .hint { font-size:11px; color:#6b7482; }
+  .two { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px; }
+  table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; font-size:13px; }
+  th { text-align:left; color:var(--mute); font-weight:500; font-size:11px; text-transform:uppercase; letter-spacing:.06em; padding:8px; border-bottom:1px solid var(--line); white-space:nowrap; }
+  td { padding:9px 8px; border-bottom:1px solid #1b2028; white-space:nowrap; }
+  tbody tr { cursor:pointer; } tbody tr:hover { background:#151a21; } tr.sel { background:#16202f; }
+  .scroll { overflow-x:auto; }
+  .pos { color:var(--green); } .neg { color:var(--red); } .mute { color:var(--mute); }
+  a { color:#93c5fd; text-decoration:none; }
+  .bar { height:6px; background:#1f242c; border-radius:99px; position:relative; min-width:110px; }
+  .bar i { position:absolute; top:0; bottom:0; border-radius:99px; }
+  #msg { color:var(--amber); font-size:13px; min-height:1em; }
+  .foot { color:#5f6876; font-size:12px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  .foot button { background:none; border:0; color:#7d8796; cursor:pointer; font-size:12px; text-decoration:underline; padding:0; }
+  .log { display:none; font-family:ui-monospace,Consolas,monospace; font-size:12px; max-height:260px; overflow:auto; white-space:pre-wrap; color:#aab3bf; margin-top:10px; }
+</style>
+</head>
+<body>
+<div class="top">
+  <div><span class="brand">Meme Coin Internals</span><span id="modeBadge" class="pill p-paper">PAPER</span><span id="runBadge" class="pill p-stop">STOPPED</span></div>
+  <div class="conn" id="conn">connecting…</div>
+</div>
+
+<div class="wrap">
+  <div class="panel controls">
+    <div class="wallet"><div id="wallet">—</div><div id="walletSol"></div></div>
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+      <div class="seg" id="modeSeg"><button data-mode="paper" class="on">Paper</button><button data-mode="live">Live</button></div>
+      <label class="mute" id="confirmWrap" style="display:none;font-size:12px"><input type="checkbox" id="confirmLive"> I understand live trading can lose all the SOL in this wallet</label>
+      <span class="note" id="modeNote"></span>
+      <button class="btn b-start" id="startBtn">Start</button>
+      <button class="btn b-stop" id="stopBtn">Stop buying</button>
+      <button class="btn b-sell" id="sellAllBtn">Sell all &amp; stop</button>
+    </div>
+  </div>
+  <div id="msg"></div>
+
+  <div class="kpis">
+    <div class="panel kpi"><div class="k">Balance</div><div class="v" id="bal">—</div><div class="s" id="balG"></div></div>
+    <div class="panel kpi"><div class="k">Today</div><div class="v" id="day">—</div><div class="s" id="dayG"></div></div>
+    <div class="panel kpi"><div class="k">Total profit</div><div class="v" id="tot">—</div><div class="s" id="totG"></div></div>
+    <div class="panel kpi"><div class="k">Win rate</div><div class="v" id="wr">—</div><div class="s" id="wrS"></div></div>
+    <div class="panel kpi"><div class="k">Coins checked</div><div class="v" id="seen">—</div><div class="s" id="missS">since the bot started</div></div>
+    <div class="panel kpi"><div class="k">Fit / bought</div><div class="v" id="funnel">—</div><div class="s">heavy launch buying</div></div>
+  </div>
+
+  <div class="main">
+    <div class="panel">
+      <div class="ttl"><span>Live chart <span class="sub mute" id="chartName"></span></span><div class="tabs" id="tabs"></div></div>
+      <div class="chartbox" id="chartbox"><div class="empty" id="chartEmpty">The chart appears here as soon as the bot buys a coin.<br>Click any coin in the tables below to view its chart.</div></div>
+    </div>
+    <div class="panel">
+      <div class="ttl">Money settings</div>
+      <div class="form">
+        <label>Practice balance (SOL)<input id="s_bal" type="number" step="0.1" min="0.1"><span class="hint" id="g_bal"></span></label>
+        <label>Amount per coin (SOL)<input id="s_buy" type="number" step="0.01" min="0.01"><span class="hint" id="g_buy"></span></label>
+        <div class="two">
+          <label>Max coins at once<input id="s_max" type="number" step="1" min="1"></label>
+          <label>Daily loss limit (SOL)<input id="s_loss" type="number" step="0.1" min="0.01"></label>
+        </div>
+        <div class="two">
+          <label>Take profit (×)<input id="s_tp" type="number" step="0.1" min="1.2"><span class="hint">tested: 3</span></label>
+          <label>Cut loss (×)<input id="s_sl" type="number" step="0.05" min="0.05" max="0.95"><span class="hint">tested: 0.5</span></label>
+        </div>
+        <label>Sell after (hours)<input id="s_h" type="number" step="0.5" min="0.5"><span class="hint">tested: 16</span></label>
+        <button class="btn b-save" id="saveSet">Save settings</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="ttl"><span>Open positions</span><span class="sub" id="solusd"></span></div>
+    <div class="scroll"><table><thead><tr><th>Coin</th><th>Bought</th><th>Entry mcap</th><th>Mcap now</th><th>Paid</th><th>Worth</th>
+      <th>Profit / loss</th><th>Stop ← now → target</th><th>Highest</th><th>Time left</th><th>Why</th></tr></thead>
+      <tbody id="positions"><tr><td colspan="11" class="mute">No open positions.</td></tr></tbody></table></div>
+  </div>
+
+  <div class="panel">
+    <div class="ttl"><span>Closed trades</span><span class="sub" id="closedSum"></span></div>
+    <div class="scroll"><table><thead><tr><th>Bought</th><th>Sold</th><th>Coin</th><th>Held</th><th>Entry mcap</th><th>Exit mcap</th>
+      <th>Paid</th><th>Got back</th><th>Profit / loss</th><th>Highest</th><th>Reason</th><th>Mode</th></tr></thead>
+      <tbody id="closed"><tr><td colspan="12" class="mute">No closed trades yet.</td></tr></tbody></table></div>
+  </div>
+
+  <div class="foot">
+    <span>Not financial advice. Most meme coins go to zero; only use money you can afford to lose. Practice in Paper mode first.</span>
+    <button id="logToggle">Show activity log</button>
+  </div>
+  <div class="log panel" id="log"></div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const fmt = (n, d=4) => (n === null || n === undefined) ? "—" : Number(n).toFixed(d);
+const sgn = n => n > 0 ? "pos" : (n < 0 ? "neg" : "");
+const usd = n => n ? "$" + Math.round(n).toLocaleString() : "—";
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pct = n => (n > 0 ? "+" : "") + Number(n).toFixed(1) + "%";
+let state = null, setLoaded = false, chartMint = null, userPicked = false;
+const gbp = sol => { if (!state || !state.sol_usd || sol === null || sol === undefined) return "";
+  const v = Math.round(sol * state.sol_usd * 0.79); return (v < 0 ? "−£" : "≈ £") + Math.abs(v).toLocaleString(); };
+
+async function post(path, body={}) {
+  const r = await fetch(path, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)});
+  const j = await r.json(); $("msg").textContent = j.ok ? "" : (j.error || "Error"); return j;
+}
+$("startBtn").onclick = () => post("/api/start");
+$("stopBtn").onclick = () => post("/api/stop");
+$("sellAllBtn").onclick = () => { if (confirm("Sell every open position now and stop buying?")) post("/api/sell_all"); };
+$("logToggle").onclick = () => { const l = $("log"); const on = l.style.display !== "block";
+  l.style.display = on ? "block" : "none"; $("logToggle").textContent = on ? "Hide activity log" : "Show activity log"; };
+document.querySelectorAll("#modeSeg button").forEach(b => b.onclick = async () => {
+  const mode = b.dataset.mode;
+  $("modeNote").textContent = "";
+  if (mode === "live") {
+    if (state && !state.live_ready) {
+      $("modeNote").textContent = state.live_why || "Live needs a wallet key in keys/wallet secret key.txt — then restart the bot.";
+      return;
+    }
+    $("confirmWrap").style.display = "inline";
+    if (!$("confirmLive").checked) { $("modeNote").textContent = "Tick the box, then click Live again."; return; }
+  }
+  const j = await post("/api/mode", {mode, confirmed: $("confirmLive").checked});
+  $("modeNote").textContent = j.ok ? (mode === "live" ? "LIVE mode on — press Start to trade with real SOL." : "Paper mode on.") : (j.error || "");
+});
+
+function fillSettings(st) {
+  $("s_bal").value = st.paper_starting_balance_sol; $("s_buy").value = st.buy_amount_sol;
+  $("s_max").value = st.max_open_positions; $("s_loss").value = st.daily_loss_limit_sol;
+  $("s_tp").value = st.grad_take_profit_multiple; $("s_sl").value = st.grad_stop_multiple; $("s_h").value = st.grad_max_hold_hours;
+}
+function showGbp() { $("g_bal").textContent = gbp(+$("s_bal").value); $("g_buy").textContent = gbp(+$("s_buy").value); }
+["s_bal","s_buy"].forEach(id => $(id).oninput = showGbp);
+$("saveSet").onclick = async () => {
+  const j = await post("/api/settings", {paper_starting_balance_sol: $("s_bal").value, buy_amount_sol: $("s_buy").value,
+    max_open_positions: $("s_max").value, daily_loss_limit_sol: $("s_loss").value,
+    grad_take_profit_multiple: $("s_tp").value, grad_stop_multiple: $("s_sl").value, grad_max_hold_hours: $("s_h").value});
+  $("msg").textContent = j.ok ? "Settings saved." : (j.error || "Error");
+};
+
+const where = x => x.pool || x.mint;     // chart the PumpSwap pool the coin really trades in after graduating
+function showChart(mint, sym, pool) {
+  if (!mint || mint === chartMint) return;
+  chartMint = mint;
+  $("chartName").textContent = sym ? "· " + sym : "";
+  const src = `https://dexscreener.com/solana/${encodeURIComponent(pool || mint)}?embed=1&theme=dark&chartTheme=dark&trades=0&info=0&tabs=0&loadChartSettings=0&chartLeftToolbar=0&interval=1`;
+  $("chartbox").innerHTML = `<iframe src="${src}" title="chart" loading="lazy"></iframe>`;
+  document.querySelectorAll("#tabs .tab").forEach(t => t.classList.toggle("on", t.dataset.mint === mint));
+}
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-mint]");
+  if (el && !e.target.closest("a")) { userPicked = true; showChart(el.dataset.mint, el.dataset.sym, el.dataset.pool); render(state); }
+});
+
+function bar(p) {   // where the value sits between the cut-loss line and the take-profit target
+  const lo = p.stop_value, hi = p.tp_value, v = p.value_sol + p.realized_sol;
+  const f = Math.max(0, Math.min(1, (v - lo) / (hi - lo))), entry = (p.cost_sol - lo) / (hi - lo);
+  const col = v >= p.cost_sol ? "var(--green)" : "var(--red)";
+  const a = Math.min(f, entry), b = Math.max(f, entry);
+  return `<div class="bar" title="cut loss ${fmt(lo,3)} · paid ${fmt(p.cost_sol,3)} · now ${fmt(v,3)} · target ${fmt(hi,3)} SOL">
+    <i style="left:${a*100}%;width:${(b-a)*100}%;background:${col}"></i>
+    <i style="left:calc(${entry*100}% - 1px);width:2px;background:#cbd5e1"></i></div>`;
+}
+
+function render(s) {
+  if (!s) return;
+  state = s;
+  $("conn").textContent = `${s.feed} · ${s.rpc}`;
+  $("modeBadge").textContent = s.mode.toUpperCase(); $("modeBadge").className = "pill " + (s.mode === "live" ? "p-live" : "p-paper");
+  $("runBadge").textContent = s.running ? "RUNNING" : "STOPPED"; $("runBadge").className = "pill " + (s.running ? "p-run" : "p-stop");
+  document.querySelectorAll("#modeSeg button").forEach(b => { b.classList.toggle("on", b.dataset.mode === s.mode); b.classList.toggle("live", b.dataset.mode === "live");
+    if (b.dataset.mode === "live") { b.classList.toggle("off", !s.live_ready); b.title = s.live_ready ? "Trade with real SOL" : (s.live_why || ""); } });
+  $("wallet").innerHTML = s.wallet ? `Wallet <b>${esc(s.wallet)}</b>` : "No wallet key yet — Paper mode only";
+  $("walletSol").textContent = s.wallet_sol !== null && s.wallet_sol !== undefined ? `Real balance ${fmt(s.wallet_sol)} SOL ${gbp(s.wallet_sol)}` : "";
+  $("bal").textContent = fmt(s.balance, 3) + " SOL"; $("balG").textContent = gbp(s.balance);
+  $("day").textContent = (s.day_pnl > 0 ? "+" : "") + fmt(s.day_pnl, 3); $("day").className = "v " + sgn(s.day_pnl); $("dayG").textContent = gbp(s.day_pnl);
+  const tp = s.total_pnl[s.mode]; $("tot").textContent = (tp > 0 ? "+" : "") + fmt(tp, 3); $("tot").className = "v " + sgn(tp); $("totG").textContent = gbp(tp);
+  $("wr").textContent = s.win_rate === null ? "—" : s.win_rate + "%";
+  $("wrS").textContent = `${s.stats.wins} won · ${s.stats.losses} lost`;
+  $("seen").textContent = s.stats.seen.toLocaleString();
+  const miss = (s.stats.missed_unreadable || 0), late = (s.stats.fit_too_late || 0);
+  $("missS").innerHTML = (miss || late) ? `<span style="color:var(--amber)">missed ${miss} · fit but too late ${late}</span>` : "missed 0 · since the bot started";
+  $("funnel").textContent = `${s.stats.passed_creation} / ${s.stats.bought}`;
+  $("solusd").textContent = s.sol_usd ? `SOL ≈ $${s.sol_usd.toFixed(2)}` : "";
+  if (!setLoaded && s.settings) { fillSettings(s.settings); setLoaded = true; showGbp(); }
+
+  // chart: follow the newest open position unless the user picked one
+  const opens = s.positions, recent = s.closed;
+  if (!userPicked || !chartMint) {
+    const pick = opens.length ? opens[opens.length - 1] : (recent.length ? recent[0] : null);
+    if (pick) showChart(pick.mint, pick.symbol, pick.pool);
+  }
+  $("tabs").innerHTML = opens.map(p => `<span class="tab ${p.mint === chartMint ? "on" : ""}" data-mint="${esc(p.mint)}" data-sym="${esc(p.symbol)}" data-pool="${esc(p.pool || "")}">${esc(p.symbol)} ${pct(p.pnl_pct)}</span>`).join("");
+
+  $("positions").innerHTML = opens.length ? opens.map(p => `<tr data-mint="${esc(p.mint)}" data-sym="${esc(p.symbol)}" data-pool="${esc(p.pool || "")}" class="${p.mint === chartMint ? "sel" : ""}">
+      <td><b>${esc(p.symbol)}</b> <a href="https://dexscreener.com/solana/${esc(where(p))}" target="_blank" rel="noopener">↗</a></td>
+      <td>${esc(p.opened)}</td><td>${usd(p.entry_mcap_usd)}</td><td>${usd(p.mcap_usd)}</td>
+      <td>${fmt(p.cost_sol, 3)}</td><td>${fmt(p.value_sol, 3)}</td>
+      <td class="${sgn(p.pnl_sol)}">${p.pnl_sol > 0 ? "+" : ""}${fmt(p.pnl_sol, 3)} SOL · ${pct(p.pnl_pct)}</td>
+      <td>${bar(p)}</td><td>${p.peak}x</td>
+      <td>${p.left_h === null ? p.age_min + "m" : p.left_h + "h"}</td><td class="mute">${esc(p.why)}</td></tr>`).join("")
+    : `<tr><td colspan="11" class="mute">No open positions. It buys only when a coin fits the pattern — a few per hour on busy days, fewer on quiet days.</td></tr>`;
+
+  const tot = recent.reduce((a, c) => a + (c.pnl_sol || 0), 0), wins = recent.filter(c => c.pnl_sol > 0).length;
+  $("closedSum").textContent = recent.length ? `${recent.length} trades · ${wins} won · ${tot > 0 ? "+" : ""}${tot.toFixed(3)} SOL ${gbp(tot)}` : "";
+  $("closed").innerHTML = recent.length ? recent.map(c => `<tr data-mint="${esc(c.mint)}" data-sym="${esc(c.symbol)}" data-pool="${esc(c.pool || "")}" class="${c.mint === chartMint ? "sel" : ""}">
+      <td>${esc(c.opened || "")}</td><td>${esc(c.time)}</td>
+      <td><b>${esc(c.symbol)}</b> <a href="https://dexscreener.com/solana/${esc(where(c))}" target="_blank" rel="noopener">↗</a></td>
+      <td>${c.held_min ?? "—"}m</td><td>${usd(c.entry_mcap_usd)}</td><td>${usd(c.exit_mcap_usd)}</td>
+      <td>${fmt(c.cost_sol, 3)}</td><td>${fmt(c.got_sol, 3)}</td>
+      <td class="${sgn(c.pnl_sol)}">${c.pnl_sol > 0 ? "+" : ""}${fmt(c.pnl_sol, 3)} SOL${c.pnl_pct !== undefined ? " · " + pct(c.pnl_pct) : ""}</td>
+      <td>${c.peak}x</td><td class="mute">${esc(c.reason || "")}</td><td class="mute">${esc(c.mode)}</td></tr>`).join("")
+    : `<tr><td colspan="12" class="mute">No closed trades yet.</td></tr>`;
+  $("log").textContent = s.log.join("\n");
+}
+
+async function tick() {
+  try { render(await (await fetch("/api/state")).json()); }
+  catch (e) { $("conn").textContent = "bot not running — start it with the START file"; }
+}
+tick(); setInterval(tick, 1500);
+</script>
+</body>
+</html>

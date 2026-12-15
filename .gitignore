@@ -5,3 +5,8 @@ meme coin internals/app/.venv/
 meme coin internals/app/settings.local.json
 __pycache__/
 *.pyc
+# --- every save copy: same rules ---
+**/keys/*.txt
+meme coin internals/**/data/
+**/.venv/
+**/settings.local.json
