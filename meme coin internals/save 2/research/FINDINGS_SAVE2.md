@@ -30,3 +30,15 @@
 - Weak points: FINAL is 26 trades and turns negative without its best 3; 68 distinct wallets, the top one in 31 of
   132 signals; ~60% of their buys are in the launch block (insider groups that relaunch).
 - Live practice started 2026-12-16 03:30 UTC: live_wallet_paper.py (0.1 SOL, Jupiter quotes, buy ~60 s after graduation).
+
+## 2026-12-16 09:30 UTC — rug spotting: fails once stop-losses are realistic
+- rugcheck.py: 66 filters (launch facts, first-12-trades facts, graduation-minute facts) × 18 exits; 8,300+ coins.
+  16 filters "passed" all three gates with big samples, e.g. "nobody sold in the first 12 trades", 3x / -15%:
+  +4.5% / +9.8% / +8.0% (399 / 319 / 321 trades) — BUT only if every stop sells exactly at -15%.
+- Same filters with stops filled at the minute's low: about -17% to -24% per trade; profitable on 1 of 16 days.
+  Live evidence (Save 1 practice trader): stops set at -50% actually filled at -53% .. -98% (median about -79%),
+  because these coins crash within seconds. So the realistic answer is between the two and almost surely negative.
+- Conclusion: skipping "risky-looking" coins does not create a usable edge; the apparent profit is a stop-loss
+  fill artifact. Smart-wallet rules also faded with more data (0 passing at 3,300 coins) and live (1 win of 5).
+- Run-up-to-graduation test: launch recorder (save 2/research/recorder.py, output data/launches/) started
+  2026-12-16 ~09:05 UTC; needs about a day of launches before it can be tested.
