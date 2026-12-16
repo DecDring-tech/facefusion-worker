@@ -1,8 +1,8 @@
 # Live practice trading — lead 2 (real coins, real live prices, fake money)
 
-_Updated 2026-12-16 09:27:03 UTC · running since 2026-12-15 10:15 UTC_
+_Updated 2026-12-16 09:32:43 UTC · running since 2026-12-15 10:15 UTC_
 
-- Graduations checked live: **799** · fit the pattern: **56** · open now: **3** · closed: **53** · fits we could not quote: 0
+- Graduations checked live: **801** · fit the pattern: **56** · open now: **3** · closed: **53** · fits we could not quote: 0
 - Costs included: real Jupiter quotes (pool fee + price impact) + 0.002 SOL tip per transaction.
 
 - Price we actually got vs graduation price: median **+1.4%** (backtest assumed about +4% incl. costs) · median delay after graduation: 16s
@@ -75,6 +75,6 @@ _Updated 2026-12-16 09:27:03 UTC · running since 2026-12-15 10:15 UTC_
 
 | Coin | Bought (UTC) | Now (x of cost, 1 SOL bag) |
 |---|---|---|
-| FkpP5Zot | 12-15 17:47 | 0.76x |
+| FkpP5Zot | 12-15 17:47 | 0.86x |
 | HGwcDVWv | 12-15 17:57 | 1.97x |
 | FpmNqSwJ | 12-16 07:46 | 0.92x |
