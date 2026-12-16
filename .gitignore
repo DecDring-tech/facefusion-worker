@@ -10,3 +10,5 @@ __pycache__/
 meme coin internals/**/data/
 **/.venv/
 **/settings.local.json
+# Save 2 research data IS backed up (it's public market data, no keys or wallet info)
+!meme coin internals/save 2/research/data/
