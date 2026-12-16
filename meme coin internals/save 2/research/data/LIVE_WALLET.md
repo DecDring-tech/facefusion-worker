@@ -2,7 +2,7 @@
 
 _Updated 2026-12-16 22:26 UTC · since 2026-12-16 03:28 UTC · 0.1 SOL per coin_
 
-- Graduations checked: **964** · had a smart early buyer: **24** · open: **0** · closed: **23**
+- Graduations checked: **966** · had a smart early buyer: **24** · open: **0** · closed: **23**
 - Closed: 3 won · avg **-39.2%** per trade · total **-0.902 SOL**
 
 | Coin | Bought (UTC) | Exit | Result |
