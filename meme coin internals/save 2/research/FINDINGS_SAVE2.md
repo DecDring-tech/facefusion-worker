@@ -42,3 +42,12 @@
   fill artifact. Smart-wallet rules also faded with more data (0 passing at 3,300 coins) and live (1 win of 5).
 - Run-up-to-graduation test: launch recorder (save 2/research/recorder.py, output data/launches/) started
   2026-12-16 ~09:05 UTC; needs about a day of launches before it can be tested.
+
+## 2026-12-16 11:45 UTC — launch recorder data: filter needed
+- ~44% of new pump.fun launches are now NOT standard SOL curves (other quote tokens / "mayhem mode"); PumpPortal
+  still reports vSolInBondingCurve=30 for them, so the recorder decoded their reserves as if SOL (nonsense values).
+- Fix in analysis: keep only coins whose samples satisfy the SOL constant-product invariant
+  v_sol × v_tok = 30e9 × 1.073e15 (±2%). After filtering: 329 standard coins in the first ~2.5 h, 0 graduated,
+  2 reached 90%+ of the curve.
+- Pace: ~140 standard launches/hour → ~1% graduate → a meaningful run-up test (~150 graduations) needs several
+  days of recording. Dune (all historical pump.fun trades) would make it a same-day test.
