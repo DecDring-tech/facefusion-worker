@@ -41,7 +41,9 @@ def main(minutes):
                 grads[m] = r["ts"]
     now = time.time()
     todo = [m for m, ts in grads.items() if now - ts > 17 * 3600 and not os.path.exists(os.path.join(OUT, m + ".json"))]
-    todo.sort(key=lambda m: hashlib.sha1(m.encode()).hexdigest())
+    # newest first: cover EVERY graduate in a recent, unbroken stretch of days, so the same wallets show up
+    # again and again (needed for wallet track records). Still every graduate in that stretch — no cherry-picking.
+    todo.sort(key=lambda m: -grads[m])
     deadline = now + minutes * 60
     n = 0
     for m in todo:

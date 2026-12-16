@@ -84,7 +84,13 @@ def main(minutes, part):
             if int(hashlib.sha1(m.encode()).hexdigest(), 16) % n == k:
                 mints[m] = f
     done = done_set()
-    todo = sorted((m for m in mints if m not in done), key=lambda m: hashlib.sha1(m.encode()).hexdigest())
+    gts = {}
+    for m, f in mints.items():
+        try:
+            gts[m] = json.load(open(f)).get("grad_ts") or 0
+        except ValueError:
+            gts[m] = 0
+    todo = sorted((m for m in mints if m not in done), key=lambda m: -gts[m])   # newest first, unbroken stretch
     rpc = FastRpc(float(os.environ.get("WALLET_RPS", "2.5")))
     deadline = time.time() + minutes * 60
     c = 0
