@@ -1,22 +1,24 @@
 # Live practice trading — lead 2 (real coins, real live prices, fake money)
 
-_Updated 2026-12-16 04:27:46 UTC · running since 2026-12-15 10:15 UTC_
+_Updated 2026-12-16 05:06:11 UTC · running since 2026-12-15 10:15 UTC_
 
-- Graduations checked live: **656** · fit the pattern: **45** · open now: **6** · closed: **39** · fits we could not quote: 0
+- Graduations checked live: **670** · fit the pattern: **46** · open now: **5** · closed: **41** · fits we could not quote: 0
 - Costs included: real Jupiter quotes (pool fee + price impact) + 0.002 SOL tip per transaction.
 
-- Price we actually got vs graduation price: median **+1.4%** (backtest assumed about +4% incl. costs) · median delay after graduation: 18s
+- Price we actually got vs graduation price: median **+2.6%** (backtest assumed about +4% incl. costs) · median delay after graduation: 18s
 
 | Bet size | Closed trades | Avg return/trade (after all costs) | Win rate | Total profit (SOL) |
 |---|---|---|---|---|
-| 0.5 SOL | 38 | +1.4% | 24% | +0.27 |
-| 1.0 SOL | 38 | +1.6% | 24% | +0.60 |
-| 3.0 SOL | 39 | -10.0% | 23% | -11.67 |
+| 0.5 SOL | 40 | -1.9% | 22% | -0.38 |
+| 1.0 SOL | 40 | -1.8% | 22% | -0.72 |
+| 3.0 SOL | 41 | -12.7% | 22% | -15.64 |
 
 ## Closed trades
 
 | Coin | Bought (UTC) | Exit | Held | Return @1 SOL |
 |---|---|---|---|---|
+| CYVPWViX | 12-16 04:41 | stop -50% | 12 min | -77% |
+| 6E8z5JcP | 12-16 04:24 | stop -50% | 4 min | -55% |
 | dQYQwdmp | 12-16 04:25 | stop -50% | 0 min | -55% |
 | 3sBnhUY7 | 12-16 04:23 | stop -50% | 2 min | -58% |
 | BzaM5eGR | 12-16 03:25 | stop -50% | 31 min | -54% |
@@ -61,9 +63,8 @@ _Updated 2026-12-16 04:27:46 UTC · running since 2026-12-15 10:15 UTC_
 
 | Coin | Bought (UTC) | Now (x of cost, 1 SOL bag) |
 |---|---|---|
-| H8jLA4dh | 12-15 13:59 | 0.81x |
-| akpCqd2t | 12-15 14:57 | 0.81x |
-| HKzqchyH | 12-15 15:22 | 1.00x |
-| FkpP5Zot | 12-15 17:47 | 1.13x |
-| HGwcDVWv | 12-15 17:57 | 2.33x |
-| 6E8z5JcP | 12-16 04:24 | 0.57x |
+| H8jLA4dh | 12-15 13:59 | 0.82x |
+| akpCqd2t | 12-15 14:57 | 0.76x |
+| HKzqchyH | 12-15 15:22 | 0.82x |
+| FkpP5Zot | 12-15 17:47 | 1.11x |
+| HGwcDVWv | 12-15 17:57 | 1.96x |
