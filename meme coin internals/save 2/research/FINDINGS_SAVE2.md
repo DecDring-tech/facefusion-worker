@@ -19,3 +19,14 @@
 - Weak points: small samples; without the 3 best trades CHECK turns negative (-3.0%); depends on a few big winners.
 - Also fixed: a rule must now make money on TRAIN to count as passing (the wallet "passes" lost money on TRAIN).
 - Next: forward test — only coins graduating after 2026-12-16 01:27 UTC (unix 1797384468) count, priced 17 h later.
+
+## 2026-12-16 03:30 UTC — lead: smart-wallet rule passes three gates (NOT proven)
+- Rule: a graduating coin whose first ~12 pump.fun buyers (creator excluded) include a wallet with >= 3 earlier coins
+  and >= 40% of them reaching 3x after graduation (record built only from coins graduated > 17 h earlier); buy at the
+  open of minute 1 after graduation; sell at 3x, -30%, or after 16 h.
+- 1,140 coins (Nov 7 - Dec 15), 132 signals. 3% slippage, stops at the minute's low: TRAIN 53 +24.9% · CHECK 53
+  +18.9% · FINAL 26 +14.3%. 5% slippage: +18.2% / +16.4% / +11.8%. 8%: +10.4% / +0.8% / +0.2%.
+  Coins without a smart early buyer: -11.5%/trade.
+- Weak points: FINAL is 26 trades and turns negative without its best 3; 68 distinct wallets, the top one in 31 of
+  132 signals; ~60% of their buys are in the launch block (insider groups that relaunch).
+- Live practice started 2026-12-16 03:30 UTC: live_wallet_paper.py (0.1 SOL, Jupiter quotes, buy ~60 s after graduation).
