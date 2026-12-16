@@ -1,12 +1,13 @@
 # Save 2 — live practice: smart-wallet rule (real prices, fake money)
 
-_Updated 2026-12-16 18:54 UTC · since 2026-12-16 03:28 UTC · 0.1 SOL per coin_
+_Updated 2026-12-16 19:02 UTC · since 2026-12-16 03:28 UTC · 0.1 SOL per coin_
 
-- Graduations checked: **745** · had a smart early buyer: **20** · open: **1** · closed: **18**
-- Closed: 3 won · avg **-30.3%** per trade · total **-0.545 SOL**
+- Graduations checked: **757** · had a smart early buyer: **21** · open: **1** · closed: **19**
+- Closed: 3 won · avg **-33.8%** per trade · total **-0.641 SOL**
 
 | Coin | Bought (UTC) | Exit | Result |
 |---|---|---|---|
+| NLDbMmaH | 12-16 18:19 | stop -30% | -97% |
 | 9KyayEkY | 12-16 18:02 | stop -30% | -98% |
 | FtcTbju2 | 12-16 17:21 | stop -30% | -70% |
 | 7av644SP | 12-16 15:19 | take profit 3x | +202% |
@@ -25,4 +26,4 @@ _Updated 2026-12-16 18:54 UTC · since 2026-12-16 03:28 UTC · 0.1 SOL per coin_
 | 8HLMdhXz | 12-16 06:17 | stop -30% | -98% |
 | 22dmEqWB | 12-16 05:40 | stop -30% | -31% |
 | ANvzhb8P | 12-16 05:30 | stop -30% | -98% |
-| NLDbMmaH | 12-16 18:19 | open | 1.57x |
+| HE2afB8e | 12-16 19:01 | open | 1.01x |
