@@ -98,7 +98,7 @@ def main():
     passes = 0
     for name, res in results[:30]:
         s_tr, s_ck = F.score(res["TRAIN"]), F.score(res["CHECK"])
-        ok = bool(s_ck and s_ck["n"] >= 15 and s_ck["avg"] > 0.05)
+        ok = bool(s_tr and s_tr["avg"] > 0 and s_tr["n"] >= 20 and s_ck and s_ck["n"] >= 15 and s_ck["avg"] > 0.05)
         s_fi = F.score(res["FINAL"]) if ok else None
         v = ("PASSES ALL" if (s_fi and s_fi["n"] >= 15 and s_fi["avg"] > 0.05) else "fails FINAL") if ok else "fails CHECK"
         passes += v == "PASSES ALL"

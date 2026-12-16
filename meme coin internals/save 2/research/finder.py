@@ -201,7 +201,7 @@ def main():
     passes = 0
     for i, (name, r) in enumerate(top):
         s_tr, s_ck = score(r["TRAIN"]), score(r["CHECK"])
-        ok = bool(s_ck and s_ck["n"] >= 20 and s_ck["avg"] > 0.05)
+        ok = bool(s_tr and s_tr["avg"] > 0 and s_ck and s_ck["n"] >= 20 and s_ck["avg"] > 0.05)   # must make money on TRAIN too
         s_fi = score(r["FINAL"]) if ok else None
         verdict = ("PASSES ALL" if (s_fi and s_fi["n"] >= 20 and s_fi["avg"] > 0.05) else "fails FINAL") if ok else "fails CHECK"
         passes += verdict == "PASSES ALL"
