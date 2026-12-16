@@ -51,3 +51,11 @@
   2 reached 90%+ of the curve.
 - Pace: ~140 standard launches/hour → ~1% graduate → a meaningful run-up test (~150 graduations) needs several
   days of recording. Dune (all historical pump.fun trades) would make it a same-day test.
+
+### 2026-12-16 13:30 UTC — recorder bug: graduations were never marked (fixed)
+When a coin graduates, pump.fun zeroes the curve's reserves (verified on-chain: reserves 0, complete flag 1).
+The recorder's decoder threw away zero-reserve readings, so `graduated_at` stayed empty for every coin
+(0 of 626 standard coins marked graduated). Fixed in `recorder.py` (takes effect from the next restart).
+For data recorded before the fix: a standard coin that `ended == "time"` but whose samples stop well before
+45 min (6 of 626, about 1% — the expected graduation rate) graduated; confirm with getAccountInfo on its
+bondingCurveKey (complete flag = byte 48) before using it in the run-up test.

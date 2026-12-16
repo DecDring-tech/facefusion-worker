@@ -45,7 +45,9 @@ def decode(b64):
         return None
     vt, vs, rt, rs, ts = struct.unpack_from("<QQQQQ", d, 8)
     if vt == 0:
-        return None
+        # graduated coins have their curve emptied (reserves zeroed) - keep the
+        # 'complete' flag so the graduation is recorded instead of silently lost
+        return (0, 0, rt, rs, True) if d[48] else None
     return vt, vs, rt, rs, bool(d[48])
 
 
