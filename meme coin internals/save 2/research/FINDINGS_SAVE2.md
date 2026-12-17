@@ -59,3 +59,12 @@ The recorder's decoder threw away zero-reserve readings, so `graduated_at` staye
 For data recorded before the fix: a standard coin that `ended == "time"` but whose samples stop well before
 45 min (6 of 626, about 1% — the expected graduation rate) graduated; confirm with getAccountInfo on its
 bondingCurveKey (complete flag = byte 48) before using it in the run-up test.
+
+### 2026-12-17 00:40 UTC — run-up-to-graduation test, first look (3,070 standard coins, 72 graduated)
+`runup_test.py`: buy once the curve is P% full within T seconds (P 20-90%, T 60 s-45 min), exit at
+graduation / take-profit / stop, strict fills (next sample + 1.25% fee + 3% slippage each way).
+240 rules. **0 pass all three gates**, even with the optimistic exit (sell at the full curve price at
+graduation). Best rules lose -3% to -10% a trade in at least one gate; with a realistic exit (price 20%
+below the curve price after migration) everything loses -4% to -18%. Winners are too rare: most coins
+that reach 50-80% stall and bleed back, and the few that graduate don't pay enough to cover them.
+Will re-run at 4,000 and 12,000 coins, but this looks like another dead end.
