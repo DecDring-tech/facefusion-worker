@@ -68,3 +68,8 @@ graduation). Best rules lose -3% to -10% a trade in at least one gate; with a re
 below the curve price after migration) everything loses -4% to -18%. Winners are too rare: most coins
 that reach 50-80% stall and bleed back, and the few that graduate don't pay enough to cover them.
 Will re-run at 4,000 and 12,000 coins, but this looks like another dead end.
+
+### 2026-12-17 07:30 UTC — run-up test at 4,072 standard coins (91 graduated): still 0 of 240 pass
+Same in both runs (optimistic and 20%-haircut graduation exit). Best rule (buy at 20% full within 60 s,
+take profit 1.5x / stop 0.7x) loses -6% to -15% a trade depending on the period. Smart-wallet live
+practice: 38 closed, 6 won, -0.97 SOL at 0.1 SOL per coin.
