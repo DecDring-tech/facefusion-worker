@@ -73,3 +73,13 @@ Will re-run at 4,000 and 12,000 coins, but this looks like another dead end.
 Same in both runs (optimistic and 20%-haircut graduation exit). Best rule (buy at 20% full within 60 s,
 take profit 1.5x / stop 0.7x) loses -6% to -15% a trade depending on the period. Smart-wallet live
 practice: 38 closed, 6 won, -0.97 SOL at 0.1 SOL per coin.
+
+### 2026-12-17 08:45 UTC — "just catch green candles" (Dec's idea), all graduates' minute candles
+`green_candles_test.py`: after N green minutes in a row (each up >= 0/5/10/20%), buy at the next minute's
+open, sell at the next open after the first red minute (or a max hold of 1/3/10/60 min), trading the first
+1/6/24 h after graduation. 23,378 coins, 192 versions, strict fills + 1.25% fee + 3% slippage each way.
+**0 pass all three gates.** Quick in-and-out (hold 1-3 min) loses in every period. The "best" versions
+(3-4 big green candles in a row) win only ~22-26% of trades and lose money in the CHECK period; their
+big FINAL-period averages come from a handful of freak coins, which is luck, not a pattern. Real slippage
+when chasing a coin that just went up 20%+ a minute three times is far worse than 3%, so live it would be
+worse still.
