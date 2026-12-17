@@ -22,7 +22,8 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DATA = os.path.join(HERE, "data", "launches", "tokens.jsonl")
+import glob
+DATA_FILES = sorted(glob.glob(os.path.join(HERE, "data", "launches", "tokens*.jsonl")))
 K = 30e9 * 1.073e15
 COST = 0.0125 + 0.03
 MIN_N = 20
@@ -38,7 +39,8 @@ EXITS = [("hold", None, None), ("tp1.5", 1.5, None), ("tp2", 2.0, None),
 
 def load():
     coins = []
-    with open(DATA, encoding="utf-8") as f:
+    for path in DATA_FILES:
+      with open(path, encoding="utf-8") as f:
         for line in f:
             try:
                 d = json.loads(line)
