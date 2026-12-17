@@ -45,4 +45,4 @@ _Updated 2026-12-17 04:26 UTC · since 2026-12-16 03:28 UTC · 0.1 SOL per coin_
 | 22dmEqWB | 12-16 05:40 | stop -30% | -31% |
 | ANvzhb8P | 12-16 05:30 | stop -30% | -98% |
 | 5VCEFq1a | 12-17 00:21 | open | 0.74x |
-| 6gqG2cM8 | 12-17 03:06 | open | 0.93x |
+| 6gqG2cM8 | 12-17 03:06 | open | 0.82x |
