@@ -8,7 +8,7 @@
 - **Money now:** two businesses are built and ready. Neither is guaranteed. They need you for the legal bits only,
   because accounts and payments have to be in a real person's name.
 
-## Route B — digital products (fastest to switch on; about 2½–3½ hours for the first five, 6–8 hours to get everything listed)
+## Route B — digital products (fastest to switch on; about 2½–3½ hours for the first five, about 5½–6 hours to get everything listed)
 Eighteen products (two also as KDP paperbacks) and two bundles are finished in `business/products/`. They are UK roofing calculators, a CIS tracker, job costing,
 an invoice template, a day-rate calculator, a tools/van register, a team timesheet, a roof survey notebook, a guarantee certificate, a repair price list builder and job forms. All are formula-checked.
 1. Open an Etsy seller account in your name (30 min). Your ID and a bank account are needed. Etsy's £0.16-ish listing fee is per listing.
