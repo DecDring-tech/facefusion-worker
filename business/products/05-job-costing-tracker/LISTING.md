@@ -36,7 +36,7 @@ Log every quote, then add what the job really cost — materials, labour days, s
 
 Losing jobs are highlighted in red. Set your own day rate, cost per mile and job types. Room for 300 jobs. Opens with 3 example jobs.
 
-What you get: 1 × Excel file (.xlsx). Works in Excel and Google Sheets. Instant download.
+What you get: 1 × Excel file (.xlsx), made for Microsoft Excel. Instant download.
 
 Note: job profit is before overheads and tax — this is a management tool, not a tax return or bookkeeping software.
 

@@ -27,7 +27,7 @@ Run CIS for your subcontractors without the monthly headache.
 • Payment and deduction statement generator: pick the subbie and month, print or save as PDF, send within 14 days
 • Room for 40 subbies and 500 payments; tax year is a setting so it works for 2026/27, 2027/28 and later
 
-What you get: 1 × Excel file (.xlsx). Works in Excel and Google Sheets. Instant download.
+What you get: 1 × Excel file (.xlsx), made for Microsoft Excel. Instant download.
 
 Please note: this keeps your records and prepares the figures — you still file your monthly return with HMRC online or through your CIS/payroll software. Not tax advice; check gov.uk or your accountant.
 

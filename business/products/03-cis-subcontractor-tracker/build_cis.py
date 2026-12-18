@@ -28,7 +28,7 @@ txt=[("CIS Subcontractor Tracker — UK Construction Industry Scheme",H1),("",BL
 ("• Sole traders and partners: the CIS taken off is an advance payment towards your income tax and National Insurance, claimed on your Self Assessment return (self-employment pages). Limited companies: it is claimed back through the company's payroll (Employer Payment Summary), not Self Assessment.",BLK),
 ("• Use the CIS totals from the statements on your return. If they don't match your own figures, ask the contractor before you file.",BLK),("",BLK),
 ("This tracker is a record-keeping aid, not tax advice and not Making Tax Digital software. If in doubt, ask an accountant or HMRC.",BLK),
-(f"Works in Microsoft Excel and Google Sheets. Room for {N} payments and {NS} statements. For a new tax year, save a copy, clear the rows and change the year in Settings.",BLK)]
+(f"Made for Microsoft Excel. Room for {N} payments and {NS} statements. For a new tax year, save a copy, clear the rows and change the year in Settings.",BLK)]
 for i,(t,f) in enumerate(txt,1):
     c=hw.cell(i,1,t); c.font=f; c.alignment=Alignment(wrap_text=True)
 # Settings

@@ -1,7 +1,7 @@
 # Product 20 — Late Payment & Invoice Chaser (UK trades)
 
 **File:** `Late-Payment-Invoice-Chaser-UK.xlsx`. Rebuild with `build_latepay.py`; it has 2,437 formulas and 0 errors.
-Only Excel-2007-era functions are used, so it works in any Excel and in Google Sheets.
+Only Excel-2007-era functions are used. Not yet opened in Google Sheets (see TEST_DAY.md, Sitting 3).
 Tabs: Start Here · Dashboard · Settings · Invoices (200 rows) · Reminder Wording.
 
 **Law used (business customers only):** Late Payment of Commercial Debts (Interest) Act 1998.
@@ -73,7 +73,7 @@ Chasing money is the worst part of the job. This shows who owes you what, how la
 The interest rate depends on the Bank of England base rate. It's in a table you update each January and July, and the
 sheet tells you where to check.
 
-What you get: 1 × Excel file (.xlsx). Works in Excel and Google Sheets. Instant download.
+What you get: 1 × Excel file (.xlsx), made for Microsoft Excel. Instant download.
 This is a record-keeping tool, not legal advice. Please check the figures and rates before you rely on them. Before taking anyone
 to court, read the gov.uk guidance or speak to a solicitor.
 

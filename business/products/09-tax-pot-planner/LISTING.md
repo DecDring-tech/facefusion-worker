@@ -27,7 +27,7 @@ Made for UK sole traders (England, Wales & Northern Ireland). Each month, enter 
 
 Opens with example figures so you can see how it works.
 
-What you get: 1 × Excel file (.xlsx). Works in Excel and Google Sheets. Instant download.
+What you get: 1 × Excel file (.xlsx), made for Microsoft Excel. Instant download.
 
 Please note: estimates only — not for Scotland or limited companies, and it ignores other income, student loans and pension contributions. It does not cover VAT (if you're VAT-registered, enter figures excluding VAT), Class 2 NI or the trading allowance. It's a savings guide, not a tax return or tax advice.
 

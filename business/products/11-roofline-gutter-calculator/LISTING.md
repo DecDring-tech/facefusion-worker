@@ -28,7 +28,7 @@ Enter each run (front, back, sides) in metres: fascia, soffit and gutter lengths
 
 Stock lengths, bracket spacing and prices are all editable for the system you use. Opens with an example job.
 
-What you get: 1 × Excel file (.xlsx). Works in Excel and Google Sheets. Instant download.
+What you get: 1 × Excel file (.xlsx), made for Microsoft Excel. Instant download.
 
 Please note: an estimating aid — check the quantities and prices before you order or quote. Follow the gutter and roofline manufacturer's fitting instructions.
 It does not include cancellation wording: for homeowner jobs agreed at their home or remotely, use your trade body's or the legislation.gov.uk model cancellation form.

@@ -1,7 +1,7 @@
 # Product 14 — Trades Day Rate & Pricing Calculator (UK)
 
 **File:** `Trades-Day-Rate-and-Pricing-Calculator-UK.xlsx`. Rebuild with `build_dayrate.py`; it has 90 formulas and 0 errors.
-Only Excel-2007-era functions are used, so it works in any Excel and in Google Sheets.
+Only Excel-2007-era functions are used. Not yet opened in Google Sheets (see TEST_DAY.md, Sitting 3).
 
 **Worked example (made-up numbers, checked by hand):**
 - Overheads come to £14,096 a year.
@@ -39,7 +39,7 @@ Most tradespeople pick a day rate by guessing or copying someone else. This work
 
 Works for any trade. Made with roofers in mind, so weather days are built in.
 
-What you get: 1 × Excel file (.xlsx). Works in Excel and Google Sheets. Instant download.
+What you get: 1 × Excel file (.xlsx), made for Microsoft Excel. Instant download.
 Profit is shown before income tax and National Insurance. This is a planning tool, not financial or tax advice.
 
 How it was made: designed for UK roofers. The spreadsheet was built with the help of AI tools.

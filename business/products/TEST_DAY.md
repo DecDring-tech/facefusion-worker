@@ -1,4 +1,4 @@
-# Test day: try all the products in about 4 hours, in 3 sittings
+# Test day: try all the products in about 4½ hours, in 3 sittings
 
 Etsy's rules (since 22 Oct 2026) and plain honesty both need **you** to use each product before it's listed. Doing them one by one
 would take 6–8 hours. Most of them can be tested on **the same real job**, so follow this order instead.
@@ -22,7 +22,7 @@ Pick one recent **finished** job you priced yourself (a re-roof, flat roof, roof
 | 6 | 05 Job costing | Add this job plus 4 more recent ones. Does the profit look true? | 15 min |
 | 7 | 08 Paperwork pack (+ 18 Guarantee for your own use) | Fill in the completion sheet. Product 18 is held back from sale (it needs a solicitor), but you can edit it and use it on your own jobs. | 10 min |
 
-## Sitting 2 — your business numbers (about 1¾ hours)
+## Sitting 2 — your business numbers (about 2¼ hours)
 
 | Step | Product | What to do | Time |
 |---|---|---|---|
@@ -34,11 +34,16 @@ Pick one recent **finished** job you priced yourself (a re-roof, flat roof, roof
 | 13 | 15 Tools & van register | Your tools with serial numbers, your ladders, your real MOT and insurance dates. | 20 min |
 | 14 | 20 Late payment chaser | 5–10 real invoices (on a copy). Does it match what you know you're owed? Read the reminder wording. | 15 min |
 | 15 | 21 Enquiry & marketing tracker | Last 2–3 months of enquiries + what you paid for leads/adverts. Does it match your gut feeling? | 15 min |
+| 16 | 22 Scaffold & skip hire tracker | Your current and last few scaffold/skip hires. Does the cost match the supplier's invoice? (Check whether they count the day it goes up as day 1.) | 15 min |
+| 17 | 23 Repeat work reminders | 10–20 past gutter/moss/roof-check customers (only ones you're allowed to contact). Is the contact list who you'd actually get in touch with? Read the reminder text out loud. | 15 min |
 
 ## Sitting 3 — print & photos (about 45 min)
 - Print: 08 pack (6 pages), 10 log book (5–6 pages), 16 survey (2 pages). Use them on the next real
   job if you can, then photograph them on a clipboard or van seat, with **customer details hidden**.
 - Screenshots: each LISTING.md lists the 3–4 screenshots it needs. Take them from the **clean** files (example data), not your copies.
+- Google Sheets (15 min, optional): upload the spreadsheets to Google Drive and open each one in Google Sheets. Type one
+  number in each and check the totals change and nothing shows #NAME? or #ERROR!. Tell Claude which ones worked. Only those
+  listings get "Also works in Google Sheets" added back. Until then, the listings say "made for Microsoft Excel".
 - The first image (`etsy-thumbnail.png`) and the "What's inside" image (`etsy-whats-inside.png`) are already made in each folder.
 
 ---

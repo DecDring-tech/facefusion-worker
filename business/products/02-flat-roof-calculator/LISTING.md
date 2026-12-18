@@ -30,7 +30,7 @@ Enter up to 6 areas (length × width), your drip edge, wall upstand and kerb len
 
 Every coverage rate (resin per m², roll sizes, adhesive coverage) is on its own tab so you can match your supplier's data sheet. Opens with an example job and example prices so you can see how it works.
 
-What you get: 1 × Excel file (.xlsx). Works in Excel and Google Sheets. Instant download.
+What you get: 1 × Excel file (.xlsx), made for Microsoft Excel. Instant download.
 
 Please note: an estimating aid — you are responsible for checking quantities and prices before you quote. It does not include the cancellation notice you must give homeowners for jobs agreed at their home. Always follow the system manufacturer's installation guide and hot-works rules. Coverage rates are typical values; edit them to match your products.
 

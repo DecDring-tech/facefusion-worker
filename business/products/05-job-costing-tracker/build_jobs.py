@@ -22,7 +22,7 @@ for i,(t,f) in enumerate([("Trades Job Costing & Profit Tracker",H1),("",BLK),
 ("Costs: type them ex VAT if you're VAT-registered (you claim the VAT back), or including VAT if you're not.",BLK),
 ("The 'Check' column on the Jobs tab goes red if a number or date was typed or pasted as text, or a status isn't in the list - those rows can be left out of the totals until fixed.",BLK),("",BLK),
 ("Profit here is job profit before overheads (van, insurance, phone, accountant) and before tax. It is a management tool, not a tax return.",BLK),
-("Works in Microsoft Excel and Google Sheets. Room for 300 jobs — copy the last row down for more (the Dashboard counts rows up to 2,000).",BLK),
+("Made for Microsoft Excel. Room for 300 jobs — copy the last row down for more (the Dashboard counts rows up to 2,000).",BLK),
 ("The top figures and the job-type table cover every job on the sheet; the month table covers the 12 months from your year start. Start a fresh copy each year.",BLK)],1):
     c=hw.cell(i,1,t); c.font=f; c.alignment=Alignment(wrap_text=True)
 st=wb.create_sheet("Settings"); st.column_dimensions["A"].width=40; st.column_dimensions["B"].width=22

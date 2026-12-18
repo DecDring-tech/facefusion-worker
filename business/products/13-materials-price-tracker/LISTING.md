@@ -25,7 +25,7 @@ Prices go up between quoting and buying. See the latest price you've logged at e
 • Get a "price for quotes" with your own buffer for rises, ready to paste into your quote calculator
 • Comes with a starter list of common roofing materials. Edit it for any trade (up to 60 items, 4 merchants, 1,500 price lines).
 
-What you get: 1 × Excel file (.xlsx). Made for Excel (Microsoft 365 / Excel 2019 or later); should also work in Google Sheets. Instant download.
+What you get: 1 × Excel file (.xlsx). Made for Excel (Microsoft 365 / Excel 2019 or later). Instant download.
 
 How it was made: designed for UK roofers; the spreadsheet was built with the help of AI tools.
 

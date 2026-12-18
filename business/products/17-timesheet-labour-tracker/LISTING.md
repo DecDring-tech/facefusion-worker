@@ -42,7 +42,7 @@ See what your labour cost on every job, and what everyone's owed each week, with
 • Optional employer on-cost % (employer NI, pension, holiday pay) added to job costs
 • Built-in checks: names not on your team list, hours with no job ref
 
-What you get: 1 × Excel file (.xlsx). Works in Excel 2019 / Microsoft 365 and Google Sheets (older Excel versions aren't supported). Instant download.
+What you get: 1 × Excel file (.xlsx), made for Excel 2019 / Microsoft 365 (older Excel versions aren't supported). Instant download.
 It shows gross pay only. It is not payroll software, and doesn't work out tax, NI or CIS deductions.
 
 How it was made: designed for UK roofers. The spreadsheet was built with the help of AI tools.

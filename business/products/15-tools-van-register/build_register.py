@@ -59,7 +59,7 @@ lines = [
     ("• Ladders: check them before use every day and carry out regular detailed checks as the manufacturer says. This tab is", NORM),
     ("  only a record of the checks you do. See the HSE leaflet INDG455 'Safe use of ladders and stepladders'.", NORM),
     ("• This sheet holds no customer data. If you add names or numbers of other people, keep the file secure.", NORM),
-    ("• Works in Excel 2019 / Microsoft 365 and Google Sheets.", NORM),
+    ("• Made for Excel 2019 / Microsoft 365 (older Excel versions aren't supported).", NORM),
     ("", NORM),
     ("Made with the help of AI. The formulas were checked against worked examples.", GREY),
 ]

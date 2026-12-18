@@ -39,7 +39,7 @@ If your van is broken into tonight, could you give the police and your insurer e
 • Dates: MOT, service, van tax, insurance renewals, Self Assessment deadlines, cards. It counts down the days, with red and amber warnings
 • Comes with made-up example rows so you can see how it works
 
-What you get: 1 × Excel file (.xlsx). Works in Excel 2019 / Microsoft 365 and Google Sheets (older Excel versions aren't supported). Instant download.
+What you get: 1 × Excel file (.xlsx), made for Excel 2019 / Microsoft 365 (older Excel versions aren't supported). Instant download.
 It's a record-keeping tool, not a safety or legal document. Follow your ladder manufacturer's instructions and HSE guidance.
 
 How it was made: designed for UK roofers. The spreadsheet was built with the help of AI tools.

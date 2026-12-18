@@ -39,7 +39,7 @@ for i,(t,f) in enumerate([
 ("• VAT on insulation: installing insulation in a home is zero-rated until 31 March 2027 (HMRC Notice 708/6). The quote shows insulation as its own line with its own VAT rate (default 0%). Use 20% for non-residential work. Check the notice or ask your accountant. ⏳ Check the date each year.",BLK),
 ("• You are responsible for checking quantities and prices before you send a quote.",BLK),
 ("• Homeowner jobs agreed at the customer's home, or by phone or email, usually come with a 14-day right to cancel (Consumer Contracts Regulations 2013). You must give the cancellation information and model cancellation form with your quote — this file does not include them (get them from your trade body or legislation.gov.uk).",BLK),
-("• Works in Microsoft Excel and Google Sheets.",BLK)],1):
+("• Made for Microsoft Excel.",BLK)],1):
     c=hw.cell(i,1,t); c.font=f; c.alignment=Alignment(wrap_text=True)
 # System data
 sd=wb.create_sheet("System data")

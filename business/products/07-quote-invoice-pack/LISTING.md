@@ -20,7 +20,7 @@ reverse-charge wording · VAT + CIS £3,900 · reverse charge + CIS £3,190 (CIS
 
 ## ⚠️ Before listing — Dec
 1. Make one real quote and one real invoice with it (your details on your copy). 15 min. Also open it once in Google Sheets
-   (File → Import) and check the CIS and VAT drop-downs work there, because the listing says it works in Google Sheets.
+   (File → Import) and check the CIS and VAT drop-downs work there, if it works, the listing can say so.
 2. If you or your accountant spot anything an invoice of yours normally has that's missing, tell Claude.
 3. Screenshots: Quote (no VAT), Invoice (VAT 20%), Invoice (reverse charge + CIS), My details.
 
@@ -40,7 +40,7 @@ A quote and invoice template made for UK trades — it handles the awkward bits 
 • Quote includes validity period and a "hidden defects priced separately" note; invoice includes tax point, payment terms and reference
 • Prints neatly or saves as PDF
 
-What you get: 1 × Excel file (.xlsx) with Quote and Invoice tabs. Works in Excel and Google Sheets. Instant download.
+What you get: 1 × Excel file (.xlsx) with Quote and Invoice tabs, made for Microsoft Excel. Instant download.
 
 Please note: a template, not tax advice. Check gov.uk if you're unsure which VAT treatment applies to a job. It does not include the cancellation notice and model cancellation form you must give homeowners for jobs agreed at their home or by phone/email.
 

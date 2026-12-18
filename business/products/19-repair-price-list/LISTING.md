@@ -1,7 +1,7 @@
 # Product 19 — Roof Repair Price List Builder
 
 **File:** `Roof-Repair-Price-List-Builder.xlsx`. Rebuild with `build_repairs.py`; it has 403 formulas and 0 errors.
-Only Excel-2007-era functions, so it works in any Excel and in Google Sheets.
+Only Excel-2007-era functions are used. Not yet opened in Google Sheets (see TEST_DAY.md, Sitting 3).
 
 **Worked example (made-up times and costs, checked by hand):**
 - £250 day rate over 8 h = £31.25/h per person. Materials +15%, access +10%, £120 minimum, round up to £5.
@@ -41,7 +41,7 @@ it the same way every time.
 • Price Guide: a clean "prices from" list to print, send or put on your website, with VAT added if you're registered
 • Comes with 12 common roof repairs as made-up examples. Replace them with your own figures
 
-What you get: 1 × Excel file (.xlsx). Works in Excel and Google Sheets. Instant download.
+What you get: 1 × Excel file (.xlsx), made for Microsoft Excel. Instant download.
 The example times and costs are for illustration only. Use your own.
 
 How it was made: designed for UK roofers. The spreadsheet was built with the help of AI tools.

@@ -33,7 +33,7 @@ For each payment, enter the gross amount (ex VAT), the materials part and what y
 
 Set the tax year once (works for 2026/27, 2027/28 and later years). Room for 400 payments, 120 statements and 20 contractors. Opens with 3 example payments and 2 example statements.
 
-What you get: 1 × Excel file (.xlsx). Works in Excel and Google Sheets. Instant download.
+What you get: 1 × Excel file (.xlsx), made for Microsoft Excel. Instant download.
 
 Please note: a record-keeping aid, not tax advice and not Making Tax Digital software. Use the figures on your contractors' statements for your tax return, and ask an accountant if unsure.
 

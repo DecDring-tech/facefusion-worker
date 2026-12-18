@@ -1,6 +1,6 @@
 # Product 01 — UK Pitched Roof Quote & Materials Calculator
 
-**File:** `UK-Pitched-Roof-Quote-Calculator.xlsx` (Excel; opens in Google Sheets). 129 formulas, 0 errors (checked by recalculation),
+**File:** `UK-Pitched-Roof-Quote-Calculator.xlsx` (Excel). 129 formulas, 0 errors (checked by recalculation),
 example job checked against worked examples: 87.9 m² roof → 935 tiles, 66 battens (16 courses × 9 m × 2 slopes + 10% waste), 3 membrane rolls, 24 ridge tiles (now with waste), quote £7,607 (was £7,534 before the review fixes).
 
 ## ⚠️ Before listing — Dec must do this (Etsy rules since 22 Oct 2026, see `../../03-marketplace-products-research.md`)
@@ -35,7 +35,7 @@ Includes typical data for large and small interlocking concrete tiles, plain til
 
 You enter YOUR merchant prices once — the file opens with an example job and example prices so you can see how it works.
 
-What you get: 1 × Excel file (.xlsx). Works in Microsoft Excel and Google Sheets (free). Instant download.
+What you get: 1 × Excel file (.xlsx), made for Microsoft Excel. Instant download.
 
 Please note: this is an estimating aid. You are responsible for checking quantities and prices before you quote. It does not include the cancellation notice you must give homeowners for jobs agreed at their home. Always check on site and follow the manufacturer's fixing specification and BS 5534. Tile sizes and gauges in the file are typical values — edit them to match your product.
 

@@ -44,7 +44,7 @@ for i, (t, f) in enumerate([
     ("  Displayed prices must not mislead (Digital Markets, Competition and Consumers Act 2024 / CMA guidance). If VAT applies,", NORM),
     ("  show prices including VAT to householders.", NORM),
     ("• Scaffold is usually priced per job. Use the 'Access' column or quote it separately.", NORM),
-    ("• Works in Excel and Google Sheets.", NORM),
+    ("• Made for Microsoft Excel.", NORM),
     ("", NORM),
     ("Made with the help of AI. The formulas were checked against worked examples.", GREY),
 ], 1):

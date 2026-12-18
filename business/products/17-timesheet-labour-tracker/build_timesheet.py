@@ -56,7 +56,7 @@ lines = [
     ("• 'On-cost %' (Team tab) lets you add employer costs such as employer NI, pension and holiday pay to job costs. Use your own figure.", NORM),
     ("• Whether someone is employed or self-employed depends on how they really work, not on what you call them. See gov.uk", NORM),
     ("  ('Check employment status for tax').", NORM),
-    ("• Works in Excel and Google Sheets.", NORM),
+    ("• Made for Excel 2019 / Microsoft 365 (older Excel versions aren't supported).", NORM),
     ("", NORM),
     ("Made with the help of AI. The formulas were checked against worked examples.", GREY),
 ]

@@ -1,7 +1,7 @@
 # Product 21 — Enquiry & Marketing Tracker (UK trades)
 
 **File:** `Enquiry-and-Marketing-Tracker-UK.xlsx`. Rebuild with `build_enquiry.py`; it has 1,562 formulas and 0 errors.
-Only Excel-2007-era functions are used, so it works in any Excel and in Google Sheets.
+Only Excel-2007-era functions are used. Not yet opened in Google Sheets (see TEST_DAY.md, Sitting 3).
 Tabs: Start Here · Dashboard · Settings (up to 12 sources, margin) · Enquiries (300 rows) · Spend (200 rows).
 
 What it answers: "Which adverts, lead sites and listings actually bring me paying work, and which just cost money?"
@@ -58,7 +58,7 @@ Paying for leads, directory listings, leaflets or adverts? This shows which ones
 Comes with 10 common sources (word of mouth, website, online map listing, trade directory, lead-buying site, social
 media, van signage, leaflets…). Rename them or add your own.
 
-What you get: 1 × Excel file (.xlsx). Works in Excel and Google Sheets. Instant download.
+What you get: 1 × Excel file (.xlsx), made for Microsoft Excel. Instant download.
 The estimated profit uses one margin for every job, so it's a rough guide. Money spent in one month (leaflets, signage, a yearly
 listing) can bring jobs months later, so look at a few months together. This is a record-keeping tool, not financial advice.
 

@@ -3,7 +3,7 @@
 Rules to keep the shop safe (from `../03-marketplace-products-research.md`):
 - A real person (you) must be involved in every product: you test it on real jobs, and you look over and publish every listing yourself. Claude's lister (`business/etsy_lister/`) only uses Etsy's official API to make DRAFTS of named products in your own shop; nothing goes live until you've checked the draft, answered Etsy's "how it was made" AI question and pressed publish (or told Claude "publish NN" after checking it). No mass auto-posting.
 - Disclose AI use on every listing (the "How it was made" line is already in each `LISTING.md`) and tick Etsy's AI question honestly.
-- No brand names in titles, tags or images (Marley, Redland, Checkatrade, HMRC logo, Excel logo…). Writing "works in Excel and Google Sheets" in the description is fine.
+- No brand names in titles, tags or images (Marley, Redland, Checkatrade, HMRC logo, Excel logo…). Writing "made for Microsoft Excel" in the description is fine. Only add "works in Google Sheets" for a file once it has been checked there.
 - No fake reviews, and don't ask friends to buy and review — that's illegal (DMCC Act 2024) and against Etsy's rules.
 - Each listing's "How it was made" line says *designed and tested by a UK roofer*. Only list a product after you've done its test in `TEST_DAY.md`. If you list one you haven't tested, change that line to "designed for UK roofers".
 
@@ -19,7 +19,7 @@ Don't pick a name that's already a trade mark or a company in trades software.
 **About (story):**
 > I'm a working UK roofer. I got fed up with pricing jobs on the back of a receipt and chasing CIS statements, so I put together the tools I wanted: quote calculators for pitched and flat roofs, a job costing tracker, invoice templates that handle VAT, reverse charge and CIS, and the paperwork I use on site.
 >
-> I run each tool on a real job of mine before it goes in the shop. They're built in Excel; most also work in Google Sheets (each listing says). I use AI tools to help build and check the spreadsheets, and I check and adjust everything myself.
+> I run each tool on a real job of mine before it goes in the shop. They're built for Microsoft Excel (each listing says which version). I use AI tools to help build and check the spreadsheets, and I check and adjust everything myself.
 
 _(Dec: only list a product once you've done its "run one real job through it" step — otherwise that sentence isn't true. Every product has also had an independent check for errors and misleading claims; that is not the same as a real-job test.)_
 >
@@ -27,7 +27,7 @@ _(Dec: only list a product once you've done its "run one real job through it" st
 
 (Change any line that isn't true for you before posting it.)
 
-**Announcement:** New: roofing quote calculators for pitched and flat roofs (GRP, EPDM, felt). Instant download, works in Excel and Google Sheets.
+**Announcement:** New: roofing quote calculators for pitched and flat roofs (GRP, EPDM, felt). Instant download, made for Microsoft Excel.
 
 ## 3. Policies (Etsy fills most of these in; your answers)
 - **Digital items:** instant download. Because it's digital content delivered straight away, buyers agree at checkout that they lose the 14-day cancellation right. Etsy handles this wording.
@@ -35,8 +35,8 @@ _(Dec: only list a product once you've done its "run one real job through it" st
 - **Privacy:** use Etsy's standard privacy policy. You only get buyers' data through Etsy.
 
 ## 4. FAQ (paste into the shop's FAQ)
-- **Does it work on my phone?** Yes, in the free Google Sheets app. Editing is easiest on a laptop or tablet.
-- **Do I need Excel?** No. Open it in Google Sheets: File → Import, or upload to Google Drive and open it.
+- **Does it work on my phone?** The spreadsheets are made for Excel, which has a free phone app. Editing is easiest on a laptop or tablet.
+- **Do I need Excel?** Each listing says what it's made for. Only say Google Sheets works for a file once it has been opened and checked there (TEST_DAY.md, Sitting 3).
 - **Will it work for my exact tiles?** The tile and slate data is editable. Put in the cover width and gauge from your manufacturer's data sheet.
 - **Is the tax stuff official?** No. It's a record-keeping and estimating aid, not tax advice or Making Tax Digital software. Check gov.uk or ask your accountant.
 - **Can I share it with my mate?** Please don't. It's licensed for one business. Buy one each and it keeps the tools coming.
@@ -47,7 +47,7 @@ For each product, 5–7 images, at least 2000 px on the shortest side:
    When you upload it, Etsy may show a square crop in search results. Use the thumbnail crop tool in the listing editor so the title stays visible.
 2. The inputs tab with example figures.
 3. The results or quote tab.
-4. A phone screenshot in Google Sheets.
+4. A phone screenshot (in the Excel app, or in Google Sheets once that file has been checked there).
 5. "What's included" image: **already made**: `etsy-whats-inside.png` in each spreadsheet folder, built from the file's real tab names (`make_inside.py`).
 6. A real photo: the printed quote or form on a clipboard, van seat or roof job (no customer addresses visible).
 Free tool for adding titles to screenshots: Canva (free plan). Don't use other sellers' mock-ups or paid fonts you haven't licensed.

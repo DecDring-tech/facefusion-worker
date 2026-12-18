@@ -30,7 +30,7 @@ Work out the lead for a chimney (or any leadwork) — weight, cost, and an estim
 
 Opens with an example chimney and example prices — put in your merchant's price per kg.
 
-What you get: 1 × Excel file (.xlsx). Works in Excel and Google Sheets. Instant download.
+What you get: 1 × Excel file (.xlsx), made for Microsoft Excel. Instant download.
 
 Please note: an estimating aid — check sizes, quantities and prices before you order or quote. Suggested widths and codes are typical starting points: follow the lead manufacturer's / Lead Sheet Training Academy guidance for piece sizes, maximum lengths, laps and fixing, and HSE guidance on working with lead. It does not include cancellation wording for homeowner quotes — use your trade body's or the legislation.gov.uk model form.
 
