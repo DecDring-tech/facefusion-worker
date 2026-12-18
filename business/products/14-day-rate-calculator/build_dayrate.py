@@ -52,7 +52,7 @@ lines = [
     ("• Materials are NOT in the day rate. Price them per job (Job Price Check tab) with your own mark-up.", NORM),
     ("• This is a planning tool, not financial or tax advice. Check big decisions with an accountant.", NORM),
     ("", NORM),
-    ("Made with the help of AI and checked by hand against worked examples.", GREY),
+    ("Made with the help of AI. The formulas were checked against worked examples.", GREY),
 ]
 for i, (t, f) in enumerate(lines, 1):
     c = s.cell(row=i, column=1, value=t)

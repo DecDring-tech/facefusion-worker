@@ -61,7 +61,7 @@ lines = [
     ("• This sheet holds no customer data. If you add names or numbers of other people, keep the file secure.", NORM),
     ("• Works in Excel 2019 / Microsoft 365 and Google Sheets.", NORM),
     ("", NORM),
-    ("Made with the help of AI and checked by hand against worked examples.", GREY),
+    ("Made with the help of AI. The formulas were checked against worked examples.", GREY),
 ]
 for i, (t, f) in enumerate(lines, 1):
     s.cell(row=i, column=1, value=t).font = f

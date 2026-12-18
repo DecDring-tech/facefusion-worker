@@ -138,10 +138,12 @@ stop-first if a bar touches both, TRAIN / CHECK / FINAL periods by date. Pass = 
 |---|---|---|---|
 | **US500** (S&P 500 index CFD) | 1,329,104 one-minute bars, 1,024 days, Jan 2023 – Dec 2026, 6 missing days; slip 0.06 pts/side | **0 pass.** Best: NY opening-range 09:30–10:00 RR2 t=+1.22; PDH/PDL fade RR2 t=+0.80 (lost in FINAL). Worst: London failed-break fade t=−3.54, Donchian 20 t=−3.05 | **0 pass.** Best: Judas/NY reversal RR1.5 t=+0.12 (lost in FINAL). Silver Bullet t=−6.96, FVG+bias t=−5.11, London breakout t=−4.38 — reliably losing after costs |
 | **EUR/USD** | 1,473,247 one-minute bars, 1,240 days, Jan 2023 – Dec 2026, 1 missing day; slip 0.00001 (0.1 pip)/side | **0 pass.** Best: H1 RSI(2)+EMA200 t=+1.04 (positive in all three periods, but only +0.005% a trade — far too small to be sure it is real); VWAP reversion k=2 t=+0.73. Worst: London failed-break fade t=−4.47, NY failed-break fade t=−2.44 | **0 pass.** Best: London raid RR3 t=+1.57 (lost in TRAIN). Silver Bullet t=−4.02, FVG+bias t=−4.06, Turtle Soup t=−2.63 — losing after costs |
-| Silver (XAG/USD) | download ~85% done (back to Aug 2023) | pending | pending |
+| **Silver (XAG/USD)** | 1,392,511 one-minute bars, 1,024 days, Jan 2023 – Dec 2026, 7 missing days; real bid/ask spread + slippage | **0 pass.** Best: H1 Donchian 55 trend breakout t=+0.85 (positive in all three periods, but only 201 trades and one big year — not enough to trust); Donchian 20, EMA, Supertrend near zero. Worst: London failed-break fade t=−13.3, NY failed-break fade t=−7.8, NY 08:20 ORB t=−5.1 | **0 pass, all 29 negative.** Silver Bullet t=−12.9, Turtle Soup t=−10.8, FVG+bias t=−8.7. Silver's wider spread makes every short-term setup lose clearly |
 
-What this adds: the US500 and EUR/USD results match gold. The well-known intraday setups are free or slightly negative
+What this adds: US500, EUR/USD and silver all match gold — 0 of 236 tests passed across the four markets. The well-known intraday setups are free or slightly negative
 before costs, and the costs then make them losers. The ICT "Silver Bullet" lost on the US index too (t=−7),
-the clearest negative result in the whole project, and it lost on EUR/USD as well (t=−4).
-Across gold, US500 and EUR/USD, the Silver Bullet and FVG+bias rules lost money in every market.
-(Results files: `results/us500_lab_full_12181620.txt`, `results/us500_ict_full_12181620.txt`, `results/eurusd_lab_full_12181705.txt`, `results/eurusd_ict_full_12181705.txt`.)
+the clearest negative result in the whole project, and it lost on EUR/USD (t=−4) and silver (t=−13) as well.
+Across gold, US500, EUR/USD and silver, the Silver Bullet and FVG+bias rules lost money in every market.
+The one faint pattern: slow hourly trend breakouts (Donchian 55) were positive in all three periods on silver, but t<1 —
+the same family that failed on 35 daily markets (§11). Not worth trading; noted only so it isn't re-tested from scratch.
+(Results files: `results/us500_lab_full_12181620.txt`, `results/us500_ict_full_12181620.txt`, `results/eurusd_lab_full_12181705.txt`, `results/eurusd_ict_full_12181705.txt`, `results/xagusd_lab_full_12181746.txt`, `results/xagusd_ict_full_12181746.txt`.)

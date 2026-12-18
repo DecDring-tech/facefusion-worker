@@ -52,7 +52,8 @@ lines = [
     ("HOW TO USE (about 10 minutes to set up, then 1 minute per invoice)", BOLD),
     ("1. 'Settings' tab: type your usual payment terms (days) and how often you want to chase. Check the interest-rate table (see below).", NORM),
     ("2. 'Invoices' tab: one row per invoice - number, customer, Business or Homeowner, date, total, terms. Delete the example rows first.", NORM),
-    ("3. When money comes in, type it in 'Paid so far'. When it's all paid, type the date in 'Date paid in full'.", NORM),
+    ("3. If part of an invoice is paid, type the total part-paid in 'Part-paid so far'. When the last payment arrives, type its date in", NORM),
+    ("   'Date paid in full' and leave 'Part-paid so far' as it was - the sheet then works out interest on the part that was paid late.", NORM),
     ("4. When you chase someone, type the date in 'Last chased'. The sheet tells you when to chase again (CHASE shows in red).", NORM),
     ("5. 'Dashboard' tab: total owed, how late it is, who to chase today, average days to get paid.", NORM),
     ("6. 'Reminder Wording' tab: short polite reminder texts/emails you can copy and edit.", NORM),
@@ -71,10 +72,15 @@ lines = [
     ("• The base rate changes. The rate used is the one on 31 December (for debts that become late from January to June) or", NORM),
     ("  30 June (July to December). Each January and July, check gov.uk ('Late commercial payments: charging interest') and add a row", NORM),
     ("  to the table on the Settings tab. If a row is missing the sheet shows ADD RATE.", NORM),
-    ("• Interest is worked out simply: amount owed × rate × days late ÷ 365. If part-payments were made late, the figure is an estimate.", NORM),
+    ("• Interest is worked out simply: amount owed × rate × days late ÷ 365. Part-payments are treated as paid on time, so if some", NORM),
+    ("  were late you could claim a little more than shown. The fixed sum is based on the amount that was paid late.", NORM),
+    ("• Business customers with no agreed terms: by law payment is due 30 days after the invoice (Settings tab). Only use shorter", NORM),
+    ("  terms for a business if they agreed your terms before the job.", NORM),
+    ("• If your contract sets its own late-payment interest or charges, those apply instead of the figures here.", NORM),
+    ("• You are responsible for checking the figures and rates before you rely on them or send them to anyone.", NORM),
     ("• This is a record-keeping tool, not legal advice. Before taking anyone to court, read the gov.uk guidance or speak to a solicitor.", NORM),
     ("", NORM),
-    ("Made with the help of AI and checked by hand against worked examples.", GREY),
+    ("Made with the help of AI. The formulas were checked against worked examples.", GREY),
 ]
 for i, (t, f) in enumerate(lines, 1):
     c = s.cell(row=i, column=1, value=t)
@@ -89,9 +95,10 @@ st["A1"] = "Settings"; st["A1"].font = H1
 st["A2"] = "Your usual terms, how often to chase, and the late-payment interest rates."; st["A2"].font = GREY
 rows = [
     (4, "Your business name", "Your Business Name", None, "Shown on the Dashboard"),
-    (5, "Usual payment terms (days after invoice)", 14, '0', "Used when an invoice row has no terms typed. By law, if no date was agreed with a business customer, it's 30 days"),
+    (5, "Usual payment terms for homeowners (days)", 14, '0', "Used when a homeowner invoice row has no terms typed"),
     (6, "Work things out as at (leave blank = today)", None, DATE, "Only fill this to look back at a past date. Leave it blank normally"),
     (8, "Chase again every (days)", 7, '0', "After you chase, the sheet asks you to chase again this many days later"),
+    (9, "Payment terms for business customers (days)", 30, '0', "The law's default is 30 days. Use less only if the customer agreed your terms before the job"),
 ]
 for r, label, val, fmt, note in rows:
     st.cell(row=r, column=1, value=label).font = NORM
@@ -99,10 +106,10 @@ for r, label, val, fmt, note in rows:
     if fmt: c.number_format = fmt
     st.cell(row=r, column=4, value=note).font = GREY
 st["A7"] = "Date used for 'how late'"; st["A7"].font = BOLD
-st["B7"] = '=IF(B6="",TODAY(),B6)'; st["B7"].number_format = DATE; st["B7"].fill = OUTFILL; st["B7"].border = BOX; st["B7"].font = BOLD
+st["B7"] = '=IF(B6="",TODAY(),INT(B6))'; st["B7"].number_format = DATE; st["B7"].fill = OUTFILL; st["B7"].border = BOX; st["B7"].font = BOLD
 
 st["A10"] = "Late-payment interest rate table (business customers only)"; st["A10"].font = BOLD
-hdr = ["Debt became late on or after", "Bank of England base rate on the reference day", "Interest rate you can claim (base + 8%)", "Reference day / where to check"]
+hdr = ["Half-year starting (1 Jan or 1 Jul)", "Bank of England base rate on the reference day", "Interest rate you can claim (base + 8%)", "Reference day / where to check"]
 for j, h in enumerate(hdr, 1):
     c = st.cell(row=11, column=j, value=h); c.font = H2; c.fill = HFILL; c.border = BOX
     c.alignment = Alignment(wrap_text=True, vertical="center")
@@ -110,7 +117,7 @@ st.row_dimensions[11].height = 30
 rates = [
     (date(2026, 1, 1), 0.0375, "Base rate on 31 Dec 2025. Check on gov.uk"),
     (date(2026, 7, 1), 0.0375, "Base rate on 30 Jun 2026. Check on gov.uk"),
-    (date(2027, 1, 1), 0.04, "Base rate on 31 Dec 2026 (it was 4% after the 17 Dec 2026 decision). Confirm on gov.uk in January"),
+    (date(2027, 1, 1), 0.04, "Base rate on 31 Dec 2026: 4% since 5 Nov 2026 (news reports say held on 17 Dec). Confirm on gov.uk in January"),
 ]
 RT0, RT1 = 12, 23
 for k in range(RT1 - RT0 + 1):
@@ -123,10 +130,14 @@ for k in range(RT1 - RT0 + 1):
         a.value, b.value, note = rates[k]
         st.cell(row=r, column=4, value=note).font = GREY
     elif k == len(rates):
-        st.cell(row=r, column=4, value="Next row: 01/07/2027 - type the base rate on 30 Jun 2027").font = GREY
+        st.cell(row=r, column=4, value="Next row: 01/07/2027 - type it once the 30 Jun 2027 base rate is known. Until then late invoices show ADD RATE").font = GREY
     cc = st.cell(row=r, column=3, value=f'=IF(OR(A{r}="",B{r}=""),"",B{r}+0.08)')
     cc.number_format = PCT; cc.border = BOX; cc.fill = OUTFILL
-st.cell(row=RT1 + 1, column=1, value="Keep the dates in order, oldest at the top. Rates for 2026-27 typed in December 2026 - always check gov.uk.").font = GREY
+st.cell(row=RT1 + 1, column=1, value="Dates must be 1 January or 1 July. Rates for 2026-27 typed in December 2026 - always check gov.uk.").font = GREY
+dvr1 = DataValidation(type="date", operator="between", formula1="DATE(2000,1,1)", formula2="DATE(2100,12,31)", allow_blank=True)
+dvr1.error = "Type a date: 1 January or 1 July of a year"; st.add_data_validation(dvr1); dvr1.add(f"A{RT0}:A{RT1}")
+dvr2 = DataValidation(type="decimal", operator="between", formula1="0", formula2="0.2", allow_blank=True)
+dvr2.error = "Type the base rate as a percentage, e.g. 4%"; st.add_data_validation(dvr2); dvr2.add(f"B{RT0}:B{RT1}")
 
 st["A26"] = "Fixed recovery sum per late invoice (business customers only)"; st["A26"].font = BOLD
 for j, h in enumerate(["Invoice total from", "Fixed sum you can claim", "", "Notes"], 1):
@@ -153,7 +164,7 @@ iv["A2"].font = GREY
 cols = [
     ("A", "Invoice no.", 11, True), ("B", "Customer", 33, True), ("C", "Business or Homeowner", 13, True),
     ("D", "Invoice date", 12, True), ("E", "Invoice total £ (inc VAT)", 13, True), ("F", "Terms (days) - blank = usual", 11, True),
-    ("G", "Due date", 12, False), ("H", "Paid so far £", 12, True), ("I", "Date paid in full", 12, True),
+    ("G", "Due date", 12, False), ("H", "Part-paid so far £", 12, True), ("I", "Date paid in full", 12, True),
     ("J", "Still owed £", 12, False), ("K", "Days late", 8, False), ("L", "Status", 17, False),
     ("M", "Interest rate (business)", 11, False), ("N", "Interest to date £", 11, False), ("O", "Fixed sum £", 9, False),
     ("P", "Total you can ask for £", 13, False), ("Q", "Last chased", 12, True), ("R", "Next chase", 12, False),
@@ -171,23 +182,28 @@ RA = f"Settings!$A${RT0}:$A${RT1}"
 RC = f"Settings!$C${RT0}:$C${RT1}"
 ASAT = "Settings!$B$7"
 for r in range(R0, R1 + 1):
+    PAID = f'AND(ISNUMBER(I{r}),I{r}<={ASAT})'
+    AFTER = f'AND(ISNUMBER(D{r}),INT(D{r})>{ASAT})'
+    DEBT = f'IF({PAID},MAX(0,N(E{r})-N(H{r})),J{r})'
     f = {
-        "G": f'=IF(OR(A{r}="",D{r}=""),"",D{r}+IF(F{r}="",Settings!$B$5,F{r}))',
-        "J": f'=IF(A{r}="","",IF(I{r}<>"",0,MAX(0,N(E{r})-N(H{r}))))',
-        "K": f'=IF(G{r}="","",IF(I{r}<>"",MAX(0,I{r}-G{r}),IF(J{r}<=0,0,MAX(0,{ASAT}-G{r}))))',
-        "L": (f'=IF(A{r}="","",IF(G{r}="","ADD DATE",IF(J{r}<=0,IF(K{r}>0,"Paid late","Paid"),'
+        "G": f'=IF(OR(A{r}="",D{r}=""),"",INT(D{r})+IF(F{r}="",IF(C{r}="Business",Settings!$B$9,Settings!$B$5),F{r}))',
+        "J": f'=IF(A{r}="","",IF(OR(ISTEXT(E{r}),ISTEXT(H{r})),"CHECK AMOUNT",IF(OR({AFTER},{PAID}),0,MAX(0,N(E{r})-N(H{r})))))',
+        "K": f'=IF(G{r}="","",IF({AFTER},0,IF({PAID},MAX(0,INT(I{r})-G{r}),IF(AND(ISNUMBER(J{r}),N(J{r})<=0),0,MAX(0,{ASAT}-G{r})))))',
+        "L": (f'=IF(A{r}="","",IF(G{r}="","ADD DATE",IF(ISTEXT(J{r}),"CHECK AMOUNT",IF({AFTER},"After as-at date",'
+              f'IF(J{r}<=0,IF(K{r}>0,"Paid late","Paid"),'
               f'IF(K{r}=0,"Not due yet",IF(K{r}<=30,"1-30 days late",IF(K{r}<=60,"31-60 days late",'
-              f'IF(K{r}<=90,"61-90 days late","Over 90 days late")))))))'),
-        "M": (f'=IF(OR(A{r}="",C{r}<>"Business",G{r}=""),"",IF(SUMPRODUCT(MAX(({RA}<=G{r}+1)*{RA}))=0,"ADD RATE",'
-              f'INDEX({RC},MATCH(SUMPRODUCT(MAX(({RA}<=G{r}+1)*{RA})),{RA},0))))'),
-        "N": f'=IF(A{r}="","",IF(OR(C{r}<>"Business",NOT(ISNUMBER(M{r})),N(K{r})<=0),0,ROUND(IF(I{r}<>"",N(E{r}),J{r})*M{r}*K{r}/365,2)))',
-        "O": (f'=IF(A{r}="","",IF(AND(C{r}="Business",N(K{r})>0),IF(N(E{r})>=Settings!$A$30,Settings!$B$30,'
-              f'IF(N(E{r})>=Settings!$A$29,Settings!$B$29,Settings!$B$28)),0))'),
-        "P": f'=IF(A{r}="","",J{r}+N{r}+O{r})',
+              f'IF(K{r}<=90,"61-90 days late","Over 90 days late")))))))))'),
+        "M": (f'=IF(OR(A{r}="",C{r}<>"Business",G{r}=""),"",IFERROR(INDEX({RC},MATCH(DATE(YEAR(G{r}+1),'
+              f'IF(MONTH(G{r}+1)<=6,1,7),1),{RA},0))+0,"ADD RATE"))'),
+        "N": (f'=IF(A{r}="","",IF(OR(C{r}<>"Business",NOT(ISNUMBER(M{r})),NOT(ISNUMBER(J{r})),N(K{r})<=0),0,'
+              f'ROUND({DEBT}*M{r}*K{r}/365,2)))'),
+        "O": (f'=IF(A{r}="","",IF(AND(C{r}="Business",N(K{r})>0,ISNUMBER(J{r})),IF({DEBT}<=0,0,IF({DEBT}>=Settings!$A$30,Settings!$B$30,'
+              f'IF({DEBT}>=Settings!$A$29,Settings!$B$29,Settings!$B$28))),0))'),
+        "P": f'=IF(A{r}="","",IF(ISNUMBER(J{r}),J{r}+N{r}+O{r},"CHECK AMOUNT"))',
         "R": f'=IF(OR(A{r}="",N(J{r})<=0,N(K{r})<=0),"",IF(Q{r}="",{ASAT},Q{r}+Settings!$B$8))',
         "S": f'=IF(R{r}="","",IF(R{r}<={ASAT},"CHASE",""))',
         "U": f'=IF(AND(ISNUMBER(J{r}),N(J{r})>0),N(K{r}),0)',
-        "V": f'=IF(AND(I{r}<>"",ISNUMBER(D{r})),I{r}-D{r},"")',
+        "V": f'=IF(AND({PAID},ISNUMBER(D{r})),INT(I{r})-INT(D{r}),"")',
     }
     for col, h, wdt, is_in in cols:
         c = iv[f"{col}{r}"]; c.border = BOX
@@ -203,13 +219,13 @@ for r in range(R0, R1 + 1):
 
 ex = [
     ("INV-099", "Mr Taylor (example)", "Homeowner", date(2026, 8, 14), 1150, 14, None, None, date(2026, 12, 1), "Promised to pay end of month"),
-    ("INV-101", "Mrs Patel (example)", "Homeowner", date(2026, 10, 2), 4850, 14, 4850, date(2026, 10, 20), None, ""),
+    ("INV-101", "Mrs Patel (example)", "Homeowner", date(2026, 10, 2), 4850, 14, None, date(2026, 10, 20), None, ""),
     ("INV-102", "Brookside Lettings Ltd (example)", "Business", date(2026, 10, 9), 1260, 30, None, None, date(2026, 11, 20), "Accounts dept"),
     ("INV-103", "Mr & Mrs Jones (example)", "Homeowner", date(2026, 10, 23), 780, 14, 300, None, date(2026, 12, 14), "Paying in parts"),
     ("INV-104", "Oakfield Builders Ltd (example)", "Business", date(2026, 10, 30), 12400, 30, 6000, None, None, "Subbie work - stage 1"),
     ("INV-105", "Mr Green (example)", "Homeowner", date(2026, 11, 13), 350, 14, None, None, None, ""),
     ("INV-106", "Hill Farm Estates (example)", "Business", date(2026, 11, 20), 2940, 30, None, None, None, ""),
-    ("INV-107", "Ms Ahmed (example)", "Homeowner", date(2026, 12, 1), 6200, 14, 6200, date(2026, 12, 10), None, ""),
+    ("INV-107", "Ms Ahmed (example)", "Homeowner", date(2026, 12, 1), 6200, 14, None, date(2026, 12, 10), None, ""),
     ("INV-108", "Riverside Property Ltd (example)", "Business", date(2026, 12, 5), 640, 14, None, None, None, ""),
 ]
 for k, (no, cust, typ, d, tot, terms, paid, pdate, chased, note) in enumerate(ex):
@@ -230,7 +246,7 @@ dvt.error = "Type the number of days, 0 to 365"; iv.add_data_validation(dvt); dv
 for c5, ftxt in ((st["B5"], None), (st["B8"], None)):
     pass
 dvs = DataValidation(type="whole", operator="between", formula1="1", formula2="365", allow_blank=False)
-dvs.error = "Type a number of days from 1 to 365"; st.add_data_validation(dvs); dvs.add("B5"); dvs.add("B8")
+dvs.error = "Type a number of days from 1 to 365"; st.add_data_validation(dvs); dvs.add("B5"); dvs.add("B8"); dvs.add("B9")
 
 iv.conditional_formatting.add(f"S{R0}:S{R1}", CellIsRule(operator="equal", formula=['"CHASE"'], fill=REDFILL, font=Font(name=F, bold=True, color="9C0006")))
 iv.conditional_formatting.add(f"L{R0}:L{R1}", FormulaRule(formula=[f'OR(L{R0}="61-90 days late",L{R0}="Over 90 days late")'], fill=REDFILL))
@@ -278,8 +294,8 @@ for k, (lab, lo, hi) in enumerate(bands):
 head(16, "TO DO")
 put(17, "Invoices to chase today", f'=COUNTIF({I("S")},"CHASE")', '0', key=True, note="Filter the Invoices tab on 'Chase now?' = CHASE")
 put(18, "Longest-late unpaid invoice (days)", f"=MAX({I('U')})", '0')
-put(19, "...customer", f'=IF(B18>0,INDEX({I("B")},MATCH(B18,{I("U")},0)),"-")', '@')
-put(20, "Invoices with no interest rate (add a row on Settings)", f'=COUNTIF({I("M")},"ADD RATE")', '0')
+put(19, "...customer", f'=IF(B18>0,INDEX({I("B")},MATCH(B18,{I("U")},0)),"-")', 'General')
+put(20, "Rows to fix (ADD RATE / ADD DATE / CHECK AMOUNT)", f'=COUNTIF({I("M")},"ADD RATE")+COUNTIF({I("L")},"ADD DATE")+COUNTIF({I("L")},"CHECK AMOUNT")', '0', note="ADD RATE = add a row on Settings")
 head(22, "BUSINESS CUSTOMERS - WHAT THE LAW LETS YOU ADD")
 put(23, "Interest on late invoices still unpaid", f'=SUMIFS({I("N")},{I("J")},">0")', note="Late Payment of Commercial Debts (Interest) Act 1998")
 put(24, "Fixed sums on late invoices still unpaid", f'=SUMIFS({I("O")},{I("J")},">0")', note="£40 / £70 / £100 per invoice")
@@ -309,6 +325,7 @@ txt = [
     ("3a. FINAL REMINDER - BUSINESS CUSTOMER", BOLD),
     ("Dear [name], invoice [number] for £[amount] was due on [due date] and is still unpaid after [days] days. Please pay it in full by [date].", NORM),
     ("As we are both businesses, the Late Payment of Commercial Debts (Interest) Act 1998 allows us to claim interest at [rate]% a year", NORM),
+    ("[or: the late-payment interest in our terms, if your contract sets its own]", GREY),
     ("(currently £[interest] and rising) plus a fixed recovery sum of £[40/70/100]. If payment isn't received by [date] we will add these", NORM),
     ("and consider further steps to recover the debt. Regards, [your name], [business name]", NORM),
     ("", NORM),
@@ -319,6 +336,7 @@ txt = [
     ("", NORM),
     ("GOOD TO KNOW", BOLD),
     ("• Only say you will charge interest to a homeowner if your written terms (agreed before the job) said so.", NORM),
+    ("• If your contract sets its own late-payment interest or charges, use those instead of the Act's figures.", NORM),
     ("• Never threaten anything you don't intend to do, contact people at unreasonable times, or tell anyone else about their debt.", NORM),
     ("• Before going to court, gov.uk ('Make a court claim for money') explains the steps, including the letter you must send first.", NORM),
     ("• Keep copies of every reminder you send. This wording is a starting point, not legal advice.", NORM),

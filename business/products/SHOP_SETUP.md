@@ -5,6 +5,7 @@ Rules to keep the shop safe (from `../03-marketplace-products-research.md`):
 - Disclose AI use on every listing (the "How it was made" line is already in each `LISTING.md`) and tick Etsy's AI question honestly.
 - No brand names in titles, tags or images (Marley, Redland, Checkatrade, HMRC logo, Excel logo…). Writing "works in Excel and Google Sheets" in the description is fine.
 - No fake reviews, and don't ask friends to buy and review — that's illegal (DMCC Act 2024) and against Etsy's rules.
+- Each listing's "How it was made" line says *designed and tested by a UK roofer*. Only list a product after you've done its test in `TEST_DAY.md`. If you list one you haven't tested, change that line to "designed for UK roofers".
 
 ## 1. Shop name (pick one, then check it)
 Ideas (plain, describes what you sell, no trademarks I know of):

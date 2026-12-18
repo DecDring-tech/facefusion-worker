@@ -107,7 +107,7 @@ Key facts (Silver Institute data, approximate ⏳):
 
 **Why it's bad / risks:** ATR understates tail risk. Silver can fall 10–30% in a few days in a crash, e.g. late January 2026 when it fell much faster than gold. Stops can be gapped through.
 
-**Expert notes:** Professionals size by **volatility parity** (equal risk per position) and stress-test against the worst historical weeks, not average days. If you hold both gold and silver long, treat them as **one correlated position** for risk limits. Their daily correlation is usually high (often around 0.7–0.9 in calm markets, though it varies). Combined exposure is much less diversified than it looks.
+**Expert notes:** Professionals size by **volatility parity** (equal risk per position) and stress-test against the worst historical weeks, not average days. If you hold both gold and silver long, treat them as **one correlated position** for risk limits. Their daily correlation is usually high (often around 0.7–0.9 in calm markets, though it varies). Combined exposure is much less diversified than it looks. **Our own test (Dec 2026, `gold-research/FINDINGS_GOLD.md` §14):** 59 short-term rules (30 classic, 29 ICT) on silver one-minute bid/ask data 2023–2026 all failed; the ICT rules lost hardest (Silver Bullet t≈−13), because silver's spread is a bigger share of each small intraday move than gold's. If you trade silver at all, short-term setups start further behind than on gold.
 
 **Related:** → 14.2 Silver · → 12 Risk management & position sizing · → 9.23 Implied volatility · → 14.28 Measuring correlation
 

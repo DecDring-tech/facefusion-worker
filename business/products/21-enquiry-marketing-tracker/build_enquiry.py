@@ -63,7 +63,7 @@ lines = [
     ("• A few months of records are needed before the numbers mean much. One big job can make a source look great for a month.", NORM),
     ("• Customer names are personal data. Keep the file private and don't keep details longer than you need them.", NORM),
     ("", NORM),
-    ("Made with the help of AI and checked by hand against worked examples.", GREY),
+    ("Made with the help of AI. The formulas were checked against worked examples.", GREY),
 ]
 for i, (t, f) in enumerate(lines, 1):
     c = s.cell(row=i, column=1, value=t); c.font = f

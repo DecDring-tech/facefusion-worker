@@ -2,7 +2,7 @@
 
 ## The honest headline
 - **Trading:** about 400 strategy and setting tests on gold minute data, 2023–2026, with real costs. That covers ICT, London breakout,
-  zone recovery/hedging, 30 classic strategies, plus US500 and EUR/USD on the same four years of minute data (0 of 59 passed on each). **Nothing passed.** There is no "click start" trading bot
+  zone recovery/hedging, 30 classic strategies, plus US500, EUR/USD and silver on the same four years of minute data (0 of 59 passed on each). **Nothing passed.** There is no "click start" trading bot
   that makes money, and I won't pretend there is. Proof: `gold-research/FINDINGS_GOLD.md` §13–14.
 - **Long-term money:** the Golden Butterfly portfolio works (`GOLDEN_BUTTERFLY.md`) — for when there's capital.
 - **Money now:** two businesses are built and ready. Neither is guaranteed. They need you for the legal bits only,
@@ -40,6 +40,5 @@ Everything is in `business/route-a/`:
 - [ ] Never paste passwords or API keys into the chat. Use the account settings pages.
 
 ## Still running in the background
-- US500 and EUR/USD: tested on full data 18 Dec, nothing passed (FINDINGS §14). Silver minute data is still downloading →
-  the same strategy tests will run on it (honest results, either way).
+- US500, EUR/USD and silver: tested on the same four years of minute data on 18 Dec, nothing passed (FINDINGS §14).
 - `business/WORK_LOG.md` has an hourly record of what was done.

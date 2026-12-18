@@ -58,7 +58,7 @@ lines = [
     ("  ('Check employment status for tax').", NORM),
     ("• Works in Excel and Google Sheets.", NORM),
     ("", NORM),
-    ("Made with the help of AI and checked by hand against worked examples.", GREY),
+    ("Made with the help of AI. The formulas were checked against worked examples.", GREY),
 ]
 for i, (t, f) in enumerate(lines, 1):
     s.cell(row=i, column=1, value=t).font = f
