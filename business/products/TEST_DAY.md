@@ -1,4 +1,4 @@
-# Test day: try all the products in about 3½ hours, in 3 sittings
+# Test day: try all the products in about 3½–4 hours, in 3 sittings
 
 Etsy's rules (since 22 Oct 2026) and plain honesty both need **you** to use each product before it's listed. Doing them one by one
 would take 6–8 hours. Most of them can be tested on **the same real job**, so follow this order instead.
@@ -22,7 +22,7 @@ Pick one recent **finished** job you priced yourself (a re-roof, flat roof, roof
 | 6 | 05 Job costing | Add this job plus 4 more recent ones. Does the profit look true? | 15 min |
 | 7 | 08 Paperwork pack (+ 18 Guarantee for your own use) | Fill in the completion sheet. Product 18 is held back from sale (it needs a solicitor), but you can edit it and use it on your own jobs. | 10 min |
 
-## Sitting 2 — your business numbers (about 75 min)
+## Sitting 2 — your business numbers (about 90 min)
 
 | Step | Product | What to do | Time |
 |---|---|---|---|
@@ -32,6 +32,7 @@ Pick one recent **finished** job you priced yourself (a re-roof, flat roof, roof
 | 11 | 03 CIS tracker | Only if you're paid under CIS: 2–3 months of statements. Do the totals match? | 15 min |
 | 12 | 04 CIS contractor pack | Only if you pay subbies: one real month vs the return you filed. Otherwise leave 04 unlisted. | (15 min) |
 | 13 | 15 Tools & van register | Your tools with serial numbers, your ladders, your real MOT and insurance dates. | 20 min |
+| 14 | 20 Late payment chaser | 5–10 real invoices (on a copy). Does it match what you know you're owed? Read the reminder wording. | 15 min |
 
 ## Sitting 3 — print & photos (about 45 min)
 - Print: 08 pack (6 pages), 10 log book (5–6 pages), 16 survey (2 pages). Use them on the next real
