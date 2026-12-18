@@ -137,10 +137,11 @@ stop-first if a bar touches both, TRAIN / CHECK / FINAL periods by date. Pass = 
 | Market | Data | Strategy lab (30 rules) | ICT / SMC (29 variants) |
 |---|---|---|---|
 | **US500** (S&P 500 index CFD) | 1,329,104 one-minute bars, 1,024 days, Jan 2023 – Dec 2026, 6 missing days; slip 0.06 pts/side | **0 pass.** Best: NY opening-range 09:30–10:00 RR2 t=+1.22; PDH/PDL fade RR2 t=+0.80 (lost in FINAL). Worst: London failed-break fade t=−3.54, Donchian 20 t=−3.05 | **0 pass.** Best: Judas/NY reversal RR1.5 t=+0.12 (lost in FINAL). Silver Bullet t=−6.96, FVG+bias t=−5.11, London breakout t=−4.38 — reliably losing after costs |
-| EUR/USD | download ~85% done (back to mid-2023) | pending | pending |
-| Silver (XAG/USD) | download ~70% done (back to Aug 2024) | pending | pending |
+| **EUR/USD** | 1,473,247 one-minute bars, 1,240 days, Jan 2023 – Dec 2026, 1 missing day; slip 0.00001 (0.1 pip)/side | **0 pass.** Best: H1 RSI(2)+EMA200 t=+1.04 (positive in all three periods, but only +0.005% a trade — far too small to be sure it is real); VWAP reversion k=2 t=+0.73. Worst: London failed-break fade t=−4.47, NY failed-break fade t=−2.44 | **0 pass.** Best: London raid RR3 t=+1.57 (lost in TRAIN). Silver Bullet t=−4.02, FVG+bias t=−4.06, Turtle Soup t=−2.63 — losing after costs |
+| Silver (XAG/USD) | download ~85% done (back to Aug 2023) | pending | pending |
 
-What this adds: the US500 result matches gold. The well-known intraday setups are free or slightly negative
+What this adds: the US500 and EUR/USD results match gold. The well-known intraday setups are free or slightly negative
 before costs, and the costs then make them losers. The ICT "Silver Bullet" lost on the US index too (t=−7),
-the clearest negative result in the whole project.
-(Results files: `results/us500_lab_full_12181620.txt`, `results/us500_ict_full_12181620.txt`.)
+the clearest negative result in the whole project, and it lost on EUR/USD as well (t=−4).
+Across gold, US500 and EUR/USD, the Silver Bullet and FVG+bias rules lost money in every market.
+(Results files: `results/us500_lab_full_12181620.txt`, `results/us500_ict_full_12181620.txt`, `results/eurusd_lab_full_12181705.txt`, `results/eurusd_ict_full_12181705.txt`.)
