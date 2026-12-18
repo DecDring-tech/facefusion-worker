@@ -15,8 +15,11 @@ from concurrent.futures import ThreadPoolExecutor
 import requests
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-RAW = os.path.join(HERE, "data", "m1_raw")
-OUT = os.path.join(HERE, "data", "m1")
+SYMBOL = os.environ.get("SYMBOL", "XAUUSD")
+SCALE = float(os.environ.get("SCALE", "1000"))     # Dukascopy integer price scale (XAUUSD 1000, EURUSD 100000, USDJPY 1000)
+SUF = "" if SYMBOL == "XAUUSD" else "_" + SYMBOL
+RAW = os.path.join(HERE, "data", "m1_raw" + SUF)
+OUT = os.path.join(HERE, "data", "m1" + SUF)
 os.makedirs(RAW, exist_ok=True)
 os.makedirs(OUT, exist_ok=True)
 START = dt.date.fromisoformat(sys.argv[1] if len(sys.argv) > 1 else "2023-01-01")
@@ -35,7 +38,7 @@ def fetch(d, side):
     path = os.path.join(RAW, f"{d}_{side}.bin")
     if os.path.exists(path):
         return True
-    u = f"https://datafeed.dukascopy.com/datafeed/XAUUSD/{d.year}/{d.month-1:02d}/{d.day:02d}/{side}_candles_min_1.bi5"
+    u = f"https://datafeed.dukascopy.com/datafeed/{SYMBOL}/{d.year}/{d.month-1:02d}/{d.day:02d}/{side}_candles_min_1.bi5"
     for k in range(6):
         try:
             r = sess().get(u, timeout=40)
@@ -77,7 +80,7 @@ def merge():
             x = a.get(t)
             if x and v > 0:
                 ao, ac, al, ah = x
-                rows.append([base + t, o / 1000, h / 1000, l / 1000, c / 1000, ao / 1000, ah / 1000, al / 1000, ac / 1000, round(v, 2)])
+                rows.append([base + t, o / SCALE, h / SCALE, l / SCALE, c / SCALE, ao / SCALE, ah / SCALE, al / SCALE, ac / SCALE, round(v, 2)])
     for mth, rows in months.items():
         rows.sort()
         json.dump(rows, open(os.path.join(OUT, mth + ".json"), "w"))

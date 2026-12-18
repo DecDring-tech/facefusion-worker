@@ -19,3 +19,5 @@ gold-research/data/m1_raw/
 gold-research/runner_heartbeat.log
 gold-research/queue.json
 gold-research/queue.json.tmp
+gold-research/data/m1_*/
+gold-research/data/m1_raw_*/

@@ -40,7 +40,7 @@ EXTRA_SPREAD = float(os.environ.get("XSPREAD", "0.0"))  # extra $ spread per rou
 
 def load():
     rows = []
-    for f in sorted(glob.glob(os.path.join(HERE, "data", "m1", "*.json"))):
+    for f in sorted(glob.glob(os.path.join(HERE, "data", os.environ.get("M1DIR", "m1"), "*.json"))):
         rows += json.load(open(f))
     rows.sort()
     lo = os.environ.get("FROM"); hi = os.environ.get("TO")   # optional date window, YYYY-MM-DD (TO exclusive)
@@ -145,6 +145,8 @@ def simulate(bars, i_entry, side, entry, stop, target, cutoff_min, limit):
                 exit_px = min(target, b["ao"]) + SLIP
                 break
     else:
+        return None
+    if fill_px is None:
         return None
     pnl = side * (exit_px - fill_px) - EXTRA_SPREAD
     return pnl / risk, pnl

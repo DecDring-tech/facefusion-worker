@@ -103,3 +103,13 @@ not a steady edge: it fails the "win in all three periods" rule in every variant
   monthly nets only a few hundred to ~£2k at 6–8% APR and ends below zero in 14–43% of start dates; at ≥10% APR it loses more
   often than not. Living off £1M: 4–7% a year never ran out (2005–2026); 9% ran out in 3% of start dates and the median pot
   shrank to ~£610k. Realistic: ~£50–60k/yr per £1M.
+
+## 12. Strategy lab (`strategy_lab.py`) — gold, one-minute bid/ask, Jun 2024 – Dec 2026 (data still downloading back to 2023)
+30 classic strategies (opening-range breakouts NY/London, failed-break fades, VWAP/TWAP reversion, intraday momentum,
+previous-day high/low breakout and fade, NR7 and inside-day breakouts, Raschke 80-20, Asian Bollinger reversion, and H1
+swing systems: EMA crosses, Supertrend, MACD, Donchian 20/55, RSI(2), Bollinger squeeze). PASS bar: positive in all three
+periods AND t > 3 (multiple-testing correction). **0 pass.** Positive in all three periods but not significant (t ≈ 1–2):
+previous-day-high/low breakout (+0.07–0.08%/trade, t≈2.0), NR7 and inside-day breakouts (+0.16–0.19%, ~90 trades),
+H1 EMA 9/21, MACD and Donchian 55 trend systems. These are all "trend/breakout" rules and 2024–2026 was an unusually
+trending period for gold (big rally then a 35% slide) — they must be re-checked on 2023 and on other markets (EUR/USD,
+S&P 500 downloading) before they count. Fades/mean-reversion lost.
