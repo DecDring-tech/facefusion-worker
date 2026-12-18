@@ -58,6 +58,6 @@ _Updated 2026-12-18 03:26 UTC · since 2026-12-16 03:28 UTC · 0.1 SOL per coin_
 | Ht6hyDNv | 12-16 13:21 | stop -30% | -34% |
 | BA8iReY9 | 12-16 11:46 | stop -30% | -98% |
 | 6d9fD5Sx | 12-17 17:22 | open | 0.72x |
-| 4dpZuLSW | 12-18 02:56 | open | 1.46x |
-| ByMS9y2n | 12-18 03:17 | open | 2.22x |
+| 4dpZuLSW | 12-18 02:56 | open | 1.48x |
+| ByMS9y2n | 12-18 03:17 | open | 2.00x |
 | 4ARkx7Ep | 12-18 03:20 | open | 1.22x |
