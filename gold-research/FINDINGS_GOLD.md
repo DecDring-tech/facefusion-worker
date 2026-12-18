@@ -55,3 +55,12 @@ the stop or worse on gaps, a bar touching both stop and target counts as a loss,
   periods, and it survives an extra $0.30–0.60 a trade of retail broker spread.
 - **Big caveat:** this was found by looking at the London-raid result first (data snooping), on only 8½ months. It
   must now pass on data it has never seen (2023 – March 2026, downloading) before it counts.
+
+## 7. Zone recovery / hedge-and-recover (`zone_recovery_test.py`, Apr–Dec 2026 one-minute bid/ask, $10,000 start)
+- **Classic (growing sizes 1, 3, 6, 12, 24 oz…):** wins up to 94% of cycles but loses money in all 24 settings;
+  zones of $3–10 wipe out the account; $20 zones end at −7% to −54%. A handful of blow-ups outweigh hundreds of
+  small wins.
+- **Fixed size on every leg (`FIXED=1`):** win rate falls to 35–48% (with equal sizes there is nothing to "recover"
+  the locked-in loss except a clean breakout), and every setting still loses (best −8%); small zones grind the
+  account to zero through spread + financing paid on both legs.
+- Verdict: hedging does not create an edge; it only rearranges the same price moves and adds costs.
