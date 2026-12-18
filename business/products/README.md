@@ -9,7 +9,7 @@ AI use is disclosed in every listing, no brand names, no "HMRC approved"/"MTD co
 | 02 | UK flat roof calculator (GRP / EPDM / felt) | ✅ File + listing ready — needs Dec's real-job test + screenshots | £10 |
 | 03 | CIS subcontractor tracker 2026/27 + 2027/28 | ⏳ next | £9 |
 | 04 | CIS contractor monthly pack | ⏳ | £14 |
-| 05 | Trades job costing & profit tracker | ⏳ | £10 |
+| 05 | Trades job costing & profit tracker | ✅ File + listing ready — needs Dec's test + screenshots | £10 |
 | 07 | Trades quote & invoice pack | ⏳ | £7 |
 | 08 | Roofing job paperwork pack | ⏳ | £8 |
 | — | Roofer's Business Bundle (01, 02, 05, 07, 08) | after the five are done | £29 |
