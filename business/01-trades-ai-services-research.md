@@ -27,7 +27,7 @@
    - **Setup, £395 one-off:** a simple site, a fully optimised Google Business Profile, a review-request system, and missed-call text-back.
    - **Monthly, £149:** looking after all of that, plus monthly Google posts from the client's job photos and a one-page report.
    - **Terms:** 3-month minimum, then rolling monthly.
-   - **Founding offer:** the first 3 clients pay £195 setup in return for a written testimonial and permission to use them as a case study.
+   - **Founding offer:** the first 3 clients pay £195 setup in return for honest written feedback (good or bad) and permission to use them as a case study. ⚠️ Any published quote must say they were a founding client on a reduced fee (DMCC Act 2024 / CMA guidance on incentivised reviews).
 3. **Upsells:**
    - (a) an **AI call answering** add-on at +£50/month;
    - (b) **Google Ads / Local Services Ads management** at £250/month plus the client's own ad spend.
@@ -156,7 +156,7 @@ Each option is scored 1–5, where 5 is best for Dec (fast, recurring, cheap, ea
 
 **"Roofer Never-Miss-a-Job Kit"**
 
-**Setup, £395 one-off** (founding-client price £195 for the first 3, in return for a testimonial and case study):
+**Setup, £395 one-off** (founding-client price £195 for the first 3, in return for honest feedback and a case study, with the discount disclosed when published):
 - **Google Business Profile:** full optimisation, covering the correct primary category ("Roofing contractor"), service areas, services list, 20+ real job photos, description, and Q&A.
 - **Website:** a one-page "proper" site, or a tidy-up of their existing site. Click-to-call, quote form, reviews, and the areas covered.
 - **Missed-call text-back:** set up on a forwarding or tracking number.

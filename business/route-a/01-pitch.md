@@ -39,7 +39,8 @@ Write their numbers down. Don't argue with them. *Their* numbers are the pitch.
 
 **6. The offer.**
 > "Normally £395 to set up and £149 a month. Because we're new in [area], the first three roofers get
-> set-up for £195 if they'll give us an honest testimonial after 3 months. Three-month minimum, then
+> set-up for £195. In return we ask for honest feedback after 3 months, good or bad. If we publish it, it says you
+> were a founding client on a reduced fee. Three-month minimum, then
 > month to month, 30 days' notice."
 
 **7. Next step (always end with a booked time, not "I'll think about it").**

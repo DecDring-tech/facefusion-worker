@@ -45,5 +45,6 @@ Every month
 - [ ] Pay rep commission for payments received.
 
 Month 3
-- [ ] Review call: show the numbers. Ask for testimonial (founding clients agreed to give one — must be their
-      honest words, unedited in meaning).
+- [ ] Review call: show the numbers. Ask for their honest feedback (founding clients agreed to give it, good or bad).
+      Publish only their own words, unedited in meaning, labelled "Founding client — reduced set-up fee". Never
+      publish only the good ones and hide the bad (DMCC Act 2024 bans fake and concealed-incentive reviews).
