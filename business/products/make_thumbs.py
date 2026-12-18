@@ -8,6 +8,9 @@ SOFFICE = "/root/.claude/skills/synced/48cc2af2-5ee5-4080-b7ea-030a3a4242e1_ae0e
 
 # product folder, file, page of the rendered PDF to show, title, bullets
 JOBS = [
+    ("22-scaffold-skip-hire-tracker", "Scaffold-and-Skip-Hire-Tracker-UK.xlsx", 2,
+     "Scaffold & Skip Hire Tracker", ["What every hire is costing you", "Off-hire before extra weeks", "Permit & inspection reminders",
+                                      "Cost vs what you charged"], ".xlsx spreadsheet · UK", "Example data shown"),
     ("21-enquiry-marketing-tracker", "Enquiry-and-Marketing-Tracker-UK.xlsx", 2,
      "Enquiry & Marketing Tracker", ["Which adverts bring paying work", "Cost per enquiry & per job won", "Estimated profit after marketing",
                                      "Quotes waiting for an answer"], ".xlsx spreadsheet · UK", "Example data shown"),
