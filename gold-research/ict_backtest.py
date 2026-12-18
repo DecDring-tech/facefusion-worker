@@ -43,6 +43,11 @@ def load():
     for f in sorted(glob.glob(os.path.join(HERE, "data", "m1", "*.json"))):
         rows += json.load(open(f))
     rows.sort()
+    lo = os.environ.get("FROM"); hi = os.environ.get("TO")   # optional date window, YYYY-MM-DD (TO exclusive)
+    if lo or hi:
+        lo_t = datetime.fromisoformat(lo).replace(tzinfo=timezone.utc).timestamp() if lo else 0
+        hi_t = datetime.fromisoformat(hi).replace(tzinfo=timezone.utc).timestamp() if hi else 9e18
+        rows = [r for r in rows if lo_t <= r[0] < hi_t]
     out = []
     for r in rows:
         t, bo, bh, bl, bc, ao, ah, al, ac, v = r
