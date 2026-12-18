@@ -39,8 +39,9 @@ Don't pick a name that's already a trade mark or a company in trades software.
 - **Can I share it with my mate?** Please don't. It's licensed for one business. Buy one each and it keeps the tools coming.
 
 ## 5. Listing photos (digital items need previews showing what the buyer gets)
-For each product, 5–7 images, 2000 × 2000 px:
-1. Hero: screenshot of the most useful tab, with a big plain title (e.g. "Pitched Roof Quote Calculator — UK").
+For each product, 5–7 images, at least 2000 px on the shortest side:
+1. Hero: **already made**: `etsy-thumbnail.png` in each product folder (3000 × 2250, a real render of the file + title).
+   When you upload it, Etsy may show a square crop in search results. Use the thumbnail crop tool in the listing editor so the title stays visible.
 2. The inputs tab with example figures.
 3. The results or quote tab.
 4. A phone screenshot in Google Sheets.

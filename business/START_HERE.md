@@ -16,6 +16,7 @@ an invoice template, a day-rate calculator, a tools/van register, a roof survey 
    **This step is required, not optional.** Since 22 Oct 2026 Etsy bans listings made with no human involvement,
    and your real-world testing is what makes them genuinely yours.
 3. Copy the title, description and tags from each `LISTING.md` (5 min each). Keep the "made with the help of AI tools" line.
+   The first listing image is already made for each product (`etsy-thumbnail.png`, a real render of the file). Add your own photos/screenshots after it.
    **Suggested first five** (quickest to test, widest appeal): 07 quote & invoice template, 14 day-rate calculator,
    01 pitched roof calculator, 05 job costing tracker, 15 tools & van register. List the rest over the following weeks.
 4. Realistic: £0 in month 1. Most likely £0–£300/month in year 1, more if 2–4 products catch on. See `03-marketplace-products-research.md`.
