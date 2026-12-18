@@ -79,3 +79,10 @@ falls. Verdict: **not an edge. Do not trade it.**
 The candidate from section 6 (found on Apr–Dec 2026) was run unchanged on Aug 2025 – Apr 2026, data it had never
 seen: **all 8 variants lose** (−$2 to −$7 per oz per trade, 118 trades; 36–50% winners), with or without extra broker
 spread. The in-sample result was luck/regime — exactly the Save 1 trap, caught this time before any money went in.
+
+## 10. Getting to the bottom of the London breakout (`lbo_robust.py`, Jul 2025 – Dec 2026, 257 trades)
+Exact rules and 13 one-at-a-time changes (Asian window, entry window, stop, 1–3R, exit time). Every version shows the
+same shape: **loses in the oldest period (Jul 2025 – spring 2026, about −$1 to −$5 per oz a trade) and wins in the two
+later periods (+$2 to +$10)**. Over all 16 months it nets only about +$1 to +$3 per oz a trade — small next to gold's
+$50–100 daily range and not statistically reliable. It is a **regime effect** (it paid while gold was in its 2026 slide),
+not a steady edge: it fails the "win in all three periods" rule in every variant. Still to run: 2023 – mid-2025.
