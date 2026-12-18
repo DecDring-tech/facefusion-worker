@@ -32,7 +32,7 @@ agrees at home), and a warning that an inaccurate report can be insurance fraud.
 4. The independent review is next. Don't list until its fixes are in.
 
 ## Etsy listing
-**Title:** Roof Inspection Report Template UK | Storm Damage Report | Roofer Survey Findings & Estimate | Excel Spreadsheet
+**Title:** Roof Inspection Report Template UK | Storm Damage Report | Survey Findings & Estimate | Roofer Spreadsheet
 
 **Price:** £6
 
