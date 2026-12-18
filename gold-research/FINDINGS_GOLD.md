@@ -86,3 +86,14 @@ same shape: **loses in the oldest period (Jul 2025 – spring 2026, about −$1 
 later periods (+$2 to +$10)**. Over all 16 months it nets only about +$1 to +$3 per oz a trade — small next to gold's
 $50–100 daily range and not statistically reliable. It is a **regime effect** (it paid while gold was in its 2026 slide),
 not a steady edge: it fails the "win in all three periods" rule in every variant. Still to run: 2023 – mid-2025.
+
+## 11. Other markets (Phase 2)
+- **Diversified trend following** (`tf_portfolio.py`, 35 ETFs 2002–2026, vol-targeted, weekly/monthly, 6 look-back
+  sets, long/short and long-only): **0 of 24 pass.** Long/short lost money from 2014 onward; long-only roughly matched or
+  trailed simply holding the same markets.
+- **Simple buy-and-hold portfolios** (`portfolios_test.py`, monthly rebalance, 0.1% costs): diversified mixes made money in
+  all three periods. In pounds (UK investor, 2005–2026): **Golden Butterfly +9.6%/yr, worst drop −14%, 2 losing years of 22**;
+  Permanent Portfolio +8.8%/yr (−16%); 60/40 +9.9%/yr (−19%); shares+gold 80/20 +12.0%/yr (−23%). A 10-month trend filter
+  lowered returns in pounds without reliably lowering drops.
+- **Conclusion:** the only thing that passed every test is long-term ownership of a diversified mix (investing, not
+  trading). Written up for Dec in `PRESENTATION.md`.
