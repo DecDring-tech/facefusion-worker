@@ -961,6 +961,7 @@ sharpe = strat.mean() / strat.std() * 252 ** 0.5
 | Check 2006–2015 | 0.35 | −17% | 0.30 | 60 |
 | Final 2016–2026 | 0.22 | −21% | 0.55 | 70 |
 
+   **Real results from this repository:** a real run of this kind of test is in `gold-research/FINDINGS_GOLD.md`. On GLD 2004–2026 (three periods, next-open fills, 0.05% a side), 0 of 30 trend and dip-buying rules beat buy-and-hold on Sharpe in all three periods. Trend filters mainly cut drawdowns rather than adding return. Time of day (276 windows), calendar effects, the gold/silver ratio and real-yield/dollar filters also produced 0 passes.
 8. **Judging it:**
    - Final Sharpe 0.22 < 50% of Train (0.225) → **fails gate**, narrowly.
    - Final Sharpe below the volatility-matched buy-and-hold → **fails benchmark**.
