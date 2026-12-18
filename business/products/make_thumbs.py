@@ -8,6 +8,9 @@ SOFFICE = "/root/.claude/skills/synced/48cc2af2-5ee5-4080-b7ea-030a3a4242e1_ae0e
 
 # product folder, file, page of the rendered PDF to show, title, bullets
 JOBS = [
+    ("18-workmanship-guarantee", "Roofing-Workmanship-Guarantee-Certificate.pdf", 1,
+     "Workmanship Guarantee Certificate", ["Certificate + plain-English terms", "What's covered & what's not", "How to claim",
+                                           "States customer's legal rights"], "Word + PDF · A4", "Actual page from the template"),
     ("17-timesheet-labour-tracker", "Trades-Timesheet-and-Labour-Cost-Tracker.xlsx", 44,
      "Timesheet & Labour Cost Tracker", ["Hours per person, per job", "Weekly gross pay", "Labour cost of every job",
                                          "Employees & subcontractors"], "Excel 2019+ · Google Sheets", "Example data shown"),
