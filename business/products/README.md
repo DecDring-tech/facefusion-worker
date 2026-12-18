@@ -16,4 +16,5 @@ AI use is disclosed in every listing, no brand names, no "HMRC approved"/"MTD co
 | 10 | Trades job, mileage & expenses log book (KDP paperback + Etsy printable) | ✅ PDF + listings ready — needs Dec's print test, KDP cover, AI declaration | £7.99 / £5 |
 | 11 | Fascia, soffit & guttering (roofline) quote calculator | ✅ File + listing ready — needs Dec's real-job test + screenshots | £9 |
 | 12 | Leadwork calculator (chimney flashings, soakers, rolls) | ✅ File + listing ready — Dec must confirm typical sizes + real-job test | £9 |
+| 13 | Materials price tracker (merchants, price rises) | ✅ File + listing ready — needs Dec's month of receipts test | £6 |
 | — | Roofer's Business Bundle (01, 02, 05, 07, 08) | ✅ Listing ready (`BUNDLE-LISTING.md`) — list after the five | £29 |

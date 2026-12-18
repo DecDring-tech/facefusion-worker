@@ -9,7 +9,7 @@
   because accounts and payments have to be in a real person's name.
 
 ## Route B — digital products (fastest to switch on; about 3 hours of your time in total)
-Eleven products (one also as a KDP paperback) and a bundle are finished in `business/products/`. They are UK roofing calculators, a CIS tracker, job costing,
+Twelve products (one also as a KDP paperback) and a bundle are finished in `business/products/`. They are UK roofing calculators, a CIS tracker, job costing,
 an invoice template and job forms. All are formula-checked.
 1. Open an Etsy seller account in your name (30 min). Your ID and a bank account are needed. Etsy's £0.16-ish listing fee is per listing.
 2. For each product: use it once on a real job, tell me anything that's off, and take screenshots (15–30 min each).
