@@ -14,4 +14,5 @@ AI use is disclosed in every listing, no brand names, no "HMRC approved"/"MTD co
 | 08 | Roofing job paperwork pack (PDF + Word) | ✅ Files + listing ready — needs Dec's real-job test + photos | £8 |
 | 09 | Self-employed tax pot & irregular income planner (rUK) | ✅ File + listing ready — needs Dec's test + screenshots; rates re-checked every Feb | £8 |
 | 10 | Trades job, mileage & expenses log book (KDP paperback + Etsy printable) | ✅ PDF + listings ready — needs Dec's print test, KDP cover, AI declaration | £7.99 / £5 |
+| 11 | Fascia, soffit & guttering (roofline) quote calculator | ✅ File + listing ready — needs Dec's real-job test + screenshots | £9 |
 | — | Roofer's Business Bundle (01, 02, 05, 07, 08) | ✅ Listing ready (`BUNDLE-LISTING.md`) — list after the five | £29 |
