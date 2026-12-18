@@ -33,7 +33,7 @@ gov.uk employment status check, and does no tax maths. There are no rates in it 
 **Price:** £7
 
 **Description:**
-Know exactly what your labour cost on every job, and what everyone's owed each week, without a paper diary.
+See what your labour cost on every job, and what everyone's owed each week, without a paper diary.
 
 • Team list: employees and subcontractors, paid per hour or per day
 • Timesheet: one quick line per person per job per day. Pick the name from a drop-down

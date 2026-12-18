@@ -35,12 +35,12 @@ How it was made: designed for UK roofers; built with the help of AI tools.
 **Description:**
 The paperwork side of running a trade, sorted. 5 spreadsheets in one download:
 • CIS subcontractor tracker (payments, CIS deducted, statements, year totals)
-• Tax pot planner (how much to put aside from each payment for income tax and Class 4 NI; rest of UK rates)
+• Tax pot planner (how much to put aside for income tax and Class 4 NI, with CIS taken into account; England, Wales & NI rates — not VAT)
 • Day rate & pricing calculator (break-even and target day rate from your own costs; price a job)
 • Tools, ladder & van register (serial numbers and values for insurance, ladder check log, MOT and renewal countdowns)
 • Materials price tracker (compare merchants, track price rises)
 
-Excel files. They work in Google Sheets and Excel 2019 / Microsoft 365 (the price tracker and register need these versions). Instant download.
+Excel files for Excel 2019 / Microsoft 365 (the price tracker and register need these versions); they should also work in Google Sheets. Instant download.
 Record-keeping and planning tools, not tax or legal advice. Tax figures are for the tax year stated in each file.
 How it was made: designed for UK roofers. Built with the help of AI tools.
 

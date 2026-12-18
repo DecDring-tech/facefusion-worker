@@ -14,12 +14,14 @@ Before choosing: search the name on Etsy, Google and the UK IPO trade mark searc
 Don't pick a name that's already a trade mark or a company in trades software.
 
 ## 2. Shop profile text
-**Shop title (headline):** Spreadsheets, calculators and forms for UK roofers and trades, tested on real jobs.
+**Shop title (headline):** Spreadsheets, calculators and forms for UK roofers and trades.
 
 **About (story):**
 > I'm a working UK roofer. I got fed up with pricing jobs on the back of a receipt and chasing CIS statements, so I put together the tools I wanted: quote calculators for pitched and flat roofs, a job costing tracker, invoice templates that handle VAT, reverse charge and CIS, and the paperwork I use on site.
 >
-> Every tool has been used on real jobs before it goes in the shop. They're built in Excel and work in Google Sheets. I use AI tools to help build and check the spreadsheets, and I test and adjust everything myself.
+> I run each tool on a real job of mine before it goes in the shop. They're built in Excel; most also work in Google Sheets (each listing says). I use AI tools to help build and check the spreadsheets, and I check and adjust everything myself.
+
+_(Dec: only list a product once you've done its "run one real job through it" step — otherwise that sentence isn't true. Every product has also had an independent check for errors and misleading claims; that is not the same as a real-job test.)_
 >
 > Questions or something not working? Message me. I reply within 1–2 working days.
 
