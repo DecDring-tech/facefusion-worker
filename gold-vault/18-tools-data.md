@@ -802,7 +802,7 @@ print(f"Ann. return {ann:.1%}, vol {vol:.1%}, Sharpe {ann/vol:.2f}")
 
 **Why it's bad / risks:** Ignoring this produces backtests that use the future (e.g. "buying at the London close" using a New York close price).
 
-**Expert notes:** Professionals store "as-of" timestamps (when the data became available) separately from "event" timestamps. For COT, the event date is Tuesday but availability is Friday 15:30 ET.
+**Expert notes:** Professionals store "as-of" timestamps (when the data became available) separately from "event" timestamps. For COT, the event date was Tuesday and availability Friday 15:30 ET; from 16 Dec 2026 it is Monday data out Wednesday and Wednesday data out Friday, both at 15:30 ET ⏳.
 
 **Related:** → 18.32 Data-quality pitfalls · → 11 Backtesting (look-ahead bias) · → 8 Sessions
 

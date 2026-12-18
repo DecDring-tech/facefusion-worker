@@ -59,7 +59,7 @@ Example: you want £5,000 of gold for 10+ years → physical coins or a low-fee 
 
 **Expert notes:** ⏳ Gold set an all-time high of about **$5,589/oz on 28 January 2026**, then fell sharply; in November–December 2026 it traded roughly in the **$3,500–$4,100** range (as of December 2026, sources differ on exact daily levels; check a live feed). All prices in this section are **illustrative**, mostly using $4,000/oz and GBP/USD 1.33. The LBMA Gold Price (set twice daily in London) is the benchmark used in many contracts and ETC valuations (→ Section 02).
 
-**Related:** → 1.x Foundations of gold · → 2.x LBMA & the London market · → 3.5 Premiums · → 3.24 Spot XAU/USD
+**Related:** → 01 Foundations of gold · → 2.2 The London OTC market · → 3.5 Premiums · → 3.24 Spot XAU/USD
 
 ---
 
@@ -108,7 +108,7 @@ Example: you want £5,000 of gold for 10+ years → physical coins or a low-fee 
 
 **Why it's good:** Divisible (sell one coin at a time), widely recognised, VAT-free, and for Sovereigns/Britannias, CGT-free gains.
 
-**Why it's bad / risks:** Higher premium per ounce than large bars, especially fractional coins (tenth-ounce coins can carry 8–15%+). "Numismatic" upselling is a classic retail trap (→ 16.x). Popular coins are the most counterfeited.
+**Why it's bad / risks:** Higher premium per ounce than large bars, especially fractional coins (tenth-ounce coins can carry 8–15%+). "Numismatic" upselling is a classic retail trap (→ 16 Scams, Fraud & Risks). Popular coins are the most counterfeited.
 
 **Expert notes:** Sovereigns usually carry a slightly higher premium than Britannias per ounce because they are smaller, but they are the most liquid gold coin in the UK and Middle East markets. Sovereign premiums swing with demand: they rise in buying frenzies and can fall close to zero in calm periods. Large sellers sometimes get a small premium back above melt from dealers who are short of stock.
 
@@ -137,7 +137,7 @@ Example: you want £5,000 of gold for 10+ years → physical coins or a low-fee 
 
 **Expert notes:** Physical gold suits **buy-and-hold over years**, where a 3–6% round trip is spread over a long period. It is a terrible vehicle for trading: the spread alone wipes out several months of normal gold moves. Watch for the "spot plus a fixed £ amount" pricing on small items: £30 over spot on a 1 g bar (~£97 of gold) is a ~31% premium.
 
-**Related:** → 3.4 Coins · → 3.9 Selling back · → 4.31 Round-trip cost calculator · → 16.x Overpriced "collectible" scams
+**Related:** → 3.4 Coins · → 3.9 Selling back · → 4.31 Round-trip cost calculator · → 16 Scams, Fraud & Risks: Overpriced "collectible" scams
 
 ---
 
@@ -189,7 +189,7 @@ Example: you want £5,000 of gold for 10+ years → physical coins or a low-fee 
 
 **Expert notes:** Prices are usually live and locked when you confirm the order; prices can move a lot between basket and checkout in fast markets. Some dealers offer price-lock by phone. For large orders, ask for a quote and negotiate; premiums on £50k+ orders are often lower than the web price.
 
-**Related:** → 3.5 Premiums · → 3.8 Storage · → 3.10 Fakes · → 16.x Gold scams
+**Related:** → 3.5 Premiums · → 3.8 Storage · → 3.10 Fakes · → 16 Scams, Fraud & Risks
 
 ---
 
@@ -214,7 +214,7 @@ Example: you want £5,000 of gold for 10+ years → physical coins or a low-fee 
 
 **Expert notes:** Many long-term holders use a split: a small amount at home for "crisis" use and the rest in an allocated vault, or simply an ETC in an ISA, which is usually cheaper than vault storage of coins. Insurance from a vault usually covers the vault's own risks, not your dealer's insolvency or fraud.
 
-**Related:** → 3.11 Vaulted ownership · → 3.12 Allocated vs unallocated · → 3.10 Fakes · → 16.x Storage scams
+**Related:** → 3.11 Vaulted ownership · → 3.12 Allocated vs unallocated · → 3.10 Fakes · → 16 Scams, Fraud & Risks: Storage scams
 
 ---
 
@@ -265,7 +265,7 @@ Example: you want £5,000 of gold for 10+ years → physical coins or a low-fee 
 
 **Expert notes:** There is no reason a legitimate seller sells gold below spot. Fake Sovereigns and Krugerrands are common because they are well known. Gold held inside professional vaults and LBMA chain of custody is rarely tested again, which is one reason vault-to-vault trades are cheaper.
 
-**Related:** → 3.7 Buying safely · → 3.9 Selling back · → 16.x Counterfeits & scams
+**Related:** → 3.7 Buying safely · → 3.9 Selling back · → 16 Scams, Fraud & Risks: Counterfeits & scams
 
 ---
 
@@ -293,7 +293,7 @@ Example: you want £5,000 of gold for 10+ years → physical coins or a low-fee 
 
 **Expert notes:** For UK investors who don't need ISA shelter, vaulted gold is often the cheapest true-physical route for amounts above a few thousand pounds. For investors who do want ISA shelter, an ETC usually wins. Gains on vaulted bars are subject to CGT (→ 17).
 
-**Related:** → 3.12 Allocated vs unallocated · → 3.13 ETCs · → 3.32 Savings apps · → 16.x Fake vault schemes
+**Related:** → 3.12 Allocated vs unallocated · → 3.13 ETCs · → 3.32 Savings apps · → 16 Scams, Fraud & Risks: Fake vault schemes
 
 ---
 
@@ -320,7 +320,7 @@ Example: you want £5,000 of gold for 10+ years → physical coins or a low-fee 
 
 **Expert notes:** Physically backed ETCs and the big ETFs hold allocated bars with a custodian and publish bar lists. CFDs, spread bets and unallocated accounts have **no** metal behind your position at all. "Fractional reserve" fears in gold are often overstated for regulated ETPs but very real for unregulated "gold savings" schemes (→ 3.32).
 
-**Related:** → 3.11 Vaulted ownership · → 3.13 ETFs/ETCs · → 2.x London OTC market · → 16.x Counterparty risk
+**Related:** → 3.11 Vaulted ownership · → 3.13 ETFs/ETCs · → 2.2 The London OTC market · → 16.26 Counterparty risk: ETCs, vaults & digital gold
 
 ---
 
@@ -344,7 +344,7 @@ Example: you want £5,000 of gold for 10+ years → physical coins or a low-fee 
 
 **Expert notes:** Gold ETP flows are a major demand driver watched by analysts (→ Section 09). Western ETF holdings rose strongly in 2025 ⏳. Issuer documents (prospectus, final terms) describe what happens on issuer default; read them for large holdings.
 
-**Related:** → 3.14 Choosing an ETP · → 3.15 Tracking & KIDs · → 3.33 ISAs & SIPPs · → 9.x ETF flows
+**Related:** → 3.14 Choosing an ETP · → 3.15 Tracking & KIDs · → 3.33 ISAs & SIPPs · → 09 Positioning & Flow Data: ETF flows
 
 ---
 
@@ -406,7 +406,7 @@ Example: you want £5,000 of gold for 10+ years → physical coins or a low-fee 
 
 **Expert notes:** Futures-based commodity ETPs (common for other commodities) suffer **roll yield** losses in contango; physical gold ETPs avoid this, which is why they dominate. Over 20 years, a 0.40% vs 0.12% fee difference leaves you roughly 5.5% worse off ((0.9988 ÷ 0.996)^20 ≈ 1.058).
 
-**Related:** → 3.14 Choosing an ETP · → 3.19 Contango · → 4.17 ETF/ETC costs · → 17.x UK rules
+**Related:** → 3.14 Choosing an ETP · → 3.19 Contango · → 4.17 ETF/ETC costs · → 17 UK Tax & Law: UK rules
 
 ---
 
@@ -430,7 +430,7 @@ Example: you want £5,000 of gold for 10+ years → physical coins or a low-fee 
 
 **Expert notes:** Over long periods, the expected return of a daily-leveraged product is roughly leverage × return minus a drag of about ½ × L × (L − 1) × variance. At 18% gold volatility and L = 3: 0.5 × 3 × 2 × 0.0324 ≈ 9.7% a year drag before fees. That is why professionals rarely hold them.
 
-**Related:** → 3.13 ETPs · → 3.25 CFDs · → 12.x Position sizing · → 11.x Path dependence
+**Related:** → 3.13 ETPs · → 3.25 CFDs · → 12 Risk management & position sizing · → 11 Backtesting & Quantitative Research: Path dependence
 
 ---
 
@@ -462,7 +462,7 @@ Example: you want £5,000 of gold for 10+ years → physical coins or a low-fee 
 
 **Expert notes:** Futures are taxed as capital gains for most UK individuals (→ 17). The futures price differs from spot by the "carry" (→ 3.19), so charts of futures and spot XAU/USD show different numbers. Professional gold traders watch the **GC front month**, the **COMEX–London spread (EFP)** and open interest (→ Section 09).
 
-**Related:** → 3.18 Margin · → 3.19 Expiry & rolling · → 4.16 Futures costs · → 8.x Sessions
+**Related:** → 3.18 Margin · → 3.19 Expiry & rolling · → 4.16 Futures costs · → 08 Sessions, Liquidity & Market Microstructure
 
 ---
 
@@ -479,7 +479,7 @@ Example: you want £5,000 of gold for 10+ years → physical coins or a low-fee 
 2. Account equity $5,000. Leverage on account = $40,000 ÷ $5,000 = **8x**.
 3. Gold falls $100 → loss $1,000 (10 oz × $100); equity $4,000.
 4. Gold falls $300 → loss $3,000; equity $2,000. If maintenance is, say, $1,800, a further $20 drop triggers a **margin call**: add funds or the broker liquidates.
-5. Rule of thumb: keep total notional at most 1–3x account equity until you are experienced (→ 12.x).
+5. Rule of thumb: keep total notional at most 1–3x account equity until you are experienced (→ 12 Risk management & position sizing).
 
 **Why it's good:** Capital-efficient; you can hold the rest of your cash elsewhere. Daily settlement means losses can't quietly build up.
 
@@ -487,7 +487,7 @@ Example: you want £5,000 of gold for 10+ years → physical coins or a low-fee 
 
 **Expert notes:** Margin hikes during spikes are a known accelerator of sell-offs (forced selling). In November 2026 reports linked part of a sharp gold drop to investors selling gold to meet margin calls elsewhere ⏳. Keep spare cash in the account and think in **notional exposure**, not margin.
 
-**Related:** → 3.17 Futures basics · → 4.21 Margin calls & stop-outs · → 12.x Leverage · → 15.x Margin-driven crashes
+**Related:** → 3.17 Futures basics · → 4.21 Margin calls & stop-outs · → 12 Risk management & position sizing: Leverage · → 15 History & Case Studies: Margin-driven crashes
 
 ---
 
@@ -513,9 +513,9 @@ Example: you want £5,000 of gold for 10+ years → physical coins or a low-fee 
 
 **Why it's bad / risks:** Forgetting to roll can mean forced liquidation or a delivery headache. Calendar spreads can widen in stress.
 
-**Expert notes:** The EFP normally sits within a few dollars, but it blew out in **2025** when traders feared US tariffs on bullion imports: COMEX traded tens of dollars over London, gold flowed into New York vaults, and in August 2025 the spread briefly exceeded $100 after a US customs ruling on bar sizes, before officials said gold bars would not be tariffed ⏳. This shows futures and spot are linked by arbitrage, but the link can break when physical movement is restricted. The futures-spot basis is also a gauge of dollar interest rates (→ 5.x).
+**Expert notes:** The EFP normally sits within a few dollars, but it blew out in **2025** when traders feared US tariffs on bullion imports: COMEX traded tens of dollars over London, gold flowed into New York vaults, and in August 2025 the spread briefly exceeded $100 after a US customs ruling on bar sizes, before officials said gold bars would not be tariffed ⏳. This shows futures and spot are linked by arbitrage, but the link can break when physical movement is restricted. The futures-spot basis is also a gauge of dollar interest rates (→ 05 What moves the gold price).
 
-**Related:** → 3.17 Futures basics · → 3.24 Spot XAU/USD · → 2.x COMEX vs London · → 4.14 Financing
+**Related:** → 3.17 Futures basics · → 3.24 Spot XAU/USD · → 02 How the gold market works: COMEX vs London · → 4.14 Financing
 
 ---
 
@@ -544,7 +544,7 @@ Example: you want £5,000 of gold for 10+ years → physical coins or a low-fee 
 
 **Expert notes:** Chinese investors and funds became a major short-term price driver in 2024–2026 ⏳, and large overnight moves often start in Shanghai hours. China changed VAT treatment of gold in late 2025 ⏳, which affected local premiums; check Section 05/09 for current context.
 
-**Related:** → 2.x Global market structure · → 8.x Asian session · → 9.x Shanghai premium · → 5.x China demand
+**Related:** → 2.1 Map of the global gold market · → 8.4 The Asian session & Shanghai · → 9.24 The Shanghai premium · → 05 What moves the gold price: China demand
 
 ---
 
@@ -572,7 +572,7 @@ Example: you want £5,000 of gold for 10+ years → physical coins or a low-fee 
 
 **Expert notes:** Options are priced mainly off **implied volatility** (→ 3.23). Buyers pay for volatility; if the move you expected happens but volatility falls, you can still lose. Learn on paper or with tiny size first (→ 4.30).
 
-**Related:** → 3.22 Gold options markets · → 3.23 Greeks & IV · → 10.x Options strategies · → 12.x Risk
+**Related:** → 3.22 Gold options markets · → 3.23 Greeks & IV · → 10 Trading Strategies: Options strategies · → 12 Risk management & position sizing
 
 ---
 
@@ -601,7 +601,7 @@ Example: you want £5,000 of gold for 10+ years → physical coins or a low-fee 
 
 **Expert notes:** Broker-made options on spread-betting platforms are priced by the firm, not an exchange: compare their implied volatility to exchange options before using them. Gold option implied vol usually rises when gold falls sharply and also, unusually, when it rallies hard ("call skew"), because gold is a crisis asset.
 
-**Related:** → 3.21 Options basics · → 3.23 Greeks & IV · → 4.29 Futures/options brokers · → 6.x Event trading
+**Related:** → 3.21 Options basics · → 3.23 Greeks & IV · → 4.29 Futures/options brokers · → 06 Economic calendar & event trading
 
 ---
 
@@ -632,7 +632,7 @@ Example: you want £5,000 of gold for 10+ years → physical coins or a low-fee 
 
 **Expert notes:** GVZ historically spent long periods in the teens to low 20s with spikes in stress; gold vol rose markedly during the 2025–2026 boom and bust ⏳. Realised vs implied volatility ("variance risk premium") is a well-documented, though not guaranteed, edge for disciplined option sellers across many markets; evidence for gold specifically is thinner. See Section 11 before relying on any options backtest.
 
-**Related:** → 3.21 Options basics · → 3.22 Gold options · → 18.x Data sources (GVZ) · → 12.x Tail risk
+**Related:** → 3.21 Options basics · → 3.22 Gold options · → 18 Tools, data & APIs · → 12.33 Tail-risk events in gold
 
 ---
 
@@ -654,7 +654,7 @@ Example: you want £5,000 of gold for 10+ years → physical coins or a low-fee 
 
 **Why it's bad / risks:** With retail brokers you're trading the **broker's price**, not a central exchange; spreads widen at rollover and news; daily financing on longer holds.
 
-**Expert notes:** Spot XAU/USD and COMEX futures move together but differ by the carry and EFP (→ 3.19). Some brokers price their gold CFDs off futures, others off spot; that's why prices differ slightly between platforms. Volume data on MT4/MT5 for XAU/USD is only **tick count**, not real traded volume (→ 7.x).
+**Expert notes:** Spot XAU/USD and COMEX futures move together but differ by the carry and EFP (→ 3.19). Some brokers price their gold CFDs off futures, others off spot; that's why prices differ slightly between platforms. Volume data on MT4/MT5 for XAU/USD is only **tick count**, not real traded volume (→ 07 Technical Analysis for Gold).
 
 **Related:** → 3.25 CFDs · → 3.26 Spread betting · → 4.11 Spreads · → 4.14 Financing
 
@@ -704,7 +704,7 @@ Example: you want £5,000 of gold for 10+ years → physical coins or a low-fee 
 
 **Why it's bad / risks:** Same leverage danger as CFDs; can't offset losses for tax; financing on undated bets; broker is your counterparty.
 
-**Expert notes:** A £-per-$ stake means your profit doesn't change with GBP/USD: a GBP-based trader gets dollar-price exposure without the currency effect on P&L (unlike a CFD or ETC). Because there's no CGT, record-keeping is simpler, but keep records anyway for your own review (→ 13.x journaling).
+**Expert notes:** A £-per-$ stake means your profit doesn't change with GBP/USD: a GBP-based trader gets dollar-price exposure without the currency effect on P&L (unlike a CFD or ETC). Because there's no CGT, record-keeping is simpler, but keep records anyway for your own review (→ 13 Trading psychology & discipline: journaling).
 
 **Related:** → 3.25 CFDs · → 3.27 Side-by-side · → 4.15 Dated vs undated · → 17 UK tax & law
 
@@ -766,7 +766,7 @@ Example: you want £5,000 of gold for 10+ years → physical coins or a low-fee 
 
 **Expert notes:** Over long periods the miners index has often **underperformed** the metal despite its theoretical leverage, because costs rise with the gold price (energy, labour, royalties) and companies over-invest at the top. Juniors are closer to venture capital: most exploration projects never become mines. Treat miners as a separate asset class (→ Section 14).
 
-**Related:** → 3.29 Miner ETFs · → 3.30 Royalties · → 14.x Miners vs gold ratio · → 5.x Cost inflation
+**Related:** → 3.29 Miner ETFs · → 3.30 Royalties · → 14 Related Markets: Miners vs gold ratio · → 05 What moves the gold price: Cost inflation
 
 ---
 
@@ -791,9 +791,9 @@ Example: you want £5,000 of gold for 10+ years → physical coins or a low-fee 
 
 **Why it's bad / risks:** Still equity risk; heavy concentration in the top 10 holdings; juniors' ETFs are very volatile; higher fees than gold ETCs.
 
-**Expert notes:** The **GDX/GLD ratio** (miners vs metal) is watched as a sentiment and leverage gauge (→ 14.x). Leveraged miner ETFs (NUGT, JNUG, DUST) suffer volatility decay like any daily-reset product (→ 3.16).
+**Expert notes:** The **GDX/GLD ratio** (miners vs metal) is watched as a sentiment and leverage gauge (→ 14 Related Markets). Leveraged miner ETFs (NUGT, JNUG, DUST) suffer volatility decay like any daily-reset product (→ 3.16).
 
-**Related:** → 3.28 Mining shares · → 3.30 Royalties · → 14.x Ratios · → 4.17 ETF costs
+**Related:** → 3.28 Mining shares · → 3.30 Royalties · → 14 Related Markets: Ratios · → 4.17 ETF costs
 
 ---
 
@@ -817,7 +817,7 @@ Example: you want £5,000 of gold for 10+ years → physical coins or a low-fee 
 
 **Expert notes:** Many professionals see royalty/streaming as the "quality" way to own gold equities. Sector consolidation continued in 2025 (Royal Gold acquired Sandstorm Gold) ⏳. These are equities: they still fall in broad market crashes.
 
-**Related:** → 3.28 Mining shares · → 3.29 Miner ETFs · → 14.x Gold equities · → 15.x Case studies
+**Related:** → 3.28 Mining shares · → 3.29 Miner ETFs · → 14 Related Markets: Gold equities · → 15 History & Case Studies
 
 ---
 
@@ -842,9 +842,9 @@ Example: you want £5,000 of gold for 10+ years → physical coins or a low-fee 
 
 **Why it's bad / risks:** Issuer, custodian and legal-claim risk; smart-contract and exchange hacks; tokens can be frozen by the issuer; weekend prices can deviate from spot; not FCA-protected (no FSCS/FOS); UK crypto rules apply ⏳; CGT on disposals including swaps between tokens.
 
-**Expert notes:** For a UK investor who simply wants gold, an ETC in an ISA is cheaper and better protected. Tokens make sense mainly if you already operate in crypto and need gold on-chain. Gold tokens' weekend prices are sometimes used as a "preview" of Monday's open, but liquidity is thin (→ 8.x).
+**Expert notes:** For a UK investor who simply wants gold, an ETC in an ISA is cheaper and better protected. Tokens make sense mainly if you already operate in crypto and need gold on-chain. Gold tokens' weekend prices are sometimes used as a "preview" of Monday's open, but liquidity is thin (→ 08 Sessions, Liquidity & Market Microstructure).
 
-**Related:** → 3.12 Allocated vs unallocated · → 3.32 Savings apps · → 16.x Crypto gold scams · → 17.x Crypto tax
+**Related:** → 3.12 Allocated vs unallocated · → 3.32 Savings apps · → 16 Scams, Fraud & Risks: Crypto gold scams · → 17 UK Tax & Law: Crypto tax
 
 ---
 
@@ -868,7 +868,7 @@ Example: you want £5,000 of gold for 10+ years → physical coins or a low-fee 
 
 **Expert notes:** The cheapest disciplined route for most UK savers is usually a low-fee gold ETC drip-fed into an ISA, not a specialist app. If an app promises **interest or yield on gold**, your gold is almost certainly being lent out: you're taking credit risk (→ 3.12).
 
-**Related:** → 3.11 Vaulted ownership · → 3.13 ETCs · → 3.33 ISAs · → 16.x Gold savings scams
+**Related:** → 3.11 Vaulted ownership · → 3.13 ETCs · → 3.33 ISAs · → 16 Scams, Fraud & Risks: Gold savings scams
 
 ---
 
@@ -905,7 +905,7 @@ Example: you want £5,000 of gold for 10+ years → physical coins or a low-fee 
 - **Structured products**: bank-issued notes whose payout is linked to gold, e.g. "capital protected" notes (you get 100% back plus a share of gold's rise if the issuer doesn't fail) or **autocallables** (pay a coupon and end early if gold is above a level on set dates; lose capital if it falls through a barrier).
 - **Structured deposits**: bank deposits with gold-linked returns (deposit protection may apply ⏳).
 - **Turbos / knock-out certificates**: listed leveraged products that close automatically when a knock-out level is hit; availability to UK retail varies by provider ⏳.
-- **Binary options**: banned for UK retail sale by the FCA since 2019. Anyone offering them to UK retail is a red flag (→ 16.x).
+- **Binary options**: banned for UK retail sale by the FCA since 2019. Anyone offering them to UK retail is a red flag (→ 16 Scams, Fraud & Risks).
 
 **What it's used for:** Packaged risk profiles (e.g. capped upside with partial protection), or leverage with a built-in stop.
 
@@ -921,7 +921,7 @@ Example: you want £5,000 of gold for 10+ years → physical coins or a low-fee 
 
 **Expert notes:** Professionals rarely buy retail structured products; they build the same payoff with options at lower cost. If an adviser recommends one, ask for the commission and the issuer's credit spread.
 
-**Related:** → 3.21 Options · → 3.16 Leveraged ETPs · → 16.x Mis-selling · → 4.7 FSCS cover
+**Related:** → 3.21 Options · → 3.16 Leveraged ETPs · → 16 Scams, Fraud & Risks: Mis-selling · → 4.7 FSCS cover
 
 ---
 
@@ -973,12 +973,12 @@ Example: you want £5,000 of gold for 10+ years → physical coins or a low-fee 
 
 **How to use it:**
 1. **"I want gold as long-term insurance (5+ years)."** → Low-fee ETC in an ISA/SIPP, and/or Sovereigns/Britannias if you want physical. No leverage.
-2. **"I want to trade swings over days or weeks."** → Spread bet (UK taxpayer) or CFD, sized so a 5% gold move costs ≤1–2% of your account (→ 12.x). Consider dated bets for multi-week holds.
+2. **"I want to trade swings over days or weeks."** → Spread bet (UK taxpayer) or CFD, sized so a 5% gold move costs ≤1–2% of your account (→ 12 Risk management & position sizing). Consider dated bets for multi-week holds.
 3. **"I want to day-trade news and sessions."** → Spread bet/CFD with tight spreads, or micro futures (1OZ/MGC) for exchange pricing. Expect costs to dominate (→ 4.32).
 4. **"I want leverage but a capped loss."** → Buy options (exchange-listed), or use guaranteed stops (→ 4.20).
 5. **"I want geared exposure in my ISA."** → Miner ETFs or royalty companies; leveraged ETPs only for very short holds.
 6. **"I'm a crypto user."** → Tokens only if you understand issuer risk; otherwise an ETC is better.
-7. Whatever you choose: start with a **demo or tiny size**, keep a journal, and review after 50+ trades (→ 13.x).
+7. Whatever you choose: start with a **demo or tiny size**, keep a journal, and review after 50+ trades (→ 13 Trading psychology & discipline).
 
 **Why it's good:** Matches instrument to goal, which cuts costs and blow-up risk.
 
@@ -986,4 +986,4 @@ Example: you want £5,000 of gold for 10+ years → physical coins or a low-fee 
 
 **Expert notes:** A common professional structure is **core + satellite**: a core long-term holding in the cheapest unleveraged route, and a small satellite for active trading with strict risk limits. Keep the two in separate accounts so trading losses can't eat your long-term savings.
 
-**Related:** → 3.35 Comparison table · → 4.2 Choosing a broker · → 10.x Strategies · → 12.x Risk management
+**Related:** → 3.35 Comparison table · → 4.2 Choosing a broker · → 10 Trading Strategies · → 12.1 Why risk management comes first

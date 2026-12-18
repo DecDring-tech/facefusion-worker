@@ -174,7 +174,7 @@ At each checkpoint, ask:
 1. **Review last week** (→ 20.15) first.
 2. **Big picture (20 min):** Weekly and daily charts of gold in USD and GBP. Trend? Range? Major levels? Then check drivers: US real yields, USD index, central bank buying news, ETF holdings trend, geopolitical backdrop (→ 5).
 3. **Calendar (15 min):** List all high-impact events with UK times (→ 20.7). Note DST mismatch weeks.
-4. **Positioning (10 min):** COT report from Friday (→ 20.8), ETF flows, any Shanghai premium changes (→ 9).
+4. **Positioning (10 min):** latest COT report (Wednesday/Friday releases) (→ 20.8), ETF flows, any Shanghai premium changes (→ 9).
 5. **Levels (15 min):** Update the level map (→ 20.9).
 6. **Scenarios (10 min):** Write bull, bear and range scenarios for the week, each with triggers.
 7. **Risk budget:** R for the week, weekly loss limit in £, max trades, which days are "reduced size" because of events.
@@ -223,7 +223,7 @@ Example plan line: "Wed 13:30 US CPI (consensus 0.3% m/m core). Flat by 13:15. N
 
 **Level:** 🟡 Intermediate
 
-**What it is:** A weekly look at positioning data: the CFTC **Commitments of Traders (COT)** report for COMEX gold, released Fridays at 15:30 ET (20:30 UK) with data as of the previous Tuesday ⏳, plus ETF holdings and other flow data (→ 9).
+**What it is:** A weekly look at positioning data: the CFTC **Commitments of Traders (COT)** report for COMEX gold, released at 15:30 ET (20:30 UK) — since 16 Dec 2026 twice a week: Wednesdays (Monday data) and Fridays (Wednesday data) ⏳, plus ETF holdings and other flow data (→ 9).
 
 **What it's used for:** Gauging whether speculators are crowded long or short, which can affect how gold reacts to news.
 

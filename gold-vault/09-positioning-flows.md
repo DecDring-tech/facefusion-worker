@@ -843,7 +843,7 @@ Unlike equities, where puts are almost always dearer, gold skew often flips to *
 
 **How to use it:**
 1. Put the recurring items into your calendar app with reminders.
-2. Add them to your weekly routine (→ 20): Friday evening COT, weekend ETF and dashboard review, monthly central bank and trade-data check.
+2. Add them to your weekly routine (→ 20): Wednesday and Friday evening COT, weekend ETF and dashboard review, monthly central bank and trade-data check.
 3. Before each release, note your expectation. Afterwards, note the surprise. This builds judgement over time.
 
 **Why it's good:** Prevents surprises and stale-data mistakes.

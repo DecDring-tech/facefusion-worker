@@ -27,7 +27,7 @@
 
 **Expert notes:** Because annual supply is tiny relative to stock, small shifts in *holding preference* by big players (central banks, Chinese households, Western ETFs) can move price far more than supply news. WGC's *Gold Demand Trends* (quarterly) is the standard supply/demand dataset; its demand categories don't sum neatly to price, and an "OTC and other" balancing line absorbs much of what is unexplained.
 
-**Related:** → 1.x Foundations of gold · → 2.x How the gold market works · → 5.32 Regimes · → 5.34 Driver scorecard
+**Related:** → 01 Foundations of gold · → 02 How the gold market works · → 5.32 Regimes · → 5.34 Driver scorecard
 
 ---
 
@@ -48,9 +48,9 @@
 
 **Why it's bad / risks:** Opportunity cost is one force among several. In 2022–2025 rates rose sharply yet gold rallied, because central-bank and Asian buying (→ 5.14, 5.22) overwhelmed the cost argument (→ 5.5).
 
-**Expert notes:** Professionals think in **real** opportunity cost (after inflation) rather than nominal (→ 5.3). In futures, the opportunity cost shows up directly as the **contango** (later-dated futures trade above spot by roughly the interest rate minus the gold lease rate). For CFD and spread-bet traders in the UK, the financing charge on a long position is another version of the same cost (→ 4.x Brokers & costs).
+**Expert notes:** Professionals think in **real** opportunity cost (after inflation) rather than nominal (→ 5.3). In futures, the opportunity cost shows up directly as the **contango** (later-dated futures trade above spot by roughly the interest rate minus the gold lease rate). For CFD and spread-bet traders in the UK, the financing charge on a long position is another version of the same cost (→ 04 Brokers, Platforms & Trading Costs (UK)).
 
-**Related:** → 5.3 Real interest rates · → 5.6 Nominal rates · → 3.x Instruments · → 4.x Trading costs
+**Related:** → 5.3 Real interest rates · → 5.6 Nominal rates · → 03 Ways to Own & Trade Gold: Instruments · → 04 Brokers, Platforms & Trading Costs (UK)
 
 ---
 
@@ -97,9 +97,9 @@
 
 **Why it's bad / risks:** TIPS markets are less liquid than nominal Treasuries; in stress (March 2020) yields can jump for liquidity reasons, not because real rates "really" changed. And the link broke down after 2022.
 
-**Expert notes:** Some analysts used regressions like "every 100 bp rise in 10-year real yields ≈ X% fall in gold". The coefficients were never stable, and from 2023 the fitted models badly under-predicted gold, leaving a large "residual" usually attributed to central-bank buying. If you build such a model (→ 11.x), refit it on rolling windows and treat the residual as information, not error.
+**Expert notes:** Some analysts used regressions like "every 100 bp rise in 10-year real yields ≈ X% fall in gold". The coefficients were never stable, and from 2023 the fitted models badly under-predicted gold, leaving a large "residual" usually attributed to central-bank buying. If you build such a model (→ 11 Backtesting & Quantitative Research), refit it on rolling windows and treat the residual as information, not error.
 
-**Related:** → 5.3 Real interest rates · → 5.5 Breakdown · → 5.33 Driver dashboard · → 18.x Data & APIs
+**Related:** → 5.3 Real interest rates · → 5.5 Breakdown · → 5.33 Driver dashboard · → 18 Tools, data & APIs
 
 ---
 
@@ -124,7 +124,7 @@
 
 **Expert notes:** Treat the real-rate relationship as **conditional**: strong when flows from price-insensitive buyers are small, weaker when they are large. A practical approach is to watch the *change* in gold vs the change in real yields over rolling 3–6 month windows, and to watch WGC quarterly central-bank data as a likely explanation for any gap. The WGC's own attribution model (GRAM) and bank research both moved towards multi-factor views after 2022.
 
-**Related:** → 5.4 TIPS yields · → 5.14 Central-bank buying · → 5.32 Regimes · → 15.x History & case studies
+**Related:** → 5.4 TIPS yields · → 5.14 Central-bank buying · → 5.32 Regimes · → 15 History & Case Studies
 
 ---
 
@@ -147,7 +147,7 @@
 
 **Expert notes:** Separate the yield move into **real yield** and **breakeven** parts: if nominal yields rise because breakevens rise (inflation fear), gold often holds up; if they rise because real yields rise (hawkish Fed, strong growth), gold usually falls. Term premium (extra yield investors demand for holding long bonds) became an important theme in 2025–2026 amid fiscal concerns.
 
-**Related:** → 5.3 Real rates · → 5.10 Fed policy · → 6.x Economic calendar · → 5.29 Government debt
+**Related:** → 5.3 Real rates · → 5.10 Fed policy · → 6.1 What an economic calendar is · → 5.29 Government debt
 
 ---
 
@@ -171,7 +171,7 @@
 
 **Expert notes:** DXY is a narrow, Euro-heavy index built in 1973; it ignores the yuan. Much of the gold–dollar relationship is really the same rates story twice: higher US real rates lift the dollar *and* hurt gold. When the dollar moves for reasons unrelated to rates (e.g. eurozone crisis, tariff shocks), the gold reaction is less predictable. In mid-December 2026 ⏳ reports noted the dollar index touching a 21-month high, a stated headwind for gold.
 
-**Related:** → 5.31 GBP/USD for UK holders · → 14.x Related markets (FX) · → 5.3 Real rates
+**Related:** → 5.31 GBP/USD for UK holders · → 14.1 Why related markets matter) · → 5.3 Real rates
 
 ---
 
@@ -218,7 +218,7 @@
 
 **Expert notes:** Classify this as **(b) widely believed but weak** at trading horizons, **(a) evidence-backed** only at very long horizons and in specific regimes (negative real rates, policy credibility loss). Academic work on gold as a hedge vs "safe haven" (e.g. Baur & Lucey 2010) finds gold more reliably a short-term *safe haven* in equity crashes than a consistent inflation *hedge*, though even the safe-haven result varies by period and market.
 
-**Related:** → 5.8 Inflation · → 5.16 Safe-haven flows · → 22.x Realistic expectations · → 15.x History
+**Related:** → 5.8 Inflation · → 5.16 Safe-haven flows · → 22 Edges: Who Makes Money in Gold & Realistic Expectations · → 15 History & Case Studies
 
 ---
 
@@ -242,7 +242,7 @@
 
 **Expert notes:** **Fed independence** itself is a gold driver: perceived political interference tends to be gold-positive (credibility risk, debasement fear). Yet the January 2026 Warsh nomination was read as *hawkish/credible* and coincided with gold's steepest one-day fall since the early 1980s (about 9–10% on 30 January 2026 ⏳). The market prices *what it expects the person to do*, not the political narrative.
 
-**Related:** → 5.11 Fed funds futures · → 6.17 FOMC meetings · → 6.19 Press conference · → 15.x Case studies
+**Related:** → 5.11 Fed funds futures · → 6.17 FOMC meetings · → 6.19 Press conference · → 15 History & Case Studies
 
 ---
 
@@ -266,7 +266,7 @@
 
 **Expert notes:** Professionals watch the **whole path**: how many bp of hikes or cuts are priced over the next 12 months (often read off the SOFR futures strip, or OIS swaps). Gold often responds more to changes in the cumulative path (e.g. "two hikes priced for 2027, now three") than to the next meeting alone. Fed-dated OIS from banks is more precise but not free; FedWatch is fine for retail.
 
-**Related:** → 5.10 Fed policy · → 6.3 Consensus vs surprise · → 6.17 FOMC meetings · → 18.x Tools & data
+**Related:** → 5.10 Fed policy · → 6.3 Consensus vs surprise · → 6.17 FOMC meetings · → 18 Tools, Data & APIs
 
 ---
 
@@ -289,7 +289,7 @@
 
 **Expert notes:** The 2026 sequence fits the old pattern of 1980–82 in miniature: a parabolic peak, a hawkish central-bank pivot, and an inflation shock answered with higher real rates. Treat "this time central banks will hold the floor" as a hypothesis. The WGC itself noted in its Q3 2026 report that central banks appear price-sensitive and that their buying "does not guarantee a price floor".
 
-**Related:** → 5.5 Breakdown · → 5.17 War & oil channel · → 5.21 Liquidation cascades · → 15.x History & case studies
+**Related:** → 5.5 Breakdown · → 5.17 War & oil channel · → 5.21 Liquidation cascades · → 15 History & Case Studies
 
 ---
 
@@ -338,7 +338,7 @@
 
 **Expert notes:** WGC surveys (Central Bank Gold Reserves Survey, published around June) show most reserve managers expect gold's share to rise. Evidence that buying *slows* at higher prices exists (the 2025 dip). The PBoC's reported monthly additions are small relative to what many analysts infer from trade data. Classify this driver as **(a) evidence-backed** for the long-run trend, **weak** for timing.
 
-**Related:** → 5.15 Sanctions & de-dollarisation · → 5.5 Breakdown · → 9.x Positioning & flow data · → 2.x Market players
+**Related:** → 5.15 Sanctions & de-dollarisation · → 5.5 Breakdown · → 9.1 What positioning & flow data is · → 02 How the gold market works
 
 ---
 
@@ -358,11 +358,11 @@
 
 **Why it's good:** This is the most coherent explanation for the structural change in official demand since 2022.
 
-**Why it's bad / risks:** "De-dollarisation" is a magnet for exaggeration and scams (→ 16.x). The dollar remains dominant in trade invoicing, FX turnover and reserves. Trading on the narrative leads to buying tops.
+**Why it's bad / risks:** "De-dollarisation" is a magnet for exaggeration and scams (→ 16 Scams, Fraud & Risks). The dollar remains dominant in trade invoicing, FX turnover and reserves. Trading on the narrative leads to buying tops.
 
 **Expert notes:** Classification: **(a) evidence-backed** that sanctions changed reserve-manager behaviour at the margin (surveys, buying patterns by non-aligned countries); **(b) weak/over-sold** as a near-term "dollar collapse" story. Also note that gold held in London can still be subject to UK law and sanctions; some countries keep gold at the Bank of England (the Venezuela case is the usual example of access disputes).
 
-**Related:** → 5.14 Central-bank buying · → 5.30 Debasement narrative · → 16.x Scams · → 15.x History
+**Related:** → 5.14 Central-bank buying · → 5.30 Debasement narrative · → 16 Scams, Fraud & Risks · → 15 History & Case Studies
 
 ---
 
@@ -386,7 +386,7 @@
 
 **Expert notes:** Studies on gold and geopolitical risk find positive but modest and inconsistent effects; the GPR index explains only a small share of gold's moves on average. The relationship is strongest for *surprising*, *escalating* events involving major powers or energy supply. Classification: **(a) evidence-backed** that spikes happen; **(b) weak** as a basis for holding long positions over weeks.
 
-**Related:** → 5.17 War & oil channel · → 6.28 Geopolitical shocks · → 8.x Sessions & liquidity · → 12.x Risk management
+**Related:** → 5.17 War & oil channel · → 6.28 Geopolitical shocks · → 08 Sessions, Liquidity & Market Microstructure · → 12.1 Why risk management comes first
 
 ---
 
@@ -434,7 +434,7 @@
 
 **Expert notes:** Watch credit spreads (high-yield spreads, FRED `BAMLH0A0HYM2`), the VIX, and funding stress indicators (cross-currency basis, Fed repo usage). Rising stress + central bank still hiking = worst case for gold in the short term. Rising stress + central bank pivoting = classic gold bull setup.
 
-**Related:** → 5.19 Equities & risk sentiment · → 5.21 Liquidation cascades · → 15.x Case studies (2008, 2020) · → 12.x Risk management
+**Related:** → 5.19 Equities & risk sentiment · → 5.21 Liquidation cascades · → 15 History & Case Studies: Case studies (2008, 2020) · → 12.1 Why risk management comes first
 
 ---
 
@@ -457,9 +457,9 @@
 
 **Why it's bad / risks:** Correlation is unstable. In sharp crashes it can turn positive for days (both fall). Don't assume gold hedges your stock positions over every time frame.
 
-**Expert notes:** Gold-mining shares behave more like equities with gold leverage than like gold (→ 14.x). Rolling 60-day correlation between gold and the S&P 500 is a useful dashboard item (→ 5.33). The "everything rally" regime (both rising on liquidity) tends to end together, which caught out many diversified investors in early 2026.
+**Expert notes:** Gold-mining shares behave more like equities with gold leverage than like gold (→ 14 Related Markets). Rolling 60-day correlation between gold and the S&P 500 is a useful dashboard item (→ 5.33). The "everything rally" regime (both rising on liquidity) tends to end together, which caught out many diversified investors in early 2026.
 
-**Related:** → 5.18 Recessions & stress · → 14.x Related markets · → 5.33 Driver dashboard · → 12.x Risk management
+**Related:** → 5.18 Recessions & stress · → 14.1 Why related markets matter · → 5.33 Driver dashboard · → 12.1 Why risk management comes first
 
 ---
 
@@ -483,7 +483,7 @@
 
 **Expert notes:** For decades, Western ETF holdings tracked real yields closely; the post-2022 breakdown partly showed up as ETF outflows while prices rose. Big one-day ETF swings (e.g. GLD's record drop on 30 January 2026 ⏳) reflect retail and fast-money behaviour. ETF data is evidence-backed as a *coincident* indicator.
 
-**Related:** → 9.x Positioning & flow data · → 3.x Instruments (ETFs/ETCs) · → 5.21 Liquidation cascades
+**Related:** → 9.1 What positioning & flow data is · → 3.13 How gold ETFs/ETCs work) · → 5.21 Liquidation cascades
 
 ---
 
@@ -496,7 +496,7 @@
 **What it's used for:** Explaining moves that are far bigger than any news justifies, especially sharp falls after parabolic rallies.
 
 **How to use it:**
-1. Watch CFTC **Commitments of Traders** (COT) data for "managed money" net longs (→ 9.x). Extreme readings = crowded.
+1. Watch CFTC **Commitments of Traders** (COT) data for "managed money" net longs (→ 09 Positioning & Flow Data). Extreme readings = crowded.
 2. Watch **CME margin changes**. A margin hike during a rally often marks a short-term top.
 3. Watch **parabolic** behaviour: price far above its 50- or 200-day average, record call-option buying, retail queues at bullion dealers.
 4. Case ⏳: on 30 January 2026 gold fell about 9–10% and silver about 27–30% in a day, the biggest drops since the early 1980s, after the Fed-chair news. Analysts largely described the size as positioning unwind, not news alone.
@@ -507,7 +507,7 @@
 
 **Expert notes:** Positioning is a *condition*, not a trigger. Pair it with a catalyst (a hawkish surprise, a margin hike, a key level breaking). CTA flows can be estimated from trend signals; some bank desks publish CTA positioning estimates.
 
-**Related:** → 9.x Positioning & flow data · → 12.x Risk management · → 15.x Case studies · → 5.12 The 2026 lesson
+**Related:** → 9.1 What positioning & flow data is · → 12.1 Why risk management comes first · → 15 History & Case Studies · → 5.12 The 2026 lesson
 
 ---
 
@@ -531,7 +531,7 @@
 
 **Expert notes:** Chinese consumer demand is price-sensitive in jewellery (falls at high prices) but can be momentum-driven in investment products. Recycling in China fell about 20% y/y in Q3 2026 (WGC) ⏳, suggesting households held on despite lower prices. The PBoC's reserve buying is separate from private demand (→ 5.14).
 
-**Related:** → 5.24 Seasonality · → 2.x Market structure (SGE) · → 8.x Sessions (Asian session) · → 5.14 Central-bank buying
+**Related:** → 5.24 Seasonality · → 02 How the gold market works: Market structure (SGE) · → 8.4 The Asian session & Shanghai) · → 5.14 Central-bank buying
 
 ---
 
@@ -555,7 +555,7 @@
 
 **Expert notes:** The 1 February **Union Budget** is a scheduled event for Indian gold duty (→ 6.27). Gold monetisation and sovereign gold bond schemes have been tried to reduce imports with mixed success. Indian recycling falls when prices drop and jumps when prices spike (households sell old jewellery into strength).
 
-**Related:** → 5.24 Seasonality · → 5.26 Recycling · → 2.x Market structure · → 6.27 Fiscal events
+**Related:** → 5.24 Seasonality · → 5.26 Recycling · → 02 How the gold market works: Market structure · → 6.27 Fiscal events
 
 ---
 
@@ -574,11 +574,11 @@
 
 **Why it's good:** Physical buying around festivals is real and measurable in import and SGE data.
 
-**Why it's bad / risks:** Seasonal price patterns in gold are **weak and inconsistent**. They are easily swamped by macro drivers. Many "gold is always strong in January" charts are based on few years and selective start dates (→ 11.x on data-mining).
+**Why it's bad / risks:** Seasonal price patterns in gold are **weak and inconsistent**. They are easily swamped by macro drivers. Many "gold is always strong in January" charts are based on few years and selective start dates (→ 11 Backtesting & Quantitative Research: on data-mining).
 
 **Expert notes:** Classification: **(a) evidence-backed** for *physical demand* seasonality; **(b) weak** for *price* seasonality. If you test seasonality, use many years, adjust for multiple testing, and check whether it survives out-of-sample. At high prices, festival jewellery demand often falls in volume even as value holds up.
 
-**Related:** → 5.22 Chinese demand · → 5.23 Indian demand · → 11.x Backtesting · → 10.x Strategies
+**Related:** → 5.22 Chinese demand · → 5.23 Indian demand · → 11 Backtesting & Quantitative Research · → 10 Trading Strategies
 
 ---
 
@@ -593,7 +593,7 @@
 **How to use it:**
 1. Compare price to AISC: $3,670 − $1,930 = **$1,740/oz** margin. Miners remain very profitable even after the 2026 fall.
 2. Note: new mines take 10–20 years from discovery to production, so supply responds very slowly to price.
-3. Use AISC mainly to analyse **miners** (→ 14.x), not to predict the gold price.
+3. Use AISC mainly to analyse **miners** (→ 14 Related Markets), not to predict the gold price.
 
 **Why it's good:** Supply is slow and predictable, so it rarely surprises you.
 
@@ -601,7 +601,7 @@
 
 **Expert notes:** AISC rises with gold price (royalties, higher-cost ore becoming economic, wage pressure), so it chases price rather than anchoring it. Watch supply disruptions (strikes, coups in West Africa, sanctions on Russian output), but expect small price effects. Classification: **(c) myth** as a price floor; **(a) evidence-backed** as a driver of miners' margins.
 
-**Related:** → 5.26 Recycling · → 5.27 Producer hedging · → 14.x Miners · → 2.x Supply chain
+**Related:** → 5.26 Recycling · → 5.27 Producer hedging · → 14 Related Markets: Miners · → 02 How the gold market works: Supply chain
 
 ---
 
@@ -624,7 +624,7 @@
 
 **Expert notes:** Economic stress can raise recycling regardless of price (distress selling). Gold loans in India (pledging jewellery) are an alternative to selling and dampen recycling.
 
-**Related:** → 5.25 Mine supply · → 5.23 Indian demand · → 2.x Supply chain
+**Related:** → 5.25 Mine supply · → 5.23 Indian demand · → 02 How the gold market works: Supply chain
 
 ---
 
@@ -646,7 +646,7 @@
 
 **Expert notes:** Shareholders generally dislike hedging, which is why miners avoid it except for project finance. A return to large-scale hedging would be a meaningful regime change worth watching.
 
-**Related:** → 5.25 Mine supply · → 14.x Miners · → 15.x History (1990s hedging)
+**Related:** → 5.25 Mine supply · → 14 Related Markets: Miners · → 15 History & Case Studies: History (1990s hedging)
 
 ---
 
@@ -661,7 +661,7 @@
 **How to use it:**
 1. Watch **Brent crude** (FRED `DCOILBRENTEU`) and the **gold/oil ratio** (ounces of gold price ÷ barrel price). Example: $3,670 ÷ $90 = about 41 barrels per ounce.
 2. Oil up on *demand* (strong growth) → mixed for gold. Oil up on *supply shock* (war) → inflation fear → depends on central-bank response.
-3. Compare gold with silver, copper and platinum (→ 14.x): if gold rises while industrial metals fall, it's fear-driven; if all rise, it's a reflation/liquidity move.
+3. Compare gold with silver, copper and platinum (→ 14 Related Markets): if gold rises while industrial metals fall, it's fear-driven; if all rise, it's a reflation/liquidity move.
 
 **Why it's good:** Cross-commodity checks quickly reveal what kind of move you're seeing.
 
@@ -669,7 +669,7 @@
 
 **Expert notes:** Petrodollar recycling (oil exporters putting surpluses into gold, e.g. Gulf demand) was significant in the 1970s and 2000s. In 2026 the oil shock was clearly gold-negative via rates (→ 5.17).
 
-**Related:** → 5.17 War & oil channel · → 14.x Related markets · → 5.8 Inflation
+**Related:** → 5.17 War & oil channel · → 14.1 Why related markets matter · → 5.8 Inflation
 
 ---
 
@@ -712,11 +712,11 @@
 
 **Why it's good:** Over very long horizons, all fiat currencies have lost purchasing power and gold has held value better than cash. That part is true.
 
-**Why it's bad / risks:** Gold bugs and dealers use it to sell overpriced coins and "gold IRAs"-style products (→ 16.x). The narrative never tells you when to *sell*, and it has led many to hold through deep drawdowns (roughly −70% from 1980 to 1999; about −45% from 2011 to 2015).
+**Why it's bad / risks:** Gold bugs and dealers use it to sell overpriced coins and "gold IRAs"-style products (→ 16 Scams, Fraud & Risks). The narrative never tells you when to *sell*, and it has led many to hold through deep drawdowns (roughly −70% from 1980 to 1999; about −45% from 2011 to 2015).
 
 **Expert notes:** Distinguish *inflation* (which cash savings can partly offset through interest) from *debasement* (real rates deliberately held negative). Only the second is strongly gold-positive. Classification: **(b) widely believed, regime-dependent**.
 
-**Related:** → 5.29 Government debt · → 5.9 Inflation hedge evidence · → 16.x Scams · → 13.x Psychology
+**Related:** → 5.29 Government debt · → 5.9 Inflation hedge evidence · → 16 Scams, Fraud & Risks · → 13 Trading psychology & discipline
 
 ---
 
@@ -732,15 +732,15 @@
 1. Compute: gold $3,670, GBP/USD 1.33 → £3,670 ÷ 1.33 ≈ **£2,759/oz**.
 2. Scenario: gold rises 5% to $3,853.50, but the pound rises from 1.33 to 1.40 → £3,853.50 ÷ 1.40 ≈ **£2,752**. A 5% dollar gain becomes roughly **0%** for a UK holder.
 3. Reverse: in a sterling crisis (e.g. September 2022's mini-budget), gold in GBP can spike even if gold in USD is flat.
-4. If you trade XAU/USD via a CFD or spread bet, your P&L is in dollars and converted to pounds, so you carry the FX exposure too (→ 4.x).
+4. If you trade XAU/USD via a CFD or spread bet, your P&L is in dollars and converted to pounds, so you carry the FX exposure too (→ 04 Brokers, Platforms & Trading Costs (UK)).
 
 **Why it's good:** Gold has historically acted as a partial hedge against sterling weakness, useful for UK savers.
 
 **Why it's bad / risks:** Many UK traders analyse XAU/USD charts but hold GBP accounts; currency moves silently change their returns.
 
-**Expert notes:** BoE vs Fed policy divergence drives GBP/USD (→ 5.13). XAU/GBP has made record highs at different times from XAU/USD. ⏳ GBP/USD traded roughly 1.30–1.38 through 2026; check the live rate. For tax, gains on investment gold are generally measured in sterling (→ 17.x).
+**Expert notes:** BoE vs Fed policy divergence drives GBP/USD (→ 5.13). XAU/GBP has made record highs at different times from XAU/USD. ⏳ GBP/USD traded roughly 1.30–1.38 through 2026; check the live rate. For tax, gains on investment gold are generally measured in sterling (→ 17 UK Tax & Law).
 
-**Related:** → 5.7 US dollar · → 5.13 Other central banks · → 17.x UK tax · → 4.x UK brokers
+**Related:** → 5.7 US dollar · → 5.13 Other central banks · → 17 UK Tax & Law · → 04 Brokers, Platforms & Trading Costs (UK)
 
 ---
 
@@ -769,9 +769,9 @@
 
 **Why it's bad / risks:** Regimes are only clear in hindsight. Calling regime changes too often is as harmful as never calling them.
 
-**Expert notes:** Quant approaches use rolling regressions, Kalman filters or Markov regime-switching models (→ 11.x). For discretionary traders, a monthly written review with the dashboard is enough. Expect each regime to last years, not weeks, but transitions can happen in days (30 January 2026).
+**Expert notes:** Quant approaches use rolling regressions, Kalman filters or Markov regime-switching models (→ 11 Backtesting & Quantitative Research). For discretionary traders, a monthly written review with the dashboard is enough. Expect each regime to last years, not weeks, but transitions can happen in days (30 January 2026).
 
-**Related:** → 5.33 Driver dashboard · → 15.x History & case studies · → 11.x Quant research · → 10.x Strategies
+**Related:** → 5.33 Driver dashboard · → 15 History & Case Studies · → 11 Backtesting & Quantitative Research · → 10 Trading Strategies
 
 ---
 
@@ -784,16 +784,16 @@
 **What it's used for:** Daily or weekly macro context before trading; regime tracking (→ 5.32).
 
 **How to use it:**
-1. **Set up free data** (FRED, free account and API key; → 18.x):
+1. **Set up free data** (FRED, free account and API key; → 18 Tools, Data & APIs):
    - Real yields: `DFII10` · Nominal 10y: `DGS10` · 2-year: `DGS2` · Breakevens: `T10YIE`
    - Dollar: `DTWEXBGS` (broad) and DXY or EUR/USD from your broker
    - Stress: `VIXCLS`, `BAMLH0A0HYM2` · Oil: `DCOILBRENTEU`
    - Gold price from your broker or data vendor (note: LBMA gold prices were removed from FRED in 2022).
-2. **Add slow data:** WGC monthly ETF flows and central-bank stats, CFTC COT weekly (→ 9.x), CME FedWatch probabilities.
+2. **Add slow data:** WGC monthly ETF flows and central-bank stats, CFTC COT weekly (→ 09 Positioning & Flow Data), CME FedWatch probabilities.
 3. **For UK holders:** GBP/USD and XAU/GBP.
 4. **Score each driver weekly:** +1 (supportive), 0 (neutral), −1 (headwind). Example week: real yields +15 bp (−1), dollar +1% (−1), VIX up from 14 to 22 (+1), ETF inflows 20 t (+1), hike probability up (−1). Net **−1**: mild headwind.
 5. Compare the score with gold's actual move. Persistent mismatches mean the regime has changed or you're missing a driver.
-6. Keep it in a spreadsheet or a small Python script (→ 18.x, 19.x).
+6. Keep it in a spreadsheet or a small Python script (→ 18 Tools, Data & APIs, 19).
 
 **Why it's good:** Forces discipline and creates a record you can learn from.
 
@@ -801,7 +801,7 @@
 
 **Expert notes:** Improve the dashboard by using **rolling betas** (how much gold moved per unit of each driver over the last 6 months) instead of equal +1/−1 weights. Keep a "residual" column: gold's move minus what the drivers predict. A persistently positive residual in 2023–2025 was the clue that central banks were the missing driver.
 
-**Related:** → 5.32 Regimes · → 18.x Tools, data & APIs · → 20.x Routines & checklists · → 11.x Quant research
+**Related:** → 5.32 Regimes · → 18 Tools, data & APIs · → 20 Routines, checklists & SOPs · → 11 Backtesting & Quantitative Research
 
 ---
 
@@ -836,6 +836,6 @@
 
 **Why it's bad / risks:** Gradings are judgement calls on imperfect evidence, and can change as regimes change. Revisit yearly.
 
-**Expert notes:** Before trusting any claimed relationship, ask: what period? How was it tested? Does it survive out-of-sample and after costs (→ 11.x)? Many published gold "rules of thumb" are fitted on one regime. ⏳ This table reflects evidence up to December 2026.
+**Expert notes:** Before trusting any claimed relationship, ask: what period? How was it tested? Does it survive out-of-sample and after costs (→ 11 Backtesting & Quantitative Research)? Many published gold "rules of thumb" are fitted on one regime. ⏳ This table reflects evidence up to December 2026.
 
-**Related:** → 5.32 Regimes · → 11.x Backtesting · → 22.x Edges & realistic expectations · → 16.x Scams
+**Related:** → 5.32 Regimes · → 11 Backtesting & Quantitative Research · → 22 Edges: Who Makes Money in Gold & Realistic Expectations · → 16 Scams, Fraud & Risks

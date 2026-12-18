@@ -210,7 +210,7 @@
 
 **Commission** — A fee per trade or per lot, charged on top of (or instead of a wider) spread. → 04 Brokers & costs
 
-**Commitments of Traders** (also: COT report) — Weekly CFTC report (Tuesday data, normally released Friday 15:30 US Eastern) showing positions held by trader categories in futures. → 09 Positioning & flows
+**Commitments of Traders** (also: COT report) — CFTC report showing positions by trader type; published weekly on Fridays for decades, and since 16 Dec 2026 twice a week (Monday data on Wednesday, Wednesday data on Friday, 15:30 US Eastern ⏳) showing positions held by trader categories in futures. → 09 Positioning & flows
 
 **Confirmation** — A second signal required before acting (e.g. a close above resistance). Reduces false signals but worsens entry price. → 07 Technical analysis
 

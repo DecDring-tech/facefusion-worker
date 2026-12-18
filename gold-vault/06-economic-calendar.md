@@ -28,7 +28,7 @@
 
 **Expert notes:** Professionals keep their own master calendar from **primary sources** (BLS, BEA, Fed, BoE, ECB) because aggregator sites sometimes list wrong dates or times, especially around holidays and government shutdowns (→ 6.16). Unscheduled events (geopolitics, surprise central-bank moves) are not on any calendar (→ 6.28).
 
-**Related:** → 6.2 Reading a calendar · → 6.37 Weekly event-prep routine · → 20.x Routines & checklists · → 5.10 Fed policy
+**Related:** → 6.2 Reading a calendar · → 6.37 Weekly event-prep routine · → 20 Routines, checklists & SOPs · → 5.10 Fed policy
 
 ---
 
@@ -100,9 +100,9 @@
 
 **Why it's bad / risks:** Historical SD changes over time (2020–2021 data were wildly volatile). Whisper numbers are rumours and unreliable.
 
-**Expert notes:** Event studies in the academic literature generally find gold reacts significantly to US macro surprises, especially employment and inflation, but the size and even sign vary over time and with the policy regime. Build your own event-study table for gold (→ 11.x) rather than relying on others' coefficients.
+**Expert notes:** Event studies in the academic literature generally find gold reacts significantly to US macro surprises, especially employment and inflation, but the size and even sign vary over time and with the policy regime. Build your own event-study table for gold (→ 11 Backtesting & Quantitative Research) rather than relying on others' coefficients.
 
-**Related:** → 6.3 Consensus vs surprise · → 11.x Backtesting · → 6.29 Reaction time frames
+**Related:** → 6.3 Consensus vs surprise · → 11 Backtesting & Quantitative Research · → 6.29 Reaction time frames
 
 ---
 
@@ -132,9 +132,9 @@ Other key times (UK): **BoE** decisions 12:00; **ECB** decision 13:15 and press 
 
 **Why it's bad / risks:** Twice a year the US and UK change clocks on different dates, so the offset is 4 hours for a few weeks (→ 6.6). Calendar sites set to the wrong zone show wrong times.
 
-**Expert notes:** CME gold futures trade nearly 24 hours, Sunday to Friday 18:00–17:00 ET (23:00–22:00 UK), with a one-hour daily break; spot/CFD gold follows similar hours. The London LBMA Gold Price auctions are at 10:30 and 15:00 London time, and 15:00 is close to US 10:00 releases, so liquidity can be unusual then (→ 8.x).
+**Expert notes:** CME gold futures trade nearly 24 hours, Sunday to Friday 18:00–17:00 ET (23:00–22:00 UK), with a one-hour daily break; spot/CFD gold follows similar hours. The London LBMA Gold Price auctions are at 10:30 and 15:00 London time, and 15:00 is close to US 10:00 releases, so liquidity can be unusual then (→ 08 Sessions, Liquidity & Market Microstructure).
 
-**Related:** → 6.6 Daylight-saving mismatch weeks · → 8.x Sessions & liquidity · → 6.1 Calendar basics
+**Related:** → 6.6 Daylight-saving mismatch weeks · → 08 Sessions, Liquidity & Market Microstructure · → 6.1 Calendar basics
 
 ---
 
@@ -158,9 +158,9 @@ Other key times (UK): **BoE** decisions 12:00; **ECB** decision 13:15 and press 
 
 **Why it's bad / risks:** Calendar sites usually handle this correctly *if* your time zone is set to London; manual conversions are where mistakes happen.
 
-**Expert notes:** Also watch Asian and European session timing shifts: London open and New York open overlap moves by an hour during these weeks (→ 8.x). Automated strategies (→ 19.x) should use timezone-aware timestamps (e.g. Python `zoneinfo`) rather than fixed offsets.
+**Expert notes:** Also watch Asian and European session timing shifts: London open and New York open overlap moves by an hour during these weeks (→ 08 Sessions, Liquidity & Market Microstructure). Automated strategies (→ 19 Automation & Trading Bots) should use timezone-aware timestamps (e.g. Python `zoneinfo`) rather than fixed offsets.
 
-**Related:** → 6.5 Time zones · → 19.x Automation (timestamps) · → 8.x Sessions
+**Related:** → 6.5 Time zones · → 19 Automation & Trading Bots: Automation (timestamps) · → 08 Sessions, Liquidity & Market Microstructure
 
 ---
 
@@ -595,7 +595,7 @@ Other key times (UK): **BoE** decisions 12:00; **ECB** decision 13:15 and press 
 
 **Expert notes:** UK CPI (07:00 UK, mid-month), UK labour market data and gilt auctions matter for GBP. A UK fiscal shock (2022 mini-budget) can make XAU/GBP spike even when gold in USD is flat.
 
-**Related:** → 5.31 GBP/USD · → 5.13 Other central banks · → 17.x UK tax
+**Related:** → 5.31 GBP/USD · → 5.13 Other central banks · → 17 UK Tax & Law
 
 ---
 
@@ -622,7 +622,7 @@ Other key times (UK): **BoE** decisions 12:00; **ECB** decision 13:15 and press 
 
 **Expert notes:** Chinese policy announcements (stimulus packages, gold import quotas, tax changes) can come unscheduled. The PBoC's gold data release is scheduled but sometimes slips.
 
-**Related:** → 5.22 Chinese demand · → 5.14 Central-bank buying · → 8.x Sessions
+**Related:** → 5.22 Chinese demand · → 5.14 Central-bank buying · → 08 Sessions, Liquidity & Market Microstructure
 
 ---
 
@@ -669,7 +669,7 @@ Other key times (UK): **BoE** decisions 12:00; **ECB** decision 13:15 and press 
 
 **Expert notes:** Prediction markets (e.g. Kalshi, Polymarket) now list contracts even on gold-price levels around data releases ⏳; treat them as sentiment indicators, not reliable forecasts, and note UK regulatory restrictions on access.
 
-**Related:** → 5.29 Government debt · → 6.16 Delayed data · → 5.23 Indian demand · → 17.x UK law
+**Related:** → 5.29 Government debt · → 6.16 Delayed data · → 5.23 Indian demand · → 17 UK Tax & Law
 
 ---
 
@@ -693,7 +693,7 @@ Other key times (UK): **BoE** decisions 12:00; **ECB** decision 13:15 and press 
 
 **Expert notes:** ⏳ The 30 January 2026 crash followed news flow about the Fed chair choice during US hours, which shows unscheduled political news can produce extreme moves even intraday. Track news via reliable wires; social media rumours are often wrong.
 
-**Related:** → 5.16 Geopolitical risk · → 6.31 Slippage & gaps · → 12.x Risk management · → 8.x Sessions
+**Related:** → 5.16 Geopolitical risk · → 6.31 Slippage & gaps · → 12.1 Why risk management comes first · → 08 Sessions, Liquidity & Market Microstructure
 
 ---
 
@@ -719,9 +719,9 @@ Other key times (UK): **BoE** decisions 12:00; **ECB** decision 13:15 and press 
 
 **Why it's bad / risks:** Patterns shift with regimes; a log from 2024 may not describe 2027.
 
-**Expert notes:** Academic event studies find most of the price adjustment to macro surprises in liquid markets happens within minutes, with some drift afterwards. Retail traders can't compete on the seconds-scale; any edge is more likely on the 15-minute-to-daily scale (→ 22.x).
+**Expert notes:** Academic event studies find most of the price adjustment to macro surprises in liquid markets happens within minutes, with some drift afterwards. Retail traders can't compete on the seconds-scale; any edge is more likely on the 15-minute-to-daily scale (→ 22 Edges: Who Makes Money in Gold & Realistic Expectations).
 
-**Related:** → 6.33 Follow · → 6.34 Fade · → 11.x Event studies · → 22.x Edges
+**Related:** → 6.33 Follow · → 6.34 Fade · → 11 Backtesting & Quantitative Research: Event studies · → 22 Edges: Who Makes Money in Gold & Realistic Expectations
 
 ---
 
@@ -743,9 +743,9 @@ Other key times (UK): **BoE** decisions 12:00; **ECB** decision 13:15 and press 
 
 **Why it's bad / risks:** Many beginners lose on spread alone around news.
 
-**Expert notes:** Futures (CME GC) generally keep tighter spreads than retail CFDs but still thin out. Check your broker's order-execution policy and whether stops trigger on bid, ask or mid (→ 4.x). Options implied volatility rises before events and collapses after (→ 6.35).
+**Expert notes:** Futures (CME GC) generally keep tighter spreads than retail CFDs but still thin out. Check your broker's order-execution policy and whether stops trigger on bid, ask or mid (→ 04 Brokers, Platforms & Trading Costs (UK)). Options implied volatility rises before events and collapses after (→ 6.35).
 
-**Related:** → 6.31 Slippage · → 4.x Trading costs · → 8.x Microstructure
+**Related:** → 6.31 Slippage · → 04 Brokers, Platforms & Trading Costs (UK) · → 08 Sessions, Liquidity & Market Microstructure
 
 ---
 
@@ -760,7 +760,7 @@ Other key times (UK): **BoE** decisions 12:00; **ECB** decision 13:15 and press 
 **How to use it:**
 1. Assume stops can slip several dollars on big releases.
 2. Example: buy-stop at $3,700.00, filled at $3,704.50 on 1 lot (100 oz) → **$450 slippage**.
-3. Size positions so even a slipped stop is within your risk limit (→ 12.x).
+3. Size positions so even a slipped stop is within your risk limit (→ 12 Risk management & position sizing).
 4. Consider **guaranteed stops** (fixed fill, paid premium) for event exposure.
 5. Avoid placing stops exactly at obvious round numbers just before a release: liquidity is thin there and spikes often reach them.
 
@@ -768,9 +768,9 @@ Other key times (UK): **BoE** decisions 12:00; **ECB** decision 13:15 and press 
 
 **Why it's bad / risks:** Under FCA rules ⏳ retail CFD leverage on gold is capped at 20:1 (5% margin) and negative-balance protection applies, but a gapped stop can still wipe out much of an account.
 
-**Expert notes:** CME applies dynamic price-fluctuation limits that can briefly pause futures trading in extreme moves. "Stop hunting" claims are often really spread widening and thin liquidity; brokers with dealing-desk models create a conflict of interest, though (→ 4.x, 16.x).
+**Expert notes:** CME applies dynamic price-fluctuation limits that can briefly pause futures trading in extreme moves. "Stop hunting" claims are often really spread widening and thin liquidity; brokers with dealing-desk models create a conflict of interest, though (→ 04 Brokers, Platforms & Trading Costs (UK), 16).
 
-**Related:** → 6.30 Spreads · → 12.x Position sizing · → 4.x Brokers · → 6.28 Weekend gaps
+**Related:** → 6.30 Spreads · → 12 Risk management & position sizing · → 04 Brokers, Platforms & Trading Costs (UK) · → 6.28 Weekend gaps
 
 ---
 
@@ -791,9 +791,9 @@ Other key times (UK): **BoE** decisions 12:00; **ECB** decision 13:15 and press 
 
 **Why it's bad / risks:** You miss some big moves. But you also miss many losses.
 
-**Expert notes:** Many professional discretionary traders reduce risk into big events. Prop firms often ban trading around news for funded accounts (check rules; → 22.x).
+**Expert notes:** Many professional discretionary traders reduce risk into big events. Prop firms often ban trading around news for funded accounts (check rules; → 22 Edges: Who Makes Money in Gold & Realistic Expectations).
 
-**Related:** → 6.36 Risk rules · → 12.x Risk management · → 13.x Discipline
+**Related:** → 6.36 Risk rules · → 12.1 Why risk management comes first · → 13 Trading psychology & discipline
 
 ---
 
@@ -816,9 +816,9 @@ Other key times (UK): **BoE** decisions 12:00; **ECB** decision 13:15 and press 
 
 **Why it's bad / risks:** You enter after the move started; false breakouts are common, and late entries can buy the high.
 
-**Expert notes:** Evidence that post-announcement drift exists in liquid futures markets is mixed and small after costs. Test it on your own data (→ 11.x) before trading it.
+**Expert notes:** Evidence that post-announcement drift exists in liquid futures markets is mixed and small after costs. Test it on your own data (→ 11 Backtesting & Quantitative Research) before trading it.
 
-**Related:** → 6.29 Time frames · → 6.4 Standardised surprises · → 10.x Strategies · → 11.x Backtesting
+**Related:** → 6.29 Time frames · → 6.4 Standardised surprises · → 10 Trading Strategies · → 11 Backtesting & Quantitative Research
 
 ---
 
@@ -842,7 +842,7 @@ Other key times (UK): **BoE** decisions 12:00; **ECB** decision 13:15 and press 
 
 **Expert notes:** This is the domain of experienced intraday traders with good data feeds. For most retail traders, the evidence suggests they're the ones being faded.
 
-**Related:** → 6.29 Time frames · → 6.3 Surprise · → 10.x Strategies · → 13.x Psychology
+**Related:** → 6.29 Time frames · → 6.3 Surprise · → 10 Trading Strategies · → 13 Trading psychology & discipline
 
 ---
 
@@ -865,9 +865,9 @@ Other key times (UK): **BoE** decisions 12:00; **ECB** decision 13:15 and press 
 
 **Why it's bad / risks:** Options are often priced fairly or richly ahead of known events. Retail brackets on CFDs frequently get filled at bad prices and then stopped out.
 
-**Expert notes:** Professionals compare implied event moves (from options) with historical realised event moves; they buy straddles only when implied is cheap. UK retail access to exchange-traded gold options is via some brokers; spread-bet firms also offer options (→ 3.x, 4.x).
+**Expert notes:** Professionals compare implied event moves (from options) with historical realised event moves; they buy straddles only when implied is cheap. UK retail access to exchange-traded gold options is via some brokers; spread-bet firms also offer options (→ 03 Ways to Own & Trade Gold, 4).
 
-**Related:** → 3.x Instruments (options) · → 6.30 Spreads · → 6.31 Slippage · → 11.x Testing
+**Related:** → 03 Ways to Own & Trade Gold: Instruments (options) · → 6.30 Spreads · → 6.31 Slippage · → 11 Backtesting & Quantitative Research: Testing
 
 ---
 
@@ -887,7 +887,7 @@ Other key times (UK): **BoE** decisions 12:00; **ECB** decision 13:15 and press 
 5. **No market orders** in the first minute after release.
 6. **Weekend rule**: reduce or close leveraged positions before weekends with elevated geopolitical risk.
 7. **Daily loss limit**: stop trading after e.g. −2% of account in a day.
-8. **Journal** every event trade (→ 13.x).
+8. **Journal** every event trade (→ 13 Trading psychology & discipline).
 
 **Why it's good:** Rules made in advance beat decisions made in a spike.
 
@@ -895,7 +895,7 @@ Other key times (UK): **BoE** decisions 12:00; **ECB** decision 13:15 and press 
 
 **Expert notes:** Risk = position size × (stop distance + expected slippage). Example: account £10,000; 0.5% risk = £50; stop $10 + $5 slippage allowance = $15/oz; with GBP/USD at 1.33, £50 ≈ $66.50 → position ≈ 4.4 oz (0.044 lots of 100 oz).
 
-**Related:** → 12.x Risk management · → 13.x Psychology · → 6.32 Stay flat · → 20.x Checklists
+**Related:** → 12.1 Why risk management comes first · → 13 Trading psychology & discipline · → 6.32 Stay flat · → 20 Routines, checklists & SOPs
 
 ---
 
@@ -912,7 +912,7 @@ Other key times (UK): **BoE** decisions 12:00; **ECB** decision 13:15 and press 
 2. Note consensus and current Fed pricing (FedWatch).
 3. Check whether this is a **DST mismatch week** (→ 6.6).
 4. For each event, write a plan: flat/reduce/trade; key levels; what would change your view.
-5. Check your driver dashboard (→ 5.33) and positioning (→ 9.x).
+5. Check your driver dashboard (→ 5.33) and positioning (→ 09 Positioning & Flow Data).
 6. **Each morning:** re-check for new speakers or news; set alarms 15 minutes before events.
 7. **Friday:** review the week's event log (→ 6.29) and update your gold-impact list (→ 6.2).
 
@@ -920,9 +920,9 @@ Other key times (UK): **BoE** decisions 12:00; **ECB** decision 13:15 and press 
 
 **Why it's bad / risks:** Takes time; skipping it is most tempting when you're on a losing streak, which is when it matters most.
 
-**Expert notes:** Professionals use a single document per week combining calendar, levels, positioning and scenario plans. Turn it into a checklist in → 20.x.
+**Expert notes:** Professionals use a single document per week combining calendar, levels, positioning and scenario plans. Turn it into a checklist in → 20 Routines, checklists & SOPs.
 
-**Related:** → 20.x Routines & SOPs · → 5.33 Driver dashboard · → 6.36 Risk rules
+**Related:** → 20 Routines, checklists & SOPs · → 5.33 Driver dashboard · → 6.36 Risk rules
 
 ---
 
@@ -957,6 +957,6 @@ Other key times (UK): **BoE** decisions 12:00; **ECB** decision 13:15 and press 
 
 **Why it's bad / risks:** Aggregators make mistakes (wrong times around DST, delayed data during shutdowns). Their "consensus" may differ from Bloomberg's.
 
-**Expert notes:** Professionals use Bloomberg (ECO), LSEG or similar. For retail automation, some calendars offer APIs or exportable data (→ 18.x); check terms of use before scraping.
+**Expert notes:** Professionals use Bloomberg (ECO), LSEG or similar. For retail automation, some calendars offer APIs or exportable data (→ 18 Tools, Data & APIs); check terms of use before scraping.
 
-**Related:** → 6.1 Calendar basics · → 18.x Tools, data & APIs · → 6.16 Delayed data
+**Related:** → 6.1 Calendar basics · → 18 Tools, data & APIs · → 6.16 Delayed data

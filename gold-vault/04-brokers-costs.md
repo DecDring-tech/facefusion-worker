@@ -31,7 +31,7 @@
 
 **Expert notes:** Large FCA-regulated CFD firms disclose the share of retail accounts that lose money; it typically sits in the **~60–80%** range ⏳. Consistently profitable clients are often moved to hedged ("A-book") treatment; that's risk management, not necessarily bad faith.
 
-**Related:** → 4.2 Choosing a broker · → 4.19 Execution quality · → 22.x Who makes money in gold
+**Related:** → 4.2 Choosing a broker · → 4.19 Execution quality · → 22 Edges: Who Makes Money in Gold & Realistic Expectations
 
 ---
 
@@ -86,7 +86,7 @@
 
 **Expert notes:** Firms that left the UK after Brexit and relied on the temporary permissions regime are no longer covered by it ⏳. If a firm's UK site sends you to sign up with a sister company abroad, you lose UK protections (→ 4.5).
 
-**Related:** → 4.4 Clone firms · → 4.5 Offshore brokers · → 4.7 FSCS · → 16.x Scams
+**Related:** → 4.4 Clone firms · → 4.5 Offshore brokers · → 4.7 FSCS · → 16 Scams, Fraud & Risks
 
 ---
 
@@ -112,7 +112,7 @@
 
 **Expert notes:** The FCA publishes clone alerts on the firm's register page. Recovery-room scams target people who've already lost money, often claiming to be lawyers, regulators or blockchain investigators.
 
-**Related:** → 4.3 FCA register · → 4.35 Red flags · → 16.x Gold investment fraud
+**Related:** → 4.3 FCA register · → 4.35 Red flags · → 16 Scams, Fraud & Risks: Gold investment fraud
 
 ---
 
@@ -135,7 +135,7 @@
 
 **Expert notes:** Firms regulated by strong regulators (e.g. ASIC in Australia, CySEC in the EU) still don't give UK protections unless you're onboarded through their FCA entity. Since 2019 the FCA's CFD rules have pushed retail leverage down; offshore marketing exploits the frustration that creates.
 
-**Related:** → 4.3 FCA register · → 4.8 Retail protections · → 4.35 Red flags · → 16.x Prop-firm & signal scams
+**Related:** → 4.3 FCA register · → 4.8 Retail protections · → 4.35 Red flags · → 16 Scams, Fraud & Risks: Prop-firm & signal scams
 
 ---
 
@@ -158,7 +158,7 @@
 
 **Expert notes:** Past UK broker failures (e.g. MF Global UK in 2011, Alpari UK in 2015 after the Swiss franc shock) show that client money processes work but can be slow and costly. FSCS (→ 4.7) covers shortfalls up to the limit.
 
-**Related:** → 4.7 FSCS · → 4.9 Professional status · → 15.x Broker failures
+**Related:** → 4.7 FSCS · → 4.9 Professional status · → 15 History & Case Studies: Broker failures
 
 ---
 
@@ -216,7 +216,7 @@ Plus: **margin close-out** at 50% (the firm must close positions when your equit
 
 **Expert notes:** Silver is **10:1** because it's treated as an "other commodity", gold is 20:1. Futures accounts aren't covered by these CFD rules (→ 3.18).
 
-**Related:** → 4.21 Margin calls · → 4.9 Professional status · → 3.25 CFDs · → 12.x Leverage
+**Related:** → 4.21 Margin calls · → 4.9 Professional status · → 3.25 CFDs · → 12 Risk management & position sizing: Leverage
 
 ---
 
@@ -239,7 +239,7 @@ Plus: **margin close-out** at 50% (the firm must close positions when your equit
 
 **Expert notes:** Firms are checked by the FCA on how they categorise professionals; lying about criteria can void protections. Many professional traders use futures instead, where margin is set by the exchange and costs are transparent.
 
-**Related:** → 4.8 Retail protections · → 4.5 Offshore brokers · → 12.x Leverage & ruin
+**Related:** → 4.8 Retail protections · → 4.5 Offshore brokers · → 12 Risk management & position sizing: Leverage & ruin
 
 ---
 
@@ -294,7 +294,7 @@ Plus: **margin close-out** at 50% (the firm must close positions when your equit
 
 **Expert notes:** Gold's spread as a % of price is tiny, but gold's **daily range** is a few % at most, so a scalper targeting $2–3 moves is paying 10–20% of the target in spread plus slippage. Track your actual **effective spread** from fills, not the quoted figure.
 
-**Related:** → 4.12 Spread changes · → 4.13 Commissions · → 4.31 Cost calculator · → 8.x Liquidity
+**Related:** → 4.12 Spread changes · → 4.13 Commissions · → 4.31 Cost calculator · → 08 Sessions, Liquidity & Market Microstructure
 
 ---
 
@@ -324,7 +324,7 @@ Plus: **margin close-out** at 50% (the firm must close positions when your equit
 
 **Expert notes:** Some brokers publish spread averages by hour; others offer **guaranteed** or **fixed** spreads at a higher average cost. During fast markets, liquidity providers pull quotes, so even "raw" accounts see wide spreads.
 
-**Related:** → 4.11 Spreads · → 4.19 Slippage · → 6.x Event trading · → 8.x Sessions
+**Related:** → 4.11 Spreads · → 4.19 Slippage · → 06 Economic calendar & event trading · → 08 Sessions, Liquidity & Market Microstructure
 
 ---
 
@@ -491,9 +491,9 @@ Plus: **margin close-out** at 50% (the firm must close positions when your equit
 
 **Why it's bad / risks:** Hidden in "commission-free" offers; applied automatically on each trade's P&L at some brokers.
 
-**Expert notes:** Remember the **economic** currency effect is separate from the **fee**: a GBP investor in a USD-priced gold product gains when the dollar strengthens against sterling, and vice versa (→ 5.x). A GBP-hedged ETC or a spread bet removes most of that effect, in different ways.
+**Expert notes:** Remember the **economic** currency effect is separate from the **fee**: a GBP investor in a USD-priced gold product gains when the dollar strengthens against sterling, and vice versa (→ 05 What moves the gold price). A GBP-hedged ETC or a spread bet removes most of that effect, in different ways.
 
-**Related:** → 4.17 ETF costs · → 3.14 Currency lines · → 3.26 Spread bets · → 5.x Dollar & gold
+**Related:** → 4.17 ETF costs · → 3.14 Currency lines · → 3.26 Spread bets · → 05 What moves the gold price: Dollar & gold
 
 ---
 
@@ -520,7 +520,7 @@ Plus: **margin close-out** at 50% (the firm must close positions when your equit
 
 **Expert notes:** FCA firms must take "all sufficient steps" to obtain the best possible result (**best execution**) for clients. Professional traders compare fills across brokers and use limit orders, passive entries and avoid the first seconds after data releases.
 
-**Related:** → 4.12 Spread changes · → 4.20 Stops & GSLOs · → 6.x Event trading · → 8.x Microstructure
+**Related:** → 4.12 Spread changes · → 4.20 Stops & GSLOs · → 06 Economic calendar & event trading · → 08 Sessions, Liquidity & Market Microstructure
 
 ---
 
@@ -545,9 +545,9 @@ Plus: **margin close-out** at 50% (the firm must close positions when your equit
 
 **Why it's bad / risks:** Premiums add up; minimum distances force wider stops; not all brokers or instruments offer them; normal stops give false confidence in gap risk.
 
-**Expert notes:** Gold gaps around weekends, central-bank decisions and geopolitical events. Futures traders can't buy GSLOs; they manage gap risk with smaller size or options. Place stops at levels the market shouldn't reach if your idea is right (→ 7.x, 12.x), not at round numbers everyone uses.
+**Expert notes:** Gold gaps around weekends, central-bank decisions and geopolitical events. Futures traders can't buy GSLOs; they manage gap risk with smaller size or options. Place stops at levels the market shouldn't reach if your idea is right (→ 07 Technical Analysis for Gold, 12), not at round numbers everyone uses.
 
-**Related:** → 4.19 Slippage · → 4.22 Weekend gaps · → 12.x Stops & sizing · → 3.21 Options as protection
+**Related:** → 4.19 Slippage · → 4.22 Weekend gaps · → 12.11 ATR-based stops and sizing · → 3.21 Options as protection
 
 ---
 
@@ -564,7 +564,7 @@ Plus: **margin close-out** at 50% (the firm must close positions when your equit
    Loss allowed ≈ £5,000 − £752 = £4,248 ≈ $5,650 → gold must fall about **$565/oz (~14%)**. Survivable.
 2. **Big position: 30 oz.** Notional $120,000 ≈ £90,226. Margin ≈ **£4,511**. Close-out at ≈ **£2,256**.
    Loss allowed ≈ £2,744 ≈ $3,650 → only **~$122/oz (~3%)**. Gold moved more than 3% in a single day several times in 2025–2026 ⏳.
-3. Rule: size from your **stop and risk %** (→ 12.x), then check the close-out distance is well beyond your stop.
+3. Rule: size from your **stop and risk %** (→ 12 Risk management & position sizing), then check the close-out distance is well beyond your stop.
 
 **Why it's good:** Close-out stops a retail account going negative; doing this calculation stops you being closed out at all.
 
@@ -572,7 +572,7 @@ Plus: **margin close-out** at 50% (the firm must close positions when your equit
 
 **Expert notes:** Professionals think in **notional exposure as a multiple of equity** (e.g. ≤3x for discretionary gold trading) rather than in margin used. Leaving a large free-margin buffer is not "wasted money", it's what lets you survive volatility.
 
-**Related:** → 4.8 Retail protections · → 3.18 Futures margin · → 12.x Position sizing · → 13.x Discipline
+**Related:** → 4.8 Retail protections · → 3.18 Futures margin · → 12 Risk management & position sizing · → 13 Trading psychology & discipline
 
 ---
 
@@ -595,7 +595,7 @@ Plus: **margin close-out** at 50% (the firm must close positions when your equit
 
 **Expert notes:** Gap risk is a reason many swing traders cut leverage before weekends. Measure historical weekend gaps on your instrument before deciding (→ Section 11).
 
-**Related:** → 4.20 GSLOs · → 8.x Sessions · → 6.x Event risk · → 3.31 Tokens
+**Related:** → 4.20 GSLOs · → 08 Sessions, Liquidity & Market Microstructure · → 6.36 Risk rules around events · → 3.31 Tokens
 
 ---
 
@@ -611,16 +611,16 @@ Plus: **margin close-out** at 50% (the firm must close positions when your equit
 1. Download from your broker (each broker's MT4/MT5 server is separate).
 2. Check gold's **contract specification** (right-click symbol → Specification): contract size (often 100 oz/lot), digits, swap long/short, trading hours.
 3. Set **lot sizes** carefully: 0.01 lot = 1 oz at many brokers; a wrong decimal is a 10x error.
-4. Use the **strategy tester** only with realistic spread/slippage (→ 11.x).
+4. Use the **strategy tester** only with realistic spread/slippage (→ 11 Backtesting & Quantitative Research).
 5. If you run EAs 24/7, use a VPS (virtual private server).
 
 **Why it's good:** Huge ecosystem, free, familiar, automation built in.
 
-**Why it's bad / risks:** Buying "profitable" EAs is a classic scam (→ 16.x); MT4 "volume" is tick count only; broker server time zones differ (affects daily candles); MetaQuotes has restricted licences for some brokers, so availability changes ⏳.
+**Why it's bad / risks:** Buying "profitable" EAs is a classic scam (→ 16 Scams, Fraud & Risks); MT4 "volume" is tick count only; broker server time zones differ (affects daily candles); MetaQuotes has restricted licences for some brokers, so availability changes ⏳.
 
 **Expert notes:** Check the server's GMT offset: brokers on GMT+2/+3 produce five daily candles a week aligned to the New York close, which changes indicator values vs GMT charts.
 
-**Related:** → 4.24 TradingView · → 19.x EAs & bots · → 11.x Backtesting · → 16.x EA scams
+**Related:** → 4.24 TradingView · → 19.9 Why most bought EAs and "AI bots" fail · → 11 Backtesting & Quantitative Research · → 16 Scams, Fraud & Risks
 
 ---
 
@@ -642,9 +642,9 @@ Plus: **margin close-out** at 50% (the firm must close positions when your equit
 
 **Why it's bad / risks:** Paid tiers for real-time exchange data and more indicators; social feed encourages hype and over-trading.
 
-**Expert notes:** For backtesting, TradingView's strategy tester is easy but optimistic about fills; serious testing needs tick data and realistic costs (→ 11.x).
+**Expert notes:** For backtesting, TradingView's strategy tester is easy but optimistic about fills; serious testing needs tick data and realistic costs (→ 11 Backtesting & Quantitative Research).
 
-**Related:** → 4.23 MT4/MT5 · → 7.x Technical analysis · → 18.x Tools & data
+**Related:** → 4.23 MT4/MT5 · → 7.1 What technical analysis is (and isn't) · → 18 Tools, Data & APIs
 
 ---
 
@@ -668,7 +668,7 @@ Plus: **margin close-out** at 50% (the firm must close positions when your equit
 
 **Expert notes:** Many experienced traders analyse on TradingView/desktop and execute on the broker platform, keeping the phone app for monitoring and emergency exits only.
 
-**Related:** → 4.23 MT4/MT5 · → 4.20 GSLOs · → 13.x Discipline
+**Related:** → 4.23 MT4/MT5 · → 4.20 GSLOs · → 13 Trading psychology & discipline
 
 ---
 
@@ -685,7 +685,7 @@ Plus: **margin close-out** at 50% (the firm must close positions when your equit
 2. Subscribe to the right **market data** (CME/COMEX real-time bundle for non-professionals) ⏳.
 3. Use the contract search (GC, MGC, 1OZ), check expiry and **first notice day** columns.
 4. Use bracket orders (entry + stop + target).
-5. For automation, IBKR's API is widely used (→ 19.x).
+5. For automation, IBKR's API is widely used (→ 19 Automation & Trading Bots).
 
 **Why it's good:** Low costs, global access, real exchange data, robust APIs.
 
@@ -693,7 +693,7 @@ Plus: **margin close-out** at 50% (the firm must close positions when your equit
 
 **Expert notes:** IBKR liquidates under-margined positions automatically and fast; it doesn't usually phone you first. Keep margin buffers well above requirements (→ 4.21).
 
-**Related:** → 3.17 Futures · → 4.16 Futures fees · → 4.29 Futures routes · → 19.x Automation
+**Related:** → 3.17 Futures · → 4.16 Futures fees · → 4.29 Futures routes · → 19 Automation & Trading Bots
 
 ---
 
@@ -798,7 +798,7 @@ Plus: **margin close-out** at 50% (the firm must close positions when your equit
 **How to use it:**
 1. Set the demo balance to what you'll **really** deposit (not £100,000).
 2. Practise: placing/closing trades, stops, GSLOs, changing size units, checking funding.
-3. Trade a written plan for at least 30–50 trades; journal every trade (→ 13.x).
+3. Trade a written plan for at least 30–50 trades; journal every trade (→ 13 Trading psychology & discipline).
 4. Compare demo fills/spreads with live (open a tiny live account): demos often fill better.
 5. Move to **small live size** next; real emotions change behaviour.
 
@@ -806,9 +806,9 @@ Plus: **margin close-out** at 50% (the firm must close positions when your equit
 
 **Why it's bad / risks:** No emotional pressure; unrealistic fills; demo profits create false confidence. Brokers use demos as sales funnels.
 
-**Expert notes:** A demo proves you can **operate** the platform, not that you have an **edge**. Edge needs a large sample of live or properly modelled trades with realistic costs (→ 11.x, 22.x).
+**Expert notes:** A demo proves you can **operate** the platform, not that you have an **edge**. Edge needs a large sample of live or properly modelled trades with realistic costs (→ 11 Backtesting & Quantitative Research, 22).
 
-**Related:** → 4.2 Checklist · → 11.x Backtesting · → 13.x Psychology · → 22.x Realistic expectations
+**Related:** → 4.2 Checklist · → 11 Backtesting & Quantitative Research · → 13 Trading psychology & discipline · → 22 Edges: Who Makes Money in Gold & Realistic Expectations
 
 ---
 
@@ -837,7 +837,7 @@ Plus: **margin close-out** at 50% (the firm must close positions when your equit
 
 **Expert notes:** Cost per trade relative to **average win** is the number that matters. If costs exceed ~10–20% of your average winning trade, your strategy needs a strong edge to survive (→ 4.32).
 
-**Related:** → 4.32 Costs kill strategies · → 3.35 Comparison table · → 11.x Modelling costs · → 18.x Tools
+**Related:** → 4.32 Costs kill strategies · → 3.35 Comparison table · → 11 Backtesting & Quantitative Research: Modelling costs · → 18 Tools, Data & APIs
 
 ---
 
@@ -862,9 +862,9 @@ Plus: **margin close-out** at 50% (the firm must close positions when your equit
 
 **Why it's bad / risks:** Ignoring this is the main reason "profitable" backtests and demo results fail live.
 
-**Expert notes:** Firms that profit from very short-term gold trading usually pay far lower costs (exchange memberships, rebates, co-location) and run large numbers of trades. Retail scalping against them on a retail spread is fighting on their terms (→ 22.x). The evidence for consistent retail scalping profits after costs is weak; treat claims sceptically.
+**Expert notes:** Firms that profit from very short-term gold trading usually pay far lower costs (exchange memberships, rebates, co-location) and run large numbers of trades. Retail scalping against them on a retail spread is fighting on their terms (→ 22 Edges: Who Makes Money in Gold & Realistic Expectations). The evidence for consistent retail scalping profits after costs is weak; treat claims sceptically.
 
-**Related:** → 4.31 Cost calculator · → 10.x Strategies · → 11.x Backtesting with costs · → 22.x Edges
+**Related:** → 4.31 Cost calculator · → 10 Trading Strategies · → 11 Backtesting & Quantitative Research: Backtesting with costs · → 22 Edges: Who Makes Money in Gold & Realistic Expectations
 
 ---
 
@@ -916,7 +916,7 @@ Plus: **margin close-out** at 50% (the firm must close positions when your equit
 
 **Expert notes:** Common successful complaints involve platform outages, clearly erroneous prices, failing to apply GSLOs, mis-categorisation as professional, or unsuitable advice. Keep your own records; firms' logs are detailed.
 
-**Related:** → 4.3 FCA register · → 4.7 FSCS · → 4.19 Execution quality · → 16.x Fraud recovery scams
+**Related:** → 4.3 FCA register · → 4.7 FSCS · → 4.19 Execution quality · → 16.11 Recovery-room scams
 
 ---
 
