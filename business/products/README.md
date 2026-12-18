@@ -7,7 +7,7 @@ AI use is disclosed in every listing, no brand names, no "HMRC approved"/"MTD co
 |---|---|---|---|
 | 01 | UK pitched roof quote & materials calculator | ✅ File + listing ready — needs Dec's real-job test + screenshots | £12 |
 | 02 | UK flat roof calculator (GRP / EPDM / felt) | ✅ File + listing ready — needs Dec's real-job test + screenshots | £10 |
-| 03 | CIS subcontractor tracker 2026/27 + 2027/28 | ⏳ next | £9 |
+| 03 | CIS subcontractor tracker (any tax year) | ✅ File + listing ready — needs Dec's test + screenshots | £9 |
 | 04 | CIS contractor monthly pack | ⏳ | £14 |
 | 05 | Trades job costing & profit tracker | ✅ File + listing ready — needs Dec's test + screenshots | £10 |
 | 07 | Trades quote & invoice pack | ⏳ | £7 |
