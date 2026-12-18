@@ -24,9 +24,9 @@ contracts and payments must be in his name. So prepare two hands-off routes, bot
       onboarding checklist, all client deliverables templated so the work is done by Claude
 - [x] Route B DONE 18 Dec: 6 products + bundle ready in `business/products/` (01 pitched roof calc, 02 flat roof calc, 03 CIS tracker, 05 job costing, 07 quote/invoice, 08 job forms; all formula-checked); each needs Dec's 15–30 min real-job test + screenshots before listing. (research: `business/03-marketplace-products-research.md` — Etsy bans bot-only listings since 22 Oct 2026, so Dec must test each product on a real job and disclose AI use; top pick = UK roofing quote calculators; building products next) — digital products on marketplaces with built-in buyers (Amazon KDP, Etsy, Gumroad): research what sells
       (honest, no trademark/IP issues), then make a first batch of ready-to-upload products + listings in business/products/
-- [ ] (original) Pick the fastest route to first £ (default: trades services) and build the launch kit: offer + pricing, one-page
+- [x] DONE 18 Dec: launch kit = `business/kit/index.html` + `business/route-a/` (offer, pricing, scripts, set-up guide). (original) Pick the fastest route to first £ (default: trades services) and build the launch kit: offer + pricing, one-page
       website, outreach scripts, demo tool (e.g. instant roof-quote calculator / missed-call text-back), 30-day action plan
-- [ ] Build the actual product/demo so Dec can show it to a client the day he's back
+- [x] DONE 18 Dec: demo site `route-a/demo-site/`, leaflet, 10 Route B products; live missed-call demo needs Dec's account (06-setup-guide). Build the actual product/demo so Dec can show it to a client the day he's back
 
 ## Phase 1 — finish the gold search (background only now) (minute data 2023–2026, `data/m1/`)
 - [x] DONE 18 Dec (1,010 trading days, 11 missing). Minute-data download back to 2023-01-01 complete (`dukascopy_m1.py 2023-01-01 2`, restart if stalled)
@@ -39,21 +39,21 @@ contracts and payments must be in his name. So prepare two hands-off routes, bot
 - [x] Diversified trend following — 35 ETFs, 24 versions: 0 pass (see FINDINGS §11). Original item: across ~25 futures markets, volatility-targeted, with costs;
       three periods; robustness (look-backs, rebalance frequency); compare with buy-and-hold
 - [x] Simple diversified portfolios PASS (Golden Butterfly +9.6%/yr in GBP, worst −14%); trend filter doesn't help in GBP. PRESENTATION.md written. TODO next: robustness (start dates, annual rebalance, GBP-hedged bonds, UK-listed fund data), carry/risk parity
-- [ ] If something passes: how a UK retail trader can run it (spread bets on IG / futures at IBKR / ETFs), minimum
+- [x] N/A 18 Dec — nothing passed (FINDINGS §13). If something passes: how a UK retail trader can run it (spread bets on IG / futures at IBKR / ETFs), minimum
       capital, costs, tax; add a vault section for it
 
 ## Phase 3 — live practice (forward test) of any candidate that passed
-- [ ] Build a practice bot (real live prices, fake money) and keep it running all week (restart hourly)
-- [ ] Daily results log in `LIVE_PRACTICE.md`
+- [x] N/A 18 Dec — no strategy passed, so no practice bot (it would only paper-trade a losing rule). Build a practice bot (real live prices, fake money) and keep it running all week (restart hourly)
+- [x] N/A (no practice bot). Daily results log in `LIVE_PRACTICE.md`
 
 ## Phase 4 — "click start" packaging (only if a candidate passed phases 1–3)
-- [ ] Bot with Start button, paper mode default, live mode needs Dec's broker API key (he adds it himself)
-- [ ] One-page guide: where to put money, how much, what to expect (including bad months)
+- [x] N/A — not building a 'Start' button for a rule that failed testing. Bot with Start button, paper mode default, live mode needs Dec's broker API key (he adds it himself)
+- [x] DONE: `business/START_HERE.md` + `GOLDEN_BUTTERFLY.md`. One-page guide: where to put money, how much, what to expect (including bad months)
 
 ## Phase 5 — non-trading online income (backup, always do)
-- [ ] Honest report: realistic online businesses for Dec (e.g. selling the trading tools / knowledge base, services),
+- [x] DONE: business/01, 02, 03 research + START_HERE. Honest report: realistic online businesses for Dec (e.g. selling the trading tools / knowledge base, services),
       with costs, time, risks, and first steps
 
 ## Vault upkeep
-- [ ] Update `gold-vault/00-ROADMAP.md` for sections 23–35 and CLAUDE.md routing
-- [ ] Fix stray links; add new sections for any new market used
+- [x] DONE 18 Dec (1,424 topics indexed; CLAUDE.md routing rows added). Update `gold-vault/00-ROADMAP.md` for sections 23–35 and CLAUDE.md routing
+- [x] DONE 18 Dec: link check — 0 broken file links; 5 'topic' hits were just numbers in worked examples. Fix stray links; add new sections for any new market used
