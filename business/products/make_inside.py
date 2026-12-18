@@ -1,0 +1,61 @@
+"""Make a 'What's inside' Etsy image (3000 x 2250) for each spreadsheet product, listing its REAL tabs.
+Tab names are read from the file itself; the one-line description is the sheet's own title (cell A1),
+except where A1 is a column header (then a short description from OVERRIDE). python make_inside.py"""
+import os, glob, subprocess, tempfile
+from openpyxl import load_workbook
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OVERRIDE = {  # (product folder prefix, tab) -> description, where A1 is a column header or blank
+    ("03", "Summary"): "Tax-year totals and month by month", ("03", "Payments"): "Every payment: gross, materials, CIS deducted, net",
+    ("03", "Settings"): "Your details, tax year, usual CIS rate",
+    ("04", "Subbies"): "Subcontractor register: UTR, verification, rate", ("04", "Payments"): "Every payment to a subcontractor",
+    ("04", "Settings"): "Business details, HMRC references, tax year",
+    ("05", "Dashboard"): "Win rate, income, profit, by job type and month", ("05", "Jobs"): "One row per job: quote, costs, status, profit",
+    ("05", "Settings"): "Day rate, cost per mile, job types",
+    ("07", "My details"): "Your business details, entered once", ("07", "Quote"): "Printable quote: VAT, reverse charge, CIS",
+    ("07", "Invoice"): "Printable invoice: VAT, reverse charge, CIS",
+    ("09", "Payments"): "Payments to HMRC: balancing payment, payments on account",
+    ("12", "Order & Quote"): "Rolls to order, costs and customer quote",
+    ("13", "Price log"): "Every price from receipts and merchant quotes",
+    ("15", "Dashboard"): "Kit value, missing serials, ladders and dates due", ("15", "Tools"): "Serial numbers, values, where kept",
+    ("17", "Timesheet"): "One line per person, per job, per day", ("17", "Jobs"): "Hours, people and labour cost per job",
+}
+SKIP = {"Lists"}
+TPL = """<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0;width:1500px;height:1125px;font-family:Arial,Helvetica,sans-serif;background:#1F3864;color:#fff;overflow:hidden}
+.w{padding:80px 90px}
+h1{font-size:60px;margin:0 0 10px} .s{font-size:28px;color:#cfd8ea;margin-bottom:45px}
+.t{display:flex;align-items:baseline;background:#fff;color:#1F3864;border-radius:12px;margin-bottom:20px;padding:24px 30px}
+.n{font-weight:bold;font-size:36px;min-width:400px} .d{font-size:31px;color:#333}
+.f{position:absolute;bottom:50px;left:90px;font-size:26px;background:#FFF2CC;color:#1F3864;padding:12px 20px;border-radius:10px;font-weight:bold}
+</style></head><body><div class="w"><h1>What's inside</h1><div class="s">__TITLE__ · __N__ tabs</div>__ROWS__</div>
+<div class="f">1 Excel file (.xlsx) · instant download</div></body></html>"""
+
+
+def main():
+    tmp = tempfile.mkdtemp()
+    for path in sorted(glob.glob(os.path.join(HERE, "*", "*.xlsx"))):
+        wb = load_workbook(path)
+        tabs = [ws for ws in wb if ws.title not in SKIP and ws.sheet_state == "visible"]
+        rows = []
+        for ws in tabs:
+            a1 = ws["A1"].value
+            desc = OVERRIDE.get((os.path.basename(os.path.dirname(path))[:2], ws.title)) or (a1 if isinstance(a1, str) and not a1.startswith("=") else "")
+            if desc == ws.title:
+                desc = ""
+            if ws.title in ("How to use", "Start Here"):
+                desc = "Step-by-step instructions and colour key"
+            rows.append(f'<div class="t"><div class="n">{ws.title}</div><div class="d">{desc.split(" (")[0][:60]}</div></div>')
+        title = tabs[0]["A1"].value if isinstance(tabs[0]["A1"].value, str) else os.path.basename(path)
+        html = TPL.replace("__TITLE__", title.split(" — ")[0]).replace("__N__", str(len(tabs))).replace("__ROWS__", "".join(rows))
+        hp = os.path.join(tmp, os.path.basename(path) + ".html"); open(hp, "w").write(html)
+        out = os.path.join(os.path.dirname(path), "etsy-whats-inside.png")
+        js = ("const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();"
+              "const p=await b.newPage({viewport:{width:1500,height:1125},deviceScaleFactor:2});"
+              f"await p.goto('file://{hp}');await p.screenshot({{path:'{out}'}});await b.close()}})()")
+        subprocess.run(["node", "-e", js], check=True)
+        print("made", out, len(tabs), "tabs")
+
+
+if __name__ == "__main__":
+    main()

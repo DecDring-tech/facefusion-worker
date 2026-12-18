@@ -45,7 +45,7 @@ For each product, 5–7 images, at least 2000 px on the shortest side:
 2. The inputs tab with example figures.
 3. The results or quote tab.
 4. A phone screenshot in Google Sheets.
-5. "What's included" image (list of tabs).
+5. "What's included" image: **already made**: `etsy-whats-inside.png` in each spreadsheet folder, built from the file's real tab names (`make_inside.py`).
 6. A real photo: the printed quote or form on a clipboard, van seat or roof job (no customer addresses visible).
 Free tool for adding titles to screenshots: Canva (free plan). Don't use other sellers' mock-ups or paid fonts you haven't licensed.
 
