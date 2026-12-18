@@ -869,7 +869,7 @@ Example: long from 3,700 (stop 3,670). After 4 days gold is at 3,705 and funding
 - Hedges cost money and cap upside.
 - "Hedging" a losing trade with an opposite trade on the same account just freezes the loss and doubles costs. It's usually indecision dressed up as strategy.
 - Cross-hedges (e.g. short miners against long gold) can lose on *both* legs.
-- Under FCA rules, many UK retail CFD brokers net opposite positions in the same market or don't allow both directions simultaneously ⏳.
+- Many UK retail CFD brokers net opposite positions in the same market or don't allow both directions at once. This is broker policy; no FCA rule banning opposite positions was found (→ 35.8) ⏳.
 
 **Expert notes:** Central banks, miners and jewellers hedge for business reasons (→ 2). Mining-company hedge books famously hurt them in the 1990s–2000s bull market (e.g. Barrick dismantled its hedge book around 2009). For individuals, the cleanest "hedge" for a trading account is usually just *smaller size*. Options pricing (implied volatility, → 3) determines whether insurance is cheap or dear.
 
