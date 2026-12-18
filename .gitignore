@@ -12,3 +12,7 @@ meme coin internals/**/data/
 **/settings.local.json
 # Save 2 research data IS backed up (it's public market data, no keys or wallet info)
 !meme coin internals/save 2/research/data/
+
+# gold minute data (re-downloadable with gold-research/dukascopy_m1.py)
+gold-research/data/m1/
+gold-research/data/m1_raw/
