@@ -44,7 +44,7 @@ JOBS = [
     ("05-job-costing-tracker", "Trades-Job-Costing-and-Profit-Tracker.xlsx", 2,
      "Job Costing & Profit Tracker", ["Quote vs actual cost per job", "Profit by job and by month", "Win rate & costs on lost quotes",
                                       "One-page dashboard"], ".xlsx spreadsheet", "Example data shown"),
-    ("07-quote-invoice-pack", "Trades-Quote-and-Invoice-Template-UK.xlsx", 4,
+    ("07-quote-invoice-pack", "Trades-Quote-and-Invoice-Template-UK.xlsx", 3,
      "Quote & Invoice Template", ["No VAT, VAT or reverse charge", "CIS deduction shown", "Quote and invoice in one file",
                                   "Print or save as PDF"], ".xlsx spreadsheet · UK", "Example data shown"),
     ("09-tax-pot-planner", "Self-Employed-Tax-Pot-Planner-UK.xlsx", 2,

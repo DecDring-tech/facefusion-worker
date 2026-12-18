@@ -37,7 +37,9 @@ det=[("Business name","[Your business name]"),("Address line 1","[Address]"),("T
 ("Bank name","[Bank]"),("Account name","[Account name]"),("Sort code","[00-00-00]"),("Account number","[00000000]"),("Payment terms (days)",14),("Quote valid for (days)",30),("Your name (if a sole trader)","[Your name]")]
 for i,(k,v) in enumerate(det,3):
     me.cell(i,1,k).font=BLK; c=me.cell(i,2,v); c.font=BLUE; c.fill=YEL; c.border=BOX
-dvr=DataValidation(type="list",formula1='"20%,30%,0%"'); me.add_data_validation(dvr); dvr.add("B10")
+dvr=DataValidation(type="list",formula1='"20%,30%,0%"'); dvr.showErrorMessage=True; dvr.error="Pick 20%, 30% or 0%"; me.add_data_validation(dvr); dvr.add("B10")
+for _r in (4,5,6,7,8,9,11,12,13,14,17): me.cell(_r,2).number_format="@"
+me.print_area="A1:B17"
 me["B10"].number_format="0%"
 me["C10"]='=IF(ISNUMBER(B10),B10,IF(B10="","",IFERROR(VALUE(SUBSTITUTE(B10,"%",""))/100,"")))'; me["C10"].number_format="0%"
 me["D10"]="← rate the sheet uses"; me["D10"].font=Font(name=F,size=9,italic=True); me.column_dimensions["D"].width=22
