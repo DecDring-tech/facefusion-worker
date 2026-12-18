@@ -22,7 +22,7 @@ GBP = '£#,##0.00;-£#,##0.00;-'; GBP0 = '£#,##0;-£#,##0;-'; DATE = 'dd/mm/yyy
 D = dt.date
 R1, R2 = 6, 305          # hire rows (300)
 N = R2 - R1 + 1
-ALERTS = 25              # rows in the Dashboard action list
+ALERTS = 50              # rows in the Dashboard action list
 
 wb = Workbook()
 
@@ -45,8 +45,10 @@ lines = [
     ("HOW TO USE", BOLD),
     ("1. 'Settings': how many days' warning you want, and how your suppliers charge (when charges stop, and whether a part week is a full week).", NORM),
     ("2. 'Hires': one row per scaffold, skip or other hire. Type the date it went up / was delivered, the hire period included in the price", NORM),
-    ("   (in weeks), the price, and the charge for each extra week. When you ring or email to off-hire, type that date. When it is", NORM),
-    ("   taken down or collected, type that date. 'Charged to customer' is what you put on the customer's quote for it.", NORM),
+    ("   (in weeks), the price, and the charge for each extra week (type 0 if there is none). When you ring or email to off-hire, type", NORM),
+    ("   that date. When it is taken down or collected, type that date. 'Charged to customer' is what you put on the customer's quote for it.", NORM),
+    ("   Weekly hire with no set period (e.g. a tower at £85 a week): type 0 weeks included, the weekly price in 'Each extra week £',", NORM),
+    ("   and any delivery charge in 'Price for the included hire'. A fixed price with no time limit: type 0 weeks and 0 per week.", NORM),
     ("3. 'Dashboard': what is on site now, what it is costing, money paid for extra weeks, and an ACTION LIST of anything that needs", NORM),
     ("   a phone call today (included hire ending, extra weeks being charged, permit ending, inspection due, cost over what you charged).", NORM),
     ("", NORM),
@@ -64,11 +66,14 @@ lines = [
     ("• Prices are whatever you type: keep them all ex VAT, or all inc VAT, not a mix.", NORM),
     ("", NORM),
     ("GOOD TO KNOW (pointers only, not legal advice)", BOLD),
-    ("• Scaffold inspections: see the HSE's guidance on the Work at Height Regulations 2005 for who must inspect a scaffold and how often.", NORM),
+    ("• Scaffold inspections: see the HSE's guidance on the Work at Height Regulations 2005 for who must inspect a scaffold and when", NORM),
+    ("  (it covers inspection before first use, at regular intervals, and after anything that could affect it, such as high winds).", NORM),
     ("  The reminder interval is a setting (7 days to start with). This sheet only reminds you; it is not an inspection record or a safety check.", NORM),
     ("• A skip or scaffold on a road or pavement usually needs a permit or licence from the council (the local highway authority).", NORM),
     ("  Check the conditions on yours (lights, markings, end date). The sheet reminds you before the end date you type.", NORM),
-    ("• Waste: check that your skip firm is a registered waste carrier (in England, on the Environment Agency's public register).", NORM),
+    ("• Waste: check that your skip firm is a registered waste carrier (England: Environment Agency register; Wales, Scotland and", NORM),
+    ("  Northern Ireland have their own), and keep your waste transfer notes. See the gov.uk guidance on your waste duty of care.", NORM),
+    ("• Count of days: check one of your supplier's invoices. Some count the day it goes up as day 1, which can add a week.", NORM),
     ("• This sheet holds customer addresses if you type them. Keep the file secure.", NORM),
     ("• Made for Excel (2010 or later). Uses only long-standing functions and no macros.", NORM),
     ("", NORM),
@@ -161,24 +166,25 @@ H["A3"] = "Today used:"; H["A3"].font = BOLD
 H["B3"] = f"={T0}"; H["B3"].number_format = DATE; H["B3"].font = BOLD
 H["C3"] = '=IF(Settings!B11="All OK","","Settings: "&Settings!B11)'; H["C3"].font = REDF
 cols = ["Job / address", "Type\n(pick)", "Supplier", "Hire ref / order no.", "Date up /\ndelivered",
-        "Hire included\n(weeks)", "Price for the\nincluded hire £", "Each extra\nweek £", "Off-hire\nasked on",
+        "Hire included\n(weeks; 0 =\nweekly hire)", "Price for the\nincluded hire £", "Each extra\nweek £ (or\nweekly £)", "Off-hire\nasked on",
         "Date down /\ncollected", "Charged to\ncustomer £", "Council permit\nends (if any)", "Last scaffold\ninspection",
         "Notes",
-        "Status", "Included hire\nends", "Weeks on hire\nso far", "Extra weeks\ncharged", "Hire cost so far\n(or booked) £",
+        "Status", "Included hire\nends", "Weeks on hire\nso far", "Extra (or\nweekly) weeks\ncharged", "Hire cost so far\n(or booked) £",
         "Charged minus\ncost £", "Action / alert", "Check"]
 widths = [26, 11, 18, 13, 12, 10, 13, 10, 11, 12, 12, 13, 13, 18, 14, 12, 10, 10, 14, 13, 52, 22]
 header(H, 5, cols, widths)
 help_cols = ["h: any", "h: type", "h: up#", "h: wks#", "h: price#", "h: wk£#", "h: offhire#", "h: down#",
-             "h: stop#", "h: end", "h: days", "h: extra days", "h: extra wks", "h: active", "h: alert row"]
+             "h: stop#", "h: end", "h: days", "h: extra days", "h: wks charged", "h: active", "h: alert row",
+             "h: extra wks", "h: red", "h: action text", "h: incl end"]
 for j, h in enumerate(help_cols, 23):
     c = H.cell(row=5, column=j, value=h); c.font = GREY; c.fill = HELPFILL
     H.column_dimensions[c.column_letter].width = 9
 # W any, X type, Y up, Z weeks, AA price, AB weekly, AC offhire, AD down, AE stop, AF end, AG days, AH extradays,
 # AI extraweeks, AJ active(still on site), AK alert row
 for r in range(R1, R2 + 1):
-    H[f"W{r}"] = f'=IF(COUNTA(A{r}:N{r})>0,1,0)'
-    H[f"X{r}"] = (f'=IF(TRIM(B{r})="","",IF(OR(UPPER(LEFT(TRIM(B{r}),2))="SC",UPPER(LEFT(TRIM(B{r}),2))="SK",'
-                  f'UPPER(LEFT(TRIM(B{r}),2))="OT"),UPPER(LEFT(TRIM(B{r}),2)),"?"))')
+    H[f"W{r}"] = f'=IF(SUMPRODUCT(LEN(TRIM(A{r}:N{r})))>0,1,0)'
+    H[f"X{r}"] = (f'=IF(TRIM(B{r})="","",IF(UPPER(TRIM(B{r}))="SCAFFOLD","SC",IF(UPPER(TRIM(B{r}))="SKIP","SK",'
+                  f'IF(UPPER(TRIM(B{r}))="OTHER HIRE","OT","?"))))')
     H[f"Y{r}"] = f'=IF(ISNUMBER(E{r}),INT(E{r}),0)'
     H[f"Z{r}"] = f'=IF(ISNUMBER(F{r}),MAX(0,F{r}),0)'
     H[f"AA{r}"] = f'=IF(ISNUMBER(G{r}),MAX(0,G{r}),0)'
@@ -189,30 +195,41 @@ for r in range(R1, R2 + 1):
     H[f"AF{r}"] = f'=IF(AE{r}>0,AE{r},{T0})'
     H[f"AG{r}"] = f'=IF(Y{r}>0,MAX(0,AF{r}-Y{r}),0)'
     H[f"AH{r}"] = f'=MAX(0,AG{r}-ROUND(Z{r}*7,0))'
-    H[f"AI{r}"] = f'=IF(AH{r}=0,0,IF({PART}="Y",ROUNDUP(AH{r}/7,0),AH{r}/7))'
+    H[f"AI{r}"] = (f'=IF(Z{r}=0,IF(Y{r}=0,0,IF({PART}="Y",MAX(1,ROUNDUP(AG{r}/7,0)),MAX(1,AG{r})/7)),'
+                   f'IF(AH{r}=0,0,IF({PART}="Y",ROUNDUP(AH{r}/7,0),AH{r}/7)))')
     H[f"AJ{r}"] = f'=IF(AND(V{r}="OK",AD{r}=0,Y{r}<={T0}),1,0)'
-    H[f"AK{r}"] = f'=IF(AND(V{r}="OK",U{r}<>"",AD{r}=0),ROW(),"")'
+    H[f"AL{r}"] = f'=IF(Z{r}=0,0,AI{r})'
+    H[f"AM{r}"] = (f'=IF(OR(ISNUMBER(SEARCH("EXTRA",U{r})),ISNUMBER(SEARCH("ENDED",U{r})),ISNUMBER(SEARCH("OVERDUE",U{r})),'
+                   f'ISNUMBER(SEARCH("COST OVER",U{r})),ISNUMBER(SEARCH("TODAY",U{r})),ISNUMBER(SEARCH("No inspection",U{r}))),1,0)')
+    H[f"AK{r}"] = (f'=IF(W{r}=0,"",IF(V{r}<>"OK",ROW(),IF(AND(U{r}<>"",AD{r}=0),IF(AM{r}=1,ROW(),100000+ROW()),"")))')
+    H[f"AN{r}"] = f'=IF(V{r}="OK",U{r},"CHECK THIS ROW: "&V{r})'
+    H[f"AO{r}"] = f'=Y{r}+ROUND(Z{r}*7,0)'
     # visible outputs
     H[f"V{r}"] = (f'=IF(W{r}=0,"",IF(X{r}="","PICK A TYPE",IF(X{r}="?","TYPE NOT IN LIST",'
                   f'IF(OR(AND(E{r}<>"",NOT(ISNUMBER(E{r}))),AND(I{r}<>"",NOT(ISNUMBER(I{r}))),AND(J{r}<>"",NOT(ISNUMBER(J{r}))),'
                   f'AND(L{r}<>"",NOT(ISNUMBER(L{r}))),AND(M{r}<>"",NOT(ISNUMBER(M{r})))),"A DATE IS TEXT",'
                   f'IF(NOT(ISNUMBER(E{r})),"NO DATE UP",'
+                  f'IF(OR(AND(ISNUMBER(E{r}),OR(E{r}<36526,E{r}>{T0}+731)),AND(ISNUMBER(I{r}),OR(I{r}<36526,I{r}>{T0}+731)),'
+                  f'AND(ISNUMBER(J{r}),OR(J{r}<36526,J{r}>{T0}+731)),AND(ISNUMBER(L{r}),OR(L{r}<36526,L{r}>{T0}+731)),'
+                  f'AND(ISNUMBER(M{r}),OR(M{r}<36526,M{r}>{T0}+731))),"DATE LOOKS WRONG",'
                   f'IF(OR(AND(F{r}<>"",NOT(ISNUMBER(F{r}))),AND(G{r}<>"",NOT(ISNUMBER(G{r}))),AND(H{r}<>"",NOT(ISNUMBER(H{r}))),'
                   f'AND(K{r}<>"",NOT(ISNUMBER(K{r})))),"A NUMBER IS TEXT",'
                   f'IF(OR(N(F{r})<0,N(G{r})<0,N(H{r})<0,N(K{r})<0),"NEGATIVE NUMBER",'
                   f'IF(N(F{r})>104,"OVER 104 WEEKS?",'
-                  f'IF(AND(G{r}="",H{r}=""),"NO PRICE",'
+                  f'IF(F{r}="","WEEKS INCLUDED? (0 = weekly hire)",'
+                  f'IF(H{r}="","EACH EXTRA WEEK £? (0 if none)",'
+                  f'IF(AND(N(G{r})=0,N(H{r})=0),"NO PRICE",'
                   f'IF(AND(AC{r}>0,AC{r}<Y{r}),"OFF-HIRE BEFORE DATE UP",'
                   f'IF(AND(AD{r}>0,AD{r}<Y{r}),"DOWN BEFORE DATE UP",'
                   f'IF(AND(AD{r}>0,AC{r}>AD{r}),"OFF-HIRE AFTER DATE DOWN",'
-                  f'IF(OR(AC{r}>{T0},AD{r}>{T0}),"DATE IN THE FUTURE",'
+                  f'IF(OR(AC{r}>{T0},AD{r}>{T0},AND(ISNUMBER(M{r}),N(M{r})>={T0}+1)),"DATE IN THE FUTURE",'
                   f'IF(AND(Y{r}>{T0},OR(AC{r}>0,AD{r}>0,M{r}<>"")),"BOOKED BUT HAS LATER DATES",'
-                  f'"OK"))))))))))))))')
+                  f'"OK")))))))))))))))))')
     H[f"O{r}"] = (f'=IF(V{r}<>"OK","",IF(Y{r}>{T0},"Booked",IF(AD{r}>0,"Finished",'
                   f'IF(AC{r}>0,"Off-hire asked","On hire"))))')
-    H[f"P{r}"] = f'=IF(V{r}<>"OK","",Y{r}+ROUND(Z{r}*7,0))'
+    H[f"P{r}"] = f'=IF(V{r}<>"OK","",IF(Z{r}=0,"weekly",Y{r}+ROUND(Z{r}*7,0)))'
     H[f"Q{r}"] = f'=IF(V{r}<>"OK","",ROUND(AG{r}/7,1))'
-    H[f"R{r}"] = f'=IF(V{r}<>"OK","",AI{r})'
+    H[f"R{r}"] = f'=IF(V{r}<>"OK","",ROUND(AI{r},2))'
     H[f"S{r}"] = f'=IF(V{r}<>"OK","",ROUND(AA{r}+AI{r}*AB{r},2))'
     H[f"T{r}"] = f'=IF(OR(V{r}<>"OK",NOT(ISNUMBER(K{r}))),"",ROUND(K{r}-S{r},2))'
     # alert text
@@ -220,20 +237,22 @@ for r in range(R1, R2 + 1):
     H[f"U{r}"] = (
         f'=IF(V{r}<>"OK","",TRIM('
         # extra weeks running
-        f'IF(AND({still_charging},AI{r}>0),"EXTRA WEEKS: "&IF(AI{r}=INT(AI{r}),AI{r},TEXT(AI{r},"0.0"))&" so far (£"&TEXT(AI{r}*AB{r},"#,##0")&")"'
+        f'IF(AND({still_charging},Z{r}>0,AI{r}>0),"EXTRA WEEKS: "&IF(AI{r}=INT(AI{r}),AI{r},TEXT(AI{r},"0.0"))&" so far (£"&TEXT(AI{r}*AB{r},"#,##0")&")"'
         f'&"."&IF(AC{r}=0," Off-hire it?","")&" ","")'
         # included hire ending soon
-        f'&IF(AND({still_charging},AC{r}=0,AI{r}=0,P{r}-{T0}<={WARN}),'
-        f'IF(P{r}={T0},"Included hire ends TODAY. ","Included hire ends in "&(P{r}-{T0})&IF(P{r}-{T0}=1," day. "," days. ")),"")'
+        f'&IF(AND({still_charging},Z{r}=0,AB{r}>0,AC{r}=0,{PART}="Y",Y{r}+7*AI{r}-{T0}<=1),"Weekly hire: "&AI{r}&IF(AI{r}=1," week"," weeks")'
+        f'&" so far. Off-hire by "&TEXT(Y{r}+7*AI{r},"dd/mm")&" to avoid another week. ","")'
+        f'&IF(AND({still_charging},Z{r}>0,AC{r}=0,AI{r}=0,AO{r}-{T0}<={WARN}),'
+        f'IF(AO{r}={T0},"Included hire ends TODAY. ","Included hire ends in "&(AO{r}-{T0})&IF(AO{r}-{T0}=1," day. "," days. ")),"")'
         # off-hire asked but not down
         f'&IF(AND(AJ{r}=1,AC{r}>0),"Off-hire asked "&TEXT(AC{r},"dd/mm")&" ("&({T0}-AC{r})&IF({T0}-AC{r}=1," day"," days")&" ago), not down yet. ","")'
         # permit
         f'&IF(AND(AJ{r}=1,ISNUMBER(L{r})),IF(INT(L{r})<{T0},"PERMIT ENDED "&TEXT(L{r},"dd/mm")&". ",'
         f'IF(INT(L{r})-{T0}<={WARN},IF(INT(L{r})={T0},"Permit ends TODAY. ","Permit ends in "&(INT(L{r})-{T0})&IF(INT(L{r})-{T0}=1," day. "," days. ")),"")),"")'
         # inspection (scaffold, on hire, not off-hired)
-        f'&IF(AND(AJ{r}=1,AC{r}=0,X{r}="SC"),IF(NOT(ISNUMBER(M{r})),"No inspection logged. ",'
+        f'&IF(AND(AJ{r}=1,X{r}="SC"),IF(NOT(ISNUMBER(M{r})),"No inspection logged. ",'
         f'IF(INT(M{r})+{INSP}<{T0},"INSPECTION OVERDUE (last "&TEXT(M{r},"dd/mm")&"). ",'
-        f'IF(INT(M{r})+{INSP}-{T0}<=1,"Inspection due "&TEXT(INT(M{r})+{INSP},"dd/mm")&". ",""))),"")'
+        f'IF(INT(M{r})+{INSP}={T0},"Inspection due TODAY. ",IF(INT(M{r})+{INSP}-{T0}=1,"Inspection due "&TEXT(INT(M{r})+{INSP},"dd/mm")&". ","")))),"")'
         # cost over what was charged
         f'&IF(AND(ISNUMBER(K{r}),S{r}>N(K{r})),"COST OVER WHAT YOU CHARGED by £"&TEXT(S{r}-K{r},"#,##0.00")&". ","")'
         f'))')
@@ -245,12 +264,13 @@ for r in range(R1, R2 + 1):
         H[f"{col}{r}"].number_format = DATE
     for col in ("G", "H", "K", "S", "T"):
         H[f"{col}{r}"].number_format = GBP
-    H[f"F{r}"].number_format = "0.#"; H[f"Q{r}"].number_format = "0.0"; H[f"R{r}"].number_format = "0.##"
+    H[f"F{r}"].number_format = "General"; H[f"Q{r}"].number_format = "0.0"; H[f"R{r}"].number_format = "General"
     H[f"D{r}"].number_format = "@"
     H[f"U{r}"].alignment = Alignment(wrap_text=True, vertical="top")
-    for col in ["W", "X", "Y", "Z", "AA", "AB", "AC", "AD", "AE", "AF", "AG", "AH", "AI", "AJ", "AK"]:
+    for col in ["W", "X", "Y", "Z", "AA", "AB", "AC", "AD", "AE", "AF", "AG", "AH", "AI", "AJ", "AK", "AL", "AM", "AN", "AO"]:
         H[f"{col}{r}"].font = GREY
 H.freeze_panes = "B6"
+H.column_dimensions.group("W", "AO", hidden=True)
 rng = f"A{R1}:V{R2}"
 H.conditional_formatting.add(f"V{R1}:V{R2}", FormulaRule(formula=[f'AND($V{R1}<>"",$V{R1}<>"OK")'], fill=PINK))
 H.conditional_formatting.add(f"U{R1}:U{R2}", FormulaRule(
@@ -260,7 +280,7 @@ H.conditional_formatting.add(f"U{R1}:U{R2}", FormulaRule(
 H.conditional_formatting.add(f"U{R1}:U{R2}", FormulaRule(formula=[f'$U{R1}<>""'], fill=AMBER))
 H.conditional_formatting.add(f"T{R1}:T{R2}", FormulaRule(formula=[f'AND(ISNUMBER($T{R1}),$T{R1}<0)'], fill=RED))
 
-dv = DataValidation(type="list", formula1=f"=Lists!$A$2:$A$4", allow_blank=True, showErrorMessage=True,
+dv = DataValidation(type="list", formula1="Lists!$A$2:$A$4", allow_blank=True, showErrorMessage=True,
                     errorTitle="Pick from the list", error="Pick Scaffold, Skip or Other hire.")
 H.add_data_validation(dv); dv.add(f"B{R1}:B{R2}")
 dv = DataValidation(type="date", operator="between", formula1="36526", formula2="73051", allow_blank=True,
@@ -296,7 +316,7 @@ for i, row in enumerate(examples):
     for j, v in enumerate(row):
         if v is not None:
             H.cell(row=r, column=j + 1, value=v)
-H.print_area = f"A1:V{R1 + 39}"
+H.print_area = f"A1:V{R2}"
 H.print_title_rows = "5:5"
 H.page_setup.orientation = "landscape"; H.page_setup.paperSize = H.PAPERSIZE_A4
 H.page_setup.fitToWidth = 1; H.page_setup.fitToHeight = 0; H.sheet_properties.pageSetUpPr.fitToPage = True
@@ -318,7 +338,7 @@ for i, (lab, code) in enumerate([("Scaffolds", "SC"), ("Skips", "SK"), ("Other h
     B[f"A{i}"] = lab
     B[f"B{i}"] = f'=SUMPRODUCT((Hires!$AJ${R1}:$AJ${R2}=1)*({tr}="{code}"))'
     B[f"C{i}"] = f'=SUMPRODUCT((Hires!$AJ${R1}:$AJ${R2}=1)*({tr}="{code}"),Hires!$AA${R1}:$AA${R2}+Hires!$AI${R1}:$AI${R2}*Hires!$AB${R1}:$AB${R2})'
-    B[f"D{i}"] = f'=SUMPRODUCT((Hires!$AJ${R1}:$AJ${R2}=1)*({tr}="{code}"),Hires!$AI${R1}:$AI${R2}*Hires!$AB${R1}:$AB${R2})'
+    B[f"D{i}"] = f'=SUMPRODUCT((Hires!$AJ${R1}:$AJ${R2}=1)*({tr}="{code}"),Hires!$AL${R1}:$AL${R2}*Hires!$AB${R1}:$AB${R2})'
 B["A8"] = "Total on site"; B["A8"].font = BOLD
 B["B8"] = "=SUM(B5:B7)"; B["C8"] = "=SUM(C5:C7)"; B["D8"] = "=SUM(D5:D7)"
 for r in range(5, 9):
@@ -347,7 +367,7 @@ inr = (f'(Hires!$V${R1}:$V${R2}="OK")*(Hires!$Y${R1}:$Y${R2}>=IF(ISNUMBER($B$13)
 dash = [
     (15, "Hires counted (up on or before today)", f"=SUMPRODUCT({inr})", "0"),
     (16, "Hire cost (finished, plus so far on those still up)", f"=SUMPRODUCT({inr},Hires!$AA${R1}:$AA${R2}+Hires!$AI${R1}:$AI${R2}*Hires!$AB${R1}:$AB${R2})", GBP),
-    (17, "  of which extra weeks", f"=SUMPRODUCT({inr},Hires!$AI${R1}:$AI${R2}*Hires!$AB${R1}:$AB${R2})", GBP),
+    (17, "  of which extra weeks (past the included hire)", f"=SUMPRODUCT({inr},Hires!$AL${R1}:$AL${R2}*Hires!$AB${R1}:$AB${R2})", GBP),
     (18, "Hires with 'Charged to customer' filled in", f"=SUMPRODUCT({inr}*ISNUMBER(Hires!$K${R1}:$K${R2}))", "0"),
     (19, "  their cost", f"=SUMPRODUCT({inr}*ISNUMBER(Hires!$K${R1}:$K${R2}),Hires!$AA${R1}:$AA${R2}+Hires!$AI${R1}:$AI${R2}*Hires!$AB${R1}:$AB${R2})", GBP),
     (20, "  what you charged", f"=SUMPRODUCT({inr}*ISNUMBER(Hires!$K${R1}:$K${R2}),Hires!$K${R1}:$K${R2})", GBP),
@@ -362,37 +382,41 @@ B.conditional_formatting.add("B22", FormulaRule(formula=["$B$22>0"], fill=RED))
 B.conditional_formatting.add("B17", FormulaRule(formula=["$B$17>0"], fill=AMBER))
 B.conditional_formatting.add("D8", FormulaRule(formula=["$D$8>0"], fill=RED))
 
-B["A24"] = "CHECKS"; B["A24"].font = BOLD
-B["B24"] = (f'=IF(COUNTIF({ok},"?*")-COUNTIF({ok},"OK")>0,COUNTIF({ok},"?*")-COUNTIF({ok},"OK")'
-            f'&" hire row(s) not OK: see the Check column on Hires (left out of all figures)",'
-            f'IF(LEFT(Settings!B11,6)<>"All OK","Settings: "&Settings!B11,'
-            f'IF(COUNT(Hires!$AK${R1}:$AK${R2})>{ALERTS},"All OK, but more than {ALERTS} alerts: see the Hires tab","All OK")))')
-B["B24"].font = BOLD; B.merge_cells("B24:F24"); B["B24"].border = BOX
+B["A24"] = "CHECKS"; B["A24"].font = BOLD; B["A24"].alignment = Alignment(vertical="top")
+nok = f'(COUNTIF({ok},"?*")-COUNTIF({ok},"OK"))'
+B["B24"] = (f'=IF(TRIM(IF({nok}>0,{nok}&" hire row(s) not OK: at the top of the action list, left out of all figures. ","")'
+            f'&IF(LEFT(Settings!B11,6)<>"All OK","Settings: "&Settings!B11&". ","")'
+            f'&IF(COUNT(Hires!$AK${R1}:$AK${R2})>{ALERTS},"More than {ALERTS} alerts: the rest are on the Hires tab. ","")'
+            f'&IF(C13<>"","Dashboard dates: "&C13&". ",""))="","All OK",TRIM(IF({nok}>0,{nok}&" hire row(s) not OK: at the top of the action list, left out of all figures. ","")'
+            f'&IF(LEFT(Settings!B11,6)<>"All OK","Settings: "&Settings!B11&". ","")'
+            f'&IF(COUNT(Hires!$AK${R1}:$AK${R2})>{ALERTS},"More than {ALERTS} alerts: the rest are on the Hires tab. ","")'
+            f'&IF(C13<>"","Dashboard dates: "&C13&". ","")))')
+B["B24"].font = BOLD; B["B24"].alignment = Alignment(wrap_text=True, vertical="top"); B.row_dimensions[24].height = 30; B.merge_cells("B24:F24"); B["B24"].border = BOX
 B.conditional_formatting.add("B24:F24", FormulaRule(formula=['$B$24<>"All OK"'], fill=PINK))
 
-B["A26"] = "ACTION LIST (anything that needs a call or a check)"; B["A26"].font = BOLD
+B["A26"] = "ACTION LIST (red first, then amber; anything that needs a call or a check)"; B["A26"].font = BOLD
 B["E26"] = f'=COUNT(Hires!$AK${R1}:$AK${R2})&" alert(s)"'; B["E26"].font = BOLD
 heads = ["Job / address", "Type", "Supplier", "Ref", "Status", "Action / alert"]
 for j, h in enumerate(heads, 1):
     c = B.cell(row=27, column=j, value=h); c.font = H2; c.fill = HFILL; c.border = BOX
 for k in range(1, ALERTS + 1):
     r = 27 + k
-    rowref = f"SMALL(Hires!$AK${R1}:$AK${R2},{k})"
+    rowref = f"MOD(SMALL(Hires!$AK${R1}:$AK${R2},{k}),100000)"
     guard = f'IF(COUNT(Hires!$AK${R1}:$AK${R2})<{k},"",'
-    for j, col in enumerate(["A", "B", "C", "D", "O", "U"], 1):
+    for j, col in enumerate(["A", "B", "C", "D", "O", "AN"], 1):
         c = B.cell(row=r, column=j, value=f'={guard}INDEX(Hires!${col}:${col},{rowref})&"")')
         c.border = BOX; c.alignment = Alignment(wrap_text=True, vertical="top")
     B.conditional_formatting.add(f"F{r}", FormulaRule(
         formula=[f'OR(ISNUMBER(SEARCH("EXTRA",$F{r})),ISNUMBER(SEARCH("ENDED",$F{r})),ISNUMBER(SEARCH("OVERDUE",$F{r})),'
-                 f'ISNUMBER(SEARCH("COST OVER",$F{r})),ISNUMBER(SEARCH("TODAY",$F{r})),ISNUMBER(SEARCH("No inspection",$F{r})))'],
+                 f'ISNUMBER(SEARCH("COST OVER",$F{r})),ISNUMBER(SEARCH("TODAY",$F{r})),ISNUMBER(SEARCH("No inspection",$F{r})),ISNUMBER(SEARCH("CHECK THIS ROW",$F{r})))'],
         fill=RED))
     B.conditional_formatting.add(f"F{r}", FormulaRule(formula=[f'$F{r}<>""'], fill=AMBER))
 B[f"A{28 + ALERTS}"] = ("Figures are estimates from the dates and prices you typed. Check them against your suppliers' invoices "
                         "and terms. Not legal or safety advice.")
 B[f"A{28 + ALERTS}"].font = GREY
 B.print_area = f"A1:F{28 + ALERTS}"
-B.page_setup.orientation = "portrait"; B.page_setup.paperSize = B.PAPERSIZE_A4
-B.page_setup.fitToWidth = 1; B.page_setup.fitToHeight = 1; B.sheet_properties.pageSetUpPr.fitToPage = True
+B.page_setup.orientation = "landscape"; B.page_setup.paperSize = B.PAPERSIZE_A4
+B.page_setup.fitToWidth = 1; B.page_setup.fitToHeight = 0; B.sheet_properties.pageSetUpPr.fitToPage = True
 
 wb.move_sheet("Lists", offset=10)
 wb.active = 0
