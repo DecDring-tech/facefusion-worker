@@ -2,7 +2,7 @@
 
 ## The honest headline
 - **Trading:** about 400 strategy and setting tests on gold minute data, 2023–2026, with real costs. That covers ICT, London breakout,
-  zone recovery/hedging, 30 classic strategies, plus US500, EUR/USD and silver on the same four years of minute data (0 of 59 passed on each). **Nothing passed.** There is no "click start" trading bot
+  zone recovery/hedging, 30 classic strategies, plus US500, EUR/USD and silver on the same years of minute data. 0 of 236 passed across the four markets. **Nothing passed.** There is no "click start" trading bot
   that makes money, and I won't pretend there is. Proof: `gold-research/FINDINGS_GOLD.md` §13–14.
 - **Long-term money:** the Golden Butterfly portfolio works (`GOLDEN_BUTTERFLY.md`) — for when there's capital.
 - **Money now:** two businesses are built and ready. Neither is guaranteed. They need you for the legal bits only,
@@ -10,13 +10,17 @@
 
 ## Route B — digital products (fastest to switch on; about 2½–3½ hours for the first five, about 6½ hours to get everything listed)
 Nineteen products ready to list (two also as KDP paperbacks) and three bundles are finished in `business/products/`. They are UK roofing calculators, a CIS tracker, job costing,
-an invoice template, a day-rate calculator, a tools/van register, a team timesheet, a roof survey notebook, a repair price list builder, a late-payment chaser, an enquiry & marketing tracker and job forms. A guarantee certificate is also built, but it is held back: AI-written guarantee wording shouldn't be sold unless a solicitor approves it. All are formula-checked.
-1. Open an Etsy seller account in your name (30 min). Your ID and a bank account are needed. Etsy's £0.16-ish listing fee is per listing.
+an invoice template, a day-rate calculator, a tools/van register, a team timesheet, a roof survey notebook, a repair price list builder, a late-payment chaser, an enquiry & marketing tracker and job forms. A guarantee certificate is also built, but it is held back: AI-written guarantee wording shouldn't be sold unless a solicitor approves it. All are formula-checked, and 01–05, 07, 08 and 14–21 have also been through an independent "try to break it" review, with every finding fixed and re-tested.
+**New (18 Dec): I type the listings in for you.** `business/etsy_lister/` uses Etsy's official seller API to put every product
+into your shop as a draft (title, description, tags, price, images, download file). You check and publish; Etsy bans listings with
+no human involvement, so your check is required. Read `etsy_lister/README.md`.
+1. Open an Etsy seller account in your name (30 min). Your ID, a bank account and a card are needed. Listing fee $0.20 per listing.
+   Then create a "Seller App" at developers.etsy.com (10 min) and tell me. I'll send a secure form for the key. Never paste it in chat.
 2. For each product: use it once on a real job, tell me anything that's off, and take screenshots. **`products/TEST_DAY.md`** puts
    all of them into 3 sittings (about 4 hours) by testing most of them on the same real job.
    **This step is required, not optional.** Since 22 Oct 2026 Etsy bans listings made with no human involvement,
    and your real-world testing is what makes them genuinely yours.
-3. Copy the title, description and tags from each `LISTING.md` (5 min each). Keep the "made with the help of AI tools" line.
+3. I create the drafts. You open each one, check it, answer Etsy's "how was it made / AI" question honestly, and press Publish (2–3 min each).
    The first listing image is already made for each product (`etsy-thumbnail.png`, a real render of the file). Add your own photos/screenshots after it.
    **Suggested first five** (quickest to test, widest appeal): 07 quote & invoice template, 14 day-rate calculator,
    01 pitched roof calculator, 05 job costing tracker, 15 tools & van register. List the rest over the following weeks.
@@ -34,7 +38,7 @@ Everything is in `business/route-a/`:
 5. Realistic: it loses money until about 2 clients (~£75/month in tools). About £450–£500/month profit at 5 clients and about £1,100/month at 10.
 
 ## What I need from you (only things I legally can't do)
-- [ ] Etsy account (Route B) and/or GoHighLevel or Twilio account plus a business bank account (Route A)
+- [ ] Etsy account + Seller App (Route B; then I create the drafts) and/or GoHighLevel or Twilio account plus a business bank account (Route A)
 - [ ] Try each product on a real job and tell me what to fix
 - [ ] Decide: rep, or sell the first 3 kits yourself?
 - [ ] Never paste passwords or API keys into the chat. Use the account settings pages.
