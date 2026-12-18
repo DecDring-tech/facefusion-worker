@@ -64,3 +64,13 @@ the stop or worse on gaps, a bar touching both stop and target counts as a loss,
   the locked-in loss except a clean breakout), and every setting still loses (best −8%); small zones grind the
   account to zero through spread + financing paid on both legs.
 - Verdict: hedging does not create an edge; it only rearranges the same price moves and adds costs.
+
+## 8. Getting to the bottom of the zone-recovery "winner" (`zr_robust.py`)
+In-sample (Apr–Dec 2026) the session-start version (cycles start only at 07:00 and 13:30 UK) had one winning setting:
+$20 zone / $20 target, 7 legs: +20%. On fresh data (Sep 2025 – Apr 2026) that exact setting made +14% again.
+Then the robustness check on all 15 months (Sep 2025 – Dec 2026), changing one thing at a time:
+- zone $15: −30% · $18: −37% · **$20: +41%** · $22: +18% · $25: −68% · $30: −41%
+- start times 07:00 only: −12% · 13:30 only: −8% · 08:00 + 14:30: −60% · every hour 07–16: −50%
+**A real edge is a broad plateau; this is a single spike.** Moving the zone by $2 or the start time by an hour flips
++41% into −37%…−60%. The whole result hangs on whether 4 or 12 blow-ups happen — i.e. on luck in where the chop
+falls. Verdict: **not an edge. Do not trade it.**
