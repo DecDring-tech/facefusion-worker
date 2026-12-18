@@ -314,6 +314,39 @@ def model_FVGB(bars, days, rr):
     return out
 
 
+def model_LBO(bars, days, rr, stop_mode):
+    """London breakout of the Asian range (19:00-00:00 NY): first M5 close beyond the range during 02:00-05:00 NY
+    -> enter next M1 open in the breakout direction. Stop: other side of range ('range') or range midpoint ('mid').
+    Target RR x risk; flat at 11:00 NY."""
+    out = []
+    for d, idx in days.items():
+        r = rng(bars, idx, m(19), m(24))
+        if not r:
+            continue
+        hi, lo = r
+        mid = (hi + lo) / 2
+        sel = [bars[i] for i in idx if m(2) <= bars[i]["min"] < m(5)]
+        for x in resample(sel, 5):
+            ei = x["i1"] + 1
+            if ei >= len(bars):
+                break
+            if x["c"] > hi:
+                e = bars[ei]["ao"]
+                stop = lo if stop_mode == "range" else mid
+                res = simulate(bars, ei, 1, e, stop, e + rr * (e - stop), m(11), False)
+                if res:
+                    out.append((d, *res))
+                break
+            if x["c"] < lo:
+                e = bars[ei]["bo"]
+                stop = hi if stop_mode == "range" else mid
+                res = simulate(bars, ei, -1, e, stop, e - rr * (stop - e), m(11), False)
+                if res:
+                    out.append((d, *res))
+                break
+    return out
+
+
 def report(name, trades):
     if len(trades) < 30:
         print(f"     {name:28s} n={len(trades)} (too few)")
@@ -350,6 +383,8 @@ def main():
             (f"Judas/NYrev RR{rr}", sweep_mss(bars, days, rr, (m(2), m(5)), (m(8, 30), m(11)), m(16))),
             (f"TurtleSoup PDH/PDL RR{rr}", model_TSOUP(bars, days, rr)),
             (f"FVG+bias RR{rr}", model_FVGB(bars, days, rr)),
+            (f"LondonBreakout stop=mid RR{rr}", model_LBO(bars, days, rr, "mid")),
+            (f"LondonBreakout stop=range RR{rr}", model_LBO(bars, days, rr, "range")),
         ]
         for name, tr in runs:
             tested += 1

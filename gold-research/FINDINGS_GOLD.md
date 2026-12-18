@@ -43,3 +43,15 @@ No trading edge found. The honest money-maker in gold has been **owning it cheap
 (e.g. a low-fee UK gold ETC inside a Stocks & Shares ISA, or UK Britannia/Sovereign coins, which are
 CGT-free), which is an investment decision, not a trading crack — and gold has had multi-year losing stretches
 (1980–2001, 2011–2015).
+
+## 6. ICT / intraday setups on one-minute bid/ask data (`ict_backtest.py`) — EARLY LOOK, Apr–Dec 2026 only
+Real bid/ask spread + $0.05/oz slippage a side, limit orders fill only if a later bar trades through, stops fill at
+the stop or worse on gaps, a bar touching both stop and target counts as a loss, decisions on closed bars only.
+- Silver Bullet, London raid (Asian-range sweep reversal), Judas/NY reversal, Turtle Soup on PDH/PDL, FVG with daily
+  bias — 4 reward:risk settings each: **0 of 21 pass.** London raid loses consistently (t = −3.2).
+- **Candidate found: London breakout of the Asian range** (Asian range = 00:00–05:00 UK; in 07:00–10:00 UK the first
+  5-minute close beyond it → enter that way at the next minute; stop at the range mid or far side; target 1–3R; flat by
+  16:00 UK). 129 trades: **7 of 8 variants pass**, about +0.15R to +0.30R and +$6–7/oz a trade, positive in all three
+  periods, and it survives an extra $0.30–0.60 a trade of retail broker spread.
+- **Big caveat:** this was found by looking at the London-raid result first (data snooping), on only 8½ months. It
+  must now pass on data it has never seen (2023 – March 2026, downloading) before it counts.
