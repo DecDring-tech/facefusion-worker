@@ -12,7 +12,8 @@
 Eighteen products (two also as KDP paperbacks) and two bundles are finished in `business/products/`. They are UK roofing calculators, a CIS tracker, job costing,
 an invoice template, a day-rate calculator, a tools/van register, a team timesheet, a roof survey notebook, a guarantee certificate, a repair price list builder and job forms. All are formula-checked.
 1. Open an Etsy seller account in your name (30 min). Your ID and a bank account are needed. Etsy's £0.16-ish listing fee is per listing.
-2. For each product: use it once on a real job, tell me anything that's off, and take screenshots (15–30 min each).
+2. For each product: use it once on a real job, tell me anything that's off, and take screenshots. **`products/TEST_DAY.md`** puts
+   all 18 into 3 sittings (about 3½ hours) by testing most of them on the same real job.
    **This step is required, not optional.** Since 22 Oct 2026 Etsy bans listings made with no human involvement,
    and your real-world testing is what makes them genuinely yours.
 3. Copy the title, description and tags from each `LISTING.md` (5 min each). Keep the "made with the help of AI tools" line.

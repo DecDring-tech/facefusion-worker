@@ -1,5 +1,7 @@
 # Route B products — ready-to-upload digital products
 
+**Start with `TEST_DAY.md`**: it tests all the products in 3 sittings.
+
 Rules (from `../03-marketplace-products-research.md`): Dec tests each product on a real job before listing,
 AI use is disclosed in every listing, no brand names, no "HMRC approved"/"MTD compliant" claims, no fake reviews.
 

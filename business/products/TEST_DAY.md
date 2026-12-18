@@ -1,0 +1,53 @@
+# Test day: try all 18 products in about 3½ hours, in 3 sittings
+
+Etsy's rules (since 22 Oct 2026) and plain honesty both need **you** to use each product before it's listed. Doing them one by one
+would take 6–8 hours. Most of them can be tested on **the same real job**, so follow this order instead.
+
+Work on **copies** of the files (File → Save a copy). Your real customer and money details stay on your copies; the clean files
+are what get listed. Never paste customer names, addresses, passwords or bank details into the chat.
+Just tell Claude what was wrong or missing.
+
+---
+
+## Sitting 1 — one real job, start to finish (about 90 min)
+Pick one recent **finished** job you priced yourself (a re-roof, flat roof, roofline or leadwork job is ideal).
+
+| Step | Product | What to do | Time |
+|---|---|---|---|
+| 1 | 16 Roof survey sheets | Fill in survey pages 4–5 from your notes/photos of that job. Anything missing from the condition list? | 10 min |
+| 2 | 01 / 02 / 11 / 12 calculator (whichever fits the job) | Put the measurements in. Compare the materials list with what you actually ordered. | 20 min |
+| 3 | 19 Repair price list | Put in your own times and costs for your 12 most common repairs, then price 3 recent repairs. | 20 min |
+| 4 | 07 Quote & invoice | Make the quote and the invoice for the job (no VAT / VAT / reverse charge, whichever is yours). | 10 min |
+| 5 | 17 Timesheet | Put in who worked on the job and for how long. Does the labour cost match what you paid? | 10 min |
+| 6 | 05 Job costing | Add this job plus 4 more recent ones. Does the profit look true? | 15 min |
+| 7 | 08 Paperwork pack + 18 Guarantee | Fill in the completion sheet and a guarantee for the job. Are the guarantee exclusions what you'd say? | 10 min |
+
+## Sitting 2 — your business numbers (about 75 min)
+
+| Step | Product | What to do | Time |
+|---|---|---|---|
+| 8 | 14 Day rate | Your real overheads and working year. Does the day rate look right? | 10 min |
+| 9 | 13 Price tracker | A month of real receipts (10–20 lines). Does Compare tell you something useful? | 15 min |
+| 10 | 09 Tax pot | Last tax year's real figures vs your actual tax bill. | 15 min |
+| 11 | 03 CIS tracker | Only if you're paid under CIS: 2–3 months of statements. Do the totals match? | 15 min |
+| 12 | 04 CIS contractor pack | Only if you pay subbies: one real month vs the return you filed. Otherwise leave 04 unlisted. | (15 min) |
+| 13 | 15 Tools & van register | Your tools with serial numbers, your ladders, your real MOT and insurance dates. | 20 min |
+
+## Sitting 3 — print & photos (about 45 min)
+- Print: 08 pack (6 pages), 10 log book (5–6 pages), 16 survey (2 pages), 18 guarantee (2 pages). Use them on the next real
+  job if you can, then photograph them on a clipboard or van seat, with **customer details hidden**.
+- Screenshots: each LISTING.md lists the 3–4 screenshots it needs. Take them from the **clean** files (example data), not your copies.
+- The first image (`etsy-thumbnail.png`) and the "What's inside" image (`etsy-whats-inside.png`) are already made in each folder.
+
+---
+
+## What to send Claude afterwards
+For each product, one line is enough. For example:
+- "01: battens came out 2 short, I always add a 10% spare. Waste % should default to 10."
+- "18: add 'pointing' to the exclusions. We give 10 years on re-roofs, 1 year on repairs."
+- "15: add a harness/lanyard check log."
+
+Claude rebuilds the file from its build script, re-runs the formula check, re-checks the worked example, and updates the listing.
+Then it's ready to upload (see `SHOP_SETUP.md`).
+
+**Suggested first five to list** (quickest to test, widest appeal): 07, 14, 01, 05, 15. Then add the rest over the following weeks.
