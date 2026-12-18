@@ -15,7 +15,7 @@ included, and say it's an example. Never present it as a real client or real res
 
 ## 2. Google Business Profile — filled in
 **Business name:** Demo Roofing (exactly as on signage and paperwork — never add keywords to the name; Google suspends for that)
-**Primary category:** Roofing contractor · **Additional:** Gutter cleaning service? → *No* (he doesn't want them) · Chimney services
+**Primary category:** Roofing contractor · **Additional:** only categories from Google's own list that match work Sam really does (e.g. guttering, chimney work) — not gutter cleaning, which he doesn't want
 **Service area:** Anytown, Northvale, Eastbridge, Millford (address hidden — works from home)
 **Hours:** Mon–Fri 07:30–18:00, Sat 08:00–13:00
 **Description (≤750 characters):**
