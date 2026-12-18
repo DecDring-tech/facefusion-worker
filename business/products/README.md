@@ -10,6 +10,6 @@ AI use is disclosed in every listing, no brand names, no "HMRC approved"/"MTD co
 | 03 | CIS subcontractor tracker (any tax year) | ✅ File + listing ready — needs Dec's test + screenshots | £9 |
 | 04 | CIS contractor monthly pack | ⏳ | £14 |
 | 05 | Trades job costing & profit tracker | ✅ File + listing ready — needs Dec's test + screenshots | £10 |
-| 07 | Trades quote & invoice pack | ⏳ | £7 |
+| 07 | Trades quote & invoice template (VAT, reverse charge, CIS) | ✅ File + listing ready — needs Dec's test + screenshots | £7 |
 | 08 | Roofing job paperwork pack | ⏳ | £8 |
 | — | Roofer's Business Bundle (01, 02, 05, 07, 08) | after the five are done | £29 |
