@@ -8,6 +8,9 @@ SOFFICE = "/root/.claude/skills/synced/48cc2af2-5ee5-4080-b7ea-030a3a4242e1_ae0e
 
 # product folder, file, page of the rendered PDF to show, title, bullets
 JOBS = [
+    ("19-repair-price-list", "Roof-Repair-Price-List-Builder.xlsx", 5,
+     "Roof Repair Price List Builder", ["Price every repair the same way", "Your day rate, materials & access", "Minimum charge & per-unit items",
+                                        "Printable 'prices from' guide"], "Excel · Google Sheets · UK", "Example data shown"),
     ("08-roofing-paperwork-pack", "Roofing-Job-Paperwork-Pack.pdf", 5,
      "Roofing Job Paperwork Pack", ["Roof survey sheet", "Photo checklist & material order", "Extra works agreement",
                                     "Completion & sign-off"], "Word + PDF · A4", "Actual page from the pack"),

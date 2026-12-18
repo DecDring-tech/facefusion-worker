@@ -16,6 +16,8 @@ OVERRIDE = {  # (product folder prefix, tab) -> description, where A1 is a colum
     ("07", "Invoice"): "Printable invoice: VAT, reverse charge, CIS",
     ("09", "Payments"): "Payments to HMRC: balancing payment, payments on account",
     ("12", "Order & Quote"): "Rolls to order, costs and customer quote",
+    ("19", "Settings"): "Day rate, mark-ups, minimum charge, VAT", ("19", "Repairs"): "Time, materials and access for each repair",
+    ("19", "Price Guide"): "Printable prices-from list for customers",
     ("13", "Price log"): "Every price from receipts and merchant quotes",
     ("15", "Dashboard"): "Kit value, missing serials, ladders and dates due", ("15", "Tools"): "Serial numbers, values, where kept",
     ("17", "Timesheet"): "One line per person, per job, per day", ("17", "Jobs"): "Hours, people and labour cost per job",
