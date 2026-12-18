@@ -26,7 +26,7 @@ AI use is disclosed in every listing, no brand names, no "HMRC approved"/"MTD co
 | — | Self-Employed Trades Admin Bundle (03, 09, 13, 14, 15) | ✅ Listing ready (`BUNDLE-LISTING.md`, bundle 2) — list after the five | £22 |
 
 **Listing images:** `make_thumbs.py` makes a 3000×2250 Etsy thumbnail (`etsy-thumbnail.png`) from a render of the REAL file
-(captioned "Example data shown" / "Actual page from the book"). Done for all 15 Etsy products (01–05, 07, 09, 11–18). Dec's own photos/screenshots of
+(captioned "Example data shown" / "Actual page from the book"). Done for every product (01–05, 07–18). Dec's own photos/screenshots of
 the product in use go in as images 2–5. Never show anything the file doesn't contain.
 
 **Build scripts:** every spreadsheet now has its build script in its own folder (`build_*.py`), so any fix can be rebuilt

@@ -8,6 +8,12 @@ SOFFICE = "/root/.claude/skills/synced/48cc2af2-5ee5-4080-b7ea-030a3a4242e1_ae0e
 
 # product folder, file, page of the rendered PDF to show, title, bullets
 JOBS = [
+    ("08-roofing-paperwork-pack", "Roofing-Job-Paperwork-Pack.pdf", 5,
+     "Roofing Job Paperwork Pack", ["Roof survey sheet", "Photo checklist & material order", "Extra works agreement",
+                                    "Completion & sign-off"], "Word + PDF · A4", "Actual page from the pack"),
+    ("10-trades-log-book", "Trades-Job-Mileage-Expenses-Log-Book-6x9.pdf", 6,
+     "Job, Mileage & Expenses Log Book", ["Jobs, quotes & payments", "Business mileage", "Expenses & receipts",
+                                          "Month & year summaries"], "Printable PDF · UK tax year", "Actual page from the book"),
     ("18-workmanship-guarantee", "Roofing-Workmanship-Guarantee-Certificate.pdf", 1,
      "Workmanship Guarantee Certificate", ["Certificate + plain-English terms", "What's covered & what's not", "How to claim",
                                            "States customer's legal rights"], "Word + PDF · A4", "Actual page from the template"),
