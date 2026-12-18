@@ -30,4 +30,4 @@ Note: job profit is before overheads and tax — this is a management tool, not 
 
 How it was made: designed and tested by a working UK roofer; the spreadsheet was built with the help of AI tools.
 
-**Tags (13):** job costing · tradesman spreadsheet · profit tracker · roofer spreadsheet · builder spreadsheet · quote tracker · trades template · small business uk · self employed uk · job tracker · google sheets trade · excel template · plumber spreadsheet
+**Tags (13):** job costing · trades spreadsheet · profit tracker · roofer spreadsheet · builder spreadsheet · quote tracker · trades template · small business uk · self employed uk · job tracker · google sheets trade · excel template · plumber spreadsheet
