@@ -224,6 +224,10 @@ def parse_product(folder, status=None):
     return rec
 
 
+def products_dir_for_bundles(path):
+    return path.parent
+
+
 def parse_bundles(path, products):
     text = path.read_text(encoding="utf-8")
     chunks = re.split(r"(?m)^# ", text)
@@ -264,6 +268,9 @@ def parse_bundles(path, products):
                 rec["errors"].append("bundle component %s not found" % c)
             else:
                 rec["files"].extend(byid[c]["files"])
+        bimg = products_dir_for_bundles(path) / "bundles" / ("%s-thumbnail.png" % rec["id"])
+        if bimg.exists():
+            rec["images"].append(str(bimg.relative_to(REPO)) if bimg.is_absolute() else str(bimg))
         rec["zip_as"] = "%s.zip" % re.sub(r"[^A-Za-z0-9]+", "-", (rec["title"] or rec["id"]).split("|")[0]).strip("-")
         rec["warnings"].append("list only after its products are tested and live: %s" % ", ".join(rec["components"]))
         rec["warnings"].append("files are sent as one .zip (%s) because a listing takes at most %d files"

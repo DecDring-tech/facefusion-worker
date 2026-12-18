@@ -102,6 +102,7 @@ dvg=DataValidation(type="list",formula1='"20%,30%,0%"'); dvg.showErrorMessage=Tr
 dvd=DataValidation(type="date",operator="between",formula1="DATE(2020,1,1)",formula2="DATE(2040,12,31)",allow_blank=True); dvd.showErrorMessage=True; dvd.error="Type a date, e.g. 24/04/2026"; pay.add_data_validation(dvd); dvd.add(f"A2:A{N+1}")
 dvn=DataValidation(type="decimal",operator="between",formula1="-1000000",formula2="1000000",allow_blank=True); dvn.showErrorMessage=True; dvn.error="Type a number only (no £ sign or text)"; pay.add_data_validation(dvn); dvn.add(f"D2:E{N+1}"); dvn.add(f"J2:J{N+1}")
 pay.conditional_formatting.add(f"O2:O{N+1}",FormulaRule(formula=['AND(O2<>"",LEFT(O2,2)<>"OK")'],fill=RED,font=Font(name=F,color="9C0006",bold=True)))
+pay.print_area="A1:P101"; pay.print_title_rows="1:1"
 pay.cell(N+2,1,f"Rows below row {N+1} are not counted.").font=Font(name=F,italic=True,size=9)
 # Statements
 sts=wb.create_sheet("Statements",2)
@@ -138,6 +139,7 @@ for r in range(2,NS+2):
 dvsc=DataValidation(type="list",formula1="=Settings!$A$13:$A$32"); dvsc.showErrorMessage=True; dvsc.errorStyle="warning"; dvsc.error="This name isn't in your Settings list."; sts.add_data_validation(dvsc); dvsc.add(f"A2:A{NS+1}")
 dvm=DataValidation(type="whole",operator="between",formula1="1",formula2="12",allow_blank=True); dvm.showErrorMessage=True; dvm.error="Tax month 1 (6 Apr–5 May) to 12 (6 Mar–5 Apr)"; sts.add_data_validation(dvm); dvm.add(f"B2:B{NS+1}")
 dvsn=DataValidation(type="decimal",operator="between",formula1="-1000000",formula2="1000000",allow_blank=True); dvsn.showErrorMessage=True; dvsn.error="Type a number only"; sts.add_data_validation(dvsn); dvsn.add(f"C2:E{NS+1}")
+sts.print_area=f"A1:K{min(NS+1,61)}"; sts.print_title_rows="1:1"
 sts.conditional_formatting.add(f"K2:K{NS+1}",FormulaRule(formula=['AND(K2<>"",K2<>"OK")'],fill=RED,font=Font(name=F,color="9C0006",bold=True)))
 sts.cell(NS+3,1,"Tax month 1 = 6 Apr–5 May, 2 = 6 May–5 Jun … 12 = 6 Mar–5 Apr. The Payments tab shows each payment's tax month.").font=Font(name=F,italic=True,size=9)
 # Summary
