@@ -26,6 +26,7 @@ AI use is disclosed in every listing, no brand names, no "HMRC approved"/"MTD co
 | 18 | Roofing workmanship guarantee certificate (Word + PDF) | ⛔ HELD — AI-written guarantee wording is against our §5.7 rule; list only if a solicitor writes/approves the terms. Dec can use it himself. | (£5) |
 | 19 | Roof repair price list builder (job & per-unit prices, printable guide) | ✅ File + listing ready — Dec must replace example times/costs + test on 3 past repairs | £7 |
 | 20 | Late payment & invoice chaser (who owes what, chase dates, B2B late-payment interest) | ✅ File + listing ready — check the 3 interest-rate rows on gov.uk + test with real invoices | £7 |
+| 21 | Enquiry & marketing tracker (which adverts/lead sites bring paying work, cost per job won) | ✅ File + listing ready — needs Dec's last 2–3 months of enquiries + ad spend | £7 |
 | — | Roofer's Business Bundle (01, 02, 05, 07, 08) | ✅ Listing ready (`BUNDLE-LISTING.md`) — list after the five | £29 |
 | — | Self-Employed Trades Admin Bundle (03, 09, 13, 14, 15) | ✅ Listing ready (`BUNDLE-LISTING.md`, bundle 2) — list after the five | £22 |
 

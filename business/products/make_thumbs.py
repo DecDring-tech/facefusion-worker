@@ -8,6 +8,9 @@ SOFFICE = "/root/.claude/skills/synced/48cc2af2-5ee5-4080-b7ea-030a3a4242e1_ae0e
 
 # product folder, file, page of the rendered PDF to show, title, bullets
 JOBS = [
+    ("21-enquiry-marketing-tracker", "Enquiry-and-Marketing-Tracker-UK.xlsx", 2,
+     "Enquiry & Marketing Tracker", ["Which adverts bring paying work", "Cost per enquiry & per job won", "Estimated profit after marketing",
+                                     "Quotes waiting for an answer"], ".xlsx spreadsheet · UK", "Example data shown"),
     ("20-late-payment-chaser", "Late-Payment-Invoice-Chaser-UK.xlsx", 3,
      "Late Payment & Invoice Chaser", ["Who owes you, and how late", "Who to chase today", "Late-payment interest (business customers)",
                                        "Polite reminder wording"], ".xlsx spreadsheet · UK", "Example data shown"),
