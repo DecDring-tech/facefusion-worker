@@ -29,7 +29,7 @@ contracts and payments must be in his name. So prepare two hands-off routes, bot
 - [x] DONE 18 Dec: demo site `route-a/demo-site/`, leaflet, 10 Route B products; live missed-call demo needs Dec's account (06-setup-guide). Build the actual product/demo so Dec can show it to a client the day he's back
 
 ### Phase 6b — next items (added 18 Dec 14:40 once all of the above were done)
-- [ ] Etsy shop set-up pack in `business/products/SHOP_SETUP.md`: shop name ideas (check no trademark clash), banner/about text, policies, FAQ, AI-disclosure wording, listing photo shot-list, a 7-day launch order
+- [x] DONE 18 Dec: Etsy shop set-up pack in `business/products/SHOP_SETUP.md`: shop name ideas (check no trademark clash), banner/about text, policies, FAQ, AI-disclosure wording, listing photo shot-list, a 7-day launch order
 - [ ] Route A "first client in a box": complete worked example for a fictional demo roofer (GBP description, services list, 4 posts, website copy filled, review/missed-call texts, first monthly report) in `business/route-a/example-client/` so Dec/rep can show exactly what a client gets
 - [ ] More Route B products a roofer can honestly test: e.g. guttering/fascia quote calculator, chimney & leadwork calculator, roofing materials price-list tracker (one per hour, same quality bar: recalc 0 errors + hand-check)
 - [ ] Other markets: when EUR/USD, US500 and silver downloads say "done", merge and run strategy_lab + ICT on each (runner queue); record honestly in FINDINGS_GOLD.md §14
