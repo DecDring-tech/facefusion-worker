@@ -99,3 +99,7 @@ not a steady edge: it fails the "win in all three periods" rule in every variant
   trading). Written up for Dec in `PRESENTATION.md`.
 - **Robustness (`portfolios_robust.py`, pounds):** every 5-year window starting each month 2005–2021 made money for all four
   mixes. Golden Butterfly: worst +4.8%/yr, median +9.7%, best +15.0% (195 windows, 0% losing).
+- **Borrow-to-invest & withdrawals (`gb_loans_income.py`):** a £10k personal loan invested in the Golden Butterfly and repaid
+  monthly nets only a few hundred to ~£2k at 6–8% APR and ends below zero in 14–43% of start dates; at ≥10% APR it loses more
+  often than not. Living off £1M: 4–7% a year never ran out (2005–2026); 9% ran out in 3% of start dates and the median pot
+  shrank to ~£610k. Realistic: ~£50–60k/yr per £1M.

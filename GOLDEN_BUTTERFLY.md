@@ -80,3 +80,27 @@ every main ICT model (Silver Bullet, Judas, London raid, turtle soup, FVG), Lond
 - Final checks on the remaining minute data (2023–2025) for the last trading candidates.
 - More robustness tests on the Golden Butterfly (start date, annual vs monthly rebalance, GBP-hedged bonds).
 - If any trading strategy ever passes everything, it goes into live practice with fake money first.
+
+## 8. Two questions Dec asked (tested 18 Dec 2026, `gold-research/gb_loans_income.py`, pounds, every start month 2005+)
+
+**Borrow £10k "here and there", invest it, repay the loan, keep the difference?** Mostly no:
+| Loan APR | 5-year loan: typical money left after repaying | Start dates that ended below zero |
+|---|---|---|
+| 6% | about +£930 | 14% |
+| 8% | about +£250 | 37% |
+| 10% | about −£450 | 59% |
+| 12% | about −£1,160 | 78% |
+The portfolio averages ~9–10% but drops sometimes, and the loan must be repaid every month regardless — so you are forced
+to sell in the dips. Even in the best case it only nets a few hundred to a couple of thousand pounds per £10k over 5–7
+years. Also: lenders ask the loan's purpose — lying on an application is fraud — and many forbid investing with personal loans.
+
+**Live off it — how much income can £1M pay?** (income taken monthly, rising 2.5%/yr for inflation)
+| Take per year from £1M | Ran out of money | Notes |
+|---|---|---|
+| £40k (4%) | never | pot kept growing |
+| £50k (5%) | never | pot kept growing |
+| £60k (6%) | never | pot roughly held its value at worst |
+| £70k (7%) | never | worst start shrank to ~£840k after 10 yrs |
+| £90k (9%) | 3% of start dates | median pot shrank to ~£610k — too high |
+So a realistic income is about **£50–60k a year per £1M** (≈ £100–120k on £2M, £150–180k on £3M), not £90k per £1M.
+This is one 21-year history, not a guarantee.
