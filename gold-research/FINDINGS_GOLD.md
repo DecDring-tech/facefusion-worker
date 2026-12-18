@@ -33,6 +33,11 @@ Checked on gold futures hourly data (Jul 2024–Dec 2026): it worked in the firs
 negative in the latest one (−0.02% to −0.06% a night). **Verdict: real historically, too thin after costs and
 fading recently — not tradeable for a UK retail account.**
 
+## 5. Macro filters (`macro_filter_test.py`)
+Hold gold only when real yields are falling (TIPS ETF rising) or the dollar is falling over the past
+1 week to 6 months: **0 of 8 beat buy-and-hold.** The textbook drivers explain gold after the fact but don't
+time it well enough to beat simply holding. (FRED was unreachable from here, so TIP and DXY were used.)
+
 ## Bottom line so far
 No trading edge found. The honest money-maker in gold has been **owning it cheaply for the long term**
 (e.g. a low-fee UK gold ETC inside a Stocks & Shares ISA, or UK Britannia/Sovereign coins, which are

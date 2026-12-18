@@ -1,48 +1,61 @@
 # CLAUDE.md
 
-## 🐸 Meme Coin Knowledge Vault — ALWAYS READ FIRST
+## 🥇 Gold Trading Knowledge Vault — ALWAYS READ FIRST (main focus since 18 Dec 2026)
 
-This repository contains a zero-to-expert knowledge vault about meme coins in `meme-coin-vault/`.
+This repository contains a zero-to-expert knowledge vault about trading and investing in gold in `gold-vault/`,
+and the gold edge research in `gold-research/` (start with `gold-research/FINDINGS_GOLD.md`).
 
-**Rule: before answering ANY question about meme coins, crypto tokens, trading, wallets, scams,
-launchpads, on-chain analysis, or crypto tax/regulation, you MUST:**
+**Rule: before answering ANY question about gold, silver or precious metals, trading or investing,
+markets, brokers, strategies, risk, trading psychology, or UK tax/regulation of trading, you MUST:**
 
-1. Read `meme-coin-vault/00-ROADMAP.md` (the index of all sections and topics).
+1. Read `gold-vault/00-ROADMAP.md` (the index of all sections and topics).
 2. Identify which sections/topics the question touches, and read those section files
-   (e.g. `meme-coin-vault/09-scams-risks.md`). When in doubt, read more rather than less.
-3. Check `meme-coin-vault/15-glossary.md` for any slang/terms in the question.
+   (e.g. `gold-vault/12-risk-management.md`). When in doubt, read more rather than less.
+3. Check `gold-vault/21-glossary.md` for any terms in the question.
 
 ### Where to look (routing table)
 | Question is about… | Read |
 |---|---|
-| Basics, what a meme coin is, market cap, liquidity | 01, then 19 (technical anatomy) for depth |
-| Wallets, seed phrases, getting hacked | 02, 16.8 |
-| Chains, fees, bridging | 03 |
-| Launchpads, pump.fun, bonding curves, LP burns | 04, 19.17, 10.3 |
-| Buying/selling, slippage, MEV | 05, 23.20 |
-| "Will this rug?" / is this coin safe? | 17 (all parts), 20-signals-1-rug, 20-signals-3-combined, 09, 16.2 |
-| "Will this blow / go to millions?" / finding early coins | 18 (all parts), 20-signals-2-moon, 20-signals-3-combined |
-| Rug vs moon signs side by side | 20 (R-xx, M-xx, D-xx signal IDs) |
-| Hype, X/Twitter, memes, news, virality | 21, 07, 11 |
-| "Which of the many copies of this coin is the real one / will win?" | 21-hype-virality-3-which-version |
-| Smart money, wallet tracking, copy trading | 22 (all parts), 6.14, 8.12 |
-| Trading bots, terminals (Photon, Axiom, GMGN, Trojan…), building a bot | 23 (all parts) |
-| Crowd psychology, pumps, FOMO/panic at crowd level, pump groups, cults | 24 (all parts), 14, 07 |
-| Strategy, sizing, exits | 08, 14, 18.27–18.29 |
-| Contracts, code, on-chain maths | 10, 19 |
-| Tax, law, UK FCA/HMRC | 12, 21.31, 22.31, 23.31 |
-| Past coins & scandals | 13 |
-| Step-by-step routines | 16, and the SOPs 17.32, 18.32, 21.32, 22.32, 23.32, 24.32 |
-4. Base your answer on the vault, citing the topic numbers you used (e.g. "see 6.7 Bubblemaps").
+| Basics: what gold is, units, spot price, why it has value | 01 |
+| How the market works: LBMA, COMEX, Shanghai, central banks, supply/demand | 02 |
+| Ways to own/trade gold: coins, bars, ETCs, futures, options, CFDs, spread bets, miners, tokens | 03 |
+| Choosing a broker, costs, spreads, financing, leverage, margin | 04 |
+| Why gold moved / what moves gold (real yields, dollar, Fed, central banks, geopolitics) | 05 |
+| CPI, NFP, FOMC and other events | 06 |
+| Charts, indicators, levels, patterns | 07 |
+| Sessions, time of day, liquidity, order types, slippage, stop hunts | 08 |
+| COT, ETF flows, central-bank buying, futures curve, options positioning | 09 |
+| Strategies (trend, breakout, mean reversion, intraday, swing, long-term) | 10, then 22 |
+| Testing a strategy properly, backtests, overfitting | 11, and `gold-research/` |
+| Position sizing, stops, leverage, drawdowns | 12 |
+| Discipline, emotions, losing streaks | 13 |
+| Silver, platinum, miners, gold/silver ratio, gold in GBP | 14 |
+| Gold history, crashes, records, scandals | 15 |
+| Scams, signal groups, dodgy brokers, prop firms | 16 |
+| UK tax and law (CGT, legal-tender coins, VAT, spread betting, ISA/SIPP) | 17 |
+| Tools, data sources, APIs | 18 |
+| Building a gold trading bot, MT5, broker APIs | 19 |
+| Daily routine, checklists, trade plan, journal | 20 |
+| "Is there an edge? Who makes money? What can I expect?" | 22, and `gold-research/FINDINGS_GOLD.md` |
+4. Base your answer on the vault, citing the topic numbers you used (e.g. "see 12.4 ATR stops").
 5. If the vault is missing something, wrong, or out of date (items marked ⏳ are time-sensitive),
    say so, answer from your best knowledge, and offer to update the vault.
 
-### Answering style
-- Match the user's level (🟢 Zero → 🔴 Expert); explain jargon for beginners.
-- Always be honest about risk. Not financial advice. Never help run scams, rugs, wash trading
-  or undisclosed shilling — explaining them for defence is fine.
-- The user is UK-based: prefer UK context for tax/legal (HMRC, FCA) unless asked otherwise.
+## 🐸 Meme Coin Knowledge Vault — ARCHIVED
 
-### Maintaining the vault
+The meme-coin vault is in `meme-coin-vault/` (index: `00-ROADMAP.md`, glossary: `15-glossary.md`), and the
+research is in `meme coin internals/` (final conclusion: `meme coin internals/save 2/research/FINDINGS_SAVE2.md`).
+The meme-coin work was closed on 18 Dec 2026: no tradeable edge was found. Use this vault only for questions
+that are specifically about meme coins, crypto tokens, wallets, launchpads or on-chain analysis, and follow
+the same steps (read its roadmap, the relevant sections and its glossary, and cite topic numbers).
+
+## Answering style
+- Match the user's level (🟢 Zero → 🔴 Expert); explain jargon for beginners.
+- Always be honest about risk. Not financial advice. Never claim a strategy makes money unless it has
+  passed strict out-of-sample testing with realistic costs. Never help with scams, market manipulation,
+  wash trading or undisclosed promotion — explaining them for defence is fine.
+- The user is UK-based: prefer UK context for tax/legal (HMRC, FCA) and GBP unless asked otherwise.
+
+## Maintaining the vaults
 - Keep the note template (Level / What it is / What it's used for / How to use it / Why it's good /
-  Why it's bad / Expert notes / Related) for new topics, and add new topics to `00-ROADMAP.md`.
+  Why it's bad / Expert notes / Related) for new topics, and add new topics to the vault's `00-ROADMAP.md`.
