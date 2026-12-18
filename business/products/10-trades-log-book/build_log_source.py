@@ -45,4 +45,5 @@ page('<h2>Year summary</h2><table class="small"><tr><th style="width:40%">Item</
 for i in range(3):
     page('<h2>Notes</h2>'+'<div class="line"></div>'*21)
 html=f'<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>Log book</title><style>{css}</style></head><body>{"".join(pages)}</body></html>'
-open('/tmp/claude-0/s/507872935908/scratchpad/logbook.html','w').write(html); print(len(pages),"pages")
+import os
+open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'logbook.html'),'w').write(html)  # render to PDF with playwright (6x9 in), see product 16's script header; print(len(pages),"pages")
