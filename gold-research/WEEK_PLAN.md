@@ -19,7 +19,7 @@ Work through this list top to bottom (Phase 6 first). Tick items with [x] and ad
 - [x] DONE business/02: legal but slow without an audience (1–6 months to first £1k); don't sell the bot on profit claims; services are faster. Original item: Research report: selling the trading knowledge/tools honestly (course/subscription): demand, pricing, platforms, risks
 **UPDATE 18 Dec (Dec): he will NOT sell or do the work himself — "you need to do it, not me". Only legal limit: accounts,
 contracts and payments must be in his name. So prepare two hands-off routes, both fully ready to switch on:**
-- [ ] Route A — trades kit sold by a commission-only sales rep (Dec never sells): rep pitch pack, commission terms
+- [x] DONE 18 Dec: `business/route-a/` (pitch, objections, rep agreement, recruitment ad, checklists, 6 client templates, demo site). Still needed: GoHighLevel click-by-click set-up guide, missed-call demo needs Dec's account. Original item: Route A — trades kit sold by a commission-only sales rep (Dec never sells): rep pitch pack, commission terms
       (~30% of first 3 months), rep recruitment ad, one-page site (business/kit/index.html started), demo, client
       onboarding checklist, all client deliverables templated so the work is done by Claude
 - [ ] Route B — digital products on marketplaces with built-in buyers (Amazon KDP, Etsy, Gumroad): research what sells

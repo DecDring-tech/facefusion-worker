@@ -1,0 +1,36 @@
+# lab_eurusd_12181258
+# cmd: SYMBOL=EURUSD SCALE=100000 /tmp/claude-0/s/507872935908/scratchpad/venv/bin/python -c "import sys;sys.argv=['x'];import dukascopy_m1 as d;d.merge()" && M1DIR=m1_EURUSD /tmp/claude-0/s/507872935908/scratchpad/venv/bin/python strategy_lab.py
+# ok, finished 2026-12-18 12:58:43
+
+market m1_EURUSD: 1436 M1 bars, 2 days, slip 0.00001/side + real spread
+     ORB NY 08:20-08:35 RR1.0                       n=1 (too few)
+     ORB NY 09:30-10:00 RR1.0                       n=1 (too few)
+     ORB London 03:00-03:30 NY RR1.0                n=1 (too few)
+     PDH/PDL breakout RR1.0                         n=0 (too few)
+     PDH/PDL fade RR1.0                             n=0 (too few)
+     ORB NY 08:20-08:35 RR2.0                       n=1 (too few)
+     ORB NY 09:30-10:00 RR2.0                       n=1 (too few)
+     ORB London 03:00-03:30 NY RR2.0                n=1 (too few)
+     PDH/PDL breakout RR2.0                         n=0 (too few)
+     PDH/PDL fade RR2.0                             n=0 (too few)
+     ORB NY failed-break fade                       n=1 (too few)
+     ORB London failed-break fade                   n=0 (too few)
+     VWAP/TWAP reversion k=2                        n=1 (too few)
+     VWAP/TWAP reversion k=3                        n=0 (too few)
+     Intraday momentum 1st hr -> 12:30-13:30        n=1 (too few)
+     Intraday momentum Asia+London -> NY            n=1 (too few)
+     NR7 breakout                                   n=0 (too few)
+     Inside-day breakout                            n=0 (too few)
+     Raschke 80-20                                  n=0 (too few)
+     Asian session BB reversion k=2                 n=0 (too few)
+     Asian session BB reversion k=2.5               n=0 (too few)
+     H1 EMA 9/21 SAR                                n=0 (too few)
+     H1 EMA 20/50 SAR                               n=0 (too few)
+     H1 EMA 50/200 SAR                              n=0 (too few)
+     H1 Supertrend 10/3                             n=0 (too few)
+     H1 MACD 12/26/9 cross                          n=0 (too few)
+     H1 Donchian 20                                 n=0 (too few)
+     H1 Donchian 55                                 n=0 (too few)
+     H1 RSI(2) + EMA200 filter                      n=0 (too few)
+     H1 Bollinger squeeze breakout                  n=0 (too few)
+strategies tested: 30, PASS (all periods + t>3): 0

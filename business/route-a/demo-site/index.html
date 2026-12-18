@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo Roofing — example trade website (demo)</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { --ink:#1d2330; --muted:#5b6475; --brand:#b4441f; --bg:#f7f5f2; --card:#fff; --line:#e4e0da; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  .demo-bar { background:#1d2330; color:#fff; text-align:center; font-size:13px; padding:6px 12px; }
+  header { background:var(--card); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:5; }
+  .wrap { max-width:960px; margin:0 auto; padding:0 18px; }
+  .top { display:flex; justify-content:space-between; align-items:center; padding:12px 0; gap:12px; }
+  .logo { font-weight:800; font-size:20px; letter-spacing:-.3px; }
+  .logo span { color:var(--brand); }
+  .btn { display:inline-block; background:var(--brand); color:#fff; text-decoration:none; font-weight:700; padding:12px 18px; border-radius:8px; border:0; font-size:16px; cursor:pointer; }
+  .btn.ghost { background:transparent; color:var(--brand); border:2px solid var(--brand); }
+  .hero { padding:48px 0 36px; }
+  .hero h1 { font-size:clamp(28px,5vw,42px); line-height:1.15; margin:0 0 12px; letter-spacing:-.5px; }
+  .hero p { color:var(--muted); font-size:18px; max-width:600px; margin:0 0 22px; }
+  .hero .ctas { display:flex; gap:10px; flex-wrap:wrap; }
+  .trust { display:flex; gap:18px; flex-wrap:wrap; margin-top:22px; color:var(--muted); font-size:14px; }
+  section { padding:32px 0; }
+  h2 { font-size:26px; margin:0 0 16px; letter-spacing:-.3px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; }
+  .card h3 { margin:0 0 6px; font-size:17px; }
+  .card p { margin:0; color:var(--muted); font-size:15px; }
+  .photo { aspect-ratio:4/3; border-radius:10px; background:linear-gradient(135deg,#8a8f99,#c9ccd2); display:flex; align-items:flex-end; padding:10px; color:#fff; font-size:13px; font-weight:600; }
+  .review { font-size:15px; }
+  .review .who { color:var(--muted); font-size:13px; margin-top:8px; }
+  form { display:grid; gap:10px; max-width:520px; }
+  label { font-weight:600; font-size:14px; }
+  input, textarea { width:100%; padding:11px; border:1px solid var(--line); border-radius:8px; font:inherit; background:#fff; }
+  .note { font-size:13px; color:var(--muted); }
+  footer { border-top:1px solid var(--line); padding:22px 0 80px; color:var(--muted); font-size:13px; }
+  .callbar { position:fixed; bottom:0; left:0; right:0; display:flex; gap:8px; padding:10px; background:#fff; border-top:1px solid var(--line); }
+  .callbar a { flex:1; text-align:center; }
+  @media (min-width:800px) { .callbar { display:none; } footer { padding-bottom:22px; } }
+  #thanks { display:none; background:#e8f4ea; border:1px solid #b6dbbd; padding:12px; border-radius:8px; }
+</style>
+</head>
+<body>
+<div class="demo-bar">DEMO — an example of the website included in the kit. "Demo Roofing" is not a real business.</div>
+<header><div class="wrap top">
+  <div class="logo">Demo<span>Roofing</span></div>
+  <a class="btn" href="#quote">Free quote</a>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <h1>Roofing in [Your Town] and surrounding areas</h1>
+  <p>Repairs, re-roofs and flat roofs. Family-run, we turn up when we say we will, and we tidy up after ourselves.</p>
+  <div class="ctas"><a class="btn" href="tel:+440000000000">Call 0000 000 0000</a><a class="btn ghost" href="#quote">Get a free quote</a></div>
+  <div class="trust"><span>★ Google reviews shown here</span><span>Public liability insured</span><span>Free, no-obligation quotes</span></div>
+</div>
+
+<section><div class="wrap">
+  <h2>What we do</h2>
+  <div class="grid">
+    <div class="card"><h3>Roof repairs</h3><p>Slipped tiles, leaks, storm damage, ridge and verge.</p></div>
+    <div class="card"><h3>New roofs &amp; re-roofs</h3><p>Tiles or slate, new breathable membrane and battens.</p></div>
+    <div class="card"><h3>Flat roofs</h3><p>EPDM rubber and GRP fibreglass for extensions, garages and dormers.</p></div>
+    <div class="card"><h3>Chimneys &amp; leadwork</h3><p>Repointing, flashings and lead valleys.</p></div>
+    <div class="card"><h3>Fascias, soffits &amp; gutters</h3><p>uPVC replacements and gutter clears.</p></div>
+    <div class="card"><h3>Emergency call-outs</h3><p>Lost tiles in a storm? We'll make it safe.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Recent jobs</h2>
+  <div class="grid">
+    <div class="photo">Re-roof — [Town] (job photo)</div>
+    <div class="photo">Flat roof, GRP — [Town] (job photo)</div>
+    <div class="photo">Chimney lead — [Town] (job photo)</div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>What customers say</h2>
+  <div class="grid">
+    <div class="card review">Real Google reviews from real customers appear here, pulled from the business's Google profile.<div class="who">— placeholder, no invented reviews</div></div>
+    <div class="card review">Every finished job gets a text asking for a review, so this section fills up on its own.<div class="who">— how the kit works</div></div>
+  </div>
+</div></section>
+
+<section id="quote"><div class="wrap">
+  <h2>Get a free quote</h2>
+  <form onsubmit="event.preventDefault();this.reset();document.getElementById('thanks').style.display='block';">
+    <div><label for="n">Name</label><input id="n" required autocomplete="name"></div>
+    <div><label for="p">Phone</label><input id="p" type="tel" required autocomplete="tel"></div>
+    <div><label for="pc">Postcode</label><input id="pc" required autocomplete="postal-code"></div>
+    <div><label for="j">What's the job?</label><textarea id="j" rows="3" placeholder="e.g. a few slipped tiles at the front"></textarea></div>
+    <button class="btn" type="submit">Send</button>
+    <p class="note">Demo form — nothing is sent. On a live site we reply within 1 working day and use your details only to answer your enquiry (privacy notice linked below).</p>
+    <div id="thanks">Thanks — on the live site, the roofer gets this instantly by text and email.</div>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap">Demo Roofing (example) · Areas: [Town], [Town], [Town] · Privacy notice · Example site built for the Never-Miss-a-Job Kit</div></footer>
+<div class="callbar"><a class="btn" href="tel:+440000000000">Call now</a><a class="btn ghost" href="#quote">Quote</a></div>
+</body>
+</html>

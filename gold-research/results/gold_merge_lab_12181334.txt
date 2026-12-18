@@ -1,0 +1,36 @@
+# gold_merge_lab_12181334
+# cmd: /tmp/claude-0/s/507872935908/scratchpad/venv/bin/python -c "import sys;sys.argv=['x'];import dukascopy_m1 as d;d.merge()" && /tmp/claude-0/s/507872935908/scratchpad/venv/bin/python strategy_lab.py
+# ok, finished 2026-12-18 13:34:39
+
+market m1: 1378161 M1 bars, 1010 days, slip 0.02648/side + real spread
+     ORB NY 08:20-08:35 RR1.0                       n= 991 win 48.1% avg -0.014%/trade t=-1.16  periods -0.001 -0.030 -0.024  (2023-01-19..2026-12-17)
+     ORB NY 09:30-10:00 RR1.0                       n= 909 win 46.9% avg -0.004%/trade t=-0.28  periods -0.004 -0.019 +0.011  (2023-01-19..2026-12-17)
+     ORB London 03:00-03:30 NY RR1.0                n= 966 win 47.5% avg -0.009%/trade t=-0.85  periods -0.017 +0.026 -0.027  (2023-01-19..2026-12-17)
+     PDH/PDL breakout RR1.0                         n= 687 win 51.4% avg +0.026%/trade t=+1.01  periods -0.022 +0.062 +0.085  (2023-02-09..2026-12-16)
+     PDH/PDL fade RR1.0                             n= 687 win 45.9% avg -0.061%/trade t=-2.40  periods -0.021 -0.093 -0.109  (2023-02-09..2026-12-16)
+     ORB NY 08:20-08:35 RR2.0                       n= 991 win 36.8% avg -0.026%/trade t=-1.76  periods -0.009 -0.015 -0.070  (2023-01-19..2026-12-17)
+     ORB NY 09:30-10:00 RR2.0                       n= 909 win 43.3% avg +0.011%/trade t=+0.62  periods -0.004 +0.010 +0.041  (2023-01-19..2026-12-17)
+     ORB London 03:00-03:30 NY RR2.0                n= 966 win 34.8% avg -0.002%/trade t=-0.16  periods -0.012 +0.035 -0.020  (2023-01-19..2026-12-17)
+     PDH/PDL breakout RR2.0                         n= 687 win 49.6% avg +0.036%/trade t=+1.25  periods -0.009 +0.053 +0.109  (2023-02-09..2026-12-16)
+     PDH/PDL fade RR2.0                             n= 687 win 43.7% avg -0.056%/trade t=-1.94  periods -0.017 -0.121 -0.070  (2023-02-09..2026-12-16)
+     ORB NY failed-break fade                       n= 909 win 33.6% avg -0.016%/trade t=-2.24  periods -0.026 -0.029 +0.016  (2023-01-19..2026-12-16)
+     ORB London failed-break fade                   n= 876 win 29.1% avg -0.016%/trade t=-3.19  periods -0.015 -0.025 -0.010  (2023-01-19..2026-12-17)
+     VWAP/TWAP reversion k=2                        n= 847 win 49.8% avg -0.022%/trade t=-1.93  periods -0.034 -0.043 +0.021  (2023-01-19..2026-12-17)
+     VWAP/TWAP reversion k=3                        n= 236 win 54.2% avg -0.025%/trade t=-0.80  periods -0.025 -0.032 -0.019  (2023-01-26..2026-12-11)
+     Intraday momentum 1st hr -> 12:30-13:30        n=1002 win 46.4% avg -0.017%/trade t=-2.27  periods -0.017 -0.016 -0.016  (2023-01-19..2026-12-17)
+     Intraday momentum Asia+London -> NY            n=1003 win 49.9% avg +0.035%/trade t=+1.48  periods +0.005 -0.005 +0.134  (2023-01-19..2026-12-17)
+     NR7 breakout                                   n= 146 win 54.1% avg +0.075%/trade t=+1.21  periods -0.033 +0.167 +0.199  (2023-01-31..2026-12-09)
+     Inside-day breakout                            n= 140 win 56.4% avg +0.109%/trade t=+1.58  periods -0.022 +0.436 +0.043  (2023-01-31..2026-12-09)
+     Raschke 80-20                                  n= 130 win 30.8% avg +0.015%/trade t=+0.35  periods +0.040 +0.137 -0.152  (2023-01-20..2026-12-11)
+     Asian session BB reversion k=2                 n= 359 win 40.1% avg -0.026%/trade t=-1.60  periods +0.005 -0.076 -0.037  (2023-01-20..2026-12-09)
+     Asian session BB reversion k=2.5               n= 119 win 42.9% avg -0.009%/trade t=-0.28  periods +0.026 -0.063 -0.024  (2023-01-30..2026-11-25)
+     H1 EMA 9/21 SAR                                n=1022 win 28.2% avg +0.055%/trade t=+1.46  periods +0.014 +0.069 +0.120  (2023-01-20..2026-12-16)
+     H1 EMA 20/50 SAR                               n= 430 win 30.9% avg +0.084%/trade t=+0.98  periods +0.053 +0.322 -0.090  (2023-01-23..2026-12-10)
+     H1 EMA 50/200 SAR                              n= 144 win 26.4% avg +0.139%/trade t=+0.53  periods +0.149 +0.109 +0.147  (2023-01-31..2026-12-03)
+     H1 Supertrend 10/3                             n= 558 win 36.4% avg +0.026%/trade t=+0.39  periods +0.003 +0.028 +0.070  (2023-01-19..2026-12-16)
+     H1 MACD 12/26/9 cross                          n=1723 win 34.6% avg +0.036%/trade t=+1.59  periods -0.001 +0.007 +0.141  (2023-01-20..2026-12-16)
+     H1 Donchian 20                                 n= 467 win 38.1% avg +0.104%/trade t=+1.24  periods +0.096 +0.057 +0.168  (2023-01-23..2026-12-16)
+     H1 Donchian 55                                 n= 195 win 37.4% avg +0.174%/trade t=+0.93  periods -0.020 +0.534 +0.199  (2023-01-24..2026-12-03)
+     H1 RSI(2) + EMA200 filter                      n= 946 win 64.9% avg -0.011%/trade t=-0.64  periods -0.032 -0.012 +0.030  (2023-02-01..2026-12-17)
+     H1 Bollinger squeeze breakout                  n=  79 win 26.6% avg -0.132%/trade t=-1.37  periods -0.127 -0.060 -0.215  (2023-01-30..2026-10-13)
+strategies tested: 30, PASS (all periods + t>3): 0

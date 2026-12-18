@@ -1,0 +1,19 @@
+# gold_lbo_robust_full_12181334
+# cmd: /tmp/claude-0/s/507872935908/scratchpad/venv/bin/python lbo_robust.py
+# ok, finished 2026-12-18 13:36:35
+
+data 2023-01-19..2026-12-18  (three periods by date: oldest half / next quarter / newest quarter)
+BASE: Asia 19-24 NY, entry 02-05 NY, stop range, 1.5R, exit 11:00 n=780  $/oz/trade by period  +0.12  +1.59  +2.58  all  +1.10 ALL3+
+Asia 18-24                                           n=750  $/oz/trade by period  -0.15  +1.68  +4.02  all  +1.35 
+Asia 20-24                                           n=803  $/oz/trade by period  +0.06  +1.86  +1.84  all  +0.95 ALL3+
+Asia 19-01 (to 06 UK)                                n=780  $/oz/trade by period  +0.12  +1.59  +2.58  all  +1.10 ALL3+
+entry 01-04 NY                                       n=747  $/oz/trade by period  +0.27  +0.61  +3.30  all  +1.11 ALL3+
+entry 03-06 NY                                       n=774  $/oz/trade by period  -0.15  +2.23  +2.55  all  +1.12 
+entry 02-04 NY                                       n=702  $/oz/trade by period  +0.01  +0.91  +2.01  all  +0.74 ALL3+
+stop mid                                             n=780  $/oz/trade by period  -0.34  +1.39  -0.21  all  +0.13 
+1.0R                                                 n=780  $/oz/trade by period  +0.00  +2.10  +1.21  all  +0.83 ALL3+
+2.0R                                                 n=780  $/oz/trade by period  +0.39  +1.18  +2.92  all  +1.22 ALL3+
+3.0R                                                 n=780  $/oz/trade by period  +0.38  +1.34  +3.65  all  +1.44 ALL3+
+exit 09:00 NY                                        n=780  $/oz/trade by period  +0.15  +0.62  +1.37  all  +0.57 ALL3+
+exit 13:00 NY                                        n=780  $/oz/trade by period  +0.25  +1.30  +3.87  all  +1.42 ALL3+
+exit 16:00 NY                                        n=780  $/oz/trade by period  +0.23  +1.51  +4.51  all  +1.62 ALL3+
