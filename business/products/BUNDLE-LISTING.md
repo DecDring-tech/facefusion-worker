@@ -45,3 +45,27 @@ Record-keeping and planning tools, not tax or legal advice. Tax figures are for 
 How it was made: designed and tested by a UK roofer. Built with the help of AI tools.
 
 **Tags (13):** trades admin · self employed uk · cis tracker · tax planner · day rate calculator · tool inventory · price tracker · trades spreadsheet · builder spreadsheet · roofer spreadsheet · small business uk · spreadsheet template · editable spreadsheet
+
+# Bundle 3 — Get Paid & Win Work Bundle (list AFTER 05, 17, 19, 20, 21 are tested and live)
+
+**Contents:** 05 job costing & profit tracker (£10) + 17 team timesheet & labour cost tracker (£7) + 19 repair price list
+builder (£7) + 20 late payment & invoice chaser (£7) + 21 enquiry & marketing tracker (£7) = £38 separately.
+There's no overlap with Bundle 1 or Bundle 2, apart from 05, which is also in Bundle 1.
+
+**Price:** £24. Only say "save £14" while the individual prices really do total £38.
+
+**Title:** Trades Business Bundle UK | Job Costing, Timesheet, Repair Price List, Late Payment Chaser, Enquiry Tracker | Spreadsheets
+
+**Description:**
+Know what each job really makes, price repairs the same way every time, get paid on time, and see which adverts bring work. 5 spreadsheets in one download:
+• Job costing & profit tracker (quote vs actual cost for every job, profit and margin, win rate)
+• Team timesheet & labour cost tracker (hours per person per job, weekly pay, labour cost per job)
+• Repair price list builder (price each repair from your day rate, materials and access; printable "prices from" guide)
+• Late payment & invoice chaser (who owes what, how late it is, who to chase today, late-payment interest for business customers)
+• Enquiry & marketing tracker (which adverts, lead sites and listings bring paying work, and the cost per job won)
+
+Excel files. They work in Google Sheets and Excel 2019 / Microsoft 365 (the timesheet needs these versions). Instant download.
+Record-keeping and planning tools, not financial or legal advice. Please check the figures before you rely on them.
+How it was made: designed and tested by a UK roofer. Built with the help of AI tools.
+
+**Tags (13):** trades bundle · job costing · timesheet template · repair price list · late payment uk · marketing tracker · invoice tracker · trades spreadsheet · roofer spreadsheet · builder spreadsheet · small business uk · spreadsheet template · self employed uk

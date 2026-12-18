@@ -29,6 +29,7 @@ AI use is disclosed in every listing, no brand names, no "HMRC approved"/"MTD co
 | 21 | Enquiry & marketing tracker (which adverts/lead sites bring paying work, cost per job won) | ✅ File + listing ready — needs Dec's last 2–3 months of enquiries + ad spend | £7 |
 | — | Roofer's Business Bundle (01, 02, 05, 07, 08) | ✅ Listing ready (`BUNDLE-LISTING.md`) — list after the five | £29 |
 | — | Self-Employed Trades Admin Bundle (03, 09, 13, 14, 15) | ✅ Listing ready (`BUNDLE-LISTING.md`, bundle 2) — list after the five | £22 |
+| — | Get Paid & Win Work Bundle (05, 17, 19, 20, 21) | ✅ Listing ready (`BUNDLE-LISTING.md`, bundle 3) — list after the five | £24 |
 
 **Listing images:** `make_thumbs.py` makes a 3000×2250 Etsy thumbnail (`etsy-thumbnail.png`) from a render of the REAL file
 (captioned "Example data shown" / "Actual page from the book"). Done for every product (01–05, 07–19). Dec's own photos/screenshots of
