@@ -18,4 +18,6 @@ AI use is disclosed in every listing, no brand names, no "HMRC approved"/"MTD co
 | 12 | Leadwork calculator (chimney flashings, soakers, rolls) | ✅ File + listing ready — Dec must confirm typical sizes + real-job test | £9 |
 | 13 | Materials price tracker (merchants, price rises) | ✅ File + listing ready — needs Dec's month of receipts test | £6 |
 | 14 | Trades day rate & pricing calculator (what should I charge) | ✅ File + listing ready — needs Dec's own-numbers test + screenshots | £7 |
+| 15 | Tools, ladder & van register (insurance list, ladder check log, renewal dates) | ✅ File + listing ready — needs Dec's own kit + dates test + screenshots | £6 |
 | — | Roofer's Business Bundle (01, 02, 05, 07, 08) | ✅ Listing ready (`BUNDLE-LISTING.md`) — list after the five | £29 |
+| — | Self-Employed Trades Admin Bundle (03, 09, 13, 14, 15) | ✅ Listing ready (`BUNDLE-LISTING.md`, bundle 2) — list after the five | £22 |

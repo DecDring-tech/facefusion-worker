@@ -237,7 +237,12 @@ for i, p in enumerate(profits):
         cc = w.cell(row=r, column=2 + k, value=f); cc.number_format = GBP; cc.border = BOX; cc.font = NORM
 w["A14"] = "Yellow headings can be changed too."; w["A14"].font = GREY
 
+from copy import copy
 for ws in wb.worksheets:
+    for row in ws.iter_rows():
+        for c in row:
+            if c.font is None or c.font.name != F:
+                nf = copy(c.font); nf.name = F; c.font = nf
     ws.sheet_view.showGridLines = False
     ws.page_setup.orientation = "landscape"
     ws.page_setup.paperSize = ws.PAPERSIZE_A4

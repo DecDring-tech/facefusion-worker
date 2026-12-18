@@ -20,3 +20,28 @@ Estimating aids and templates — not tax advice; always follow manufacturers' f
 How it was made: designed and tested by a UK roofer; built with the help of AI tools.
 
 **Tags:** roofing bundle · roofer spreadsheet · roofing calculator · roof quote template · trades templates · invoice template uk · job costing · roofing forms · flat roof calculator · roofing business · builder templates · excel template · google sheets trade
+
+---
+
+# Bundle 2 — Self-Employed Trades Admin Bundle (list AFTER 03, 09, 13, 14, 15 are tested and live)
+
+**Contents:** 03 CIS subcontractor tracker (£9) + 09 tax pot planner (£8) + 13 materials price tracker (£6)
++ 14 day rate & pricing calculator (£7) + 15 tools, ladder & van register (£6) = £36 separately.
+
+**Price:** £22. Only say "save £14" while the individual prices really do total £36.
+
+**Title:** Self Employed Trades Admin Bundle UK | CIS Tracker, Tax Pot, Day Rate Calculator, Tool Register, Price Tracker | Excel
+
+**Description:**
+The paperwork side of running a trade, sorted. 5 spreadsheets in one download:
+• CIS subcontractor tracker (payments, CIS deducted, statements, year totals)
+• Tax pot planner (how much to put aside from each payment for income tax and Class 4 NI; rest of UK rates)
+• Day rate & pricing calculator (break-even and target day rate from your own costs; price a job)
+• Tools, ladder & van register (serial numbers and values for insurance, ladder check log, MOT and renewal countdowns)
+• Materials price tracker (compare merchants, track price rises)
+
+Excel files. They work in Google Sheets and Excel 2019 / Microsoft 365 (the price tracker and register need these versions). Instant download.
+Record-keeping and planning tools, not tax or legal advice. Tax figures are for the tax year stated in each file.
+How it was made: designed and tested by a UK roofer. Built with the help of AI tools.
+
+**Tags (13):** trades admin · self employed uk · cis tracker · tax planner · day rate calculator · tool inventory · price tracker · trades spreadsheet · builder spreadsheet · roofer spreadsheet · small business uk · excel template · google sheets trade
