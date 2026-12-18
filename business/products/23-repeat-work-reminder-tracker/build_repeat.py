@@ -21,7 +21,7 @@ GBP = '£#,##0.00;-£#,##0.00;-'; DATE = 'dd/mm/yyyy'
 D = dt.date
 R1, R2 = 6, 505           # customer/service rows (500)
 N = R2 - R1 + 1
-CALLS = 50                # rows in the Dashboard call list
+CALLS = 50                # rows in the Dashboard contact list
 NAREAS = 20
 
 wb = Workbook()
@@ -46,25 +46,31 @@ lines = [
     ("1. 'Settings': your business name (used in the reminder text), how many days ahead to look, and your areas (optional).", NORM),
     ("2. 'Customers': one row per customer per repeat job (a customer with gutters AND a roof check = 2 rows). Type when it was last", NORM),
     ("   done, the price, how often it should be done (months), and whether they are happy to be contacted.", NORM),
-    ("3. 'Dashboard': the CALL LIST (due or overdue, OK to contact, not booked, not contacted recently), soonest first, with a", NORM),
+    ("3. 'Dashboard': the CONTACT LIST (due or overdue, OK to contact, not booked, not contacted recently), soonest first, with a", NORM),
     ("   reminder text you can copy into a message. Below it: work due in each of the next 12 months, and by area.", NORM),
     ("4. When you contact someone, type the date in 'Last contacted' so they drop off the list for a while (Settings).", NORM),
+    ("   Type in the empty yellow rows; don't insert rows (inserted rows have no formulas, and the Dashboard will warn you).", NORM),
     ("   When they book, type the date in 'Booked for'. When you do the job, type the new date over 'Last done' (and the new price),", NORM),
     ("   and clear 'Booked for'. The next due date moves on by itself.", NORM),
     ("", NORM),
     ("COLOUR KEY", BOLD),
     ("Blue text on yellow = type here.   Black on green = worked out for you.   Red = overdue or a problem.   Amber = due soon.", NORM),
-    ("The 'Check' column says OK, or what is wrong with a row. Rows that are not OK are left out of the figures and the call list", NORM),
+    ("The 'Check' column says OK, or what is wrong with a row. Rows that are not OK are left out of the figures and the contact list", NORM),
     ("until fixed; the Dashboard counts them. The example rows are made up: delete them (clear the yellow cells) and add your own.", BOLD),
     ("", NORM),
-    ("CONTACTING CUSTOMERS: the rules (pointers only, not legal advice)", BOLD),
+    ("CONTACTING CUSTOMERS: the rules (pointers only, not legal advice; read the ICO's guidance before you start)", BOLD),
     ("• Texts and emails that offer your services are 'electronic marketing' under PECR. For your own past customers there is a", NORM),
-    ("  'soft opt-in': it can apply if you got their details when you did a job for them, you only offer similar services, and you", NORM),
-    ("  gave them a simple way to say no then and in every message. Read the ICO's guidance on electronic marketing before you start.", NORM),
-    ("• Only text people marked 'Yes' in 'OK to contact?'. If anyone says stop, change it to 'No - stop' straight away. The call list", NORM),
-    ("  leaves out anyone not marked 'Yes'. The reminder text ends with an opt-out line: keep it.", NORM),
+    ("  'soft opt-in': it can apply if you got their details during a sale or negotiations (a job or a quote), you only offer your", NORM),
+    ("  own similar services, and you gave them a simple way to say no when you took their details and in every message.", NORM),
+    ("• Mark 'Yes' only if they agreed to hear from you or the soft opt-in applies. Otherwise mark 'Not asked' and ask in person", NORM),
+    ("  at your next visit or call. Don't text or email to ask: a message asking for permission counts as marketing too.", NORM),
+    ("• If anyone says stop, mark EVERY row for that person 'No - stop' straight away (the Check column flags a row you missed).", NORM),
+    ("  The contact list only includes people marked 'Yes'. The reminder text ends with an opt-out line and says who it's from: keep both.", NORM),
+    ("• Phone calls have different rules: the soft opt-in doesn't cover calls, and you mustn't make marketing calls to numbers", NORM),
+    ("  registered with the Telephone Preference Service (TPS) unless that person has told you they're happy for you to call.", NORM),
     ("• This file holds customers' names, addresses and numbers (personal data). Keep it secure (password on the file / device),", NORM),
-    ("  don't share it, and delete people you no longer need. See the ICO's guidance for small businesses.", NORM),
+    ("  don't share it, and delete people you no longer need. Tell customers how you'll use their details when you take them, and", NORM),
+    ("  use the ICO's self-assessment to check whether you need to pay the data protection fee.", NORM),
     ("• 'Worth' figures use the last price you typed. They are a guide to work that might come in, not a forecast.", NORM),
     ("", NORM),
     ("• Made for Excel (2010 or later). Uses only long-standing functions and no macros.", NORM),
@@ -99,7 +105,7 @@ for r, label, val, fmt, note in rows:
         c.font = BLUE; c.fill = INFILL
     S[f"C{r}"] = note; S[f"C{r}"].font = GREY
 S["D3"] = "helpers"; S["D3"].font = GREY
-S["D4"] = '=IF(TRIM(B4)="","us",TRIM(B4))'
+S["D4"] = '=TRIM(B4)'
 S["D7"] = '=IF(AND(ISNUMBER(B7),B7>=0,B7<=180),INT(B7),30)'
 S["D8"] = '=IF(AND(ISNUMBER(B8),B8>=1,B8<=365),INT(B8),21)'
 S["D9"] = '=IF(AND(ISNUMBER(B9),B9>=1,B9<=60),INT(B9),12)'
@@ -116,12 +122,13 @@ for i, a in enumerate(["North", "South", "Town centre", "Villages"]):
     S.cell(row=12 + i, column=2, value=a)
 AREA_END = 11 + NAREAS
 S["A33"] = "CHECKS"; S["A33"].font = BOLD; S["A33"].alignment = Alignment(vertical="top")
-S["B33"] = (f'=IF(AND(B5<>"",NOT(ISNUMBER(B5))),"Today\'s date is text: clear it",'
+S["B33"] = (f'=IF(TRIM(B4)="","Type your business name in B4 (texts must say who they are from)",'
+            f'IF(AND(B5<>"",NOT(ISNUMBER(B5))),"Today\'s date is text: clear it",'
             f'IF(OR(NOT(ISNUMBER(B7)),B7<0,B7>180),"Look ahead: type 0 to 180",'
             f'IF(OR(NOT(ISNUMBER(B8)),B8<1,B8>365),"Re-contact days: type 1 to 365",'
             f'IF(OR(NOT(ISNUMBER(B9)),B9<1,B9>60),"Usual months: type 1 to 60",'
             f'IF(COUNTIF(D12:D{AREA_END},"DUPLICATE")>0,"An area is listed twice",'
-            f'IF(ISNUMBER(B5),"All OK (but a test date is set in B5)","All OK"))))))')
+            f'IF(ISNUMBER(B5),"All OK (but a test date is set in B5)","All OK")))))))')
 S["B33"].font = BOLD; S["B33"].border = BOX; S.merge_cells("B33:C33")
 S.conditional_formatting.add("B33:C33", FormulaRule(formula=['LEFT($B$33,6)<>"All OK"'], fill=PINK))
 S.conditional_formatting.add("B33:C33", FormulaRule(formula=['$B$33="All OK (but a test date is set in B5)"'], fill=AMBER))
@@ -155,7 +162,7 @@ C["A2"].font = GREY
 C["A3"] = "Today used:"; C["A3"].font = BOLD
 C["B3"] = f"={T0}"; C["B3"].number_format = DATE; C["B3"].font = BOLD
 C["C3"] = '=IF(LEFT(Settings!B33,6)="All OK","","Settings: "&Settings!B33)'; C["C3"].font = REDF
-cols = ["Customer name\n(as you'd text them)", "Address", "Area\n(optional)", "Phone", "Email", "Repeat job",
+cols = ["Customer name\n(as you'd text them)", "Address", "Area\n(optional)", "Phone", "Email", "Repeat job\n(as it should\nread in a text)",
         "Price last\ntime £", "Last done", "Every\n(months;\nblank = usual)", "OK to\ncontact?\n(pick)",
         "Last\ncontacted", "Booked for", "Notes",
         "Next due", "Days until\ndue", "Status", "Reminder text (copy into a message)", "Check"]
@@ -191,22 +198,32 @@ for r in range(R1, R2 + 1):
         f'IF(N(G{r})<0,"NEGATIVE PRICE",'
         f'IF(AND(I{r}<>"",OR(N(I{r})<1,N(I{r})>60,N(I{r})<>INT(N(I{r})))),"MONTHS: WHOLE NUMBER 1 TO 60",'
         f'IF(AND(TRIM(J{r})<>"",UPPER(TRIM(J{r}))<>"YES",UPPER(TRIM(J{r}))<>"NOT ASKED",UPPER(TRIM(J{r}))<>"NO - STOP"),"CONTACT: PICK FROM LIST",'
-        f'IF(AND(TRIM(C{r})<>"",AB{r}=0,COUNTA(Settings!$B$12:$B${AREA_END})>0),"AREA NOT IN SETTINGS",'
-        f'"OK")))))))))))))')
+        f'IF(AND(TRIM(C{r})<>"",AB{r}=0,SUMPRODUCT(--(LEN(TRIM(Settings!$B$12:$B${AREA_END}))>0))>0),"AREA NOT IN SETTINGS",'
+        f'IF(SUMPRODUCT((UPPER(TRIM($A${R1}:$A${R2}))=UPPER(TRIM(A{r})))*(UPPER(TRIM($B${R1}:$B${R2}))=UPPER(TRIM(B{r})))'
+        f'*(UPPER(TRIM($F${R1}:$F${R2}))=UPPER(TRIM(F{r}))))>1,"DUPLICATE ROW (same name, address, job)",'
+        f'IF(AND(W{r}=1,OR(AND(TRIM(D{r})<>"",SUMPRODUCT((SUBSTITUTE($D${R1}:$D${R2}," ","")=SUBSTITUTE(D{r}," ",""))'
+        f'*(UPPER(TRIM($J${R1}:$J${R2}))="NO - STOP"))>0),SUMPRODUCT((UPPER(TRIM($A${R1}:$A${R2}))=UPPER(TRIM(A{r})))'
+        f'*(UPPER(TRIM($B${R1}:$B${R2}))=UPPER(TRIM(B{r})))*(UPPER(TRIM($J${R1}:$J${R2}))="NO - STOP"))>0)),'
+        f'"STOP ON ANOTHER ROW: mark all their rows No - stop",'
+        f'IF(AND(W{r}=1,TRIM(D{r})="",TRIM(E{r})=""),"NO PHONE OR EMAIL",'
+        f'"OK"))))))))))))))))')
     C[f"N{r}"] = f'=IF(R{r}<>"OK","",V{r})'
     C[f"O{r}"] = f'=IF(R{r}<>"OK","",V{r}-{T0})'
     C[f"P{r}"] = (
         f'=IF(R{r}<>"OK","",IF(AND(Y{r}>T{r},Y{r}>0),IF(Y{r}<{T0},"BOOKING PASSED "&TEXT(Y{r},"dd/mm")&": done? Update Last done","Booked "&TEXT(Y{r},"dd/mm/yy")),'
         f'IF(UPPER(TRIM(J{r}))="NO - STOP","Don\'t contact (stop)",'
-        f'IF(V{r}<{T0},"OVERDUE",IF(V{r}-{T0}<={AHEAD},"Due soon","Not due yet"))'
+        f'IF(V{r}<{T0},"OVERDUE",IF(V{r}={T0},"Due today",IF(V{r}-{T0}<={AHEAD},"Due soon","Not due yet")))'
         f'&IF(AND(X{r}>T{r},{T0}-X{r}<{GAP},OR(Y{r}=0,Y{r}<=T{r})),", contacted "&TEXT(X{r},"dd/mm"),"")'
-        f'&IF(AND(W{r}=0,UPPER(TRIM(J{r}))<>"NO - STOP",V{r}-{T0}<={AHEAD}),", ask if OK to contact","")'
+        f'&IF(AND(W{r}=0,UPPER(TRIM(J{r}))<>"NO - STOP",V{r}-{T0}<={AHEAD}),", ask in person if OK to text (don\'t text to ask)","")'
         f')))')
     C[f"Q{r}"] = (
-        f'=IF(OR(R{r}<>"OK",W{r}=0),"","Hi "&TRIM(A{r})&", it\'s "&{BIZ}&". Your "&LOWER(TRIM(F{r}))&" was last done in "'
+        f'=IF(OR(R{r}<>"OK",W{r}=0),"",IF(TRIM(Settings!$B$4)="","TYPE YOUR BUSINESS NAME IN SETTINGS FIRST",'
+        f'"Hi "&TRIM(A{r})&", it\'s "&{BIZ}&". Your "'
+        f'&IF(EXACT(MID(TRIM(F{r}),2,1),LOWER(MID(TRIM(F{r}),2,1))),LOWER(LEFT(TRIM(F{r}),1))&MID(TRIM(F{r}),2,200),TRIM(F{r}))'
+        f'&" was last done in "'
         f'&TEXT(T{r},"mmmm yyyy")&". Would you like me to book it in again?"'
-        f'&IF(N(G{r})>0," Last time it was £"&TEXT(G{r},"#,##0")&".","")'
-        f'&" If you\'d rather not get these reminders, reply STOP.")')
+        f'&IF(N(G{r})>0," Last time it was £"&IF(G{r}=INT(G{r}),TEXT(G{r},"#,##0"),TEXT(G{r},"#,##0.00"))&".","")'
+        f'&" If you\'d rather not get these reminders, reply STOP."))')
     for col in "ABCDEFGHIJKLM":
         c = C[f"{col}{r}"]; c.font = BLUE; c.fill = INFILL; c.border = BOX
     for col in "NOPQR":
@@ -221,7 +238,7 @@ C.freeze_panes = "B6"
 C.column_dimensions.group("S", "AB", hidden=True)
 C.conditional_formatting.add(f"R{R1}:R{R2}", FormulaRule(formula=[f'AND($R{R1}<>"",$R{R1}<>"OK")'], fill=PINK))
 C.conditional_formatting.add(f"P{R1}:P{R2}", FormulaRule(formula=[f'OR(LEFT($P{R1},7)="OVERDUE",LEFT($P{R1},7)="BOOKING")'], fill=RED))
-C.conditional_formatting.add(f"P{R1}:P{R2}", FormulaRule(formula=[f'LEFT($P{R1},8)="Due soon"'], fill=AMBER))
+C.conditional_formatting.add(f"P{R1}:P{R2}", FormulaRule(formula=[f'OR(LEFT($P{R1},8)="Due soon",LEFT($P{R1},9)="Due today")'], fill=AMBER))
 dv = DataValidation(type="list", formula1="Lists!$A$2:$A$4", allow_blank=True, showErrorMessage=True,
                     errorTitle="Pick from the list", error="Pick Yes, Not asked, or No - stop.")
 C.add_data_validation(dv); dv.add(f"J{R1}:J{R2}")
@@ -250,7 +267,7 @@ for i, row in enumerate(ex):
     for j, v in enumerate(row):
         if v is not None:
             C.cell(row=R1 + i, column=j + 1, value=v)
-C.print_area = f"A1:R{R2}"; C.print_title_rows = "5:5"
+C.print_area = f"A1:P{R2}"; C.print_title_rows = "5:5"
 C.page_setup.orientation = "landscape"; C.page_setup.paperSize = C.PAPERSIZE_A4
 C.page_setup.fitToWidth = 1; C.page_setup.fitToHeight = 0; C.sheet_properties.pageSetUpPr.fitToPage = True
 
@@ -268,7 +285,7 @@ notbooked = f'((Customers!$Y${R1}:$Y${R2}=0)+(Customers!$Y${R1}:$Y${R2}<=Custome
 booked = f'(Customers!$Y${R1}:$Y${R2}>Customers!$T${R1}:$T${R2})'
 stop = f'(UPPER(TRIM(Customers!$J${R1}:$J${R2}))="NO - STOP")'
 summary = [
-    (4, "To contact now (call list)", f"=SUM(Customers!$Z${R1}:$Z${R2})", f"=SUMPRODUCT(Customers!$Z${R1}:$Z${R2},{prc})"),
+    (4, "To contact now (contact list)", f"=SUM(Customers!$Z${R1}:$Z${R2})", f"=SUMPRODUCT(Customers!$Z${R1}:$Z${R2},{prc})"),
     (5, "Overdue, not booked (all)", f"=SUMPRODUCT({okm}*{notbooked}*({nxt}<{T0})*(1-{stop}))",
      f"=SUMPRODUCT({okm}*{notbooked}*({nxt}<{T0})*(1-{stop}),{prc})"),
     (6, "Due within the look-ahead, not booked", f"=SUMPRODUCT({okm}*{notbooked}*({nxt}>={T0})*({nxt}-{T0}<={AHEAD})*(1-{stop}))",
@@ -278,7 +295,7 @@ summary = [
     (8, "Due/overdue but contact not agreed ('Not asked' or blank)",
      f"=SUMPRODUCT({okm}*{notbooked}*({nxt}-{T0}<={AHEAD})*(Customers!$W${R1}:$W${R2}=0)*(1-{stop}))",
      f"=SUMPRODUCT({okm}*{notbooked}*({nxt}-{T0}<={AHEAD})*(Customers!$W${R1}:$W${R2}=0)*(1-{stop}),{prc})"),
-    (9, "Marked 'No - stop' (never on the call list)", f"=SUMPRODUCT({okm}*{stop})", None),
+    (9, "Marked 'No - stop' (never on the contact list)", f"=SUMPRODUCT({okm}*{stop})", None),
 ]
 B["B3"] = "Count"; B["C3"] = "Worth (last price) £"
 for c in ("B3", "C3"):
@@ -295,13 +312,15 @@ B["A12"] = "CHECKS"; B["A12"].font = BOLD; B["A12"].alignment = Alignment(vertic
 nok = f'(COUNTIF({ok},"?*")-COUNTIF({ok},"OK"))'
 msg = (f'IF({nok}>0,{nok}&" row(s) not OK: see the Check column on Customers (left out of everything). ","")'
        f'&IF(LEFT(Settings!B33,6)<>"All OK","Settings: "&Settings!B33&". ","")'
+       f'&IF(SUMPRODUCT((LEN(TRIM(Customers!$A${R1}:$A${R2}))>0)*(Customers!$R${R1}:$R${R2}=""))+COUNTA(Customers!$A${R2 + 1}:$M$3000)>0,'
+       f'"A row has no formulas (inserted row, or typed below row {R2}): type in the empty rows instead. ","")'
        f'&IF(SUM(Customers!$Z${R1}:$Z${R2})>{CALLS},"More than {CALLS} to contact: the list shows the {CALLS} due soonest. ","")')
 B["B12"] = f'=IF(TRIM({msg})="","All OK",TRIM({msg}))'
 B["B12"].font = BOLD; B["B12"].border = BOX; B["B12"].alignment = Alignment(wrap_text=True, vertical="top")
 B.merge_cells("B12:G12"); B.row_dimensions[12].height = 30
 B.conditional_formatting.add("B12:G12", FormulaRule(formula=['$B$12<>"All OK"'], fill=PINK))
 
-B["A13"] = "CALL LIST: due or overdue, OK to contact, not booked, not contacted recently (soonest first)"; B["A13"].font = BOLD
+B["A13"] = "CONTACT LIST: due or overdue, OK to contact, not booked, not contacted recently (soonest first)"; B["A13"].font = BOLD
 heads = ["Customer", "Repeat job", "Phone", "Next due", "Last price £", "Status", "Reminder text (copy into a message)"]
 for j, h in enumerate(heads, 1):
     c = B.cell(row=14, column=j, value=h); c.font = H2; c.fill = HFILL; c.border = BOX
@@ -318,9 +337,9 @@ for k in range(1, CALLS + 1):
         c.alignment = Alignment(wrap_text=True, vertical="top")
     B[f"D{r}"].number_format = DATE; B[f"E{r}"].number_format = GBP
     B.conditional_formatting.add(f"F{r}", FormulaRule(formula=[f'LEFT($F{r},7)="OVERDUE"'], fill=RED))
-    B.conditional_formatting.add(f"F{r}", FormulaRule(formula=[f'LEFT($F{r},8)="Due soon"'], fill=AMBER))
+    B.conditional_formatting.add(f"F{r}", FormulaRule(formula=[f'OR(LEFT($F{r},8)="Due soon",LEFT($F{r},9)="Due today")'], fill=AMBER))
 r0 = 16 + CALLS
-B[f"A{r0}"] = "WORK DUE IN THE NEXT 12 MONTHS (not booked, OK to contact or not asked; by month of the next due date)"
+B[f"A{r0}"] = "WORK DUE IN THE NEXT 12 MONTHS (not booked, not 'No - stop'; by month of the next due date)"
 B[f"A{r0}"].font = BOLD
 for j, h in enumerate(["Month", "Jobs", "Worth £"], 1):
     c = B.cell(row=r0 + 1, column=j, value=h); c.font = H2; c.fill = HFILL; c.border = BOX
@@ -351,7 +370,7 @@ for i in range(NAREAS):
         B[f"{col}{r}"].border = BOX
 r = a0 + 2 + NAREAS
 cond = f"{okm}*{notbooked}*(1-{stop})*({nxt}-{T0}<={AHEAD})*(Customers!$AB${R1}:$AB${R2}=0)"
-B[f"A{r}"] = "No area typed"; B[f"B{r}"] = f"=SUMPRODUCT({cond})"; B[f"C{r}"] = f"=SUMPRODUCT({cond},{prc})"
+B[f"A{r}"] = "No area, or not in your list"; B[f"B{r}"] = f"=SUMPRODUCT({cond})"; B[f"C{r}"] = f"=SUMPRODUCT({cond},{prc})"
 B[f"C{r}"].number_format = GBP
 for col in "ABC":
     B[f"{col}{r}"].border = BOX
