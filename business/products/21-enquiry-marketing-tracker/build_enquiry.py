@@ -7,7 +7,7 @@ from datetime import date
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.worksheet.datavalidation import DataValidation
-from openpyxl.formatting.rule import CellIsRule
+from openpyxl.formatting.rule import CellIsRule, FormulaRule
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Enquiry-and-Marketing-Tracker-UK.xlsx")
 F = "Arial"
@@ -46,8 +46,9 @@ lines = [
     ("HOW TO USE (10 minutes to set up, then 30 seconds per enquiry)", BOLD),
     ("1. 'Settings' tab: edit the list of places your work comes from (up to 12), and type your usual profit margin.", NORM),
     ("2. 'Enquiries' tab: every time someone gets in touch, add a row - date, name, where they found you, job type.", NORM),
-    ("   When you send a quote, type the quote amount. When they answer, pick Won or Lost.", NORM),
+    ("   When you send a quote, type the quote amount and pick Waiting. When they answer, change it to Won or Lost.", NORM),
     ("3. 'Spend' tab: every time you pay for an advert, lead, listing, leaflets or signage, add a row with the date, where, and the cost.", NORM),
+    ("   A refund or credit (e.g. a bad lead refunded): type it as a minus amount.", NORM),
     ("4. 'Dashboard' tab: for each source - enquiries, quotes, jobs won, win rate, work won, what it cost, cost per job,", NORM),
     ("   and an estimate of profit after the marketing cost. Pick dates at the top to look at one month or a whole year.", NORM),
     ("", NORM),
@@ -96,6 +97,7 @@ for k, (name, note) in enumerate(sources):
     c = st.cell(row=r, column=1, value=name); c.font = BLUE; c.fill = INFILL; c.border = BOX
     st.cell(row=r, column=3, value=note).font = GREY
 st.cell(row=SR1 + 1, column=1, value="Rename any source, or fill the two spare rows. Keep names the same once you start using them.").font = GREY
+st.cell(row=SR1 + 2, column=1, value="Don't type the same name twice, and don't use * ? or ~ in a name (the Dashboard flags both).").font = GREY
 st["A21"] = "Your usual profit margin on jobs"; st["A21"].font = BOLD
 st["B21"] = 0.3; st["B21"].number_format = PCT; st["B21"].font = BLUE; st["B21"].fill = INFILL; st["B21"].border = BOX
 st["C21"] = "Profit before marketing ÷ job price. A rough figure is fine. Used only for the 'estimated profit' column"
@@ -112,7 +114,7 @@ en["A2"].font = GREY
 ecols = [("A", "Date", 12, True), ("B", "Customer", 24, True), ("C", "Where they found you", 30, True),
          ("D", "Job type", 20, True), ("E", "Quote £", 11, True), ("F", "Outcome", 11, True),
          ("G", "Final job value £ (if different)", 13, True), ("H", "Notes", 28, True),
-         ("I", "Work won £", 11, False), ("J", "Check", 18, False)]
+         ("I", "Work won £", 11, False), ("J", "Check", 22, False), ("K", "Waiting £ (helper)", 10, False), ("L", "Waiting? (helper)", 9, False)]
 for col, h, wdt, is_in in ecols:
     en.column_dimensions[col].width = wdt
     c = en[f"{col}4"]; c.value = h; c.font = H2; c.fill = HFILL; c.border = BOX
@@ -125,11 +127,16 @@ for r in range(E0, E1 + 1):
         if is_in:
             c.font = BLUE; c.fill = INFILL
         if col == "A": c.number_format = DATE
-        if col in "EGI": c.number_format = GBP
-    en[f"I{r}"] = f'=IF(F{r}="Won",IF(N(G{r})>0,G{r},N(E{r})),0)'
-    en[f"J{r}"] = (f'=IF(AND(A{r}="",C{r}="",E{r}="",F{r}=""),"",IF(A{r}="","ADD DATE",IF(C{r}="","ADD SOURCE",'
-                   f'IF(COUNTIF({SRC},C{r})=0,"SOURCE NOT IN LIST",IF(AND(F{r}="Won",N(E{r})+N(G{r})=0),"ADD JOB VALUE","OK")))))')
-    en[f"I{r}"].font = NORM; en[f"J{r}"].font = NORM
+        if col in "EGIK": c.number_format = GBP
+    en[f"I{r}"] = f'=IF(AND(F{r}="Won",N(E{r})>0),IF(N(G{r})>0,G{r},E{r}),0)'
+    en[f"J{r}"] = (f'=IF(AND(A{r}="",C{r}="",E{r}="",F{r}=""),"",IF(A{r}="","ADD DATE",IF(NOT(ISNUMBER(A{r})),"DATE IS TEXT - RETYPE",'
+                   f'IF(C{r}="","ADD SOURCE",IF(SUMPRODUCT(--({SRC}=C{r}))=0,"SOURCE NOT IN LIST",'
+                   f'IF(OR(ISTEXT(E{r}),ISTEXT(G{r})),"AMOUNT IS TEXT - RETYPE",'
+                   f'IF(AND(OR(F{r}="Won",F{r}="Lost",F{r}="Waiting"),N(E{r})<=0),"ADD QUOTE £","OK")))))))')
+    en[f"K{r}"] = f'=IF(AND(N(E{r})>0,OR(F{r}="Waiting",F{r}="")),E{r},0)'
+    en[f"L{r}"] = f'=IF(K{r}>0,1,0)'
+    for cc in "IJKL": en[f"{cc}{r}"].font = NORM
+    en[f"L{r}"].number_format = '0'
 ex_en = [
     (date(2026, 10, 2), "Mr Hughes (example)", "Word of mouth / repeat customer", "Re-roof", 8400, "Won", None),
     (date(2026, 10, 5), "Mrs Okafor (example)", "Lead-buying site", "Ridge repair", 450, "Lost", None),
@@ -179,8 +186,9 @@ for r in range(S0, S1 + 1):
         if col != "E":
             c.font = BLUE; c.fill = INFILL
     sp[f"A{r}"].number_format = DATE; sp[f"C{r}"].number_format = GBP2
-    sp[f"E{r}"] = (f'=IF(AND(A{r}="",B{r}="",C{r}=""),"",IF(A{r}="","ADD DATE",IF(COUNTIF({SRC},B{r})=0,"SOURCE NOT IN LIST",'
-                   f'IF(N(C{r})<=0,"ADD AMOUNT","OK"))))')
+    sp[f"E{r}"] = (f'=IF(AND(A{r}="",B{r}="",C{r}=""),"",IF(A{r}="","ADD DATE",IF(NOT(ISNUMBER(A{r})),"DATE IS TEXT - RETYPE",'
+                   f'IF(SUMPRODUCT(--({SRC}=B{r}))=0,"SOURCE NOT IN LIST",IF(ISTEXT(C{r}),"AMOUNT IS TEXT - RETYPE",'
+                   f'IF(N(C{r})=0,"ADD AMOUNT","OK"))))))')
     sp[f"E{r}"].font = NORM
 ex_sp = [
     (date(2026, 10, 1), "Trade directory site", 85, "Monthly listing"),
@@ -197,7 +205,7 @@ for k, (d, srcname, amt, what) in enumerate(ex_sp):
     sp[f"A{r}"] = d; sp[f"B{r}"] = srcname; sp[f"C{r}"] = amt; sp[f"D{r}"] = what
 dv3 = DataValidation(type="list", formula1=f"={SRC}", allow_blank=True); dv3.error = "Pick a source from the list (edit the list on Settings)"
 dvd2 = DataValidation(type="date", operator="between", formula1="DATE(2000,1,1)", formula2="DATE(2100,12,31)", allow_blank=True); dvd2.error = "Type a date"
-dvn2 = DataValidation(type="decimal", operator="greaterThanOrEqual", formula1="0", allow_blank=True); dvn2.error = "Type an amount of 0 or more"
+dvn2 = DataValidation(type="decimal", operator="between", formula1="-100000", formula2="1000000", allow_blank=True); dvn2.error = "Type an amount (minus for a refund)"
 for dv in (dv3, dvd2, dvn2): sp.add_data_validation(dv)
 dv3.add(f"B{S0}:B{S1}"); dvd2.add(f"A{S0}:A{S1}"); dvn2.add(f"C{S0}:C{S1}")
 sp.conditional_formatting.add(f"E{S0}:E{S1}", CellIsRule(operator="notEqual", formula=['"OK"'], fill=REDFILL))
@@ -209,83 +217,88 @@ db["A3"] = "From (blank = from the start)"; db["A3"].font = BOLD
 db["A4"] = "To (blank = up to now)"; db["A4"].font = BOLD
 for a in ("B3", "B4"):
     db[a].font = BLUE; db[a].fill = INFILL; db[a].border = BOX; db[a].number_format = DATE
-db["C3"] = '=IF(B3="",DATE(1900,1,1),B3)'; db["C4"] = '=IF(B4="",DATE(2999,12,31),B4)'
+db["C3"] = '=IF(B3="",DATE(1900,1,1),INT(B3))'; db["C4"] = '=IF(B4="",DATE(2999,12,31),INT(B4))'
 for a in ("C3", "C4"):
-    db[a].font = Font(name=F, color="FFFFFF", size=8); db[a].number_format = DATE   # hidden helpers
+    db[a].font = Font(name=F, color="FFFFFF", size=8); db[a].number_format = DATE   # helpers (white text)
 db["D3"] = "Type dates to look at one month, a quarter or a year."; db["D3"].font = GREY
+db["D4"] = '=IF(AND(ISNUMBER(B3),ISNUMBER(B4)),IF(B4<B3,"To is before From - fix the dates",""),"")'
+db["D4"].font = Font(name=F, bold=True, color="C00000")
 dvdb = DataValidation(type="date", operator="between", formula1="DATE(2000,1,1)", formula2="DATE(2100,12,31)", allow_blank=True)
 dvdb.error = "Type a date"; db.add_data_validation(dvdb); dvdb.add("B3:B4")
-hd = ["Source", "Enquiries", "Quotes sent", "Jobs won", "Win rate (of quotes)", "Work won £", "Marketing spend £",
-      "Cost per enquiry £", "Cost per job won £", "Work won per £1 spent", "Estimated profit after marketing £"]
-widths = [32, 10, 10, 9, 10, 12, 12, 11, 11, 11, 14]
+hd = ["Source", "Enquiries", "Quotes sent", "Jobs won", "Quotes lost", "Win rate (of answered quotes)", "Work won £",
+      "Marketing spend £", "Cost per enquiry £", "Cost per job won £", "Work won per £1 spent", "Estimated profit after marketing £"]
+widths = [40, 10, 9, 8, 8, 11, 12, 12, 11, 13, 11, 14]
 for j, (h, wdt) in enumerate(zip(hd, widths), 1):
     col = chr(64 + j)
-    db.column_dimensions[col].width = max(wdt, db.column_dimensions[col].width or 0)
+    db.column_dimensions[col].width = wdt
     c = db.cell(row=6, column=j, value=h); c.font = H2; c.fill = HFILL; c.border = BOX
     c.alignment = Alignment(wrap_text=True, vertical="center", horizontal="center")
 db.row_dimensions[6].height = 44
-db.column_dimensions["A"].width = 40
 ER = lambda col: f"Enquiries!${col}${E0}:${col}${E1}"
 SPR = lambda col: f"Spend!${col}${S0}:${col}${S1}"
-DT_E = f'{ER("A")},">="&$C$3,{ER("A")},"<="&$C$4'
-DT_S = f'{SPR("A")},">="&$C$3,{SPR("A")},"<="&$C$4'
+DT_E = f'{ER("A")},">="&$C$3,{ER("A")},"<"&($C$4+1)'
+DT_S = f'{SPR("A")},">="&$C$3,{SPR("A")},"<"&($C$4+1)'
+FMT = {"B": '0', "C": '0', "D": '0', "E": '0', "F": PCT, "G": GBP, "H": GBP, "I": GBP, "J": GBP, "K": '£0.00', "L": GBP}
 D0 = 7
 for k in range(NSRC):
     r = D0 + k
     srow = SR0 + k
+    nm = f"Settings!A{srow}"
+    dup = f"SUMPRODUCT(--(Settings!$A${SR0}:$A${srow-1}={nm}))>0" if k > 0 else "FALSE"
+    bad = f'OR(ISNUMBER(FIND("*",{nm})),ISNUMBER(FIND("?",{nm})),ISNUMBER(FIND("~",{nm})))'
+    V = f'AND($A{r}<>"",$A{r}={nm})'
     f = {
-        "A": f'=IF(Settings!A{srow}="","",Settings!A{srow})',
-        "B": f'=IF($A{r}="","",COUNTIFS({ER("C")},$A{r},{DT_E}))',
-        "C": f'=IF($A{r}="","",COUNTIFS({ER("C")},$A{r},{ER("E")},">0",{DT_E}))',
-        "D": f'=IF($A{r}="","",COUNTIFS({ER("C")},$A{r},{ER("F")},"Won",{DT_E}))',
-        "E": f'=IF($A{r}="","",IF(C{r}>0,D{r}/C{r},"-"))',
-        "F": f'=IF($A{r}="","",SUMIFS({ER("I")},{ER("C")},$A{r},{DT_E}))',
-        "G": f'=IF($A{r}="","",SUMIFS({SPR("C")},{SPR("B")},$A{r},{DT_S}))',
-        "H": f'=IF($A{r}="","",IF(B{r}>0,G{r}/B{r},"-"))',
-        "I": f'=IF($A{r}="","",IF(D{r}>0,G{r}/D{r},IF(G{r}>0,"no jobs yet","-")))',
-        "J": f'=IF($A{r}="","",IF(G{r}>0,F{r}/G{r},"-"))',
-        "K": f'=IF($A{r}="","",F{r}*Settings!$B$21-G{r})',
+        "A": f'=IF({nm}="","",IF({dup},"DUPLICATE - "&{nm},IF({bad},"REMOVE * ? ~ - "&{nm},{nm})))',
+        "B": f'=IF(NOT({V}),"",COUNTIFS({ER("C")},$A{r},{DT_E}))',
+        "C": f'=IF(NOT({V}),"",COUNTIFS({ER("C")},$A{r},{ER("E")},">0",{DT_E}))',
+        "D": f'=IF(NOT({V}),"",COUNTIFS({ER("C")},$A{r},{ER("F")},"Won",{ER("E")},">0",{DT_E}))',
+        "E": f'=IF(NOT({V}),"",COUNTIFS({ER("C")},$A{r},{ER("F")},"Lost",{ER("E")},">0",{DT_E}))',
+        "F": f'=IF(NOT({V}),"",IF(D{r}+E{r}>0,D{r}/(D{r}+E{r}),"-"))',
+        "G": f'=IF(NOT({V}),"",SUMIFS({ER("I")},{ER("C")},$A{r},{DT_E}))',
+        "H": f'=IF(NOT({V}),"",SUMIFS({SPR("C")},{SPR("B")},$A{r},{DT_S}))',
+        "I": f'=IF(NOT({V}),"",IF(B{r}>0,H{r}/B{r},"-"))',
+        "J": f'=IF(NOT({V}),"",IF(D{r}>0,H{r}/D{r},IF(H{r}>0,"no jobs yet","-")))',
+        "K": f'=IF(NOT({V}),"",IF(H{r}>0,G{r}/H{r},"-"))',
+        "L": f'=IF(NOT({V}),"",G{r}*Settings!$B$21-H{r})',
     }
-    for j, col in enumerate("ABCDEFGHIJK", 1):
+    for j, col in enumerate("ABCDEFGHIJKL", 1):
         c = db.cell(row=r, column=j, value=f[col]); c.border = BOX; c.font = NORM
-        c.number_format = {"B": '0', "C": '0', "D": '0', "E": PCT, "F": GBP, "G": GBP, "H": GBP, "I": GBP, "J": '£0.00', "K": GBP}.get(col, "General")
-    db.cell(row=r, column=11).fill = OUTFILL
+        c.number_format = FMT.get(col, "General")
+    db.cell(row=r, column=12).fill = OUTFILL
 TR = D0 + NSRC
 db.cell(row=TR, column=1, value="All sources in the list").font = BOLD
-for j, col in enumerate("BCDFGK", 0):
-    pass
 tot = {
-    "B": f'=SUM(B{D0}:B{TR-1})', "C": f'=SUM(C{D0}:C{TR-1})',
-    "D": f'=SUM(D{D0}:D{TR-1})', "E": f'=IF(C{TR}>0,D{TR}/C{TR},"-")',
-    "F": f'=SUM(F{D0}:F{TR-1})', "G": f'=SUM(G{D0}:G{TR-1})',
-    "H": f'=IF(B{TR}>0,G{TR}/B{TR},"-")', "I": f'=IF(D{TR}>0,G{TR}/D{TR},"-")', "J": f'=IF(G{TR}>0,F{TR}/G{TR},"-")',
-    "K": f'=F{TR}*Settings!$B$21-G{TR}',
+    "B": f'=SUM(B{D0}:B{TR-1})', "C": f'=SUM(C{D0}:C{TR-1})', "D": f'=SUM(D{D0}:D{TR-1})', "E": f'=SUM(E{D0}:E{TR-1})',
+    "F": f'=IF(D{TR}+E{TR}>0,D{TR}/(D{TR}+E{TR}),"-")', "G": f'=SUM(G{D0}:G{TR-1})', "H": f'=SUM(H{D0}:H{TR-1})',
+    "I": f'=IF(B{TR}>0,H{TR}/B{TR},"-")', "J": f'=IF(D{TR}>0,H{TR}/D{TR},"-")', "K": f'=IF(H{TR}>0,G{TR}/H{TR},"-")',
+    "L": f'=G{TR}*Settings!$B$21-H{TR}',
 }
-for j, col in enumerate("BCDEFGHIJK", 2):
+for j, col in enumerate("BCDEFGHIJKL", 2):
     c = db.cell(row=TR, column=j, value=tot[col]); c.font = BOLD; c.border = BOX; c.fill = OUTFILL
-    c.number_format = {"B": '0', "C": '0', "D": '0', "E": PCT, "F": GBP, "G": GBP, "H": GBP, "I": GBP, "J": '£0.00', "K": GBP}[col]
+    c.number_format = FMT[col]
 db.cell(row=TR, column=1).border = BOX
 for rr in range(D0, TR + 1):
-    for cc in range(2, 12):
+    for cc in range(2, 13):
         db.cell(row=rr, column=cc).alignment = Alignment(horizontal="right")
-db.column_dimensions["I"].width = 13
-db.conditional_formatting.add(f"K{D0}:K{TR}", CellIsRule(operator="lessThan", formula=["0"], fill=REDFILL))
+db.conditional_formatting.add(f"L{D0}:L{TR}", CellIsRule(operator="lessThan", formula=["0"], fill=REDFILL))
+db.conditional_formatting.add(f"A{D0}:A{TR-1}", FormulaRule(formula=[f'OR(LEFT(A{D0},9)="DUPLICATE",LEFT(A{D0},6)="REMOVE")'], fill=REDFILL))
 R2 = TR + 2
 db.cell(row=R2, column=1, value="Quotes waiting for an answer").font = BOLD
-c = db.cell(row=R2, column=2, value=f'=COUNTIFS({ER("F")},"Waiting",{DT_E})'); c.number_format = '0'; c.border = BOX
-c = db.cell(row=R2, column=3, value=f'=SUMIFS({ER("E")},{ER("F")},"Waiting",{DT_E})'); c.number_format = GBP; c.border = BOX
-db.cell(row=R2, column=4, value="Follow these up").font = GREY
+c = db.cell(row=R2, column=2, value=f'=SUMIFS({ER("L")},{DT_E})'); c.number_format = '0'; c.border = BOX
+c = db.cell(row=R2, column=3, value=f'=SUMIFS({ER("K")},{DT_E})'); c.number_format = GBP; c.border = BOX
+db.cell(row=R2, column=4, value="Outcome 'Waiting' or blank - follow these up").font = GREY
 db.cell(row=R2 + 1, column=1, value="Enquiries with no source").font = BOLD
-c = db.cell(row=R2 + 1, column=2, value=f'=SUMPRODUCT((LEN({ER("C")})=0)*(LEN({ER("A")})>0)*({ER("A")}>=$C$3)*({ER("A")}<=$C$4))'); c.number_format = '0'; c.border = BOX
+c = db.cell(row=R2 + 1, column=2, value=f'=COUNTIFS({ER("J")},"ADD SOURCE")'); c.number_format = '0'; c.border = BOX
 db.cell(row=R2 + 1, column=4, value="Not counted above - always ask 'Where did you find us?'").font = GREY
 db.cell(row=R2 + 2, column=1, value="Rows needing a fix (Enquiries + Spend)").font = BOLD
 c = db.cell(row=R2 + 2, column=2, value=(f'=SUMPRODUCT(({ER("J")}<>"OK")*(LEN({ER("J")})>0))+SUMPRODUCT(({SPR("E")}<>"OK")*(LEN({SPR("E")})>0))'))
 c.number_format = '0'; c.border = BOX
-db.cell(row=R2 + 2, column=4, value="See the red 'Check' column on those tabs").font = GREY
+db.cell(row=R2 + 2, column=4, value="Left out of the figures above until fixed - see the red 'Check' column on those tabs").font = GREY
 db.conditional_formatting.add(f"B{R2+2}", CellIsRule(operator="greaterThan", formula=["0"], fill=REDFILL))
-db.cell(row=R2 + 4, column=1, value=("Estimated profit = work won × your margin (Settings) − marketing spend. It's a rough guide: one margin for every job, "
-                                     "and money spent this month can bring jobs next month.")).font = GREY
-db.merge_cells(start_row=R2 + 4, start_column=1, end_row=R2 + 5, end_column=11)
+db.cell(row=R2 + 4, column=1, value=("Win rate = jobs won ÷ (won + lost); quotes still waiting aren't counted. Estimated profit = work won × your margin "
+                                     "(Settings) − marketing spend: a rough guide with one margin for every job. Money spent in one month can bring "
+                                     "jobs later (leaflets, signage, yearly listings), so look at a few months together.")).font = GREY
+db.merge_cells(start_row=R2 + 4, start_column=1, end_row=R2 + 6, end_column=12)
 db.cell(row=R2 + 4, column=1).alignment = Alignment(wrap_text=True, vertical="top")
 
 for ws in wb.worksheets:
