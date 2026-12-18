@@ -8,6 +8,8 @@
 
 ---
 
+> **Our own test result (December 2026):** all ICT models we could code exactly (Silver Bullet, London raid, Judas swing, Turtle Soup, FVG+bias, London breakout — 29 variants) were run on gold one-minute bid/ask data 2023–2026 with real spreads. **0 passed**; FVG+bias (t=−3.6) and Silver Bullet (t=−3.5) were reliably negative. Details: `gold-research/FINDINGS_GOLD.md` §6 and §13.
+
 ## 23.44 — How to read the model rulebooks
 
 **Level:** 🔵 Beginner

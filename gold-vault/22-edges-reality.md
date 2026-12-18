@@ -502,6 +502,9 @@ Plus a sixth, often overlooked: **cost/efficiency** — you simply pay less than
 
 **What it is:** A reality check on commonly claimed gold relationships and patterns, classified as (a) evidence-backed, (b) widely believed but weak, (c) myth.
 
+> **Our own tests (December 2026, `gold-research/FINDINGS_GOLD.md` §13):** on one-minute gold bid/ask data 2023–2026 with real spreads, 0 of 30 classic intraday/swing strategies, 0 of 29 ICT model variants, zone recovery and the London breakout all failed the three-period + t>3 test. The London breakout looked positive in $ terms but was t=1.0 in R, lost in 2023, and its winning side flipped from longs (2024–25) to shorts (2026).
+
+
 **What it's used for:** Avoiding strategies built on stale or folklore relationships.
 
 **How to use it:**
