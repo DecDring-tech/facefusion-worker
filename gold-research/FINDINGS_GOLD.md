@@ -1,0 +1,40 @@
+# Gold — edge search findings (started 18 Dec 2026)
+
+Same strict method as the meme-coin work: decide on closed bars only, trade at the next open, real costs,
+three time periods (TRAIN oldest 50% / CHECK next 25% / FINAL newest 25%). A rule only counts if it wins in
+all three. For gold the bar is higher than "made money", because simply holding gold made money:
+**buy-and-hold GLD 2004–2026: +7.9%/yr, +10.5%/yr, +12.5%/yr in the three periods (Sharpe 0.48 / 0.78 / 0.71,
+worst drop −45%).** A trading rule has to beat that on risk-adjusted return to be an edge.
+
+## 1. Daily trend and dip-buying rules (`daily_edge_test.py`, GLD 2004–2026, 0.05% a side)
+30 rules: price above 20/50/100/150/200-day average, average crossovers, 1/3/6/12-month momentum, Donchian
+breakouts, RSI(2) dip-buying; long-only and long/short. **0 of 30 beat buy-and-hold in all three periods.**
+Long/short versions lose badly (gold rose over the long run). Trend filters (e.g. "hold only when above the
+200-day average") give similar returns in the later periods with smaller drops (FINAL: +11.3%/yr, worst
+drop −20% vs −35%), so they are a risk-reduction tool, not a money-making edge.
+
+## 2. Time of day (`session_test.py`, gold futures hourly, Jul 2024–Dec 2026, 0.01% a side)
+276 hold windows (every start hour × 1–8 hour holds × long/short). **0 pass.** The 2–3 hours with t≈2 are what
+chance alone produces when you test 24 hours.
+
+## 3. Calendar and gold/silver ratio (`calendar_ratio_test.py`)
+Day of week (open→close): all negative after costs. Turn of month: not significant (t=1.2).
+Gold/silver ratio mean reversion (6 versions): **0 pass.**
+
+## 4. The one real pattern: gold rises overnight, not during US trading hours
+GLD 2004–2026, before costs: US daytime (open→close) ≈ +0.1%/yr; overnight (close→open) ≈ +10.7%/yr —
+true in all three periods. Holding only overnight would have beaten buy-and-hold on risk-adjusted terms
+**if trading were free** (Sharpe 0.59/1.14/1.02 vs 0.48/0.78/0.71).
+But it means two trades every day (≈500 a year), so costs decide everything:
+- at 0.005% a side it still beats buy-and-hold only in 2 of 3 periods;
+- at 0.01% a side (about what a UK retail trader pays at best) it no longer beats buy-and-hold;
+- via UK spread betting it is hopeless (overnight financing is charged every night it is held).
+Checked on gold futures hourly data (Jul 2024–Dec 2026): it worked in the first two periods but turned
+negative in the latest one (−0.02% to −0.06% a night). **Verdict: real historically, too thin after costs and
+fading recently — not tradeable for a UK retail account.**
+
+## Bottom line so far
+No trading edge found. The honest money-maker in gold has been **owning it cheaply for the long term**
+(e.g. a low-fee UK gold ETC inside a Stocks & Shares ISA, or UK Britannia/Sovereign coins, which are
+CGT-free), which is an investment decision, not a trading crack — and gold has had multi-year losing stretches
+(1980–2001, 2011–2015).
