@@ -12,4 +12,5 @@ AI use is disclosed in every listing, no brand names, no "HMRC approved"/"MTD co
 | 05 | Trades job costing & profit tracker | ✅ File + listing ready — needs Dec's test + screenshots | £10 |
 | 07 | Trades quote & invoice template (VAT, reverse charge, CIS) | ✅ File + listing ready — needs Dec's test + screenshots | £7 |
 | 08 | Roofing job paperwork pack (PDF + Word) | ✅ Files + listing ready — needs Dec's real-job test + photos | £8 |
+| 09 | Self-employed tax pot & irregular income planner (rUK) | ✅ File + listing ready — needs Dec's test + screenshots; rates re-checked every Feb | £8 |
 | — | Roofer's Business Bundle (01, 02, 05, 07, 08) | ✅ Listing ready (`BUNDLE-LISTING.md`) — list after the five | £29 |
