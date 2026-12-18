@@ -582,7 +582,7 @@ Example: you want £5,000 of gold for 10+ years → physical coins or a low-fee 
 
 **What it is:** Main listed gold options ⏳:
 - **COMEX gold options (OG)** on GC futures: each controls one 100 oz futures contract; monthly and **weekly** expiries.
-- **Micro gold options** on MGC futures (10 oz) for smaller accounts (check CME for current listings).
+- **Micro gold options** on MGC futures (10 oz) for smaller accounts. ⏳ **Being withdrawn:** per COMEX filings to the CFTC, the weekly micro options are permanently delisted on 23 Dec 2026 and the monthly ones (OMG) stopped listing new months on 3 Sep 2026, with permanent delisting on 27 Sep 2027 (see 29 Options). Check CME before relying on them.
 - **GLD options** (and IAU, GDX options) on US exchanges: each covers 100 ETF shares; very liquid, many expiries including weeklies.
 - **OTC options**: banks trade gold options in London for institutions.
 - UK spread-betting/CFD firms also offer their own options (priced off underlying markets) to retail.
