@@ -27,7 +27,9 @@ SLIP = 0.05
 FIN_RATE = float(os.environ.get("FIN", "0.065"))   # ~ base rate + 2.5% broker mark-up ⏳
 START_EQUITY = 10_000.0
 BASE = 1.0                                          # oz (≈ 0.01 lot on most CFD platforms)
-FIXED = os.environ.get("FIXED") == "1"              # every hedge leg the same size (no multiplier)
+FIXED = os.environ.get("FIXED") == "1"
+# optional filter: only start a new cycle at these UK times (HH:MM list, e.g. "07:00,13:30")
+STARTS = [tuple(map(int, x.split(":"))) for x in os.environ.get("STARTS", "").split(",") if x]              # every hedge leg the same size (no multiplier)
 
 
 def load():
@@ -72,6 +74,8 @@ def run(rows, zone, tp, max_legs):
             last_day = uk.date()
             eq -= sum(oz * e for _, oz, e in legs) * FIN_RATE / 365
         if not legs:
+            if STARTS and (uk.hour, uk.minute) not in STARTS:
+                continue
             e = ao + SLIP
             legs = [(1, BASE, e)]
             U, L = e, e - zone
@@ -139,7 +143,8 @@ def main():
         return
     d0 = datetime.fromtimestamp(rows[0][0], timezone.utc).date()
     d1 = datetime.fromtimestamp(rows[-1][0], timezone.utc).date()
-    print("MODE: fixed size every leg" if FIXED else "MODE: classic zone recovery (growing sizes)")
+    print("MODE: fixed size every leg" if FIXED else "MODE: classic zone recovery (growing sizes)",
+          "| cycles start only at UK " + ",".join(f"{h:02d}:{m:02d}" for h, m in STARTS) if STARTS else "| cycles back to back")
     print(f"XAU/USD M1 {d0}..{d1} ({len(rows)} bars). Start equity ${START_EQUITY:,.0f}, base {BASE} oz, "
           f"financing {FIN_RATE*100:.1f}%/yr on every leg")
     print(f"{'zone$':>6} {'TP$':>5} {'legs':>4} | {'end equity':>11} {'cycles':>6} {'win%':>6} {'blow-ups':>8} {'worst cycle':>12} {'max DD':>7}")
