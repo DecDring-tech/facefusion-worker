@@ -20,11 +20,12 @@ AI use is disclosed in every listing, no brand names, no "HMRC approved"/"MTD co
 | 14 | Trades day rate & pricing calculator (what should I charge) | ✅ File + listing ready — needs Dec's own-numbers test + screenshots | £7 |
 | 15 | Tools, ladder & van register (insurance list, ladder check log, renewal dates) | ✅ File + listing ready — needs Dec's own kit + dates test + screenshots | £6 |
 | 16 | Roof survey notebook (A4 KDP paperback + Etsy printable, 50 surveys) | ✅ PDF + listings ready — needs Dec's real-survey test, KDP proof copy, AI declaration | £8.99 / £5 |
+| 17 | Trades team timesheet & labour cost tracker | ✅ File + listing ready — needs Dec's real hours test + screenshots | £7 |
 | — | Roofer's Business Bundle (01, 02, 05, 07, 08) | ✅ Listing ready (`BUNDLE-LISTING.md`) — list after the five | £29 |
 | — | Self-Employed Trades Admin Bundle (03, 09, 13, 14, 15) | ✅ Listing ready (`BUNDLE-LISTING.md`, bundle 2) — list after the five | £22 |
 
 **Listing images:** `make_thumbs.py` makes a 3000×2250 Etsy thumbnail (`etsy-thumbnail.png`) from a render of the REAL file
-(captioned "Example data shown" / "Actual page from the book"). Done for all 13 Etsy products (01–05, 07, 09, 11–16). Dec's own photos/screenshots of
+(captioned "Example data shown" / "Actual page from the book"). Done for all 14 Etsy products (01–05, 07, 09, 11–17). Dec's own photos/screenshots of
 the product in use go in as images 2–5. Never show anything the file doesn't contain.
 
 **Build scripts:** every spreadsheet now has its build script in its own folder (`build_*.py`), so any fix can be rebuilt

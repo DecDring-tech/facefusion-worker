@@ -8,6 +8,9 @@ SOFFICE = "/root/.claude/skills/synced/48cc2af2-5ee5-4080-b7ea-030a3a4242e1_ae0e
 
 # product folder, file, page of the rendered PDF to show, title, bullets
 JOBS = [
+    ("17-timesheet-labour-tracker", "Trades-Timesheet-and-Labour-Cost-Tracker.xlsx", 44,
+     "Timesheet & Labour Cost Tracker", ["Hours per person, per job", "Weekly gross pay", "Labour cost of every job",
+                                         "Employees & subcontractors"], "Excel 2019+ · Google Sheets", "Example data shown"),
     ("01-pitched-roof-calculator", "UK-Pitched-Roof-Quote-Calculator.xlsx", 2,
      "Pitched Roof Quote Calculator", ["Tiles or slates, battens, membrane, ridge", "Labour, scaffold & VAT", "Customer quote page",
                                       "Edit the tile & slate data"], "Excel · Google Sheets · UK", "Example data shown"),
