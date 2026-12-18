@@ -22,3 +22,7 @@ AI use is disclosed in every listing, no brand names, no "HMRC approved"/"MTD co
 | 16 | Roof survey notebook (A4 KDP paperback + Etsy printable, 50 surveys) | ✅ PDF + listings ready — needs Dec's real-survey test, KDP proof copy, AI declaration | £8.99 / £5 |
 | — | Roofer's Business Bundle (01, 02, 05, 07, 08) | ✅ Listing ready (`BUNDLE-LISTING.md`) — list after the five | £29 |
 | — | Self-Employed Trades Admin Bundle (03, 09, 13, 14, 15) | ✅ Listing ready (`BUNDLE-LISTING.md`, bundle 2) — list after the five | £22 |
+
+**Listing images:** `make_thumbs.py` makes a 3000×2250 Etsy thumbnail (`etsy-thumbnail.png`) from a render of the REAL file
+(captioned "Example data shown" / "Actual page from the book"). Done so far: 14, 15, 16. Dec's own photos/screenshots of
+the product in use go in as images 2–5. Never show anything the file doesn't contain.

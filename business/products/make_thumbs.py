@@ -1,0 +1,69 @@
+"""Make Etsy thumbnail images (3000 x 2250, 4:3) from renders of the REAL product files.
+Usage: python make_thumbs.py            (needs LibreOffice via the xlsx skill's soffice wrapper, pdftoppm, node + playwright)
+Each thumbnail = a page of the actual file + a short title panel + "example data shown". No mock-ups of things that don't exist."""
+import os, subprocess, json, base64, shutil, tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SOFFICE = "/root/.claude/skills/synced/48cc2af2-5ee5-4080-b7ea-030a3a4242e1_ae0e3ab5-a2d4-4c5e-b7dd-878c1cf09441/docx/scripts/office/soffice.py"
+
+# product folder, file, page of the rendered PDF to show, title, bullets
+JOBS = [
+    ("14-day-rate-calculator", "Trades-Day-Rate-and-Pricing-Calculator-UK.xlsx", 3,
+     "Day Rate Calculator", ["Break-even & target day rate", "From your own running costs", "Weather & admin days built in",
+                             "Price a job in minutes"], "Excel · Google Sheets · UK", "Example data shown"),
+    ("15-tools-van-register", "Tools-Ladder-and-Van-Register.xlsx", 2,
+     "Tools, Ladder & Van Register", ["Serial numbers & values for insurance", "Van kit vs your insurance limit",
+                                      "Ladder check log", "MOT & renewal countdowns"], "Excel 2019+ · Google Sheets", "Example data shown"),
+    ("16-roof-survey-notebook", "Roof-Survey-Notebook-A4.pdf", 4,
+     "Roof Survey Sheets", ["Measurements & pitch", "16-point condition checklist", "Sketch grid & quote notes",
+                            "50 surveys · A4 printable"], "A4 PDF · print at home", "Actual page from the book"),
+]
+
+TPL = """<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0;width:1500px;height:1125px;font-family:Arial,Helvetica,sans-serif;background:#1F3864;display:flex;overflow:hidden}
+.l{width:560px;padding:90px 50px 60px 70px;color:#fff;display:flex;flex-direction:column}
+h1{font-size:64px;line-height:1.08;margin:0 0 40px}
+li{font-size:30px;line-height:1.35;margin-bottom:18px}
+ul{padding-left:30px;margin:0}
+.fmt{margin-top:auto;font-size:28px;background:#FFF2CC;color:#1F3864;padding:14px 22px;border-radius:10px;font-weight:bold;align-self:flex-start}
+.r{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 50px 40px 0;position:relative}
+.r img{max-width:100%;max-height:1000px;padding:10px;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.45);border-radius:6px}
+.ex{position:absolute;bottom:18px;right:60px;color:#cfd8ea;font-size:20px}
+</style></head><body><div class="l"><h1>__T__</h1><ul>__B__</ul><div class="fmt">__F__</div></div>
+<div class="r"><img src="data:image/png;base64,__IMG__"><div class="ex">__N__</div></div></body></html>"""
+
+
+def main():
+    tmp = tempfile.mkdtemp()
+    for folder, fname, pg, title, bullets, fmt, note in JOBS:
+        src = os.path.join(HERE, folder, fname)
+        work = os.path.join(tmp, folder); os.makedirs(work)
+        shutil.copy(src, work)
+        pdf = os.path.join(work, fname)
+        if not fname.endswith(".pdf"):
+            subprocess.run(["python3", SOFFICE, "--headless", "--convert-to", "pdf", fname], cwd=work,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            pdf = os.path.join(work, os.path.splitext(fname)[0] + ".pdf")
+        subprocess.run(["pdftoppm", "-png", "-r", "130", "-f", str(pg), "-l", str(pg), "-singlefile", pdf,
+                        os.path.join(work, "page")], check=True)
+        from PIL import Image, ImageOps
+        im = Image.open(os.path.join(work, "page.png")).convert("RGB")
+        box = ImageOps.invert(im.convert("L")).point(lambda v: 255 if v > 12 else 0).getbbox()
+        if box:  # trim white margins so the real content fills the frame
+            pad = 40
+            im = im.crop((max(0, box[0]-pad), max(0, box[1]-pad), min(im.width, box[2]+pad), min(im.height, box[3]+pad)))
+        im.save(os.path.join(work, "page.png"))
+        img = base64.b64encode(open(os.path.join(work, "page.png"), "rb").read()).decode()
+        html = (TPL.replace("__T__", title).replace("__B__", "".join(f"<li>{b}</li>" for b in bullets))
+                .replace("__F__", fmt).replace("__N__", note).replace("__IMG__", img))
+        hp = os.path.join(work, "t.html"); open(hp, "w").write(html)
+        out = os.path.join(HERE, folder, "etsy-thumbnail.png")
+        js = ("const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();"
+              "const p=await b.newPage({viewport:{width:1500,height:1125},deviceScaleFactor:2});"
+              f"await p.goto('file://{hp}');await p.screenshot({{path:'{out}'}});await b.close()}})()")
+        subprocess.run(["node", "-e", js], check=True)
+        print("made", out)
+
+
+if __name__ == "__main__":
+    main()
