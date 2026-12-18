@@ -9,7 +9,7 @@ OVERRIDE = {  # (product folder prefix, tab) -> description, where A1 is a colum
     ("03", "Summary"): "Tax-year totals and month by month", ("03", "Payments"): "Every payment: gross, materials, CIS deducted, net",
     ("03", "Settings"): "Your details, tax year, usual CIS rate", ("03", "Statements"): "One row per monthly statement, checked against your payments",
     ("04", "Subbies"): "Subcontractor register: UTR, verification, rate", ("04", "Payments"): "Every payment to a subcontractor",
-    ("04", "Settings"): "Business details, HMRC references, tax year",
+    ("04", "Settings"): "Business details, HMRC references, tax year", ("04", "Return lines"): "One line per subbie for the monthly return",
     ("05", "Dashboard"): "Win rate, income, profit, by job type and month", ("05", "Jobs"): "One row per job: quote, costs, status, profit",
     ("05", "Settings"): "Day rate, cost per mile, job types",
     ("07", "My details"): "Your business details, entered once", ("07", "Quote"): "Printable quote: VAT, reverse charge, CIS",
