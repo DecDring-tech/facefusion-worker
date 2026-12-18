@@ -28,6 +28,13 @@ contracts and payments must be in his name. So prepare two hands-off routes, bot
       website, outreach scripts, demo tool (e.g. instant roof-quote calculator / missed-call text-back), 30-day action plan
 - [x] DONE 18 Dec: demo site `route-a/demo-site/`, leaflet, 10 Route B products; live missed-call demo needs Dec's account (06-setup-guide). Build the actual product/demo so Dec can show it to a client the day he's back
 
+### Phase 6b — next items (added 18 Dec 14:40 once all of the above were done)
+- [ ] Etsy shop set-up pack in `business/products/SHOP_SETUP.md`: shop name ideas (check no trademark clash), banner/about text, policies, FAQ, AI-disclosure wording, listing photo shot-list, a 7-day launch order
+- [ ] Route A "first client in a box": complete worked example for a fictional demo roofer (GBP description, services list, 4 posts, website copy filled, review/missed-call texts, first monthly report) in `business/route-a/example-client/` so Dec/rep can show exactly what a client gets
+- [ ] More Route B products a roofer can honestly test: e.g. guttering/fascia quote calculator, chimney & leadwork calculator, roofing materials price-list tracker (one per hour, same quality bar: recalc 0 errors + hand-check)
+- [ ] Other markets: when EUR/USD, US500 and silver downloads say "done", merge and run strategy_lab + ICT on each (runner queue); record honestly in FINDINGS_GOLD.md §14
+- [ ] Each February: re-check tax figures in products 03, 04, 07, 09 against gov.uk (note it in WORK_LOG when done)
+
 ## Phase 1 — finish the gold search (background only now) (minute data 2023–2026, `data/m1/`)
 - [x] DONE 18 Dec (1,010 trading days, 11 missing). Minute-data download back to 2023-01-01 complete (`dukascopy_m1.py 2023-01-01 2`, restart if stalled)
 - [x] FAILED 18 Dec (−3% to −41% on 2023–Jul 2025, FINDINGS §13). Zone recovery exact setting ($20 zone, starts 07:00/13:30 UK) + price-scaled version (PCT=0.55) on 2023–Jul 2025
