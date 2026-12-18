@@ -30,6 +30,6 @@ What you get: 1 × Excel file (.xlsx). Works in Excel and Google Sheets. Instant
 
 Please note: estimates only — not for Scotland or limited companies, and it ignores other income, student loans and pension contributions. It's a savings guide, not a tax return or tax advice.
 
-How it was made: designed and tested by a UK self-employed tradesperson; the spreadsheet was built with the help of AI tools.
+How it was made: designed for UK self-employed tradespeople; the spreadsheet was built with the help of AI tools.
 
 **Tags (13):** self employed uk · tax calculator uk · tax savings · sole trader uk · self assessment · payments on account · budget spreadsheet · irregular income · tradesman budget · cis tax · money planner · spreadsheet template · uk spreadsheet

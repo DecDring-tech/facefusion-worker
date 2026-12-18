@@ -25,6 +25,6 @@ Prices go up between quoting and buying. Know exactly what you're paying and whe
 
 What you get: 1 × Excel file (.xlsx). Works in Google Sheets and Excel 2019 / Microsoft 365 (older Excel versions aren't supported). Instant download.
 
-How it was made: designed and tested by a UK roofer; the spreadsheet was built with the help of AI tools.
+How it was made: designed for UK roofers; the spreadsheet was built with the help of AI tools.
 
 **Tags (13):** price tracker · materials tracker · building materials · roofer spreadsheet · builder spreadsheet · merchant prices · trades spreadsheet · cost tracker · quote prices · uk trades · small business uk · spreadsheet template · editable spreadsheet

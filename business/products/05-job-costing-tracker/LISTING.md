@@ -40,6 +40,6 @@ What you get: 1 × Excel file (.xlsx). Works in Excel and Google Sheets. Instant
 
 Note: job profit is before overheads and tax — this is a management tool, not a tax return or bookkeeping software.
 
-How it was made: designed and tested by a working UK roofer; the spreadsheet was built with the help of AI tools.
+How it was made: designed for UK roofers; the spreadsheet was built with the help of AI tools.
 
 **Tags (13):** job costing · trades spreadsheet · profit tracker · roofer spreadsheet · builder spreadsheet · quote tracker · trades template · small business uk · self employed uk · job tracker · editable spreadsheet · spreadsheet template · plumber spreadsheet

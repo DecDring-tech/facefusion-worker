@@ -42,6 +42,6 @@ If your van is broken into tonight, could you give the police and your insurer e
 What you get: 1 × Excel file (.xlsx). Works in Excel 2019 / Microsoft 365 and Google Sheets (older Excel versions aren't supported). Instant download.
 It's a record-keeping tool, not a safety or legal document. Follow your ladder manufacturer's instructions and HSE guidance.
 
-How it was made: designed and tested by a UK roofer. The spreadsheet was built with the help of AI tools.
+How it was made: designed for UK roofers. The spreadsheet was built with the help of AI tools.
 
 **Tags (13):** tool inventory · tool register · van tools list · ladder inspection · inspection log · mot reminder · renewal tracker · tradesman template · trades spreadsheet · insurance list · small business uk · spreadsheet template · editable spreadsheet

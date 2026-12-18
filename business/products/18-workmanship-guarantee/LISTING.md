@@ -51,6 +51,6 @@ and saves arguments later.
 What you get: 1 × Word document (.docx) + 1 × PDF. A4. Instant download.
 This is a template, not legal advice. Edit the terms to match what you actually offer.
 
-How it was made: designed and tested by a UK roofer. The template was written with the help of AI tools.
+How it was made: designed for UK roofers. The template was written with the help of AI tools.
 
 **Tags (13):** guarantee template · roofing guarantee · warranty template · workmanship · roofer forms · builder forms · certificate template · trades template · printable form · contractor forms · small business uk · roofing business · editable template

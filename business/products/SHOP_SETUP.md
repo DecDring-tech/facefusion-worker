@@ -1,7 +1,7 @@
 # Etsy shop set-up pack (for Dec — about 60–90 minutes the first time)
 
 Rules to keep the shop safe (from `../03-marketplace-products-research.md`):
-- A real person (you) must be involved in every product: you test it on real jobs and you upload it yourself. No bots, no bulk-uploading.
+- A real person (you) must be involved in every product: you test it on real jobs, and you look over and publish every listing yourself. Claude's lister (`business/etsy_lister/`) only uses Etsy's official API to make DRAFTS of named products in your own shop; nothing goes live until you've checked the draft, answered Etsy's "how it was made" AI question and pressed publish (or told Claude "publish NN" after checking it). No mass auto-posting.
 - Disclose AI use on every listing (the "How it was made" line is already in each `LISTING.md`) and tick Etsy's AI question honestly.
 - No brand names in titles, tags or images (Marley, Redland, Checkatrade, HMRC logo, Excel logo…). Writing "works in Excel and Google Sheets" in the description is fine.
 - No fake reviews, and don't ask friends to buy and review — that's illegal (DMCC Act 2024) and against Etsy's rules.

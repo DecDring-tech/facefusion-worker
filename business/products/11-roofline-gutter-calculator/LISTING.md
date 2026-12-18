@@ -30,6 +30,6 @@ What you get: 1 × Excel file (.xlsx). Works in Excel and Google Sheets. Instant
 
 Please note: an estimating aid. Follow the gutter and roofline manufacturer's fitting instructions.
 
-How it was made: designed and tested by a UK roofer; the spreadsheet was built with the help of AI tools.
+How it was made: designed for UK roofers; the spreadsheet was built with the help of AI tools.
 
 **Tags (13):** guttering calculator · fascia calculator · soffit calculator · roofline quote · gutter quote · roofing calculator · roofer spreadsheet · upvc fascia · trades spreadsheet · roof quote template · uk roofing · spreadsheet template · editable spreadsheet

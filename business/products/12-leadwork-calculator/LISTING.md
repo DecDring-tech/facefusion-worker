@@ -31,6 +31,6 @@ What you get: 1 × Excel file (.xlsx). Works in Excel and Google Sheets. Instant
 
 Please note: an estimating aid. Follow the Lead Sheet Training Academy guidance for piece sizes, maximum lengths, laps and fixing, and handle lead safely.
 
-How it was made: designed and tested by a UK roofer; the spreadsheet was built with the help of AI tools.
+How it was made: designed for UK roofers; the spreadsheet was built with the help of AI tools.
 
 **Tags (13):** leadwork calculator · lead flashing · chimney flashing · roofing calculator · roofer spreadsheet · lead roll · back gutter · soakers · roofing estimate · uk roofing · trades spreadsheet · spreadsheet template · editable spreadsheet

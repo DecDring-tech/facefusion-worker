@@ -45,6 +45,6 @@ Know exactly what your labour cost on every job, and what everyone's owed each w
 What you get: 1 × Excel file (.xlsx). Works in Excel 2019 / Microsoft 365 and Google Sheets (older Excel versions aren't supported). Instant download.
 It shows gross pay only. It is not payroll software, and doesn't work out tax, NI or CIS deductions.
 
-How it was made: designed and tested by a UK roofer. The spreadsheet was built with the help of AI tools.
+How it was made: designed for UK roofers. The spreadsheet was built with the help of AI tools.
 
 **Tags (13):** timesheet template · labour cost · job costing · weekly timesheet · trades spreadsheet · builder spreadsheet · roofer spreadsheet · subcontractor log · staff hours · small business uk · spreadsheet template · editable spreadsheet · time tracker

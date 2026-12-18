@@ -31,6 +31,6 @@ margins for 24–150 pages), no bleed, no blank pages (checked). Per month: 2 jo
 **Title:** Mileage Log Book UK Printable | Self Employed Job, Expenses & Receipts Tracker | Tradesman Record Book PDF | Tax Year 6 April
 
 **Price:** £5. Same description, plus "Digital download — print at home on A5 or US Letter (scale to fit)" and the AI line:
-"How it was made: designed and tested by a UK tradesperson; the layout was made with the help of AI tools."
+"How it was made: designed for UK tradespeople; the layout was made with the help of AI tools."
 
 **Tags (13):** mileage log uk · mileage tracker · self employed uk · expense tracker · receipt tracker · tradesman log · job log book · printable planner · tax year planner · sole trader uk · builder log book · work log book · record book

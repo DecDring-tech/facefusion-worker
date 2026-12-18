@@ -54,6 +54,6 @@ Also includes a pitch-factor table for slope areas, a job index, and 50 numbered
 What you get: 1 × A4 PDF (107 pages). Print survey pages 4–5 as many times as you need: write your own job ref on each (the printed survey number stays "1"). Instant download.
 It's a record sheet, not a safety document. Plan safe access and follow HSE guidance.
 
-How it was made: designed and tested by a UK roofer. Layout made with the help of AI tools.
+How it was made: designed for UK roofers. Layout made with the help of AI tools.
 
 **Tags (13):** roof survey · roofing checklist · roof inspection · survey template · roofer printable · roofing forms · measurement sheet · inspection form · trades printable · builder forms · sketch grid · a4 printable · small business uk

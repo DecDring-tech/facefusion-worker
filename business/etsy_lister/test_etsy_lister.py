@@ -1,0 +1,262 @@
+"""Unit tests for etsy_lister.py. No network: every HTTP call goes to a fake transport, and urlopen is
+patched to fail the test if anything tries to reach the internet.
+
+Run:  python3 -m unittest business/etsy_lister/test_etsy_lister.py -v      (from the repo root)
+"""
+import json
+import sys
+import tempfile
+import unittest
+import urllib.parse
+from pathlib import Path
+from unittest import mock
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import etsy_lister as el  # noqa: E402
+
+
+class FakeTransport:
+    def __init__(self):
+        self.calls = []
+        self.next_id = 1000
+
+    def __call__(self, method, url, headers, body):
+        self.calls.append({"method": method, "url": url, "headers": dict(headers), "body": body or b""})
+        if url == el.TOKEN_URL:
+            return 200, {}, json.dumps({"access_token": "42.newaccess", "refresh_token": "42.newrefresh",
+                                        "expires_in": 3600}).encode()
+        self.next_id += 1
+        if method == "POST" and url.endswith("/listings"):
+            return 201, {}, json.dumps({"listing_id": 555}).encode()
+        if method == "POST" and url.endswith("/images"):
+            return 201, {}, json.dumps({"listing_image_id": self.next_id}).encode()
+        if method == "POST" and url.endswith("/files"):
+            return 201, {}, json.dumps({"listing_file_id": self.next_id}).encode()
+        if method == "DELETE":
+            return 204, {}, b""
+        return 200, {}, b"{}"
+
+    def kinds(self):
+        out = []
+        for c in self.calls:
+            u = c["url"]
+            if u == el.TOKEN_URL:
+                out.append("token")
+            elif c["method"] == "POST" and u.endswith("/listings"):
+                out.append("create")
+            elif u.endswith("/images"):
+                out.append("image")
+            elif u.endswith("/files"):
+                out.append("file")
+            elif c["method"] == "PATCH":
+                out.append("patch")
+            elif c["method"] == "DELETE":
+                out.append("delete")
+            else:
+                out.append(c["method"] + " " + u)
+        return out
+
+
+def _no_network(*a, **k):
+    raise AssertionError("a test tried to use the network")
+
+
+class Base(unittest.TestCase):
+    def setUp(self):
+        p = mock.patch("urllib.request.urlopen", _no_network)
+        p.start()
+        self.addCleanup(p.stop)
+        self.tmp = Path(tempfile.mkdtemp())
+        self.repo = self.tmp / "repo"
+        folder = self.repo / "business" / "products" / "99-test"
+        folder.mkdir(parents=True)
+        (folder / "Thing.xlsx").write_bytes(b"PK fake xlsx")
+        (folder / "etsy-thumbnail.png").write_bytes(b"\x89PNG thumb")
+        (folder / "etsy-whats-inside.png").write_bytes(b"\x89PNG inside")
+        rel = "business/products/99-test/"
+        self.item = {"id": "99", "title": "Test Spreadsheet UK", "price_gbp": 7.0,
+                     "description": "Does a thing.\n\nHow it was made: built with the help of AI tools.",
+                     "tags": ["tag%d" % i for i in range(13)], "files": [rel + "Thing.xlsx"],
+                     "images": [rel + "etsy-thumbnail.png", rel + "etsy-whats-inside.png"],
+                     "errors": [], "warnings": []}
+        self.tokens = self.tmp / ".tokens.json"
+        self.tokens.write_text(json.dumps({"access_token": "42.access", "refresh_token": "42.refresh",
+                                           "expires_at": 2e9, "refresh_by": 3e9}))
+        self.state_path = self.tmp / "state.json"
+        self.fake = FakeTransport()
+        self.client = el.Etsy("KEYSTRING", "SHHSECRET", tokens_path=self.tokens, transport=self.fake,
+                              clock=lambda: 1.9e9, sleep=lambda s: None)
+
+    def sync(self, state):
+        return el.sync_item(self.client, "123", self.item, state, 2078, state_path=self.state_path,
+                            repo=self.repo, build_dir=self.tmp / "build", log=lambda *a: None)
+
+
+class TestCreateFlow(Base):
+    def test_call_order_create_then_images_then_file(self):
+        self.sync({})
+        self.assertEqual(self.fake.kinds(), ["create", "image", "image", "file"])
+        create = self.fake.calls[0]
+        self.assertTrue(create["url"].endswith("/v3/application/shops/123/listings"))
+        form = urllib.parse.parse_qs(create["body"].decode())
+        for f in ("quantity", "title", "description", "price", "who_made", "when_made", "taxonomy_id"):
+            self.assertIn(f, form)  # required by createDraftListing
+        self.assertEqual(form["type"], ["download"])
+        self.assertEqual(form["is_supply"], ["false"])
+        self.assertEqual(form["tags"][0].count(","), 12)
+        # headers: x-api-key is keystring:shared_secret, bearer token from the token file
+        self.assertEqual(create["headers"]["x-api-key"], "KEYSTRING:SHHSECRET")
+        self.assertEqual(create["headers"]["Authorization"], "Bearer 42.access")
+        img = self.fake.calls[1]
+        self.assertTrue(img["url"].endswith("/listings/555/images"))
+        self.assertIn(b'name="image"; filename="etsy-thumbnail.png"', img["body"])
+        self.assertIn(b'name="rank"\r\n\r\n1\r\n', img["body"])
+        self.assertIn(b'name="rank"\r\n\r\n2\r\n', self.fake.calls[2]["body"])
+        fil = self.fake.calls[3]
+        self.assertTrue(fil["url"].endswith("/listings/555/files"))
+        self.assertIn(b'name="file"; filename="Thing.xlsx"', fil["body"])
+        self.assertIn(b'name="name"\r\n\r\nThing.xlsx', fil["body"])
+        self.assertTrue(fil["headers"]["Content-Type"].startswith("multipart/form-data; boundary="))
+        # nothing publishes
+        self.assertFalse(any(b"state=active" in c["body"] for c in self.fake.calls))
+
+    def test_state_json_idempotent(self):
+        state = {}
+        self.sync(state)
+        saved = json.loads(self.state_path.read_text())
+        self.assertEqual(saved["99"]["listing_id"], 555)
+        self.assertEqual(len(saved["99"]["images"]), 2)
+        self.assertEqual(len(saved["99"]["files"]), 1)
+        # second run, fresh process: reload state from disk
+        self.fake.calls.clear()
+        self.sync(json.loads(self.state_path.read_text()))
+        self.assertEqual(self.fake.kinds(), ["patch"])  # update, no duplicate listing, no re-uploads
+        patch = urllib.parse.parse_qs(self.fake.calls[0]["body"].decode())
+        self.assertTrue(self.fake.calls[0]["url"].endswith("/listings/555"))
+        self.assertNotIn("price", patch)
+        self.assertNotIn("quantity", patch)
+        self.assertEqual(json.loads(self.state_path.read_text())["99"]["listing_id"], 555)
+
+    def test_changed_file_replaces_old_copy(self):
+        self.sync({})
+        old_id = json.loads(self.state_path.read_text())["99"]["files"]["Thing.xlsx"]["listing_file_id"]
+        (self.repo / self.item["files"][0]).write_bytes(b"PK new version")
+        self.fake.calls.clear()
+        self.sync(json.loads(self.state_path.read_text()))
+        self.assertEqual(self.fake.kinds(), ["patch", "delete", "file"])
+        self.assertTrue(self.fake.calls[1]["url"].endswith("/files/%s" % old_id))
+
+    def test_crash_after_create_does_not_duplicate(self):
+        calls = {"n": 0}
+        real = self.fake
+
+        def flaky(method, url, headers, body):
+            calls["n"] += 1
+            if url.endswith("/images"):
+                return 500, {}, b'{"error": "boom"}'
+            return real(method, url, headers, body)
+        self.client.transport = flaky
+        with self.assertRaises(el.EtsyError):
+            self.sync({})
+        self.client.transport = real
+        real.calls.clear()
+        self.sync(json.loads(self.state_path.read_text()))
+        self.assertEqual(real.kinds(), ["patch", "image", "image", "file"])
+
+    def test_expired_token_is_refreshed_first(self):
+        self.tokens.write_text(json.dumps({"access_token": "42.old", "refresh_token": "42.refresh",
+                                           "expires_at": 1.0, "refresh_by": 3e9}))
+        self.sync({})
+        self.assertEqual(self.fake.kinds()[0], "token")
+        tok = urllib.parse.parse_qs(self.fake.calls[0]["body"].decode())
+        self.assertEqual(tok["grant_type"], ["refresh_token"])
+        self.assertEqual(tok["client_id"], ["KEYSTRING"])
+        self.assertNotIn("x-api-key", self.fake.calls[0]["headers"])
+        self.assertEqual(self.fake.calls[1]["headers"]["Authorization"], "Bearer 42.newaccess")
+        self.assertEqual(json.loads(self.tokens.read_text())["access_token"], "42.newaccess")
+
+    def test_blocked_items_are_never_sent(self):
+        self.item["errors"] = ["title too long"]
+        with self.assertRaises(SystemExit):
+            self.sync({})
+        self.item["errors"] = []
+        with self.assertRaises(SystemExit):   # no category id
+            el.sync_item(self.client, "123", self.item, {}, None, state_path=self.state_path, repo=self.repo)
+        self.item["id"] = "18"
+        with self.assertRaises(SystemExit):
+            self.sync({})
+        self.assertEqual(self.fake.calls, [])
+
+
+class TestPublish(Base):
+    def test_publish_sets_active_only_with_draft_image_and_file(self):
+        with self.assertRaises(SystemExit):
+            el.publish_item(self.client, "123", self.item, {}, state_path=self.state_path, log=lambda *a: None)
+        state = {}
+        self.sync(state)
+        self.fake.calls.clear()
+        el.publish_item(self.client, "123", self.item, state, state_path=self.state_path, log=lambda *a: None)
+        self.assertEqual(self.fake.kinds(), ["patch"])
+        self.assertEqual(urllib.parse.parse_qs(self.fake.calls[0]["body"].decode()), {"state": ["active"]})
+        self.assertEqual(json.loads(self.state_path.read_text())["99"]["state"], "active")
+
+    def test_publish_without_yes_sends_nothing(self):
+        with mock.patch.object(el, "Etsy", side_effect=AssertionError("client built")), \
+                mock.patch("builtins.print"):
+            self.assertEqual(el.main(["publish", "01"]), 0)
+        with self.assertRaises(SystemExit):
+            el.main(["publish", "18", "--yes"])
+
+
+class TestAuthBits(unittest.TestCase):
+    def test_pkce_rfc7636_vector(self):
+        self.assertEqual(el.pkce_challenge("dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk"),
+                         "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM")
+        v, c = el.pkce_pair()
+        self.assertTrue(43 <= len(v) <= 128)
+        self.assertEqual(el.pkce_challenge(v), c)
+
+    def test_parse_redirect(self):
+        url = "https://localhost:3003/etsy-callback?code=abc123&state=xyz"
+        self.assertEqual(el.parse_redirect(url, "xyz"), "abc123")
+        with self.assertRaises(SystemExit):
+            el.parse_redirect(url, "other")
+        self.assertEqual(el.parse_redirect("  abc123 \n", "xyz"), "abc123")
+
+
+class TestRealListings(unittest.TestCase):
+    """Parses the real business/products files (read-only)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.plan = el.build_plan()
+
+    def test_product_18_is_never_in_the_plan(self):
+        self.assertNotIn("18", [i["id"] for i in self.plan["items"]])
+        self.assertTrue(any(x["folder"].startswith("18-") for x in self.plan["excluded"]))
+
+    def test_every_listing_parsed(self):
+        ids = [i["id"] for i in self.plan["items"]]
+        self.assertEqual(ids, ["01", "02", "03", "04", "05", "07", "08", "09", "10", "11", "12", "13", "14", "15",
+                               "16", "17", "19", "20", "21", "B1", "B2", "B3"])
+        for it in self.plan["items"]:
+            self.assertTrue(it["title"] and it["description"] and it["price_gbp"], it["id"])
+            self.assertEqual(len(it["tags"]), 13, it["id"])
+            self.assertTrue(it["files"], it["id"])
+            self.assertIn("How it was made:", it["description"], it["id"])
+            self.assertNotIn("SHOP_SETUP", it["description"], it["id"])
+            for f in it["files"]:
+                self.assertNotRegex(f, r"build_|make_", it["id"])
+
+    def test_rule_checker_catches_problems(self):
+        rec = {"id": "99", "title": "x" * 141 + " & a & b", "price_gbp": 5.0, "description": "No disclosure.",
+               "tags": ["a"] * 11 + ["this tag is far too long"], "files": [], "images": []}
+        rec.update(errors=[], warnings=[])
+        el.validate(rec)
+        joined = " | ".join(rec["errors"])
+        for needle in ("title is", "'&' 2 times", "need exactly 13", "max 20", "AI-disclosure", "no product file"):
+            self.assertIn(needle, joined)
+
+
+if __name__ == "__main__":
+    unittest.main()

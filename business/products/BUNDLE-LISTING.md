@@ -5,7 +5,7 @@
 
 **Price:** £29 (real saving of £18 — only say "save £18" while the individual prices really are £47 in total).
 
-**Title:** Roofing Business Bundle UK | Roof Quote Calculators (Pitched & Flat), Job Costing, Invoice Template, Job Forms | Spreadsheets, Forms & PDF
+**Title:** Roofing Business Bundle UK | Roof Quote Calculators (Pitched and Flat), Job Costing, Invoice Template, Job Forms | Spreadsheets, Forms & PDF
 
 **Description:**
 Everything a UK roofer needs to price, run and get paid for jobs — 5 tools in one download:
@@ -17,7 +17,7 @@ Everything a UK roofer needs to price, run and get paid for jobs — 5 tools in 
 
 Excel files work in Google Sheets; forms come as PDF + Word. Instant download.
 Estimating aids and templates — not tax advice; always follow manufacturers' fixing specifications.
-How it was made: designed and tested by a UK roofer; built with the help of AI tools.
+How it was made: designed for UK roofers; built with the help of AI tools.
 
 **Tags:** roofing bundle · roofer spreadsheet · roofing calculator · roof quote template · trades templates · invoice template uk · job costing · roofing forms · flat roof calculator · roofing business · builder templates · spreadsheet template · editable spreadsheet
 
@@ -42,7 +42,7 @@ The paperwork side of running a trade, sorted. 5 spreadsheets in one download:
 
 Excel files. They work in Google Sheets and Excel 2019 / Microsoft 365 (the price tracker and register need these versions). Instant download.
 Record-keeping and planning tools, not tax or legal advice. Tax figures are for the tax year stated in each file.
-How it was made: designed and tested by a UK roofer. Built with the help of AI tools.
+How it was made: designed for UK roofers. Built with the help of AI tools.
 
 **Tags (13):** trades admin · self employed uk · cis tracker · tax planner · day rate calculator · tool inventory · price tracker · trades spreadsheet · builder spreadsheet · roofer spreadsheet · small business uk · spreadsheet template · editable spreadsheet
 
@@ -66,6 +66,6 @@ Know what each job really makes, price repairs the same way every time, get paid
 
 Excel files. They work in Google Sheets and Excel 2019 / Microsoft 365 (the timesheet needs these versions). Instant download.
 Record-keeping and planning tools, not financial or legal advice. Please check the figures before you rely on them.
-How it was made: designed and tested by a UK roofer. Built with the help of AI tools.
+How it was made: designed for UK roofers. Built with the help of AI tools.
 
 **Tags (13):** trades bundle · job costing · timesheet template · repair price list · late payment uk · marketing tracker · invoice tracker · trades spreadsheet · roofer spreadsheet · builder spreadsheet · small business uk · spreadsheet template · self employed uk

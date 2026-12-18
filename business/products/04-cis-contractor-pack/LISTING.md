@@ -29,6 +29,6 @@ What you get: 1 × Excel file (.xlsx). Works in Excel and Google Sheets. Instant
 
 Please note: this keeps your records and prepares the figures — you still file your monthly return with HMRC online or through your CIS/payroll software. Not tax advice; check gov.uk or your accountant.
 
-How it was made: designed and tested in the UK construction trade; the spreadsheet was built with the help of AI tools.
+How it was made: designed for the UK construction trade; the spreadsheet was built with the help of AI tools.
 
 **Tags (13):** cis contractor · cis spreadsheet · cis return · subcontractor uk · construction tax · cis deductions · payroll spreadsheet · builder spreadsheet · roofing business · contractor template · self employed uk · spreadsheet template · editable spreadsheet

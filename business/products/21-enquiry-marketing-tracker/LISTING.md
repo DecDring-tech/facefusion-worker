@@ -62,6 +62,6 @@ What you get: 1 × Excel file (.xlsx). Works in Excel and Google Sheets. Instant
 The estimated profit uses one margin for every job, so it's a rough guide. Money spent in one month (leaflets, signage, a yearly
 listing) can bring jobs months later, so look at a few months together. This is a record-keeping tool, not financial advice.
 
-How it was made: designed and tested by a UK roofer. The spreadsheet was built with the help of AI tools.
+How it was made: designed for UK roofers. The spreadsheet was built with the help of AI tools.
 
 **Tags (13):** marketing tracker · lead tracker · enquiry log · cost per lead · advertising tracker · trades marketing · roofer spreadsheet · builder spreadsheet · trades spreadsheet · small business uk · self employed uk · spreadsheet template · customer enquiries

@@ -42,6 +42,6 @@ Works for any trade. Made with roofers in mind, so weather days are built in.
 What you get: 1 × Excel file (.xlsx). Works in Excel and Google Sheets. Instant download.
 Profit is shown before income tax and National Insurance. This is a planning tool, not financial or tax advice.
 
-How it was made: designed and tested by a UK roofer. The spreadsheet was built with the help of AI tools.
+How it was made: designed for UK roofers. The spreadsheet was built with the help of AI tools.
 
 **Tags (13):** day rate calculator · trades pricing · pricing calculator · roofer spreadsheet · builder spreadsheet · self employed uk · what to charge · hourly rate · trades spreadsheet · small business uk · spreadsheet template · editable spreadsheet · quote calculator

@@ -34,7 +34,7 @@ What you get: 1 × Excel file (.xlsx). Works in Excel and Google Sheets. Instant
 
 Please note: an estimating aid — you are responsible for checking quantities and prices before you quote. It does not include the cancellation notice you must give homeowners for jobs agreed at their home. Always follow the system manufacturer's installation guide and hot-works rules. Coverage rates are typical values; edit them to match your products.
 
-How it was made: designed for UK roofers; the spreadsheet was built with the help of AI tools and the formulas were checked against worked examples. (Change to "designed and tested by a UK roofer" only after Dec's TEST_DAY test — see SHOP_SETUP.md.)
+How it was made: designed for UK roofers; the spreadsheet was built with the help of AI tools and the formulas were checked against worked examples. (Change to "designed for UK roofers" only after Dec's TEST_DAY test — see SHOP_SETUP.md.)
 
 **Tags (13):** flat roof calculator · grp roof calculator · epdm calculator · roofing calculator · roofer spreadsheet · roof quote template · fibreglass roof · rubber roof · felt roof · roofing estimate · trades spreadsheet · uk roofing · editable spreadsheet
 

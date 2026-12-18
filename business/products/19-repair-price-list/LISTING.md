@@ -44,6 +44,6 @@ it the same way every time.
 What you get: 1 × Excel file (.xlsx). Works in Excel and Google Sheets. Instant download.
 The example times and costs are for illustration only. Use your own.
 
-How it was made: designed and tested by a UK roofer. The spreadsheet was built with the help of AI tools.
+How it was made: designed for UK roofers. The spreadsheet was built with the help of AI tools.
 
 **Tags (13):** roof repair prices · price list template · roofing pricing · roofer spreadsheet · pricing calculator · price guide · trades pricing · quote calculator · builder spreadsheet · trades spreadsheet · small business uk · spreadsheet template · editable spreadsheet

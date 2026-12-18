@@ -77,6 +77,6 @@ What you get: 1 × Excel file (.xlsx). Works in Excel and Google Sheets. Instant
 This is a record-keeping tool, not legal advice. Please check the figures and rates before you rely on them. Before taking anyone
 to court, read the gov.uk guidance or speak to a solicitor.
 
-How it was made: designed and tested by a UK roofer. The spreadsheet was built with the help of AI tools.
+How it was made: designed for UK roofers. The spreadsheet was built with the help of AI tools.
 
 **Tags (13):** late payment uk · invoice tracker · debt tracker · who owes me · unpaid invoices · payment chaser · trades spreadsheet · roofer spreadsheet · builder spreadsheet · small business uk · self employed uk · spreadsheet template · invoice reminder
