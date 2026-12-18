@@ -6,6 +6,11 @@ from openpyxl import load_workbook
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OVERRIDE = {  # (product folder prefix, tab) -> description, where A1 is a column header or blank
+    ("24", "Report"): "The printable report for the customer",
+    ("24", "Settings"): "Your business details and VAT",
+    ("24", "Job details"): "Customer, property, date, reason, how inspected",
+    ("24", "Findings"): "What you saw, area by area, with photos and prices",
+    ("24", "Lists"): "Drop-down choices: areas, conditions, causes",
     ("23", "Dashboard"): "Contact list, work due by month and by area",
     ("23", "Settings"): "Business name, look-ahead, re-contact gap, areas",
     ("23", "Customers"): "Each customer's repeat jobs, due dates, contact OK",

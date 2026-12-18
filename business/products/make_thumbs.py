@@ -8,6 +8,9 @@ SOFFICE = "/root/.claude/skills/synced/48cc2af2-5ee5-4080-b7ea-030a3a4242e1_ae0e
 
 # product folder, file, page of the rendered PDF to show, title, bullets
 JOBS = [
+    ("24-roof-inspection-report", "Roof-Inspection-and-Storm-Damage-Report-UK.xlsx", 2,
+     "Roof Inspection & Storm Damage Report", ["Findings area by area", "Urgent items first, photo refs",
+                                               "Estimate with or without VAT", "Printable report for the customer"], ".xlsx spreadsheet · UK", "Example data shown"),
     ("23-repeat-work-reminder-tracker", "Repeat-Work-and-Maintenance-Reminder-Tracker-UK.xlsx", 2,
      "Repeat Work & Maintenance Reminders", ["Who is due: gutters, moss, roof checks", "Who to contact this week, soonest first",
                                              "Reminder text with opt-out", "Work due by month & area"], ".xlsx spreadsheet · UK", "Example data shown"),

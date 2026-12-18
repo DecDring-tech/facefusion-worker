@@ -9,7 +9,7 @@ Just tell Claude what was wrong or missing.
 
 ---
 
-## Sitting 1 — one real job, start to finish (about 90 min)
+## Sitting 1 — one real job, start to finish (about 100 min)
 Pick one recent **finished** job you priced yourself (a re-roof, flat roof, roofline or leadwork job is ideal).
 
 | Step | Product | What to do | Time |
@@ -21,6 +21,7 @@ Pick one recent **finished** job you priced yourself (a re-roof, flat roof, roof
 | 5 | 17 Timesheet | Put in who worked on the job and for how long. Does the labour cost match what you paid? | 10 min |
 | 6 | 05 Job costing | Add this job plus 4 more recent ones. Does the profit look true? | 15 min |
 | 7 | 08 Paperwork pack (+ 18 Guarantee for your own use) | Fill in the completion sheet. Product 18 is held back from sale (it needs a solicitor), but you can edit it and use it on your own jobs. | 10 min |
+| 7b | 24 Roof inspection report | Write up this job's inspection (or a recent storm job) from your notes and photos. Would you hand that report to a customer? | 10 min |
 
 ## Sitting 2 — your business numbers (about 2¼ hours)
 
