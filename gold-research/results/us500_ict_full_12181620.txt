@@ -1,0 +1,35 @@
+# us500_ict_full_12181620
+# cmd: M1DIR=m1_USA500IDXUSD SLIP=0.06 /tmp/claude-0/s/507872935908/scratchpad/venv/bin/python ict_backtest.py
+# ok, finished 2026-12-18 16:19:36
+
+1329104 M1 bars, 1024 trading days, slip $0.06/side, extra spread $0.0
+     SilverBullet RR1.0           n= 798 win 39.3% avgR -0.242 t=-6.96 $/oz/trade -0.75  gates R: -0.302 -0.211 -0.152  (2023-01-03..2026-12-17)
+     LondonRaid RR1.0             n= 567 win 48.0% avgR -0.061 t=-1.46 $/oz/trade -0.38  gates R: -0.056 +0.080 -0.212  (2023-01-05..2026-12-15)
+     Judas/NYrev RR1.0            n= 634 win 49.8% avgR -0.004 t=-0.11 $/oz/trade +0.18  gates R: +0.004 -0.016 -0.008  (2023-01-04..2026-12-15)
+     TurtleSoup PDH/PDL RR1.0     n= 648 win 43.1% avgR -0.320 t=-1.95 $/oz/trade -0.40  gates R: -0.178 -0.793 -0.131  (2023-01-05..2026-12-16)
+     FVG+bias RR1.0               n= 872 win 42.7% avgR -0.179 t=-5.11 $/oz/trade -0.61  gates R: -0.139 -0.201 -0.236  (2023-01-04..2026-12-16)
+     LondonBreakout stop=mid RR1.0 n= 889 win 43.5% avgR -0.145 t=-4.38 $/oz/trade -1.74  gates R: -0.115 -0.178 -0.171  (2023-01-03..2026-12-17)
+     LondonBreakout stop=range RR1.0 n= 889 win 46.5% avgR -0.073 t=-2.27 $/oz/trade -1.70  gates R: -0.059 -0.117 -0.058  (2023-01-03..2026-12-17)
+     SilverBullet RR1.5           n= 798 win 30.8% avgR -0.261 t=-6.41 $/oz/trade -0.78  gates R: -0.333 -0.249 -0.131  (2023-01-03..2026-12-17)
+     LondonRaid RR1.5             n= 567 win 37.9% avgR -0.090 t=-1.80 $/oz/trade -0.65  gates R: -0.070 +0.015 -0.237  (2023-01-05..2026-12-15)
+     Judas/NYrev RR1.5            n= 634 win 42.9% avgR +0.005 t=+0.12 $/oz/trade +0.35  gates R: +0.025 +0.006 -0.034  (2023-01-04..2026-12-15)
+     TurtleSoup PDH/PDL RR1.5     n= 648 win 35.8% avgR -0.324 t=-1.95 $/oz/trade -0.52  gates R: -0.172 -0.770 -0.181  (2023-01-05..2026-12-16)
+     FVG+bias RR1.5               n= 872 win 35.7% avgR -0.148 t=-3.54 $/oz/trade -0.42  gates R: -0.125 -0.176 -0.167  (2023-01-04..2026-12-16)
+     LondonBreakout stop=mid RR1.5 n= 889 win 36.0% avgR -0.115 t=-2.85 $/oz/trade -1.59  gates R: -0.047 -0.215 -0.152  (2023-01-03..2026-12-17)
+     LondonBreakout stop=range RR1.5 n= 889 win 41.3% avgR -0.045 t=-1.21 $/oz/trade -1.35  gates R: -0.014 -0.052 -0.100  (2023-01-03..2026-12-17)
+     SilverBullet RR2.0           n= 798 win 25.6% avgR -0.269 t=-5.86 $/oz/trade -0.80  gates R: -0.336 -0.330 -0.076  (2023-01-03..2026-12-17)
+     LondonRaid RR2.0             n= 567 win 31.6% avgR -0.111 t=-1.97 $/oz/trade -0.74  gates R: -0.103 +0.042 -0.280  (2023-01-05..2026-12-15)
+     Judas/NYrev RR2.0            n= 634 win 37.1% avgR -0.048 t=-0.98 $/oz/trade -0.45  gates R: +0.001 -0.095 -0.101  (2023-01-04..2026-12-15)
+     TurtleSoup PDH/PDL RR2.0     n= 648 win 32.3% avgR -0.305 t=-1.82 $/oz/trade -0.70  gates R: -0.139 -0.788 -0.155  (2023-01-05..2026-12-16)
+     FVG+bias RR2.0               n= 872 win 30.3% avgR -0.144 t=-3.04 $/oz/trade -0.39  gates R: -0.104 -0.184 -0.183  (2023-01-04..2026-12-16)
+     LondonBreakout stop=mid RR2.0 n= 889 win 30.8% avgR -0.118 t=-2.60 $/oz/trade -1.41  gates R: -0.069 -0.183 -0.150  (2023-01-03..2026-12-17)
+     LondonBreakout stop=range RR2.0 n= 889 win 38.4% avgR -0.042 t=-1.03 $/oz/trade -1.48  gates R: -0.020 -0.048 -0.081  (2023-01-03..2026-12-17)
+     SilverBullet RR3.0           n= 798 win 18.8% avgR -0.301 t=-5.56 $/oz/trade -0.82  gates R: -0.377 -0.422 -0.030  (2023-01-03..2026-12-17)
+     LondonRaid RR3.0             n= 567 win 27.7% avgR -0.036 t=-0.52 $/oz/trade -0.10  gates R: -0.040 +0.173 -0.236  (2023-01-05..2026-12-15)
+     Judas/NYrev RR3.0            n= 634 win 34.4% avgR -0.036 t=-0.64 $/oz/trade -0.17  gates R: +0.022 -0.099 -0.088  (2023-01-04..2026-12-15)
+     TurtleSoup PDH/PDL RR3.0     n= 648 win 27.3% avgR -0.324 t=-1.90 $/oz/trade -0.63  gates R: -0.133 -0.870 -0.160  (2023-01-05..2026-12-16)
+     FVG+bias RR3.0               n= 872 win 25.5% avgR -0.076 t=-1.32 $/oz/trade -0.03  gates R: +0.022 -0.174 -0.174  (2023-01-04..2026-12-16)
+     LondonBreakout stop=mid RR3.0 n= 889 win 25.5% avgR -0.126 t=-2.39 $/oz/trade -1.51  gates R: -0.097 -0.097 -0.211  (2023-01-03..2026-12-17)
+     LondonBreakout stop=range RR3.0 n= 889 win 36.8% avgR -0.024 t=-0.52 $/oz/trade -1.12  gates R: +0.001 -0.079 -0.017  (2023-01-03..2026-12-17)
+     SilverBullet target=range    n= 798 win 15.9% avgR -0.279 t=-3.63 $/oz/trade -0.60  gates R: -0.327 -0.333 -0.130  (2023-01-03..2026-12-17)
+variants tested 29, passed 0

@@ -128,3 +128,19 @@ Everything re-run on the full history. **Nothing passes.**
 
 **Bottom line after ~400 strategy/setting tests on gold: no short-term trading rule beats costs reliably.**
 Holding gold (or a portfolio with gold — `GOLDEN_BUTTERFLY.md`) is the only thing that made money in a way that held up.
+
+## 14. Other markets on the same full one-minute data (2023–2026)
+
+Same strict rules as §12–13: decide on closed bars, enter at the next bar's open at the real bid/ask, plus slippage,
+stop-first if a bar touches both, TRAIN / CHECK / FINAL periods by date. Pass = positive in all three AND t>3.
+
+| Market | Data | Strategy lab (30 rules) | ICT / SMC (29 variants) |
+|---|---|---|---|
+| **US500** (S&P 500 index CFD) | 1,329,104 one-minute bars, 1,024 days, Jan 2023 – Dec 2026, 6 missing days; slip 0.06 pts/side | **0 pass.** Best: NY opening-range 09:30–10:00 RR2 t=+1.22; PDH/PDL fade RR2 t=+0.80 (lost in FINAL). Worst: London failed-break fade t=−3.54, Donchian 20 t=−3.05 | **0 pass.** Best: Judas/NY reversal RR1.5 t=+0.12 (lost in FINAL). Silver Bullet t=−6.96, FVG+bias t=−5.11, London breakout t=−4.38 — reliably losing after costs |
+| EUR/USD | download ~85% done (back to mid-2023) | pending | pending |
+| Silver (XAG/USD) | download ~70% done (back to Aug 2024) | pending | pending |
+
+What this adds: the US500 result matches gold. The well-known intraday setups are free or slightly negative
+before costs, and the costs then make them losers. The ICT "Silver Bullet" lost on the US index too (t=−7),
+the clearest negative result in the whole project.
+(Results files: `results/us500_lab_full_12181620.txt`, `results/us500_ict_full_12181620.txt`.)
