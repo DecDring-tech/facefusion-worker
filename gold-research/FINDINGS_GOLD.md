@@ -74,3 +74,8 @@ Then the robustness check on all 15 months (Sep 2025 – Dec 2026), changing one
 **A real edge is a broad plateau; this is a single spike.** Moving the zone by $2 or the start time by an hour flips
 +41% into −37%…−60%. The whole result hangs on whether 4 or 12 blow-ups happen — i.e. on luck in where the chop
 falls. Verdict: **not an edge. Do not trade it.**
+
+## 9. London breakout on fresh data — FAILED
+The candidate from section 6 (found on Apr–Dec 2026) was run unchanged on Aug 2025 – Apr 2026, data it had never
+seen: **all 8 variants lose** (−$2 to −$7 per oz per trade, 118 trades; 36–50% winners), with or without extra broker
+spread. The in-sample result was luck/regime — exactly the Save 1 trap, caught this time before any money went in.
