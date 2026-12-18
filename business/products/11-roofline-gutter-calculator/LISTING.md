@@ -6,7 +6,7 @@
 
 ## ⚠️ Before listing — Dec
 1. Run one real roofline job through it and compare with your order. Check bracket spacing against the gutter system you use. 20 min.
-2. Screenshots: Job tab, Quantities, Quote. Then add to the bundle (bundle becomes 6 tools — update its price and contents line).
+2. Screenshots: Job tab, Quantities, Quote. Optional later: add it to the Roofer's Business Bundle. Ask Claude, who will update the bundle listing, price and contents together.
 
 ## Etsy listing
 **Title:** Fascia Soffit Guttering Quote Calculator UK | Roofline Materials Estimator Spreadsheet | Roofer Gutter Template | Excel Google Sheets
