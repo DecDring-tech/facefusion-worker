@@ -1,0 +1,19 @@
+=== London breakout BASE (1.5R, exit 11:00 NY), results in R ===
+  all                                n= 780 avgR +0.035  t=+1.01  win 47.6%
+  longs only                         n= 412 avgR +0.044  t=+0.95  win 48.8%
+  shorts only                        n= 368 avgR +0.024  t=+0.46  win 46.2%
+  2023 all                           n= 200 avgR -0.096  t=-1.29  win 38.5%
+  2023 longs                         n= 101 avgR -0.152  t=-1.49  win 36.6%
+  2023 shorts                        n=  99 avgR -0.039  t=-0.36  win 40.4%
+  2024 all                           n= 206 avgR +0.082  t=+1.15  win 47.6%
+  2024 longs                         n= 115 avgR +0.180  t=+1.84  win 52.2%
+  2024 shorts                        n=  91 avgR -0.040  t=-0.38  win 41.8%
+  2025 all                           n= 200 avgR +0.032  t=+0.51  win 49.0%
+  2025 longs                         n= 108 avgR +0.113  t=+1.40  win 54.6%
+  2025 shorts                        n=  92 avgR -0.064  t=-0.67  win 42.4%
+  2026 all                           n= 174 avgR +0.132  t=+2.10  win 56.3%
+  2026 longs                         n=  88 avgR +0.009  t=+0.11  win 51.1%
+  2026 shorts                        n=  86 avgR +0.258  t=+2.77  win 61.6%
+
+=== Benchmark: buy every day at 03:00 NY (ask), sell 11:00 NY (bid), % per day ===
+  buy 03:00 -> sell 11:00 (%)        n=0

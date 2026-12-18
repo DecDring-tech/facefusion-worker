@@ -29,11 +29,11 @@ contracts and payments must be in his name. So prepare two hands-off routes, bot
 - [ ] Build the actual product/demo so Dec can show it to a client the day he's back
 
 ## Phase 1 — finish the gold search (background only now) (minute data 2023–2026, `data/m1/`)
-- [ ] Minute-data download back to 2023-01-01 complete (`dukascopy_m1.py 2023-01-01 2`, restart if stalled)
-- [ ] Zone recovery exact setting ($20 zone, starts 07:00/13:30 UK) + price-scaled version (PCT=0.55) on 2023–Jul 2025
-- [ ] London breakout exact rules + variants on 2023–Jul 2025
-- [ ] All ICT models on full 2023–2026
-- [ ] Strategy lab (`strategy_lab.py`): ~17 classic intraday/swing strategies on full 2023–2026
+- [x] DONE 18 Dec (1,010 trading days, 11 missing). Minute-data download back to 2023-01-01 complete (`dukascopy_m1.py 2023-01-01 2`, restart if stalled)
+- [x] FAILED 18 Dec (−3% to −41% on 2023–Jul 2025, FINDINGS §13). Zone recovery exact setting ($20 zone, starts 07:00/13:30 UK) + price-scaled version (PCT=0.55) on 2023–Jul 2025
+- [x] FAILED 18 Dec (t=1.0, side flips by year, FINDINGS §13). London breakout exact rules + variants on 2023–Jul 2025
+- [x] FAILED 18 Dec (0 of 29). All ICT models on full 2023–2026
+- [x] FAILED 18 Dec (0 of 30). Strategy lab (`strategy_lab.py`): ~17 classic intraday/swing strategies on full 2023–2026
 
 ## Phase 2 — other markets (daily data from Yahoo, 2000–2026)
 - [x] Diversified trend following — 35 ETFs, 24 versions: 0 pass (see FINDINGS §11). Original item: across ~25 futures markets, volatility-targeted, with costs;

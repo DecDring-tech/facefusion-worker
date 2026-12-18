@@ -113,3 +113,18 @@ previous-day-high/low breakout (+0.07–0.08%/trade, t≈2.0), NR7 and inside-da
 H1 EMA 9/21, MACD and Donchian 55 trend systems. These are all "trend/breakout" rules and 2024–2026 was an unusually
 trending period for gold (big rally then a 35% slide) — they must be re-checked on 2023 and on other markets (EUR/USD,
 S&P 500 downloading) before they count. Fades/mean-reversion lost.
+
+## 13. Full 2023–2026 one-minute data (download finished 18 Dec; 1,010 trading days, 11 missing days)
+Everything re-run on the full history. **Nothing passes.**
+
+| Test | Result on 2023–Dec 2026 |
+|---|---|
+| Strategy lab, 30 strategies (`strategy_lab.py`) | **0 pass.** The two "near" ones from §12 fall apart: PDH/PDL breakout RR2 t=1.25 (loses in the oldest period), intraday momentum Asia+London→NY t=1.48 (flat in the first two periods). Trend rules (H1 EMA 9/21, 50/200, Supertrend, Donchian 20) are positive in all three periods but t=0.4–1.5 — that's gold's huge 2023–26 rally, not an edge. Fades and mean reversion still lose. |
+| ICT models, 29 variants (`ict_backtest.py`) | **0 pass.** FVG+bias t=−3.6, Silver Bullet t=−3.5 — reliably *negative*. Same on 2023–Jul 2025 alone: 0 of 29. |
+| Zone recovery, exact "winner" ($20 zone, 07:00/13:30 UK starts) on 2023–Jul 2025 | **Loses: −3% to −31%** across legs/targets; price-scaled version (PCT=0.55) −33% to −41%. Confirms §8: the earlier +14% was a lucky period. |
+| London breakout robustness grid (`lbo_robust.py`) | Positive in all three periods in 10 of 14 versions, +$0.6–1.6/oz per trade. But see the next row. |
+| London breakout, deeper (`lbo_deep.py`, in R so the gold price level doesn't distort it) | All trades: +0.035R, **t=1.0** (needs >3). By year: 2023 −0.10R, 2024 +0.08R, 2025 +0.03R, 2026 +0.13R. The winning side flips: longs made the money in 2024–25 (gold rally), shorts in 2026. **Verdict: noise plus the bull market, not a repeatable edge.** |
+| EUR/USD and US500 labs | Only ~6 and ~12 months of data so far — 0 pass, too short to judge. Downloads continue. |
+
+**Bottom line after ~400 strategy/setting tests on gold: no short-term trading rule beats costs reliably.**
+Holding gold (or a portfolio with gold — `GOLDEN_BUTTERFLY.md`) is the only thing that made money in a way that held up.
