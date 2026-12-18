@@ -29,6 +29,7 @@ START_EQUITY = 10_000.0
 BASE = 1.0                                          # oz (≈ 0.01 lot on most CFD platforms)
 FIXED = os.environ.get("FIXED") == "1"
 # optional filter: only start a new cycle at these UK times (HH:MM list, e.g. "07:00,13:30")
+PCT = float(os.environ.get("PCT", "0"))             # if >0: zone and TP = PCT% of the price at cycle start
 STARTS = [tuple(map(int, x.split(":"))) for x in os.environ.get("STARTS", "").split(",") if x]              # every hedge leg the same size (no multiplier)
 
 
@@ -83,6 +84,9 @@ def run(rows, zone, tp, max_legs):
                 continue
             e = ao + SLIP
             legs = [(1, BASE, e)]
+            if PCT > 0:
+                zone = tp = e * PCT / 100
+                target = BASE * tp
             U, L = e, e - zone
             cycle_start_eq = eq
             continue
