@@ -11,7 +11,7 @@ statement for Subbie One, month 1: £2,000 gross, £400 materials, £1,600 liabl
 3. Screenshots: Subbies, Payments, Monthly, Statement.
 
 ## Etsy listing
-**Title:** CIS Contractor Spreadsheet UK | Subcontractor Register, Payments, Monthly Return Figures & Deduction Statements | Excel Google Sheets
+**Title:** CIS Contractor Spreadsheet UK | Subcontractor Register, Payments, Monthly Return Figures & Deduction Statements
 
 **Price:** £14
 
@@ -31,4 +31,4 @@ Please note: this keeps your records and prepares the figures — you still file
 
 How it was made: designed and tested in the UK construction trade; the spreadsheet was built with the help of AI tools.
 
-**Tags (13):** cis contractor · cis spreadsheet · cis return · subcontractor uk · construction tax · cis deductions · payroll spreadsheet · builder spreadsheet · roofing business · contractor template · self employed uk · excel template · google sheets trade
+**Tags (13):** cis contractor · cis spreadsheet · cis return · subcontractor uk · construction tax · cis deductions · payroll spreadsheet · builder spreadsheet · roofing business · contractor template · self employed uk · spreadsheet template · editable spreadsheet

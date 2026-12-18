@@ -10,7 +10,7 @@ upstands, 24.5 m edges) hand-checked for all three systems: GRP 3 resin / 2 topc
 3. Screenshots: Job tab, System data tab, Quantities (one per system), Quote.
 
 ## Etsy listing
-**Title:** UK Flat Roof Quote Calculator | GRP Fibreglass, EPDM Rubber & Torch-On Felt Materials Estimator | Excel & Google Sheets Roofer Template
+**Title:** UK Flat Roof Quote Calculator | GRP Fibreglass, EPDM Rubber & Torch-On Felt Materials Estimator | Roofer Spreadsheet Template
 
 **Price:** £10 (or £29 in the Roofer's Business Bundle).
 
@@ -34,4 +34,4 @@ Please note: an estimating aid — always follow the system manufacturer's insta
 
 How it was made: designed and tested by a working UK roofer; the spreadsheet was built with the help of AI tools.
 
-**Tags (13):** flat roof calculator · grp roof calculator · epdm calculator · roofing calculator · roofer spreadsheet · roof quote template · fibreglass roof · rubber roof · felt roof · roofing estimate · trades spreadsheet · uk roofing · google sheets trade
+**Tags (13):** flat roof calculator · grp roof calculator · epdm calculator · roofing calculator · roofer spreadsheet · roof quote template · fibreglass roof · rubber roof · felt roof · roofing estimate · trades spreadsheet · uk roofing · editable spreadsheet

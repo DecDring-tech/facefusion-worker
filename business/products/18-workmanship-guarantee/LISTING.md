@@ -1,5 +1,15 @@
 # Product 18 — Roofing Workmanship Guarantee Certificate (Word + PDF)
 
+> ⛔ **HELD, DO NOT LIST AS IT IS.** Our own rule (`../../03-marketplace-products-research.md` §5.7) says not to sell AI-written
+> guarantee/warranty wording. An independent review on 18 Dec agreed. List it only if a solicitor writes or approves the
+> terms (record who and when here). Until then, Dec can still use it for his own jobs after reading and editing it.
+> Fixed on 18 Dec after the review:
+> - The materials bullet now says the customer's legal rights against the roofer for faulty materials are not affected. Under the Consumer Rights Act 2015 the trader is liable for goods they supply.
+> - The AI/not-legal-advice note was moved off the customer's page (it is in this file instead).
+> - §5 is now headed 'If we stop trading'.
+> - Transfer to a new owner is chosen in one place only (§6).
+> - Buyer's note: the template was made with the help of AI and is not legal advice.
+
 **Files:** `Roofing-Workmanship-Guarantee-Certificate.docx` and `.pdf` (2 A4 pages). Rebuild with `node build_guarantee.js`,
 then convert to PDF with soffice.
 - **Page 1, the certificate:** customer, property, work carried out, completion date, guarantee period and end date, job ref, signature.
@@ -25,7 +35,7 @@ The template tells the buyer to edit the terms to match what they really offer a
 4. Images: the thumbnail (`etsy-thumbnail.png`), and a photo of a printed one filled in, with the customer details blurred.
 
 ## Etsy listing
-**Title:** Roofing Guarantee Certificate Template UK | Workmanship Guarantee | Roofer Builder Warranty Form | Editable Word PDF
+**Title:** Roofing Guarantee Certificate Template UK | Workmanship Guarantee | Roofer Builder Warranty Form | Editable Document & PDF
 
 **Price:** £5
 
@@ -43,4 +53,4 @@ This is a template, not legal advice. Edit the terms to match what you actually 
 
 How it was made: designed and tested by a UK roofer. The template was written with the help of AI tools.
 
-**Tags (13):** guarantee template · roofing guarantee · warranty template · workmanship · roofer forms · builder forms · certificate template · trades template · word template · contractor forms · small business uk · roofing business · editable template
+**Tags (13):** guarantee template · roofing guarantee · warranty template · workmanship · roofer forms · builder forms · certificate template · trades template · printable form · contractor forms · small business uk · roofing business · editable template

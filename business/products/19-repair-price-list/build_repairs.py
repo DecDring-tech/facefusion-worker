@@ -70,6 +70,8 @@ for r, lab, v, fmt, note in rows:
     S[f"C{r}"] = note; S[f"C{r}"].font = GREY
 S["B10"].fill = OUTFILL
 dv = DataValidation(type="list", formula1='"Yes,No"', allow_blank=False); S.add_data_validation(dv); dv.add("B9")
+dv = DataValidation(type="decimal", operator="greaterThan", formula1="0", allow_blank=False, showErrorMessage=True,
+                    error="Type a positive amount, e.g. 1, 5 or 10"); S.add_data_validation(dv); dv.add("B8")
 
 # ---------- Repairs ----------
 R = wb.create_sheet("Repairs")
@@ -106,7 +108,7 @@ for r in range(RR1, RR2 + 1):
     R[f"I{r}"] = f'=IF(A{r}="","",F{r}*(1+Settings!$B$5))'
     R[f"J{r}"] = f'=IF(A{r}="","",G{r}*(1+Settings!$B$6))'
     R[f"K{r}"] = (f'=IF(A{r}="","",IF(C{r}="Per unit",CEILING(H{r}+I{r}+J{r},1),'
-                  f'MAX(Settings!$B$7,CEILING(H{r}+I{r}+J{r},Settings!$B$8))))')
+                  f'MAX(Settings!$B$7,IF(N(Settings!$B$8)>0,CEILING(H{r}+I{r}+J{r},Settings!$B$8),ROUNDUP(H{r}+I{r}+J{r},2)))))')
     for col in "HIJK": R[f"{col}{r}"].number_format = GBP; R[f"{col}{r}"].border = BOX
     R[f"K{r}"].font = BOLD; R[f"K{r}"].fill = OUTFILL
     R[f"M{r}"] = f'=IF(AND(A{r}<>"",L{r}="Yes"),COUNTIFS($A${RR1}:A{r},"<>",$L${RR1}:L{r},"Yes"),"")'

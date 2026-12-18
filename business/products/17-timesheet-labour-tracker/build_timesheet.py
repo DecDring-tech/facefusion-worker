@@ -81,6 +81,8 @@ dv = DataValidation(type="list", formula1='"Employee,Subcontractor"', allow_blan
 dv = DataValidation(type="list", formula1='"Hour,Day"', allow_blank=True); T.add_data_validation(dv); dv.add(f"C{TR1}:C{TR2}")
 T["G4"] = "Settings"; T["G4"].font = BOLD
 T["G5"] = "Hours in a full day (for day-rate people)"; T["H5"] = 8; inp(T["H5"], '0.0')
+_dv = DataValidation(type="decimal", operator="greaterThan", formula1="0", allow_blank=False, showErrorMessage=True,
+                     error="Type the hours in a full day, e.g. 8"); T.add_data_validation(_dv); _dv.add("H5")
 T["G6"] = "Employer on-cost % added to EMPLOYEE job costs"; T["H6"] = 0; inp(T["H6"], '0.0%')
 T["G7"] = "e.g. employer NI, pension, holiday pay. 0% = leave out."; T["G7"].font = GREY
 T.column_dimensions["G"].width = 46; T.column_dimensions["H"].width = 10
@@ -103,8 +105,8 @@ for r in range(SR1, SR2 + 1):
     S[f"G{r}"] = f'=IF(B{r}="","",IFERROR(INDEX(Team!$C${TR1}:$C${TR2},MATCH(B{r},{team_rng},0)),"NOT IN TEAM"))'
     S[f"H{r}"] = f'=IF(OR(B{r}="",G{r}="NOT IN TEAM"),"",INDEX(Team!$D${TR1}:$D${TR2},MATCH(B{r},{team_rng},0)))'
     S[f"H{r}"].number_format = GBP
-    S[f"I{r}"] = f'=IF(OR(H{r}="",D{r}=""),"",IF(G{r}="Day",D{r}/Team!$H$5*H{r},D{r}*H{r}))'; S[f"I{r}"].number_format = GBP
-    S[f"J{r}"] = (f'=IF(I{r}="","",I{r}*IF(INDEX(Team!$B${TR1}:$B${TR2},MATCH(B{r},{team_rng},0))="Employee",1+Team!$H$6,1))')
+    S[f"I{r}"] = f'=IF(OR(H{r}="",D{r}=""),"",IF(G{r}="Day",IF(N(Team!$H$5)>0,D{r}/Team!$H$5*H{r},"SET HOURS/DAY"),D{r}*H{r}))'; S[f"I{r}"].number_format = GBP
+    S[f"J{r}"] = (f'=IF(NOT(ISNUMBER(I{r})),"",I{r}*IF(INDEX(Team!$B${TR1}:$B${TR2},MATCH(B{r},{team_rng},0))="Employee",1+Team!$H$6,1))')
     S[f"J{r}"].number_format = GBP
     S[f"K{r}"] = f'=IF(OR(B{r}="",C{r}=""),"",IF(COUNTIFS($B${SR1}:B{r},B{r},$C${SR1}:C{r},C{r})=1,1,0))'
     S[f"K{r}"].font = GREY
@@ -137,7 +139,7 @@ for k in range(TR2 - TR1 + 1):
     W[f"A{r}"] = f'=IF(Team!A{t_}="","",Team!A{t_})'
     W[f"B{r}"] = f'=IF(A{r}="","",Team!B{t_})'
     W[f"C{r}"] = f'=IF(A{r}="","",SUMIFS({rngD},{rngB},A{r},{rngF},$B$4))'; W[f"C{r}"].number_format = HRS
-    W[f"D{r}"] = f'=IF(A{r}="","",IF(Team!C{t_}="Day",C{r}/Team!$H$5,""))'; W[f"D{r}"].number_format = '0.00;-0.00;-'
+    W[f"D{r}"] = f'=IF(A{r}="","",IF(AND(Team!C{t_}="Day",N(Team!$H$5)>0),C{r}/Team!$H$5,""))'; W[f"D{r}"].number_format = '0.00;-0.00;-'
     W[f"E{r}"] = f'=IF(A{r}="","",SUMIFS({rngI},{rngB},A{r},{rngF},$B$4))'; W[f"E{r}"].number_format = GBP
     W[f"F{r}"] = f'=IF(A{r}="","",COUNTIFS({rngB},A{r},{rngF},$B$4))'; W[f"F{r}"].number_format = '0;-0;-'
     for col in "ABCDEF": W[f"{col}{r}"].border = BOX
@@ -171,7 +173,10 @@ for k, (ref, desc) in enumerate([("J101", "Example: re-roof rear slope"), ("J102
 J["J4"] = "Check"; J["J4"].font = BOLD
 J["J5"] = "Timesheet hours with no job ref"; J["K5"] = f'=SUMIFS({rngD},{rngC},"",{rngB},"<>")'; J["K5"].number_format = HRS
 J["J6"] = "Timesheet hours on refs not listed here"
-J["K6"] = f'=SUM({rngD})-SUM(C{JR1}:C{JR2})-K5'; J["K6"].number_format = HRS
+J["K6"] = (f'=SUMPRODUCT(({rngD})*(LEN({rngC})>0)*(COUNTIF($A${JR1}:$A${JR2},{rngC})=0))')
+J["J7"] = "Job refs typed twice on this tab"
+J["K7"] = f'=SUMPRODUCT((LEN(A{JR1}:A{JR2})>0)*(COUNTIF(A{JR1}:A{JR2},A{JR1}:A{JR2})>1))'; J["K7"].number_format = '0'
+J["K6"].number_format = HRS
 J.column_dimensions["J"].width = 36; J.column_dimensions["K"].width = 10
 
 for ws in wb.worksheets:

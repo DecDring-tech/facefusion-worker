@@ -9,7 +9,7 @@
 2. Screenshots: Job tab, Quantities, Quote. Optional later: add it to the Roofer's Business Bundle. Ask Claude, who will update the bundle listing, price and contents together.
 
 ## Etsy listing
-**Title:** Fascia Soffit Guttering Quote Calculator UK | Roofline Materials Estimator Spreadsheet | Roofer Gutter Template | Excel Google Sheets
+**Title:** Fascia Soffit Guttering Quote Calculator UK | Roofline Materials Estimator Spreadsheet | Roofer Gutter Template
 
 **Price:** £9
 
@@ -32,4 +32,4 @@ Please note: an estimating aid. Follow the gutter and roofline manufacturer's fi
 
 How it was made: designed and tested by a UK roofer; the spreadsheet was built with the help of AI tools.
 
-**Tags (13):** guttering calculator · fascia calculator · soffit calculator · roofline quote · gutter quote · roofing calculator · roofer spreadsheet · upvc fascia · trades spreadsheet · roof quote template · uk roofing · excel template · google sheets trade
+**Tags (13):** guttering calculator · fascia calculator · soffit calculator · roofline quote · gutter quote · roofing calculator · roofer spreadsheet · upvc fascia · trades spreadsheet · roof quote template · uk roofing · spreadsheet template · editable spreadsheet

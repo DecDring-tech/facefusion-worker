@@ -159,8 +159,8 @@ The same rules apply to all ten:
 **Bundle listing:** a "Roofer's Business Bundle" (1+2+5+7+8) at £29 counts as an extra listing, not a separate product.
 
 **Listing copy, drafted by Claude and edited by Dec.** Example for #1:
-- **Title (140 characters max):** "UK Roof Quote Calculator, Pitched Roof Tiles Battens Membrane Scaffold, Roofer Estimate Spreadsheet Excel Google Sheets, VAT, m²"
-- **13 tags (20 characters max each):** roofing calculator, roof quote template, roofer spreadsheet, roofing estimate, uk roofer, pitched roof, roof tile calculator, builder quote, trades spreadsheet, excel quote template, google sheets quote, roofing business, job estimate uk
+- **Title (140 characters max):** "UK Roof Quote Calculator, Pitched Roof Tiles Battens Membrane Scaffold, Roofer Estimate Spreadsheet, VAT, m²" (no brand names in titles, tags or images — see `products/SHOP_SETUP.md`; "works in Excel and Google Sheets" goes in the description)
+- **13 tags (20 characters max each):** roofing calculator, roof quote template, roofer spreadsheet, roofing estimate, uk roofer, pitched roof, roof tile calculator, builder quote, trades spreadsheet, quote spreadsheet, editable estimate, roofing business, job estimate uk
 - **Description outline:** who it's for; what it calculates; what's included (files); compatibility; "estimates only, check your supplier prices"; AI disclosure line; refund line ("if a file is faulty I'll fix or refund").
 - **Avoid:** brand names (Marley, Redland, Sandtoft, Excel logo) in titles or tags. "for Microsoft Excel" as a plain description is common, but don't use logos [UNVERIFIED legal point; see 5.5].
 

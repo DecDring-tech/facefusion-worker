@@ -15,6 +15,8 @@ Only Excel-2007-era functions, so it works in any Excel and in Google Sheets.
 - The Price Guide tab shows "from £X" for whole jobs and plain £X for per-unit items (the unit is in "What's included"), plus a
   minimum-charge line. Items marked Show = No are left out and the list closes up.
 
+Edge case (fixed 18 Dec after review): the rounding step must be above 0 (the cell rejects 0 or blank). If it is cleared anyway, prices are left unrounded instead of dropping to the minimum.
+
 Honesty built in: "from" prices with "final price confirmed after inspection". The Start Here tab points out that displayed
 prices must not mislead (DMCC Act 2024 / CMA) and that householders should see prices including VAT where it applies.
 
@@ -25,7 +27,7 @@ prices must not mislead (DMCC Act 2024 / CMA) and that householders should see p
 3. Screenshots: Repairs tab, Price Guide tab (printed), Settings.
 
 ## Etsy listing
-**Title:** Roof Repair Price List Template UK | Roofing Pricing Calculator | Roofer Price Guide | Excel Google Sheets
+**Title:** Roof Repair Price List Template UK | Roofing Pricing Calculator | Roofer Price Guide
 
 **Price:** £7
 
@@ -44,4 +46,4 @@ The example times and costs are for illustration only. Use your own.
 
 How it was made: designed and tested by a UK roofer. The spreadsheet was built with the help of AI tools.
 
-**Tags (13):** roof repair prices · price list template · roofing pricing · roofer spreadsheet · pricing calculator · price guide · trades pricing · quote calculator · builder spreadsheet · trades spreadsheet · small business uk · excel template · google sheets trade
+**Tags (13):** roof repair prices · price list template · roofing pricing · roofer spreadsheet · pricing calculator · price guide · trades pricing · quote calculator · builder spreadsheet · trades spreadsheet · small business uk · spreadsheet template · editable spreadsheet

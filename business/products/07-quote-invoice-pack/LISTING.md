@@ -10,7 +10,7 @@ reverse-charge wording · VAT + CIS £3,900 · reverse charge + CIS £3,190 (CIS
 3. Screenshots: Quote (no VAT), Invoice (VAT 20%), Invoice (reverse charge + CIS), My details.
 
 ## Etsy listing
-**Title:** Trades Invoice & Quote Template UK | VAT, Construction Reverse Charge & CIS Deduction | Roofer Builder Excel & Google Sheets
+**Title:** Trades Invoice & Quote Template UK | VAT, Construction Reverse Charge & CIS Deduction | Roofer Builder Spreadsheet
 
 **Price:** £7
 
@@ -30,4 +30,4 @@ Please note: a template, not tax advice. Check gov.uk if you're unsure which VAT
 
 How it was made: designed and tested by a UK roofer; the spreadsheet was built with the help of AI tools.
 
-**Tags (13):** invoice template uk · trades invoice · quote template · cis invoice · reverse charge vat · roofer invoice · builder invoice · invoice spreadsheet · self employed uk · vat invoice · excel template · google sheets trade · trades template
+**Tags (13):** invoice template uk · trades invoice · quote template · cis invoice · reverse charge vat · roofer invoice · builder invoice · invoice spreadsheet · self employed uk · vat invoice · spreadsheet template · editable spreadsheet · trades template

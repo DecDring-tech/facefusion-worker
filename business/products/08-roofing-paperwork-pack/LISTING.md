@@ -10,7 +10,7 @@ Deliberately NOT included: risk assessments / method statements (the research sa
 3. Photos for the listing: the printed sheets on a clipboard/van dashboard (real photos sell better than mock-ups).
 
 ## Etsy listing
-**Title:** Roofing Job Forms Pack UK | Roof Survey Sheet, Material Order, Extra Works Agreement, Job Sign-Off | Printable PDF & Editable Word
+**Title:** Roofing Job Forms Pack UK | Roof Survey Sheet, Material Order, Extra Works Agreement, Job Sign-Off | Printable PDF & Editable Document
 
 **Price:** £8
 
@@ -27,4 +27,4 @@ What you get: 1 × PDF (print) + 1 × Word file (edit in Word or Google Docs). A
 
 How it was made: designed and tested by a UK roofer; the forms were drafted with the help of AI tools.
 
-**Tags (13):** roofing forms · roof survey sheet · roofer paperwork · job sign off form · variation form · material order form · trades forms · builder forms · printable forms uk · contractor forms · roofing business · job checklist · editable word form
+**Tags (13):** roofing forms · roof survey sheet · roofer paperwork · job sign off form · variation form · material order form · trades forms · builder forms · printable forms uk · contractor forms · roofing business · job checklist · editable job forms

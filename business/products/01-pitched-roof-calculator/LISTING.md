@@ -13,7 +13,7 @@ example job hand-checked: 87.9 m² roof → 935 tiles, 59 battens, 3 membrane ro
 ## Etsy listing
 
 **Title (≤140 chars):**
-UK Roofing Quote Calculator Spreadsheet | Pitched Roof Materials, Tiles, Battens, Membrane | Excel & Google Sheets | Roofer Template
+UK Roofing Quote Calculator Spreadsheet | Pitched Roof Materials, Tiles, Battens, Membrane | Roofer Spreadsheet Template
 
 **Price:** £12 (Etsy adds VAT for UK/EU buyers on top).  **Launch price option:** £9 for the first 2 weeks — only if it's a genuine time-limited sale using Etsy's sale tool.
 
@@ -42,7 +42,7 @@ How it was made: designed and tested by a working UK roofer; the spreadsheet was
 Digital download — no physical item will be sent.
 
 **Tags (13, ≤20 chars each):**
-roofing calculator · roofer spreadsheet · roof quote template · roofing estimate · tile calculator · batten calculator · roofing business · trades spreadsheet · builder template · uk roofing · quote template · google sheets trade · roofing materials
+roofing calculator · roofer spreadsheet · roof quote template · roofing estimate · tile calculator · batten calculator · roofing business · trades spreadsheet · builder template · uk roofing · quote template · editable spreadsheet · roofing materials
 
 **Category:** choose the closest "templates / spreadsheets" digital category Etsy shows when you type "spreadsheet template".
 **Who made it:** I did (with AI assistance disclosed) · **What is it:** A finished product · **When was it made:** 2020–2026.

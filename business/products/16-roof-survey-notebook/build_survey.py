@@ -57,11 +57,12 @@ pitches = [15, 17.5, 20, 22.5, 25, 27.5, 30, 35, 40, 42.5, 45, 50, 55, 60]
 rows = "".join(f"<tr><td>{p:g}°</td><td>{1/math.cos(math.radians(p)):.3f}</td></tr>" for p in pitches)
 page('<h2>Quick reference</h2>'
      '<h3>Slope area from plan area (pitch factor)</h3>'
-     '<p>Slope area = plan area (length × horizontal depth) × pitch factor.<br>'
+     '<p>Slope area = plan area (length × <b>horizontal</b> depth) × pitch factor.<br>'
+     'If you measured the <b>rafter</b> (along the slope) instead: slope area = length × rafter length. Do not apply the factor again.<br>'
      'Rafter length = horizontal run (half the span on a simple gable) × pitch factor.</p>'
      f'<div class="two"><div><table class="ref"><tr><th>Pitch</th><th>Factor</th></tr>{rows}</table></div>'
      '<div><h3>Worked example</h3><p>Slope 9.6 m long, horizontal depth 4.2 m, pitch 35°.<br>'
-     f'Plan area = 9.6 × 4.2 = 40.32 m².<br>Slope area = 40.32 × {1/math.cos(math.radians(35)):.3f} = '
+     f'Plan area = 9.6 × 4.2 = 40.32 m².<br>Slope area = 40.32 × {1/math.cos(math.radians(35)):.4f} = '
      f'{40.32/math.cos(math.radians(35)):.2f} m².</p>'
      '<h3>Always add for waste</h3><p>Add a waste allowance for cuts at hips, valleys and verges. Use your own figures or the manufacturer’s.</p>'
      '<h3>Check before quoting</h3><p>Use the manufacturer’s minimum pitch and fixing specification for the tile, slate or membrane you will use.</p></div></div>')
@@ -72,7 +73,7 @@ COND = ["Ridge", "Hips", "Valleys", "Verges", "Tiles / slates", "Flashings & abu
         "Loft: ventilation / damp / insulation"]
 for i in range(1, N_SURVEYS + 1):
     cond_rows = "".join(f"<tr><td>{c}</td><td></td><td></td><td></td><td></td><td></td></tr>" for c in COND)
-    meas = "".join("<tr>" + "<td></td>" * 6 + "</tr>" for _ in range(6))
+    meas = "".join("<tr>" + "<td></td>" * 7 + "</tr>" for _ in range(6))
     left = (f'<h2>Survey {i} &nbsp;—&nbsp; Job ref: ________ &nbsp;&nbsp; Date: ___/___/______</h2>'
             '<table><tr><th style="width:50%">Customer name</th><th>Phone</th></tr><tr><td></td><td></td></tr>'
             '<tr><th>Address &amp; postcode</th><th>How they found you</th></tr><tr><td style="height:0.45in"></td><td></td></tr></table>'
@@ -81,8 +82,10 @@ for i in range(1, N_SURVEYS + 1):
             cbs(["Concrete tile", "Clay tile", "Slate", "Felt", "GRP", "EPDM", "Other: ______"]) + '</div>'
             '<div class="row"><b>Access:</b>' + cbs(["Ladder", "Scaffold", "Tower", "Cherry picker"]) +
             ' &nbsp; Parking / skip space: ________ &nbsp; Storeys: ____</div>'
-            '<h3>Measurements</h3><table><tr><th style="width:24%">Slope / area</th><th>Length (m)</th><th>Depth / rafter (m)</th>'
-            '<th>Pitch °</th><th>Area (m²)</th><th style="width:20%">Notes</th></tr>' + meas + '</table>'
+            '<h3>Measurements <span style="font-weight:normal;font-size:8pt">— area = length × horizontal depth × pitch factor, '
+            'OR length × rafter length (no factor)</span></h3><table><tr><th style="width:20%">Slope / area</th><th>Length (m)</th>'
+            '<th>Horizontal depth (m)</th><th>Rafter length (m)</th><th>Pitch °</th><th>Area (m²)</th><th style="width:17%">Notes</th></tr>'
+            + meas + '</table>'
             '<h3>Condition</h3><table><tr><th style="width:34%">Item</th><th style="width:9%">OK</th><th style="width:10%">Repair</th>'
             '<th style="width:11%">Replace</th><th style="width:11%">Not seen</th><th>Notes</th></tr>' + cond_rows + '</table>'
             '<div class="row" style="margin-top:5pt"><b>Photos taken:</b>' + cbs(["Yes"]) + ' &nbsp; numbers / refs: ______________ '

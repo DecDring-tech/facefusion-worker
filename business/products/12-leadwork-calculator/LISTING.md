@@ -12,7 +12,7 @@ With soakers on (100 mm gauge): 18 soakers, 2 rolls of code 3 150 mm, quote £1,
 3. Screenshots: Chimney helper, Pieces, Order & Quote.
 
 ## Etsy listing
-**Title:** Leadwork Calculator UK | Chimney Flashing, Back Gutter, Soakers & Lead Roll Estimator | Roofer Spreadsheet | Excel Google Sheets
+**Title:** Leadwork Calculator UK | Chimney Flashing, Back Gutter, Soakers & Lead Roll Estimator | Roofer Spreadsheet
 
 **Price:** £9
 
@@ -33,4 +33,4 @@ Please note: an estimating aid. Follow the Lead Sheet Training Academy guidance 
 
 How it was made: designed and tested by a UK roofer; the spreadsheet was built with the help of AI tools.
 
-**Tags (13):** leadwork calculator · lead flashing · chimney flashing · roofing calculator · roofer spreadsheet · lead roll · back gutter · soakers · roofing estimate · uk roofing · trades spreadsheet · excel template · google sheets trade
+**Tags (13):** leadwork calculator · lead flashing · chimney flashing · roofing calculator · roofer spreadsheet · lead roll · back gutter · soakers · roofing estimate · uk roofing · trades spreadsheet · spreadsheet template · editable spreadsheet

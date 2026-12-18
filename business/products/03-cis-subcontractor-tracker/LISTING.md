@@ -11,7 +11,7 @@ Tax year is a setting (enter 2026 for 2026/27, 2027 for 2027/28), so one file co
 3. Screenshots: Payments (examples with one red check), Summary.
 
 ## Etsy listing
-**Title:** CIS Tracker Spreadsheet UK 2026/27 & 2027/28 | Construction Industry Scheme Subcontractor Deductions Log | Excel & Google Sheets
+**Title:** CIS Tracker Spreadsheet UK 2026/27 & 2027/28 | Construction Industry Scheme Subcontractor Deductions Log
 
 **Price:** £9
 
@@ -36,4 +36,4 @@ Please note: a record-keeping aid, not tax advice and not Making Tax Digital sof
 
 How it was made: designed and tested by a UK roofer; the spreadsheet was built with the help of AI tools.
 
-**Tags (13):** cis tracker · cis spreadsheet · subcontractor uk · construction tax · self employed uk · tax return uk · cis deductions · builder spreadsheet · roofer spreadsheet · trades spreadsheet · self assessment · excel template · google sheets trade
+**Tags (13):** cis tracker · cis spreadsheet · subcontractor uk · construction tax · self employed uk · tax return uk · cis deductions · builder spreadsheet · roofer spreadsheet · trades spreadsheet · self assessment · spreadsheet template · editable spreadsheet

@@ -8,7 +8,7 @@
 2. Edit the job types if roofers would use different ones. Screenshots: Jobs tab (examples), Dashboard.
 
 ## Etsy listing
-**Title:** Job Costing Spreadsheet for Tradesmen UK | Quote vs Actual Profit Tracker | Roofer Builder Plumber Electrician | Excel Google Sheets
+**Title:** Job Costing Spreadsheet for Tradesmen UK | Quote vs Actual Profit Tracker | Roofer Builder Plumber Electrician
 
 **Price:** £10
 
@@ -30,4 +30,4 @@ Note: job profit is before overheads and tax — this is a management tool, not 
 
 How it was made: designed and tested by a working UK roofer; the spreadsheet was built with the help of AI tools.
 
-**Tags (13):** job costing · trades spreadsheet · profit tracker · roofer spreadsheet · builder spreadsheet · quote tracker · trades template · small business uk · self employed uk · job tracker · google sheets trade · excel template · plumber spreadsheet
+**Tags (13):** job costing · trades spreadsheet · profit tracker · roofer spreadsheet · builder spreadsheet · quote tracker · trades template · small business uk · self employed uk · job tracker · editable spreadsheet · spreadsheet template · plumber spreadsheet

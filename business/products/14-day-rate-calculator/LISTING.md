@@ -23,7 +23,7 @@ or product 09, so there are no tax rates in this file to re-check each February.
 4. Screenshots: the Day Rate tab (green results), the What If grid, the Job Price Check tab.
 
 ## Etsy listing
-**Title:** Day Rate Calculator UK | Trades Pricing Spreadsheet | What Should I Charge | Roofer Builder Self-Employed | Excel Google Sheets
+**Title:** Day Rate Calculator UK | Trades Pricing Spreadsheet | What Should I Charge | Roofer Builder Self-Employed
 
 **Price:** £7
 
@@ -44,4 +44,4 @@ Profit is shown before income tax and National Insurance. This is a planning too
 
 How it was made: designed and tested by a UK roofer. The spreadsheet was built with the help of AI tools.
 
-**Tags (13):** day rate calculator · trades pricing · pricing calculator · roofer spreadsheet · builder spreadsheet · self employed uk · what to charge · hourly rate · trades spreadsheet · small business uk · excel template · google sheets trade · quote calculator
+**Tags (13):** day rate calculator · trades pricing · pricing calculator · roofer spreadsheet · builder spreadsheet · self employed uk · what to charge · hourly rate · trades spreadsheet · small business uk · spreadsheet template · editable spreadsheet · quote calculator

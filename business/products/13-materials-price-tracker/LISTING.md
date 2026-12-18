@@ -10,7 +10,7 @@ Uses MAXIFS/MINIFS (Excel 2019+/Microsoft 365 and Google Sheets — say so in th
 3. Screenshots: Compare (with green cheapest cells), Price log.
 
 ## Etsy listing
-**Title:** Building Materials Price Tracker UK | Compare Merchants & Track Price Rises | Roofer Builder Spreadsheet | Excel Google Sheets
+**Title:** Building Materials Price Tracker UK | Compare Merchants & Track Price Rises | Roofer Builder Spreadsheet
 
 **Price:** £6
 
@@ -27,4 +27,4 @@ What you get: 1 × Excel file (.xlsx). Works in Google Sheets and Excel 2019 / M
 
 How it was made: designed and tested by a UK roofer; the spreadsheet was built with the help of AI tools.
 
-**Tags (13):** price tracker · materials tracker · building materials · roofer spreadsheet · builder spreadsheet · merchant prices · trades spreadsheet · cost tracker · quote prices · uk trades · small business uk · excel template · google sheets trade
+**Tags (13):** price tracker · materials tracker · building materials · roofer spreadsheet · builder spreadsheet · merchant prices · trades spreadsheet · cost tracker · quote prices · uk trades · small business uk · spreadsheet template · editable spreadsheet

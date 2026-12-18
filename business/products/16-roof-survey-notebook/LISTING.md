@@ -4,11 +4,11 @@
 `build_survey.py` and the node command at the top of that script.
 - **Contents:**
   - 3 front pages: title/owner page, how to use, and a quick reference with a pitch-factor table.
-  - 50 two-page surveys. The left page has customer details, property/roof/access ticks, a measurements table and a 16-item condition grid (OK / Repair / Replace / Not seen). The right page has a dot sketch grid, quote items and quote follow-up/outcome.
+  - 50 two-page surveys. The left page has customer details, property/roof/access ticks, a measurements table (separate horizontal-depth and rafter-length columns, so the pitch factor isn't applied twice) and a 16-item condition grid (OK / Repair / Replace / Not seen). The right page has a dot sketch grid, quote items and quote follow-up/outcome.
   - A 50-line job index and 2 notes pages.
 - **Checked:**
   - The pitch factors are worked out in the script (1/cos pitch), not typed in.
-  - Worked example: 9.6 × 4.2 m at 35° → 40.32 m² plan × 1.221 = 49.22 m² slope.
+  - Worked example: 9.6 × 4.2 m at 35° → 40.32 m² plan × 1.2208 = 49.22 m² slope.
   - The page count is the same in the HTML and the PDF, so no page overflows.
   - Each survey's two pages fall on a left/right spread: survey 1 is on pages 4–5.
 
@@ -51,7 +51,7 @@ A two-page roof survey you can print for every job: customer and property detail
 a 16-point condition checklist (OK / Repair / Replace / Not seen), a dot sketch grid for the roof plan, and quote notes.
 Also includes a pitch-factor table for slope areas, a job index, and 50 numbered surveys if you want to print a whole book.
 
-What you get: 1 × A4 PDF (107 pages). Print just the two survey pages as many times as you need. Instant download.
+What you get: 1 × A4 PDF (107 pages). Print survey pages 4–5 as many times as you need: write your own job ref on each (the printed survey number stays "1"). Instant download.
 It's a record sheet, not a safety document. Plan safe access and follow HSE guidance.
 
 How it was made: designed and tested by a UK roofer. Layout made with the help of AI tools.

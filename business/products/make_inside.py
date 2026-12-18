@@ -31,7 +31,7 @@ h1{font-size:60px;margin:0 0 10px} .s{font-size:28px;color:#cfd8ea;margin-bottom
 .n{font-weight:bold;font-size:36px;min-width:400px} .d{font-size:31px;color:#333}
 .f{position:absolute;bottom:50px;left:90px;font-size:26px;background:#FFF2CC;color:#1F3864;padding:12px 20px;border-radius:10px;font-weight:bold}
 </style></head><body><div class="w"><h1>What's inside</h1><div class="s">__TITLE__ · __N__ tabs</div>__ROWS__</div>
-<div class="f">1 Excel file (.xlsx) · instant download</div></body></html>"""
+<div class="f">1 spreadsheet file (.xlsx) · instant download</div></body></html>"""
 
 
 def main():

@@ -10,7 +10,7 @@ the Rates tab): £40,000 profit → income tax £5,486 + Class 4 £1,645.80; £1
 3. Screenshots: Monthly (with the "On track" line), Payments, Budget.
 
 ## Etsy listing
-**Title:** Self Employed Tax Calculator UK Spreadsheet | Tax Pot Savings Planner, Payments on Account, Irregular Income Budget | Excel Sheets
+**Title:** Self Employed Tax Calculator UK Spreadsheet | Tax Pot Savings Planner, Payments on Account, Irregular Income Budget
 
 **Price:** £8
 
@@ -32,4 +32,4 @@ Please note: estimates only — not for Scotland or limited companies, and it ig
 
 How it was made: designed and tested by a UK self-employed tradesperson; the spreadsheet was built with the help of AI tools.
 
-**Tags (13):** self employed uk · tax calculator uk · tax savings · sole trader uk · self assessment · payments on account · budget spreadsheet · irregular income · tradesman budget · cis tax · money planner · excel template · google sheets uk
+**Tags (13):** self employed uk · tax calculator uk · tax savings · sole trader uk · self assessment · payments on account · budget spreadsheet · irregular income · tradesman budget · cis tax · money planner · spreadsheet template · uk spreadsheet

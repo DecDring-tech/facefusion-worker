@@ -46,7 +46,7 @@ lines = [
     ("HOW TO USE", BOLD),
     ("1. 'Tools' tab: list your tools and kit with serial numbers and what you paid. Take a photo of each item and its serial plate.", NORM),
     ("   Type your tools-in-van insurance limit on the Dashboard to see if the kit left in the van is over it.", NORM),
-    ("2. 'Ladder Checks' tab: give each ladder/stepladder/tower an ID (e.g. L1) and log every check. Put the IDs in the list at the top.", NORM),
+    ("2. 'Ladder Checks' tab: give each ladder/stepladder/tower an ID (e.g. L1) and log every detailed check (and any pre-use check that finds a problem). Put the IDs in the list at the top.", NORM),
     ("3. 'Dates' tab: MOT, service, van tax, insurance renewals, cards and tickets, tax deadlines. It counts down the days.", NORM),
     ("4. 'Dashboard': total kit value, missing serials/photos, ladders due a check, and anything overdue or due soon.", NORM),
     ("", NORM),
@@ -106,25 +106,32 @@ T.conditional_formatting.add(f"J{TR1}:J{TR2}", FormulaRule(formula=[f'AND($A{TR1
 C = wb.create_sheet("Ladder Checks")
 C["A1"] = "Ladder & access equipment checks"; C["A1"].font = H1
 C["A2"] = ("Top: your ladders and how often each needs a detailed check (follow the manufacturer's instructions). "
-           "Bottom: log every check."); C["A2"].font = GREY
-header(C, 4, ["Ladder ID", "Description", "Detailed check every (days)", "Last check", "Last result",
-              "Next check due", "Days left", "Status"], [12, 30, 14, 13, 22, 14, 10, 14])
+           "Bottom: log every detailed check, and any pre-use check that finds a problem. Only DETAILED checks reset the due date; "
+           "the latest check of any type that is a Fail marks the ladder OUT OF USE."); C["A2"].font = GREY
+header(C, 4, ["Ladder ID", "Description", "Detailed check every (days)", "Last detailed check", "Last detailed result",
+              "Next detailed check due", "Days left", "Status", "Latest check (any type)", "Latest result (any type)"],
+       [12, 30, 14, 13, 22, 14, 10, 14, 13, 22])
 LR1, LR2 = 5, 16
-LOG_H = 19; G1, G2 = 20, 219
+LOG_H = 19; G1, G2 = 20, 2019
 inputs(C, LR1, LR2, "ABC", {"C": '0'})
 for k, (lid, desc, days) in enumerate([("L1", "Extension ladder 3-section", 90), ("L2", "Roof ladder", 90),
                                        ("L3", "Stepladder 6-tread", 90)]):
     r = LR1 + k; C[f"A{r}"] = lid; C[f"B{r}"] = desc; C[f"C{r}"] = days
 for r in range(LR1, LR2 + 1):
-    C[f"D{r}"] = f'=IF(A{r}="","",IF(COUNTIF($A${G1}:$A${G2},A{r})=0,"none yet",_xlfn.MAXIFS($B${G1}:$B${G2},$A${G1}:$A${G2},A{r})))'
+    C[f"D{r}"] = (f'=IF(A{r}="","",IF(COUNTIFS($A${G1}:$A${G2},A{r},$C${G1}:$C${G2},"Detailed")=0,"none yet",'
+                  f'_xlfn.MAXIFS($B${G1}:$B${G2},$A${G1}:$A${G2},A{r},$C${G1}:$C${G2},"Detailed")))')
     C[f"D{r}"].number_format = DATE
     C[f"E{r}"] = (f'=IF(OR(A{r}="",D{r}="none yet"),"",INDEX($E${G1}:$E${G2},'
-                  f'MATCH(1,INDEX(($A${G1}:$A${G2}=A{r})*($B${G1}:$B${G2}=D{r}),0),0)))')
+                  f'MATCH(1,INDEX(($A${G1}:$A${G2}=A{r})*($B${G1}:$B${G2}=D{r})*($C${G1}:$C${G2}="Detailed"),0),0)))')
+    C[f"I{r}"] = f'=IF(A{r}="","",IF(COUNTIF($A${G1}:$A${G2},A{r})=0,"none yet",_xlfn.MAXIFS($B${G1}:$B${G2},$A${G1}:$A${G2},A{r})))'
+    C[f"I{r}"].number_format = DATE
+    C[f"J{r}"] = (f'=IF(OR(A{r}="",I{r}="none yet"),"",INDEX($E${G1}:$E${G2},'
+                  f'MATCH(1,INDEX(($A${G1}:$A${G2}=A{r})*($B${G1}:$B${G2}=I{r}),0),0)))')
     C[f"F{r}"] = f'=IF(A{r}="","",IF(D{r}="none yet",TODAY(),D{r}+C{r}))'; C[f"F{r}"].number_format = DATE
     C[f"G{r}"] = f'=IF(A{r}="","",F{r}-TODAY())'; C[f"G{r}"].number_format = '0'
-    C[f"H{r}"] = (f'=IF(A{r}="","",IF(LEFT(E{r},4)="Fail","OUT OF USE",IF(G{r}<0,"OVERDUE",'
+    C[f"H{r}"] = (f'=IF(A{r}="","",IF(LEFT(J{r},4)="Fail","OUT OF USE",IF(G{r}<0,"OVERDUE",'
                   f'IF(G{r}<=14,"DUE SOON","OK"))))')
-    for col in "DEFGH": C[f"{col}{r}"].border = BOX
+    for col in "DEFGHIJ": C[f"{col}{r}"].border = BOX
 C.conditional_formatting.add(f"H{LR1}:H{LR2}", FormulaRule(formula=[f'OR($H{LR1}="OVERDUE",$H{LR1}="OUT OF USE")'], fill=RED))
 C.conditional_formatting.add(f"H{LR1}:H{LR2}", FormulaRule(formula=[f'$H{LR1}="DUE SOON"'], fill=AMBER))
 C[f"A{LOG_H-1}"] = "Check log"; C[f"A{LOG_H-1}"].font = BOLD
@@ -174,7 +181,7 @@ tr = f"Tools!$A${TR1}:$A${TR2}"
 rows = [
     (3, "TOOLS", None, None, ""),
     (4, "Items listed", f'=COUNTA({tr})', '0', ""),
-    (5, "Total value of kit", f"=SUM(Tools!$H${TR1}:$H${TR2})", GBP, "Price paid, or current value where typed"),
+    (5, "Total value of kit (not counting sold / scrapped)", f'=SUM(Tools!$H${TR1}:$H${TR2})-SUMIF(Tools!$I${TR1}:$I${TR2},"Sold / scrapped",Tools!$H${TR1}:$H${TR2})', GBP, "Price paid, or current value where typed"),
     (6, "Value kept in the van", f'=SUMIF(Tools!$I${TR1}:$I${TR2},"Van",Tools!$H${TR1}:$H${TR2})', GBP, ""),
     (7, "Your tools-in-van insurance limit", 1000, GBP, "Type it from your policy"),
     (8, "Van kit vs insurance limit", '=IF(B7="","",IF(B6>B7,"OVER LIMIT by £"&TEXT(B6-B7,"#,##0"),"Within limit"))', None, "Check your policy for single-item limits too"),

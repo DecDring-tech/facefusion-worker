@@ -125,7 +125,7 @@ rows = [
     # (row, label, value/formula, fmt, input?, note)
     (3, "STEP 1 — Your working year", None, None, False, ""),
     (4, "Weeks in a year", 52, '0', False, ""),
-    (5, "Holiday weeks you take (not counting bank holidays)", 4, '0.0', True, "e.g. 4 weeks incl. Christmas shutdown"),
+    (5, "Holiday weeks you take (not counting bank holidays)", 4, '0.0', True, "Holiday weeks on top of bank holidays (don't count Christmas/Boxing Day twice)"),
     (6, "Bank holidays you don't work", 8, '0', True, "England & Wales 8, Scotland 9, Northern Ireland 10"),
     (7, "Days you work per week", 5, '0.0', True, ""),
     (8, "Days lost to weather per year", 15, '0', True, "Roofers: be honest — rain, wind, frost"),
@@ -149,7 +149,7 @@ rows = [
     (29, "Profit per year at your current rate (before tax)", "=B28*B12/(1+B18)-B16", GBP, False, "After overheads and buffer"),
     (30, "Gap to your target profit", "=B29-B17", GBP, False, "Negative = you are short of your target"),
     (31, "Change in day rate needed", '=IF(B28>0,B23/B28-1,0)', PCT, False, "e.g. 12% = put your rate up 12%"),
-    (32, "Verdict", '=IF(B28<B22,"LOSING MONEY - below break-even",IF(B28<B23,"Covering costs but below your target","At or above your target"))', None, False, ""),
+    (32, "Verdict", '=IF(B12<=0,"Check Step 1 - no paid days left",IF(B28<B22,"LOSING MONEY - below break-even",IF(B28<B23,"Covering costs but below your target","At or above your target")))', None, False, ""),
 ]
 for r, label, val, fmt, inp, note in rows:
     a = d.cell(row=r, column=1, value=label)

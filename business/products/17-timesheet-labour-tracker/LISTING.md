@@ -1,6 +1,6 @@
 # Product 17 — Trades Team Timesheet & Labour Cost Tracker
 
-**File:** `Trades-Timesheet-and-Labour-Cost-Tracker.xlsx`. Rebuild with `build_timesheet.py`; it has 9,726 formulas and 0 errors.
+**File:** `Trades-Timesheet-and-Labour-Cost-Tracker.xlsx`. Rebuild with `build_timesheet.py`; it has 9,727 formulas and 0 errors.
 It uses MINIFS and MAXIFS (first and last day on a job), so it needs Excel 2019 / Microsoft 365 or Google Sheets.
 
 **Worked example (made-up people, checked by hand):**
@@ -15,6 +15,7 @@ It uses MINIFS and MAXIFS (first and last day on a job), so it needs Excel 2019 
   - J102: 13.5 h, 3 people, £276.25.
   - J103: 8 h, 1 person, £124 (the following week, so not in that week's pay).
 - With 20% employer on-cost: J101 = (124 + 62) × 1.2 + 180 = £403.20. J102 = £287.10. J103 = £148.80. All correct.
+- Edge cases (fixed 18 Dec after review): if hours per day is blank, it shows "SET HOURS/DAY" instead of errors (and the cell rejects 0 or blank). Typing a job ref twice is flagged and no longer distorts the check.
 - Checks: a name not on the Team tab shows "NOT IN TEAM" and is counted. Hours with no job ref are counted.
 - Speed: "People per job" uses a running helper column on the timesheet, not a big array formula, so 1,500 lines stay quick.
 
@@ -27,7 +28,7 @@ gov.uk employment status check, and does no tax maths. There are no rates in it 
 3. Screenshots: Weekly Pay, Jobs, and the Timesheet with the name drop-down open.
 
 ## Etsy listing
-**Title:** Timesheet Spreadsheet UK | Labour Cost per Job Tracker | Weekly Pay Hours | Builder Roofer Trades Team | Excel Google Sheets
+**Title:** Timesheet Spreadsheet UK | Labour Cost per Job Tracker | Weekly Pay Hours | Builder Roofer Trades Team
 
 **Price:** £7
 
@@ -46,4 +47,4 @@ It shows gross pay only. It is not payroll software, and doesn't work out tax, N
 
 How it was made: designed and tested by a UK roofer. The spreadsheet was built with the help of AI tools.
 
-**Tags (13):** timesheet template · labour cost · job costing · weekly timesheet · trades spreadsheet · builder spreadsheet · roofer spreadsheet · subcontractor log · staff hours · small business uk · excel template · google sheets trade · time tracker
+**Tags (13):** timesheet template · labour cost · job costing · weekly timesheet · trades spreadsheet · builder spreadsheet · roofer spreadsheet · subcontractor log · staff hours · small business uk · spreadsheet template · editable spreadsheet · time tracker

@@ -5,7 +5,7 @@
 
 **Price:** £29 (real saving of £18 — only say "save £18" while the individual prices really are £47 in total).
 
-**Title:** Roofing Business Bundle UK | Roof Quote Calculators (Pitched & Flat), Job Costing, Invoice Template, Job Forms | Excel Word PDF
+**Title:** Roofing Business Bundle UK | Roof Quote Calculators (Pitched & Flat), Job Costing, Invoice Template, Job Forms | Spreadsheets, Forms & PDF
 
 **Description:**
 Everything a UK roofer needs to price, run and get paid for jobs — 5 tools in one download:
@@ -19,7 +19,7 @@ Excel files work in Google Sheets; forms come as PDF + Word. Instant download.
 Estimating aids and templates — not tax advice; always follow manufacturers' fixing specifications.
 How it was made: designed and tested by a UK roofer; built with the help of AI tools.
 
-**Tags:** roofing bundle · roofer spreadsheet · roofing calculator · roof quote template · trades templates · invoice template uk · job costing · roofing forms · flat roof calculator · roofing business · builder templates · excel template · google sheets trade
+**Tags:** roofing bundle · roofer spreadsheet · roofing calculator · roof quote template · trades templates · invoice template uk · job costing · roofing forms · flat roof calculator · roofing business · builder templates · spreadsheet template · editable spreadsheet
 
 ---
 
@@ -30,7 +30,7 @@ How it was made: designed and tested by a UK roofer; built with the help of AI t
 
 **Price:** £22. Only say "save £14" while the individual prices really do total £36.
 
-**Title:** Self Employed Trades Admin Bundle UK | CIS Tracker, Tax Pot, Day Rate Calculator, Tool Register, Price Tracker | Excel
+**Title:** Self Employed Trades Admin Bundle UK | CIS Tracker, Tax Pot, Day Rate Calculator, Tool Register, Price Tracker | Spreadsheets
 
 **Description:**
 The paperwork side of running a trade, sorted. 5 spreadsheets in one download:
@@ -44,4 +44,4 @@ Excel files. They work in Google Sheets and Excel 2019 / Microsoft 365 (the pric
 Record-keeping and planning tools, not tax or legal advice. Tax figures are for the tax year stated in each file.
 How it was made: designed and tested by a UK roofer. Built with the help of AI tools.
 
-**Tags (13):** trades admin · self employed uk · cis tracker · tax planner · day rate calculator · tool inventory · price tracker · trades spreadsheet · builder spreadsheet · roofer spreadsheet · small business uk · excel template · google sheets trade
+**Tags (13):** trades admin · self employed uk · cis tracker · tax planner · day rate calculator · tool inventory · price tracker · trades spreadsheet · builder spreadsheet · roofer spreadsheet · small business uk · spreadsheet template · editable spreadsheet

@@ -50,8 +50,8 @@ const page1 = [
     + "contact Citizens Advice.", { size: 20, bold: true, after: 200 }),
   fieldTable([["Signed for the business", ""], ["Name and position", ""], ["Date", ""]]),
   p("", { after: 120 }),
-  p("Keep this certificate with your house documents. It transfers to a new owner if you sell the property "
-    + "(delete this line if you do not offer that).", { size: 17, italics: true, color: "555555", after: 0 }),
+  p("Keep this certificate with your house documents. Section 6 overleaf says whether it transfers to a new owner.",
+    { size: 17, italics: true, color: "555555", after: 0 }),
 ];
 
 const page2 = [
@@ -69,22 +69,19 @@ const page2 = [
   bullet("Damage from storms or winds beyond normal UK weather, fallen trees, fire, impact or vandalism. Your home insurance may cover these."),
   bullet("Faults caused by work done by anyone else after us, or by changes such as satellite dishes, solar panels or aerials fitted later."),
   bullet("Lack of normal maintenance, e.g. gutters and valleys not cleared, moss left to build up."),
-  bullet("Materials that fail for reasons other than how we fitted them. These are covered by the manufacturer's own warranty where one exists, and we will help you claim."),
+  bullet("Under this guarantee: materials that fail for reasons other than how we fitted them. Where a manufacturer's warranty exists we will help you claim on it. Your legal rights against us for faulty materials we supplied are not affected."),
   bullet("Condensation, or damp from causes other than our work (e.g. rising damp, plumbing leaks)."),
   h("4. How to make a claim"),
   bullet("Contact us as soon as you notice a problem, by phone or email (details on the front), quoting the certificate number."),
   bullet("Please send photos if you can safely take them. Do not go on the roof yourself."),
   bullet("We will arrange to inspect within [X] working days and tell you in writing whether the fault is covered."),
   bullet("If you need emergency work to stop further damage before we can attend, keep receipts and photos and tell us as soon as possible."),
-  h("5. If we cannot put it right"),
+  h("5. If we stop trading"),
   p("If we cease trading, this guarantee ends, because it is given by us. [If you have bought an insurance-backed guarantee "
     + "for this work, its details are: ________. Otherwise delete this sentence.] Your statutory rights against us are not affected."),
   h("6. Transfer"),
   p("[Choose one and delete the other:] This guarantee transfers to the next owner of the property for the rest of the period. / "
     + "This guarantee is for the customer named on the front only."),
-  p("", { after: 60 }),
-  p("This template was made with the help of AI. It is not legal advice. Read it carefully and change it to fit your business "
-    + "before you use it.", { size: 16, italics: true, color: "777777" }),
 ];
 
 const doc = new Document({
