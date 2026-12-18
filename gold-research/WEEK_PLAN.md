@@ -6,10 +6,22 @@ money. He is UK-based (FCA/HMRC). Honesty rules stay: only call something a mone
 (next-bar fills, real costs, three time periods, robustness to small setting changes, fresh-data check) AND a live
 practice run on real prices with fake money. Never fake results. No scams, no manipulation.
 
-Work through this list top to bottom. Tick items with [x] and add a one-line result. Record details in
+**PRIORITY CHANGE (18 Dec, Dec): "save the Golden Butterfly as the go-to when we have a few mill — but we need capital
+NOW and don't have years."** Phase 6 (business) is now the main work; the remaining gold checks continue in the background
+runner only.
+
+Work through this list top to bottom (Phase 6 first). Tick items with [x] and add a one-line result. Record details in
 `FINDINGS_GOLD.md` (gold/markets) or a new file if it's a new area.
 
-## Phase 1 — finish the gold search (minute data 2023–2026, `data/m1/`)
+## Phase 6 — RAISE CAPITAL NOW: online business (MAIN FOCUS) — files in /business/
+- [ ] Research report: AI/lead-generation services for UK trades businesses (roofers, builders): demand, what firms pay,
+      competitors and their prices, best offer, channels to win first clients, UK law (GDPR/PECR for outreach), costs
+- [ ] Research report: selling the trading knowledge/tools honestly (course/subscription): demand, pricing, platforms, risks
+- [ ] Pick the fastest route to first £ (default: trades services) and build the launch kit: offer + pricing, one-page
+      website, outreach scripts, demo tool (e.g. instant roof-quote calculator / missed-call text-back), 30-day action plan
+- [ ] Build the actual product/demo so Dec can show it to a client the day he's back
+
+## Phase 1 — finish the gold search (background only now) (minute data 2023–2026, `data/m1/`)
 - [ ] Minute-data download back to 2023-01-01 complete (`dukascopy_m1.py 2023-01-01 2`, restart if stalled)
 - [ ] Zone recovery exact setting ($20 zone, starts 07:00/13:30 UK) + price-scaled version (PCT=0.55) on 2023–Jul 2025
 - [ ] London breakout exact rules + variants on 2023–Jul 2025

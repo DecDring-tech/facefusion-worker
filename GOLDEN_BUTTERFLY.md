@@ -1,4 +1,7 @@
-# The product: a tested way to grow money — "Golden Butterfly" portfolio (UK edition)
+# SAVED PLAYBOOK — Golden Butterfly portfolio (UK edition)
+
+> **Status (Dec's decision, 18 Dec 2026):** this is the **go-to home for capital once we have serious money** ("when we have a few mill").
+> It is not the plan for raising money now — it compounds money we already have. Current priority: build income first.
 
 *Prepared 18 Dec 2026. Not financial advice. Past results do not guarantee future results.*
 

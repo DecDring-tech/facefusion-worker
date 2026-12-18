@@ -41,6 +41,12 @@ markets, brokers, strategies, risk, trading psychology, or UK tax/regulation of 
 5. If the vault is missing something, wrong, or out of date (items marked ⏳ are time-sensitive),
    say so, answer from your best knowledge, and offer to update the vault.
 
+## 📌 Saved decisions (Dec)
+- **Golden Butterfly portfolio = the go-to for long-term capital** once there is serious money (`GOLDEN_BUTTERFLY.md`;
+  tested: +9.6%/yr in GBP 2005–2026, worst drop −14%, every 5-year window positive). Not the plan for raising money now.
+- **Current priority (from 18 Dec 2026): raise capital now** through an online business, not trading — see
+  `business/` and `gold-research/WEEK_PLAN.md`. No short-term trading strategy has passed honest testing.
+
 ## 🐸 Meme Coin Knowledge Vault — ARCHIVED
 
 The meme-coin vault is in `meme-coin-vault/` (index: `00-ROADMAP.md`, glossary: `15-glossary.md`), and the
