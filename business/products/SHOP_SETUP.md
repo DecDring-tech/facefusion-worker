@@ -64,3 +64,10 @@ Spacing them out looks natural and lets you fix problems early. Don't pay for Et
 - Tell me which products get views but no sales (title/photo problem) and which get no views (search problem). I'll rewrite titles and tags.
 - Post a short "I made this for myself" in your local trade Facebook groups only where the group rules allow it, and say it's yours.
 - Every February: I re-check the tax figures and you re-upload the updated files.
+
+## Rule added 18 Dec 2026 — cancellation notices (from the product 02/08 reviews)
+None of our quote products (01, 02, 07) or the paperwork pack (08) include the cancellation information or the model
+cancellation form a roofer must give homeowners for jobs agreed at the customer's home or by phone/email (Consumer
+Contracts Regulations 2013). Each one now says so in the file and the listing. We do NOT write our own cancellation
+notice (same reason as §5.7: legal wording written by AI shouldn't be sold) — buyers are pointed to their trade body or
+the official model form on legislation.gov.uk. A possible later product: only if a solicitor or trade body writes/checks it.

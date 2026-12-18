@@ -25,7 +25,8 @@ for i,(t,f) in enumerate([("Trades Quote & Invoice Template (UK)",H1),("",BLK),
 ("• CIS deduction — tick Yes when invoicing a contractor under the Construction Industry Scheme. The deduction is worked out on the labour lines only (not materials, not VAT).",BLK),
 ("• For CIS, mark materials you bought for the job AND plant hire (e.g. scaffold hire) as Materials — HMRC guidance (CIS340) treats them as materials, so no deduction is taken from them.",BLK),
 ("• Enter materials at what they cost you. If you add a mark-up, put the mark-up on a Labour line — CIS is only taken off the actual cost of materials, so the contractor will deduct CIS from any mark-up.",BLK),
-("• If you trade as a sole trader under a business name, put your own name in 'My details' so it shows on the documents.",BLK),("",BLK),
+("• If you trade as a sole trader under a business name, put your own name in 'My details' so it shows on the documents.",BLK),
+("• Homeowner jobs agreed at the customer's home, or by phone or email, usually come with a 14-day right to cancel (Consumer Contracts Regulations 2013). You must give the cancellation information and the model cancellation form with your quote, or you may not get paid for work done in the 14 days. This file does NOT include them — get them from your trade body or legislation.gov.uk.",BLK),("",BLK),
 ("Rules come from gov.uk VAT invoice guidance, the VAT domestic reverse charge for building and construction services, and CIS guidance. Check gov.uk if unsure — this is a template, not tax advice.",Font(name=F,size=9,italic=True)),
 ("Colour key: yellow cells with blue text = you type. The rest is calculated. Opens with EXAMPLE details — replace them.",BLK)],1):
     c=hw.cell(i,1,t); c.font=f; c.alignment=Alignment(wrap_text=True)

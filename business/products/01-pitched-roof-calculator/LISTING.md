@@ -37,7 +37,7 @@ You enter YOUR merchant prices once — the file opens with an example job and e
 
 What you get: 1 × Excel file (.xlsx). Works in Microsoft Excel and Google Sheets (free). Instant download.
 
-Please note: this is an estimating aid. You are responsible for checking quantities and prices before you quote. Always check on site and follow the manufacturer's fixing specification and BS 5534. Tile sizes and gauges in the file are typical values — edit them to match your product.
+Please note: this is an estimating aid. You are responsible for checking quantities and prices before you quote. It does not include the cancellation notice you must give homeowners for jobs agreed at their home. Always check on site and follow the manufacturer's fixing specification and BS 5534. Tile sizes and gauges in the file are typical values — edit them to match your product.
 
 How it was made: designed for UK roofers; the spreadsheet was built with the help of AI tools and the formulas were checked against worked examples. (Change to "designed and tested by a UK roofer" only after Dec's TEST_DAY test — see SHOP_SETUP.md.)
 

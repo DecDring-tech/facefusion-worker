@@ -42,7 +42,7 @@ A quote and invoice template made for UK trades — it handles the awkward bits 
 
 What you get: 1 × Excel file (.xlsx) with Quote and Invoice tabs. Works in Excel and Google Sheets. Instant download.
 
-Please note: a template, not tax advice. Check gov.uk if you're unsure which VAT treatment applies to a job.
+Please note: a template, not tax advice. Check gov.uk if you're unsure which VAT treatment applies to a job. It does not include the cancellation notice and model cancellation form you must give homeowners for jobs agreed at their home or by phone/email.
 
 How it was made: designed and tested by a UK roofer; the spreadsheet was built with the help of AI tools.
 

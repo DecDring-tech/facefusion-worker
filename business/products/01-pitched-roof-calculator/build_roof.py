@@ -46,6 +46,7 @@ lines=[("UK Pitched Roof Quote & Materials Calculator",H1),("",BLK),
 ("• Plain tiles and slates (double-lap): the sheet adds an eaves course and a top course, and counts tile-and-a-half / slate-and-a-half for the verges — put their price on the Tile data tab.",BLK),
 ("• Waste: 10% suits a simple gable roof. Use more (e.g. 15%) for hipped roofs or roofs with valleys, which need more cutting.",BLK),
 ("• You are responsible for checking quantities and prices before you send a quote.",BLK),
+("• Homeowner jobs agreed at the customer's home, or by phone or email, usually come with a 14-day right to cancel (Consumer Contracts Regulations 2013). You must give the cancellation information and the model cancellation form with your quote, or you may not get paid for work done in the 14 days. This file does NOT include them — get them from your trade body or legislation.gov.uk.",BLK),
 ("• Hipped slopes: enter width at ridge as 0 for a triangle (hip end) or the ridge length for a trapezoid.",BLK),
 ("• Works in Microsoft Excel and Google Sheets (File > Import).",BLK)]
 for i,(t,f) in enumerate(lines,1):
