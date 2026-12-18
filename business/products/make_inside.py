@@ -29,10 +29,11 @@ OVERRIDE = {  # (product folder prefix, tab) -> description, where A1 is a colum
     ("21", "Enquiries"): "Every enquiry: source, quote, won or lost",
     ("21", "Spend"): "Every lead fee, listing, leaflet and advert",
     ("13", "Price log"): "Every price from receipts and merchant quotes",
+    ("13", "Lists"): "Your merchants and the items you buy (step 1)",
     ("15", "Dashboard"): "Kit value, missing serials, ladders and dates due", ("15", "Tools"): "Serial numbers, values, where kept",
     ("17", "Timesheet"): "One line per person, per job, per day", ("17", "Jobs"): "Hours, people and labour cost per job",
 }
-SKIP = {"Lists"}
+SKIP = set()  # every visible tab is listed, so the tab count is true
 TPL = """<!DOCTYPE html><html><head><meta charset="utf-8"><style>
 body{margin:0;width:1500px;height:1125px;font-family:Arial,Helvetica,sans-serif;background:#1F3864;color:#fff;overflow:hidden}
 .w{padding:80px 90px}
