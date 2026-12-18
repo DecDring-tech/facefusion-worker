@@ -83,3 +83,10 @@ open, sell at the next open after the first red minute (or a max hold of 1/3/10/
 big FINAL-period averages come from a handful of freak coins, which is luck, not a pattern. Real slippage
 when chasing a coin that just went up 20%+ a minute three times is far worse than 3%, so live it would be
 worse still.
+
+## 2026-12-18 — SAVE 2 CLOSED (Dec switched to gold)
+Final state: run-up-to-graduation 9,469 standard launches / 192 graduated, 0 of 240 rules pass;
+green-candle 0 of 192; smart-wallet live practice 69 closed, 12 won, -1.41 SOL at 0.1 SOL a coin.
+Conclusion: buying meme coins from the outside with public information loses after real costs. The money
+goes to coin creators/insiders, platforms and bots (fees), paid promoters and the fastest bots.
+Hourly routine disabled (not deleted); recorder and live practice stopped. All data kept here.
