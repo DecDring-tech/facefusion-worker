@@ -97,3 +97,5 @@ not a steady edge: it fails the "win in all three periods" rule in every variant
   lowered returns in pounds without reliably lowering drops.
 - **Conclusion:** the only thing that passed every test is long-term ownership of a diversified mix (investing, not
   trading). Written up for Dec in `PRESENTATION.md`.
+- **Robustness (`portfolios_robust.py`, pounds):** every 5-year window starting each month 2005–2021 made money for all four
+  mixes. Golden Butterfly: worst +4.8%/yr, median +9.7%, best +15.0% (195 windows, 0% losing).

@@ -16,6 +16,7 @@ What **did** make money in every period tested is simple: **own a fixed mix of f
 | Worst drop from a peak | **−14%** |
 | Losing calendar years | **2 out of 22** (2006, 2022) |
 | Oldest half of the data / next quarter / newest quarter | +10.1% / +11.1% / +7.0% a year — positive in all three |
+| **Every 5-year stretch since 2005** (195 start dates) | **all made money** — worst +4.8%/yr, typical +9.7%/yr, best +15.0%/yr |
 
 What that would have meant: **£10,000 in mid-2005 → roughly £72,000 by late 2026**, with no trading, no screens, no bots
 to babysit. It will not make millions fast. It is the one thing in this whole project that has passed every test.
