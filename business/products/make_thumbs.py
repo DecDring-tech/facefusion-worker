@@ -42,7 +42,7 @@ JOBS = [
      "CIS Contractor Monthly Pack", ["Subcontractor register", "Monthly return figures", "Payment & deduction statements",
                                      "Pay-HMRC-by dates"], ".xlsx spreadsheet · UK", "Example data shown"),
     ("05-job-costing-tracker", "Trades-Job-Costing-and-Profit-Tracker.xlsx", 2,
-     "Job Costing & Profit Tracker", ["Quote vs actual cost per job", "Profit by job and by month", "Win rate & lost-quote value",
+     "Job Costing & Profit Tracker", ["Quote vs actual cost per job", "Profit by job and by month", "Win rate & costs on lost quotes",
                                       "One-page dashboard"], ".xlsx spreadsheet", "Example data shown"),
     ("07-quote-invoice-pack", "Trades-Quote-and-Invoice-Template-UK.xlsx", 3,
      "Quote & Invoice Template", ["No VAT, VAT or reverse charge", "CIS deduction shown", "Quote and invoice in one file",
