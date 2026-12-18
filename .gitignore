@@ -16,3 +16,6 @@ meme coin internals/**/data/
 # gold minute data (re-downloadable with gold-research/dukascopy_m1.py)
 gold-research/data/m1/
 gold-research/data/m1_raw/
+gold-research/runner_heartbeat.log
+gold-research/queue.json
+gold-research/queue.json.tmp
