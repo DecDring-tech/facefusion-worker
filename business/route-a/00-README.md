@@ -19,6 +19,7 @@ reports) inside accounts that are in Dec's name. Dec's only jobs are the ones th
 | Build each client's kit: site copy, GBP set-up text, posts, text templates, monthly report | **Claude** | `06-setup-guide.md` | Click-by-click tool set-up: GoHighLevel or a cheap DIY stack (Twilio + Make + Carrd), costs, tests, what can go wrong |
 | `leaflet.html` | A5 leave-behind leaflet for the rep (print to PDF) |
 | `demo-site/index.html` | Example roofer website for demos |
+| `example-client/` | A full worked example for a FICTIONAL roofer: what a client gets in week 1 |
 | `client-templates/` |
 | Click "publish"/"send" inside the tools | **Dec**, about 10–20 min per new client | Claude has no logins to Dec's tools unless Dec connects them. |
 
