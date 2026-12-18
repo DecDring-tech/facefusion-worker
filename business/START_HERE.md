@@ -2,20 +2,22 @@
 
 ## The honest headline
 - **Trading:** about 400 strategy and setting tests on gold minute data, 2023–2026, with real costs. That covers ICT, London breakout,
-  zone recovery/hedging, 30 classic strategies, plus EUR/USD and US500. **Nothing passed.** There is no "click start" trading bot
-  that makes money, and I won't pretend there is. Proof: `gold-research/FINDINGS_GOLD.md` §13.
+  zone recovery/hedging, 30 classic strategies, plus US500 on the same four years of minute data (0 of 59 passed). **Nothing passed.** There is no "click start" trading bot
+  that makes money, and I won't pretend there is. Proof: `gold-research/FINDINGS_GOLD.md` §13–14.
 - **Long-term money:** the Golden Butterfly portfolio works (`GOLDEN_BUTTERFLY.md`) — for when there's capital.
 - **Money now:** two businesses are built and ready. Neither is guaranteed. They need you for the legal bits only,
   because accounts and payments have to be in a real person's name.
 
-## Route B — digital products (fastest to switch on; about 3 hours of your time in total)
-Fourteen products (one also as a KDP paperback) and a bundle are finished in `business/products/`. They are UK roofing calculators, a CIS tracker, job costing,
-an invoice template, a day-rate calculator, a tools/van register and job forms. All are formula-checked.
+## Route B — digital products (fastest to switch on; about 2½–3½ hours for the first five, 6–8 hours to get everything listed)
+Fifteen products (two also as KDP paperbacks) and two bundles are finished in `business/products/`. They are UK roofing calculators, a CIS tracker, job costing,
+an invoice template, a day-rate calculator, a tools/van register, a roof survey notebook and job forms. All are formula-checked.
 1. Open an Etsy seller account in your name (30 min). Your ID and a bank account are needed. Etsy's £0.16-ish listing fee is per listing.
 2. For each product: use it once on a real job, tell me anything that's off, and take screenshots (15–30 min each).
    **This step is required, not optional.** Since 22 Oct 2026 Etsy bans listings made with no human involvement,
    and your real-world testing is what makes them genuinely yours.
 3. Copy the title, description and tags from each `LISTING.md` (5 min each). Keep the "made with the help of AI tools" line.
+   **Suggested first five** (quickest to test, widest appeal): 07 quote & invoice template, 14 day-rate calculator,
+   01 pitched roof calculator, 05 job costing tracker, 15 tools & van register. List the rest over the following weeks.
 4. Realistic: £0 in month 1. Most likely £0–£300/month in year 1, more if 2–4 products catch on. See `03-marketplace-products-research.md`.
 
 ## Route A — the roofer kit, sold by a rep (bigger, slower)
@@ -36,5 +38,6 @@ Everything is in `business/route-a/`:
 - [ ] Never paste passwords or API keys into the chat. Use the account settings pages.
 
 ## Still running in the background
-- EUR/USD, US500 and silver minute data downloads → the same strategy tests will run on them (honest results, either way).
+- US500: tested on full data 18 Dec, nothing passed (FINDINGS §14). EUR/USD and silver minute data are still downloading →
+  the same strategy tests will run on them (honest results, either way).
 - `business/WORK_LOG.md` has an hourly record of what was done.
