@@ -14,9 +14,9 @@ Work through this list top to bottom (Phase 6 first). Tick items with [x] and ad
 `FINDINGS_GOLD.md` (gold/markets) or a new file if it's a new area.
 
 ## Phase 6 — RAISE CAPITAL NOW: online business (MAIN FOCUS) — files in /business/
-- [ ] Research report: AI/lead-generation services for UK trades businesses (roofers, builders): demand, what firms pay,
+- [x] DONE business/01: recommend 'Roofer Never-Miss-a-Job Kit' £395 setup + £149/mo (founding £195), 5 clients ≈ £450–500/mo profit, 20 ≈ £2.5k/mo. Original item: Research report: AI/lead-generation services for UK trades businesses (roofers, builders): demand, what firms pay,
       competitors and their prices, best offer, channels to win first clients, UK law (GDPR/PECR for outreach), costs
-- [ ] Research report: selling the trading knowledge/tools honestly (course/subscription): demand, pricing, platforms, risks
+- [x] DONE business/02: legal but slow without an audience (1–6 months to first £1k); don't sell the bot on profit claims; services are faster. Original item: Research report: selling the trading knowledge/tools honestly (course/subscription): demand, pricing, platforms, risks
 - [ ] Pick the fastest route to first £ (default: trades services) and build the launch kit: offer + pricing, one-page
       website, outreach scripts, demo tool (e.g. instant roof-quote calculator / missed-call text-back), 30-day action plan
 - [ ] Build the actual product/demo so Dec can show it to a client the day he's back
