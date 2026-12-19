@@ -45,6 +45,7 @@ AI use is disclosed in every listing, no brand names, no "HMRC approved"/"MTD co
 | — | Roofer Site & Yard Bundle (22, 23, 24, 25, 26) | ✅ Listing ready (`BUNDLE-LISTING.md`, bundle 4) — list after the five | £18 |
 | — | Win It, Book It, Bill It Bundle (21, 07, 28, 27, 20; overlaps bundles 1 and 3) | ✅ Listing ready (`BUNDLE-LISTING.md`, bundle 5) — list after the five | £20 |
 | — | Sole Trader & Small Team Bundle (29, 09, 10, 17, 30) | ✅ Listing ready (`BUNDLE-LISTING.md`, bundle 6) — list after all 5 are tested and live; overlaps B2 (09) and B3 (17) | £20 |
+| — | Trades Costs Bundle (31, 32, 33, 13, 14) | ✅ Listing ready (`BUNDLE-LISTING.md`, bundle 7) — list after all 5 are tested and live; overlaps B2 (13, 14) | £17 |
 
 **Listing images:** `make_thumbs.py` makes a 3000×2250 Etsy thumbnail (`etsy-thumbnail.png`) from a render of the REAL file
 (captioned "Example data shown" / "Actual page from the book"). Done for every product (01–05, 07–19). Dec's own photos/screenshots of

@@ -146,3 +146,29 @@ Some files are also in our other bundles: check before you buy.
 How it was made: designed for UK roofers and trades. Built with the help of AI tools.
 
 **Tags (13):** trades bundle · bookkeeping uk · cash book · tax pot · mileage log · timesheet · holiday planner · sole trader · self employed uk · small business uk · roofer spreadsheet · trades spreadsheet · spreadsheet template
+
+# Bundle 7 — Trades Costs Bundle (list AFTER 31, 32, 33, 13, 14 are tested and live)
+
+**Contents:** 31 van mileage vs actual costs checker (£5) + 32 supplier invoice & statement checker (£5) + 33 hire or buy
+calculator (£4) + 13 materials price tracker (£6) + 14 day rate & pricing calculator (£7) = £27 separately.
+Overlap: 13 and 14 are also in Bundle 2. Say so in the shop FAQ so nobody buys the same file twice.
+
+**Price:** £17. Only say "save £10" while the individual prices really do total £27.
+
+**Title:** Trades Costs Bundle UK | Van Mileage vs Actual Costs, Supplier Statement Checker, Hire or Buy, Day Rate Calculator
+
+**Description:**
+Know what things really cost: the van, the merchants, the kit and your own time. 5 spreadsheets in one download:
+• Van mileage vs actual costs checker (55p a mile or the real costs: which is more, and which you're allowed; working from home flat rate)
+• Supplier invoice & statement checker (what you owe each merchant, what's overdue, does their statement match)
+• Hire or buy calculator (yearly cost of hiring vs owning tools and plant, break-even hire days)
+• Materials price tracker (prices from each merchant over time, price rises)
+• Day rate & pricing calculator (what to charge to cover your costs and pay yourself)
+
+5 Excel files, made for desktop Microsoft Excel (not tested in Google Sheets or Numbers). Instant download.
+Templates that add up what you type, not tax, accounting or financial advice: each file's Start Here tab says what it
+leaves out and points to the official guidance where there is any.
+Some files are also in our other bundles: check before you buy.
+How it was made: designed for UK roofers and trades. Built with the help of AI tools.
+
+**Tags (13):** trades bundle · mileage allowance · supplier invoices · hire or buy · day rate · materials prices · cost calculator · sole trader uk · self employed uk · small business uk · roofer spreadsheet · trades spreadsheet · spreadsheet template
