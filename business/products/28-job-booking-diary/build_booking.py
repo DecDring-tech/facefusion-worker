@@ -81,8 +81,8 @@ lines = [
     ("2. 'Days off': bank holidays for England and Wales 2026–2028 are filled in. Add your own holidays and shutdown days.", NORM),
     ("   Scotland and Northern Ireland have different bank holidays: change the list (gov.uk/bank-holidays).", NORM),
     ("3. 'Jobs': one row per job: name, customer, site, team, status, start date and working days (your estimate).", NORM),
-    ("   As you get ready, fill in the dates you ordered materials, booked scaffold or a skip (or type 'Not needed'),", NORM),
-    ("   told the customer the start date, and the deposit you asked for and received.", NORM),
+    ("   As you get ready, fill in the date you ordered materials and arranged scaffold or a skip (or type 'Not needed'),", NORM),
+    ("   the date you told the customer the start date, and the deposit you asked for and received.", NORM),
     ("   Keep the status up to date: Quoted → Booked → In progress → Finished (or Postponed / Cancelled).", NORM),
     ("4. 'Dashboard': jobs and value booked, working days and weeks booked ahead per team, the next free day, a 12-week", NORM),
     ("   planner (days booked per team each week), and the to-do list. 'To do' is the same list, printable.", NORM),
@@ -91,14 +91,19 @@ lines = [
     ("", NORM),
     ("COLOUR KEY", BOLD),
     ("Blue text on yellow = type here.   Green = worked out.   'Check' says OK or what's wrong; rows that are not OK are left out", NORM),
-    ("of the planner until they're fixed. The example jobs, people and prices are made up: replace them with your own.", NORM),
+    ("of everything (Dashboard counts, team days, clash check, planner) until they're fixed. The Dashboard says how many.", NORM),
+    ("The example jobs, people and prices are made up: replace them with your own.", NORM),
     ("", NORM),
     ("GOOD TO KNOW", BOLD),
     ("• Working days are Monday to Friday, less the days on the 'Days off' tab. A job's finish date is worked out from its", NORM),
     ("  first working day on or after the start date. Weather isn't known in advance: when a job slips, change its start", NORM),
     ("  date or days, and the finish date, the planner and the clash check all move with it.", NORM),
     ("• 'Weeks booked ahead' counts booked working days from today and divides by 5. Gaps between jobs aren't counted,", NORM),
-    ("  so also look at the 12-week planner and the next free day.", NORM),
+    ("  so also look at the 12-week planner and each team's next free working day.", NORM),
+    ("• The Days off list applies to every team, and Saturdays are never counted as working days. If one person is off,", NORM),
+    ("  add a day or two to that team's jobs instead. A job running past its planned finish shows on the to-do list until you", NORM),
+    ("  add days or set it to Finished.", NORM),
+    ("• Renamed a team in Settings? Change it on the Jobs tab too (Home > Find & Select > Replace).", NORM),
     ("• Only keep the customer details you need for the job, and keep the file somewhere safe (UK GDPR).", NORM),
     ("", NORM),
     ("• Made for desktop Microsoft Excel. Uses only long-standing functions and no macros. Not tested in Google Sheets or Numbers.", NORM),
@@ -116,6 +121,7 @@ Ls["A1"] = "Status"; Ls["A1"].font = BOLD; Ls.column_dimensions["A"].width = 30
 for i, v in enumerate(STATUSES, 2):
     Ls[f"A{i}"] = v
 Ls["C1"] = "These lists drive the drop-downs and the formulas: don't change them."; Ls["C1"].font = GREY
+Ls.sheet_state = "hidden"
 SL = f"Lists!$A$2:$A${len(STATUSES) + 1}"
 
 # ---------- Settings ----------
@@ -146,8 +152,8 @@ for i, r in enumerate(range(T1, T2 + 1)):
     S[f"C{r}"].font = REDF
 TL = f"Settings!$B${T1}:$B${T2}"; TK = f"Settings!$E${T1}:$E${T2}"
 S.column_dimensions["E"].hidden = True
-S["D16"] = ('=IF(ISERROR(B5),"Test date: error value, clear it. ",IF(AND(TRIM(B5&"")<>"",OR(NOT(ISNUMBER(B5)),N(B5)<36526)),"Test date: type a date or leave blank. ",""))'
-            '&IF(E7<>B7,"Reminder days: type a whole number from 1 to 90 (10 is used until you do). ","")'
+S["D16"] = ('=IF(ISERROR(B5),"Test date: error value, clear it. ",IF(AND(TRIM(B5&"")<>"",OR(NOT(ISNUMBER(B5)),N(B5)<36526,N(B5)>73051)),"Test date: type a date or leave blank. ",""))'
+            '&IF(ISERROR(B7),"Reminder days: error value, retype it (10 is used until you do). ",IF(E7<>B7,"Reminder days: type a whole number from 1 to 90 (10 is used until you do). ",""))'
             f'&IF(COUNTIF(C{T1}:C{T2},"SAME*")>0,"Two teams have the same name. ","")'
             f'&IF(COUNTIF(C{T1}:C{T2},"ERROR*")>0,"A team name has an error value. ","")'
             f'&IF(SUMPRODUCT(--(E{T1}:E{T2}<>""))=0,"Type at least one team (e.g. Me). ","")')
@@ -169,7 +175,8 @@ Do = wb.create_sheet("Days off")
 Do["A1"] = "Days off (bank holidays and your own)"; Do["A1"].font = H1
 Do["A2"] = ("England and Wales bank holidays 2026–2028 from gov.uk/bank-holidays (checked 19 Dec 2026). Scotland and Northern "
             "Ireland differ: change the list. Add your own holidays and shutdowns in the empty rows.")
-Do["A2"].font = GREY
+Do["A2"].font = GREY; Do["A2"].alignment = Alignment(wrap_text=True, vertical="top")
+Do.merge_cells("A2:D3"); Do.row_dimensions[2].height = 30
 for j, (h, w) in enumerate(zip(["Date", "What", "h: date num", "Check"], [16, 40, 10, 34]), 1):
     c = Do.cell(row=5, column=j, value=h); c.font = H2 if j != 3 else GREY
     if j != 3:
@@ -192,7 +199,7 @@ dv = DataValidation(type="date", operator="between", formula1="36526", formula2=
                     showErrorMessage=True, errorTitle="Date", error="Type a date, e.g. 24/12/2026.")
 Do.add_data_validation(dv); dv.add(f"A{H1R}:A{H2R}")
 Do.freeze_panes = "A6"
-Do.print_area = f"A1:D{H2R}"; Do.page_setup.fitToWidth = 1; Do.page_setup.fitToHeight = 0
+Do.page_setup.fitToWidth = 1; Do.page_setup.fitToHeight = 0
 Do.sheet_properties.pageSetUpPr.fitToPage = True
 
 # ---------- Jobs ----------
@@ -202,15 +209,15 @@ Jb["A2"] = (f"One row per job (up to {J2 - J1 + 1}). Booked and In progress jobs
             "Scaffold / skip: the date you booked it, or type 'Not needed'.")
 Jb["A2"].font = GREY
 jh = ["Job name", "Customer", "Site / address", "Team (pick)", "Status (pick)", "Start date", "Working\ndays", "Job price £",
-      "Deposit\nasked £", "Deposit\nreceived £", "Materials\nordered on", "Scaffold / skip\nbooked on", "Customer told\nstart date on",
+      "Deposit\nasked £", "Deposit\nreceived £", "Materials ordered\n(date or\nNot needed)", "Scaffold / skip\narranged (date\nor Not needed)", "Date you told\nthe customer\nthe start date",
       "Notes", "First\nworking day", "Planned\nfinish", "Days to\nstart", "Next step", "Check"]
-widths = [24, 18, 22, 12, 20, 12, 8, 12, 10, 10, 12, 14, 13, 18, 15, 15, 8, 46, 30]
+widths = [24, 18, 22, 12, 20, 12, 10, 12, 10, 10, 14, 15, 14, 18, 15, 15, 8, 46, 30]
 for j, (h, w) in enumerate(zip(jh, widths), 1):
     c = Jb.cell(row=5, column=j, value=h); c.font = H2; c.fill = HFILL; c.border = BOX
     c.alignment = Alignment(wrap_text=True, vertical="center"); Jb.column_dimensions[c.column_letter].width = w
-Jb.row_dimensions[5].height = 45
+Jb.row_dimensions[5].height = 58
 helpers = ["any", "name key", "team#", "status#", "ok", "active", "first day", "finish", "team key", "clash", "todo key",
-           "problem key", "days left", "deposit due", "missing", "check", "next step", "price", "typed over"]
+           "problem key", "days left", "deposit due", "missing", "check", "next step", "price", "typed over", "free raw", "free cand"]
 HC = {h: CL_(20 + i) for i, h in enumerate(helpers)}          # T, U, V, ...
 WK1 = 20 + len(helpers)                                        # first weekly column
 WKC = [CL_(WK1 + k) for k in range(NW)]
@@ -236,34 +243,34 @@ for r in range(J1, J2 + 1):
     Jb[g["name key"]] = "=" + key(f"A{r}")
     Jb[g["team#"]] = f'=IF(ISERROR(D{r}),0,IF(TRIM(D{r}&"")="",0,IFERROR(MATCH(TRUE,INDEX({TK}={key(f"D{r}")},0),0),0)))'
     Jb[g["status#"]] = "=" + pick(f"E{r}", SL)
-    st = g["status#"]; ld = f"OR({st}=2,{st}=3,{st}=4)"
+    st = g["status#"]; ld = f"OR({st}=2,{st}=3,{st}=4)"; act = f"OR({st}=2,{st}=3)"
+    def nn(c):
+        return f'OR({key(c)}="NOT NEEDED",{key(c)}="N/A",{key(c)}="NA",{key(c)}="NONE",{key(c)}="-")'
     Jb[g["check"]] = "=" + chain([
         (f"SUMPRODUCT(--ISERROR(A{r}:N{r}))>0", '"ERROR VALUE IN ROW: RETYPE IT"'),
         (f'{g["any"]}=0', '""'),
         (f'{g["name key"]}=""', '"TYPE A JOB NAME"'),
-        (f'SUMPRODUCT(--(${HC["name key"]}${J1}:${HC["name key"]}${J2}={g["name key"]}))>1', '"SAME JOB NAME TWICE"'),
         (f'TRIM(E{r}&"")=""', '"PICK A STATUS"'),
         (f"{st}=0", '"STATUS NOT IN LIST"'),
-        (f'AND(TRIM(D{r}&"")<>"",{g["team#"]}=0)', '"TEAM NOT IN SETTINGS"'),
+        (f'AND({act},TRIM(D{r}&"")<>"",{g["team#"]}=0)', '"TEAM NOT IN SETTINGS (RENAMED? CHANGE IT HERE TOO)"'),
         (f'AND(OR({st}=2,{st}=3),TRIM(D{r}&"")="")', '"PICK A TEAM"'),
-        (f'AND({ld},TRIM(F{r}&"")="")', '"NO START DATE"'),
+        (f'AND({act},TRIM(F{r}&"")="")', '"NO START DATE"'),
         (baddate(f"F{r}"), '"START: TYPE A REAL DATE"'),
-        (f'AND({ld},TRIM(G{r}&"")="")', '"HOW MANY WORKING DAYS?"'),
+        (f'AND({act},TRIM(G{r}&"")="")', '"HOW MANY WORKING DAYS?"'),
         (f'AND(TRIM(G{r}&"")<>"",OR(NOT(ISNUMBER(G{r})),N(G{r})<1,N(G{r})>500,INT(N(G{r}))<>N(G{r})))', '"WORKING DAYS: WHOLE NUMBER, 1 OR MORE"'),
-        (f'AND(OR({st}=3,{st}=4),ISNUMBER(F{r}),INT(N(F{r}))>{TODAY})', '"STARTED OR FINISHED BUT THE START DATE IS IN THE FUTURE"'),
         (f'OR(AND(TRIM(H{r}&"")<>"",NOT(ISNUMBER(H{r}))),N(H{r})<0)', '"PRICE: NUMBER, 0 OR MORE"'),
         (f'OR(AND(TRIM(I{r}&"")<>"",NOT(ISNUMBER(I{r}))),N(I{r})<0)', '"DEPOSIT ASKED: NUMBER, 0 OR MORE"'),
         (f'OR(AND(TRIM(J{r}&"")<>"",NOT(ISNUMBER(J{r}))),N(J{r})<0)', '"DEPOSIT RECEIVED: NUMBER, 0 OR MORE"'),
-        (pastdate(f"K{r}"), '"MATERIALS ORDERED: A REAL DATE, NOT IN THE FUTURE"'),
-        (f'AND({key(f"L{r}")}<>"NOT NEEDED",{pastdate(f"L{r}")})', '"SCAFFOLD / SKIP: A DATE OR \'NOT NEEDED\'"'),
-        (pastdate(f"M{r}"), '"CUSTOMER TOLD: A REAL DATE, NOT IN THE FUTURE"'),
+        (f'AND(NOT({nn(f"K{r}")}),{baddate(f"K{r}")})', '"MATERIALS: A DATE OR \'NOT NEEDED\'"'),
+        (f'AND(NOT({nn(f"L{r}")}),{baddate(f"L{r}")})', '"SCAFFOLD / SKIP: A DATE OR \'NOT NEEDED\'"'),
+        (baddate(f"M{r}"), '"TOLD THE CUSTOMER: TYPE A REAL DATE"'),
     ], '"OK"')
     Jb[f"S{r}"] = f'={g["check"]}'
     ok = g["ok"]
     Jb[ok] = f'=IF({g["check"]}="OK",1,0)'
     Jb[g["active"]] = f'=IF({ok}<>1,0,IF(OR({st}=2,{st}=3),1,0))'
     Jb[g["first day"]] = f'=IF({ok}<>1,0,IF(AND({ld},ISNUMBER(F{r})),WORKDAY(INT(F{r})-1,1,{HOL}),0))'
-    Jb[g["finish"]] = f'=IF({g["first day"]}=0,0,WORKDAY({g["first day"]},G{r}-1,{HOL}))'
+    Jb[g["finish"]] = f'=IF({g["first day"]}=0,0,WORKDAY({g["first day"]},MAX(1,N(G{r}))-1,{HOL}))'
     Jb[g["team key"]] = f'=IF({g["active"]}=1,INDEX({TK},{g["team#"]}),"")'
     fd, fn = g["first day"], g["finish"]
     Jb[g["clash"]] = (f'=IF({g["active"]}<>1,0,IF(SUMPRODUCT(({jr("team key")}={g["team key"]})*({jr("active")}=1)'
@@ -271,7 +278,7 @@ for r in range(J1, J2 + 1):
     Jb[g["days left"]] = f'=IF(OR({g["active"]}<>1,{fn}<{TODAY}),0,NETWORKDAYS(MAX({fd},{TODAY}),{fn},{HOL}))'
     Jb[g["deposit due"]] = f'=IF({g["active"]}<>1,0,MAX(0,ROUND(N(I{r})-N(J{r}),2)))'
     Jb[g["price"]] = f'=IF({ok}=1,N(H{r}),0)'
-    Jb[g["missing"]] = (f'=IF({g["active"]}<>1,"",IF(TRIM(K{r}&"")="","order materials, ","")'
+    Jb[g["missing"]] = (f'=IF({g["active"]}<>1,"",IF(TRIM(K{r}&"")="","order materials (or type Not needed), ","")'
                         f'&IF(TRIM(L{r}&"")="","book scaffold / skip (or type Not needed), ","")'
                         f'&IF({g["deposit due"]}>0,"deposit "&TEXT({g["deposit due"]},"£#,##0.00")&" not in, ","")'
                         f'&IF(TRIM(M{r}&"")="","tell the customer, ",""))')
@@ -288,20 +295,24 @@ for r in range(J1, J2 + 1):
         (f"{ok}<>1", '""'),
         (f"{st}=1", '"Quoted: not booked yet"'),
         (f"{st}=2", booked),
-        (f"{st}=3", f'IF({fn}<{TODAY},"PAST THE PLANNED FINISH: SET FINISHED, OR ADD DAYS","In progress: planned finish "&TEXT({fn},"ddd dd/mm"))'),
-        (f"{st}=4", '"Finished"'),
+        (f"{st}=3", f'IF({fd}>{TODAY},"IN PROGRESS BUT THE START DATE IS IN THE FUTURE: CHECK IT",IF({fn}<{TODAY},"PAST THE PLANNED FINISH: SET FINISHED, OR ADD DAYS","In progress: planned finish "&TEXT({fn},"ddd dd/mm")))'),
+        (f"{st}=4", f'IF(AND(ISNUMBER(F{r}),INT(N(F{r}))>{TODAY}),"Finished (but the start date is in the future?)","Finished")'),
         (f"{st}=5", '"Postponed: pick a new date"'),
     ], '"Cancelled"')
     Jb[g["next step"]] = f'=IF({g["clash"]}=1,"CLASH: "&TRIM(D{r}&"")&" has another job on the same days. ","")&{nxt}'
     Jb[f"R{r}"] = f'={g["next step"]}'
-    Jb[g["todo key"]] = (f'=IF({g["active"]}<>1,"",IF(OR({g["clash"]}=1,{fn}<{TODAY},AND({st}=2,{fd}<{TODAY}),'
-                         f'AND({st}=2,{dts}<={WARN},{ms}<>"")),ROW(),""))')
+    Jb[g["todo key"]] = (f'=IF({g["active"]}<>1,"",IF(OR({g["clash"]}=1,{fn}<{TODAY},AND({st}=2,{fd}<{TODAY}),AND({st}=3,{fd}>{TODAY}),'
+                         f'AND({st}=2,{dts}<={WARN},{ms}<>"")),{fd}*1000+ROW(),""))')
     Jb[g["problem key"]] = f'=IF(AND({g["check"]}<>"",{g["check"]}<>"OK"),ROW(),"")'
     Jb[f"O{r}"] = f'=IF({fd}=0,"",{fd})'
     Jb[f"P{r}"] = f'=IF({fd}=0,"",{fn})'
     Jb[f"Q{r}"] = f'=IF(AND({g["active"]}=1,{st}=2),{dts},"")'
-    Jb[g["typed over"]] = (f'=IF({ok}<>1,IF(AND(S{r}<>{g["check"]},{g["any"]}=1),1,0),'
-                           f'IF(OR(S{r}<>{g["check"]},R{r}<>{g["next step"]},N(O{r})<>{fd},N(P{r})<>{fn}),1,0))')
+    Jb[g["typed over"]] = (f'=IFERROR(IF({ok}<>1,IF(AND(S{r}<>{g["check"]},{g["any"]}=1),1,0),'
+                           f'IF(OR(S{r}<>{g["check"]},R{r}<>{g["next step"]},N(O{r})<>{fd},N(P{r})<>{fn}),1,0)),1)')
+    Jb[g["free raw"]] = f'=IF({g["active"]}<>1,0,WORKDAY({fn},1,{HOL}))'
+    fr = g["free raw"]
+    Jb[g["free cand"]] = (f'=IF(OR({g["active"]}<>1,{fr}<Dashboard!$L$17),99999,IF(SUMPRODUCT(({jr("team key")}={g["team key"]})'
+                          f'*({jr("active")}=1)*({jr("first day")}<={fr})*({jr("finish")}>={fr}))>0,99999,{fr}))')
     for k, col in enumerate(WKC):
         ws_ = wk(k)
         Jb[f"{col}{r}"] = (f'=IF({g["active"]}<>1,0,IF(OR({fd}>{ws_}+4,{fn}<{ws_}),0,'
@@ -329,7 +340,7 @@ for rng_, src, msg in ((f"D{J1}:D{J2}", TL, "Pick a team (set them up in Setting
     Jb.add_data_validation(dv); dv.add(rng_)
 dv = DataValidation(type="date", operator="between", formula1="36526", formula2="73051", allow_blank=True,
                     showErrorMessage=True, errorTitle="Date", error="Type a date, e.g. 04/01/2027.")
-Jb.add_data_validation(dv); dv.add(f"F{J1}:F{J2}"); dv.add(f"K{J1}:K{J2}"); dv.add(f"M{J1}:M{J2}")
+Jb.add_data_validation(dv); dv.add(f"F{J1}:F{J2}"); dv.add(f"M{J1}:M{J2}")
 dv = DataValidation(type="whole", operator="between", formula1="1", formula2="500", allow_blank=True,
                     showErrorMessage=True, errorTitle="Days", error="Type a whole number of working days.")
 Jb.add_data_validation(dv); dv.add(f"G{J1}:G{J2}")
@@ -377,7 +388,7 @@ for i, (lab, n) in enumerate([("Booked", 2), ("In progress", 3), ("Quoted, not b
         Db[f"{col}{r}"].fill = OUTFILL; Db[f"{col}{r}"].border = BOX
 other = [(9, "Deposits not received yet (booked jobs)", f'=SUMPRODUCT({jr("deposit due")})', GBP,
           f'=SUMPRODUCT(--({jr("deposit due")}>0))'),
-         (10, "Clashes (same team, same days)", None, None, f'=SUM({jr("clash")})'),
+         (10, "Jobs in a clash (same team, same days)", None, None, f'=SUM({jr("clash")})'),
          (11, "To-do items", None, None, f'=COUNT({jr("todo key")})'),
          (12, "Jobs rows with a problem (left out)", None, None, f'=COUNT({jr("problem key")})'),
          (13, "Jobs rows used (of {:,})".format(J2 - J1 + 1), None, None, f'=SUM({jr("any")})')]
@@ -393,13 +404,14 @@ for r in (9, 11):
 nof = f'IFERROR(SUMPRODUCT((LEN(TRIM({jr("A")}&{jr("E")}&{jr("F")}))>0)*({jr("S")}="")),0)'
 Db["L14"] = ('=IF(Settings!B16<>"All OK","Settings: "&Settings!B16&" ","")'
              '&IF(ISNUMBER(Settings!B5),"Today is fixed at "&TEXT(Settings!B5,"dd/mm/yyyy")&" by the test date in Settings: clear it for real use. ","")'
-             f'&IF(OR(ROWS(Jobs!$A$1:$A${J2})<>{J2},ROWS(\'Days off\'!$A$1:$A${H2R})<>{H2R}),'
-             '"Rows were inserted or deleted on Jobs or Days off: undo it (Ctrl+Z). Use the empty rows, and to remove a row clear its yellow cells. ","")'
+             f'&IF(OR(ROWS(Jobs!$A$1:$A${J2})>{J2},ROWS(\'Days off\'!$A$1:$A${H2R})>{H2R}),'
+             '"Rows were inserted on Jobs or Days off: an inserted row has no formulas. Delete it again (right-click the row number > Delete) and use the empty rows. ","")'
              f'&IF(SUM({jr("typed over")})>0,"A green (worked-out) cell has been typed over on Jobs: copy the formula back from the row above. ","")'
              f'&IF(COUNTIF(\'Days off\'!$D${H1R}:$D${H2R},"?*")-COUNTIF(\'Days off\'!$D${H1R}:$D${H2R},"OK")>0,"Days off: a row needs fixing (it is ignored). ","")'
              f'&IF(MAX(\'Days off\'!$C${H1R}:$C${H2R})<{TODAY}+120,"Days off: add next year\'s bank holidays (gov.uk/bank-holidays). ","")'
              f'&IF(SUM({jr("any")})>{J2 - J1 + 1 - 15},"Jobs is nearly full: save a copy as an archive and clear old finished jobs. ","")'
-             f'&IF({nof}>0,"A Jobs row has no formulas (inserted row?): it is left out. ","")'
+             f'&IF({nof}>0,"Jobs row "&IFERROR(MATCH(1,INDEX((LEN(TRIM({jr("A")}&{jr("E")}&{jr("F")}))>0)*({jr("S")}=""),0),0)+{J1 - 1},"?")&" has lost its formulas: copy a working row\'s formulas over it (its figures may be wrong or missing). ","")'
+             f'&IF(COUNT({jr("problem key")})>0,COUNT({jr("problem key")})&" Jobs row(s) need fixing and are left out of the counts, team days, clash check and planner. ","")'
              f'&IF(COUNTA(Jobs!$A${J2 + 1}:$N$1000)>0,"Something is typed below Jobs row {J2}: it is left out. ","")')
 Db["L14"].font = GREY; Db.column_dimensions["L"].hidden = True
 Db["A14"] = "CHECKS"; Db["A14"].font = BOLD; Db["A14"].alignment = Alignment(vertical="top")
@@ -410,7 +422,7 @@ Db.conditional_formatting.add("B14", FormulaRule(formula=['$B$14<>"All OK"'], fi
 # teams
 TR = 17
 Db[f"A{TR - 1}"] = "TEAMS (booked and in-progress jobs)"; Db[f"A{TR - 1}"].font = BOLD
-for j, h in enumerate(["Team", "Working days\nbooked ahead", "Weeks\nahead", "Last booked\nfinish", "Next free day\nafter that"], 1):
+for j, h in enumerate(["Team", "Working days\nbooked ahead", "Weeks\nahead", "Next free\nworking day", "Free after the\nlast booking"], 1):
     c = Db.cell(row=TR, column=j, value=h); c.font = H2; c.fill = HFILL; c.border = BOX
     c.alignment = Alignment(wrap_text=True, vertical="center")
 Db.row_dimensions[TR].height = 30
@@ -421,12 +433,14 @@ for i, r0 in enumerate(range(T1, T2 + 1)):
     tm = f'({jr("team key")}={tk})*({jr("active")}=1)'
     Db[f"B{r}"] = f'=IF(A{r}="","",SUMPRODUCT({tm}*{jr("days left")}))'
     Db[f"C{r}"] = f'=IF(A{r}="","",ROUND(B{r}/5,1))'
-    Db[f"D{r}"] = f'=IF(A{r}="","",IF(SUMPRODUCT({tm})=0,"",SUMPRODUCT(MAX({tm}*{jr("finish")}))))'
-    Db[f"E{r}"] = f'=IF(A{r}="","",WORKDAY(MAX({TODAY}-1,N(D{r})),1,{HOL}))'
+    Db[f"D{r}"] = (f'=IF(A{r}="","",IF(SUMPRODUCT({tm}*({jr("first day")}<=$L$17)*({jr("finish")}>=$L$17))=0,$L$17,'
+                   f'SUMPRODUCT(MIN(({jr("team key")}={tk})*{jr("free cand")}+({jr("team key")}<>{tk})*99999))))')
+    Db[f"E{r}"] = f'=IF(A{r}="","",WORKDAY(MAX({TODAY}-1,SUMPRODUCT(MAX({tm}*{jr("finish")}))),1,{HOL}))'
     Db[f"B{r}"].number_format = "0"; Db[f"C{r}"].number_format = "0.0"
     Db[f"D{r}"].number_format = DDD; Db[f"E{r}"].number_format = DDD
 Db.conditional_formatting.add(f"A{TR + 1}:E{TR + NT}", FormulaRule(formula=[f'$A{TR + 1}<>""'], border=BOX))
-Db[f"A{TR + NT + 1}"] = "   Weeks ahead = working days booked from today ÷ 5 (gaps between jobs aren't counted)."
+Db[f"A{TR + NT + 1}"] = "   Weeks ahead = working days booked from today ÷ 5 (gaps between jobs aren't counted). Next free = first working day with no job."
+Db["L17"] = f"=WORKDAY({TODAY}-1,1,{HOL})"; Db["L17"].font = GREY
 Db[f"A{TR + NT + 1}"].font = GREY
 # 12-week planner
 assert PL1 == TR + NT + 5, (PL1, TR + NT + 5)
@@ -441,7 +455,7 @@ c.alignment = Alignment(wrap_text=True)
 Db.row_dimensions[PL1 - 1].height = 30
 for k in range(NW):
     r = PL1 + k
-    Db[f"A{r}"] = f"={TODAY}-WEEKDAY({TODAY},2)+1+{7 * k}"
+    Db[f"A{r}"] = f"={TODAY}-WEEKDAY({TODAY},2)+1+IF(WEEKDAY({TODAY},2)>5,7,0)+{7 * k}"
     Db[f"A{r}"].number_format = DDD; Db[f"A{r}"].border = BOX
     for i, r0 in enumerate(range(T1, T2 + 1)):
         col = CL_(2 + i)
@@ -458,9 +472,9 @@ Db[f"A{last_pl + 1}"] = "   Amber = fully booked that week. The week's working d
 Db[f"A{last_pl + 1}"].font = GREY
 # on-screen lists (column J)
 NTD, NPL = 30, 15
-Db["J4"] = "TO DO (in Jobs row order; print it from the 'To do' tab)"; Db["J4"].font = BOLD
+Db["J4"] = "TO DO (soonest start first; print it from the 'To do' tab)"; Db["J4"].font = BOLD
 for k in range(1, NTD + 1):
-    rr = f"SMALL({jr('todo key')},{k})"
+    rr = f"MOD(SMALL({jr('todo key')},{k}),1000)"
     Db[f"J{4 + k}"] = (f'=IF(COUNT({jr("todo key")})<{k},"",TRIM(INDEX(Jobs!$A:$A,{rr})&"")&"  -  "&INDEX(Jobs!${HC["next step"]}:${HC["next step"]},{rr}))')
     Db[f"J{4 + k}"].font = SMALLF
 Db[f"J{5 + NTD}"] = f'=IF(COUNT({jr("todo key")})>{NTD},"...and "&(COUNT({jr("todo key")})-{NTD})&" more: see the To do tab","")'
@@ -471,6 +485,7 @@ for k in range(1, NPL + 1):
     Db[f"J{pl + k}"] = (f'=IF(COUNT({jr("problem key")})<{k},"","Row "&{rr}&": "&IFERROR(TRIM(INDEX(Jobs!$A:$A,{rr})&""),"")'
                         f'&"  -  "&INDEX(Jobs!${HC["check"]}:${HC["check"]},{rr}))')
     Db[f"J{pl + k}"].font = Font(name=F, size=9, color="C00000")
+Db[f"J{pl + NPL + 1}"] = f'=IF(COUNT({jr("problem key")})>{NPL},"...and "&(COUNT({jr("problem key")})-{NPL})&" more: see the Check column on Jobs","")'
 Db.print_area = f"A1:G{last_pl + 1}"
 Db.page_setup.orientation = "portrait"; Db.page_setup.fitToWidth = 1; Db.page_setup.fitToHeight = 1
 Db.sheet_properties.pageSetUpPr.fitToPage = True
@@ -479,7 +494,7 @@ Db.sheet_properties.pageSetUpPr.fitToPage = True
 NTT = 60
 Td = wb.create_sheet("To do", 2)
 Td["A1"] = "To do"; Td["A1"].font = H1
-Td["A2"] = ('="In Jobs row order. "&COUNT(' + jr("todo key") + ')&" item(s). Today: "&TEXT(Settings!B6,"ddd dd/mm/yyyy")'
+Td["A2"] = ('="Soonest start first. "&COUNT(' + jr("todo key") + ')&" item(s). Today: "&TEXT(Settings!B6,"ddd dd/mm/yyyy")'
             '&IF(COUNT(' + jr("problem key") + ')>0,"  |  "&COUNT(' + jr("problem key") + ')&" Jobs row(s) need fixing first: see the Dashboard.","")')
 Td["A2"].font = GREY
 for j, (h, w) in enumerate(zip(["Job", "Team", "Starts", "Next step", "Jobs row"], [26, 12, 15, 70, 9]), 1):
@@ -487,7 +502,7 @@ for j, (h, w) in enumerate(zip(["Job", "Team", "Starts", "Next step", "Jobs row"
     Td.column_dimensions[c.column_letter].width = w
 for k in range(1, NTT + 1):
     r = 4 + k
-    rr = f"SMALL({jr('todo key')},{k})"
+    rr = f"MOD(SMALL({jr('todo key')},{k}),1000)"
     has = f"COUNT({jr('todo key')})<{k}"
     Td[f"A{r}"] = f'=IF({has},"",TRIM(INDEX(Jobs!$A:$A,{rr})&""))'
     Td[f"B{r}"] = f'=IF({has},"",TRIM(INDEX(Jobs!$D:$D,{rr})&""))'
@@ -502,6 +517,8 @@ Td[f"A{5 + NTT}"] = f'=IF(COUNT({jr("todo key")})>{NTT},"...and "&(COUNT({jr("to
 Td.print_title_rows = "4:4"; Td.page_setup.orientation = "landscape"
 Td.page_setup.fitToWidth = 1; Td.page_setup.fitToHeight = 0; Td.sheet_properties.pageSetUpPr.fitToPage = True
 
+for ws_ in wb.worksheets:
+    ws_.page_setup.paperSize = 9
 wb.move_sheet("Lists", offset=10)
 wb.active = 0
 wb.save(OUT)
@@ -513,6 +530,8 @@ def dyn(sheet, anycol, r1, r2, ncols):
 
 
 names = {"Jobs": dyn("Jobs", HC["any"], J1, J2, 19),
+         "Days off": (f"OFFSET('Days off'!$A$1,0,0,{H1R - 1}+MAX(1,SUMPRODUCT(MAX((LEN('Days off'!$A${H1R}:$A${H2R}&'Days off'!$B${H1R}:$B${H2R})>0)"
+                      f"*(ROW('Days off'!$A${H1R}:$A${H2R})-{H1R - 1})))),4)"),
          "To do": f"OFFSET('To do'!$A$1,0,0,5+MAX(1,MIN({NTT},COUNT(Jobs!${HC['todo key']}${J1}:${HC['todo key']}${J2}))),5)"}
 tmp = OUT + ".tmp"
 with zipfile.ZipFile(OUT) as zin, zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as zout:

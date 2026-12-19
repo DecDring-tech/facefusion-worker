@@ -3,14 +3,14 @@
 **File:** `Job-Booking-Diary-and-Work-Planner-UK.xlsx`. Rebuild with `build_booking.py`; it has 7,894 formulas and 0 errors.
 Only long-standing Excel functions are used (WORKDAY, NETWORKDAYS, SUMPRODUCT, INDEX, MATCH, SMALL; no macros). Made for desktop
 Excel; not tested in Google Sheets or Numbers.
-Tabs: Start Here · Dashboard · To do (printable) · Settings · Days off · Jobs (200 rows) · Lists.
+Tabs: Start Here · Dashboard · To do (printable) · Settings · Days off · Jobs (200 rows) · Lists (hidden).
 
 What it does: each job has a team, status (Quoted, Booked, In progress, Finished, Postponed, Cancelled), start date and working
 days. The file works out the first working day and the planned finish, skipping weekends and the Days off list (England and Wales
 bank holidays 2026–2028 from gov.uk, plus your own). It flags two jobs for the same team on the same days, and lists what's not
 done before a start (materials, scaffold or skip, deposit, telling the customer) within the reminder days. Jobs whose dates have
 passed are flagged for a status update. The Dashboard has jobs and value by status, deposits not received, working days and weeks
-booked ahead per team, the last booked finish and next free day, and a 12-week planner of days booked per team per week (amber =
+booked ahead per team, each team's next free working day (gaps count) and the day after its last booking, and a 12-week planner of days booked per team per week (amber =
 full, pink = more than the working days).
 
 **Worked example (made-up, checked by hand; today Sat 19/12/2026, reminders 10 days):**
@@ -18,16 +18,15 @@ full, pink = more than the working days).
 - Oak Lane: Mon 04/01/2027, 8 days → finish Wed 13/01. High St (in progress from 14/12, 6 days) → finish Mon 21/12.
 - Mill St (22/12, 3 days → 24/12) and Elm Rd (23/12, 2 days → 24/12) are both Team B: CLASH on both. Mill St also: starts in 3 days,
   materials not ordered, £300 deposit not in.
-- Team A: 11 working days booked ahead (2.2 weeks), last finish Fri 15/01/2027, next free day Mon 18/01. Team B: 5 days (1.0),
-  last finish 24/12, next free day Tue 29/12 (25 and 28 Dec are bank holidays).
-- Planner: week of 21/12 has 4 working days; Team B has 5 booked (pink). Week of 28/12 has 3.
+- Team A: 11 working days booked ahead (2.2 weeks); next free working day Tue 22/12 (after High St); free after the last
+  booking Mon 18/01/2027. Team B: 5 days (1.0); next free Tue 29/12 (25 and 28 Dec are bank holidays).
+- Planner (starts next week on a weekend): week of 21/12 has 4 working days; Team B has 5 booked (pink). Week of 28/12 has 3.
 - Re-tested on a copy:
   - a Saturday start begins Monday; a Good Friday start (26/03/2027) begins Tuesday 30/03 after Easter Monday; a 3-day job from
     Thu 24/12/2026 finishes Wed 30/12;
   - booked with dates passed, booked but should have started, in progress past the planned finish: each gets its own next step;
   - 13 kinds of broken row (no team, team not in Settings, no start date, days as text, 2.5 days, in progress with a future start,
-    future materials date, scaffold "maybe", customer told as text, price as text, duplicate name with different case and a
-    trailing space) are flagged and left out; a bad Days off row and something typed below row 205 show on CHECKS.
+    scaffold "maybe", customer told as text, price as text) are flagged and left out; a bad Days off row and something typed below row 205 show on CHECKS.
 - Independent review: next (not listed until its fixes are in).
 
 ## ⚠️ Before listing — Dec
