@@ -5,7 +5,9 @@
 2. Make the developer app at developers.etsy.com. Send Claude "done" + the keystring (public app id); the shared secret goes only in the secure form Claude sends. Click Allow once.
 3. Look through the six listings on one page (`review-page/index.html`, also a private claude.ai page Claude made) and say "publish".
 Claude then uploads everything and puts them live on the planned days. The Excel/Word test day (`products/TEST_DAY.md`) is now
-optional: the files were tested in LibreOffice, not in Microsoft Excel/Word, and any buyer problem gets a fixed file.
+optional: the files were tested in LibreOffice and pass the official Office file-format rules plus a check for the usual Excel
+"repair" causes (`products/excel_audit.py`, all 37 spreadsheets and the 10 CV-pack Word files), but have not been opened in
+Microsoft Excel/Word itself. Any buyer problem gets a fixed file.
 
 ## ⭐ UPDATE 19 Dec 2026 — the new plan (read this before the rest)
 You asked for "something that works, not something I'll like", so the roofing products are on hold and the next products were picked
