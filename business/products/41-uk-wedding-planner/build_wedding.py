@@ -292,9 +292,9 @@ for r in range(G1, G2 + 1):
     Gs[g["yes"]] = f'=IF({g["ok"]}=0,0,IF(TRIM(D{r}&"")="Yes",1,0))'
     Gs[g["no"]] = f'=IF({g["ok"]}=0,0,IF(TRIM(D{r}&"")="No",1,0))'
     Gs[g["wait"]] = f'=IF({g["ok"]}=0,0,1-{g["yes"]}-{g["no"]})'
-    Gs[g["meal"]] = f'=IF(OR({g["ok"]}=0,{g["day"]}=0,{g["no"]}=1,{blank(f"E{r}")}),0,MATCH(TRIM(E{r}&""),{MEALS},0))'
-    Gs[g["tbl"]] = f'=IF(OR({g["ok"]}=0,{g["no"]}=1,{blank(f"G{r}")}),0,N(G{r}))'
-    Gs[g["diet"]] = f'=IF(OR({g["ok"]}=0,{g["no"]}=1),0,IF({blank(f"F{r}")},0,1))'
+    Gs[g["meal"]] = f'=IF({g["ok"]}=0,0,IF(OR({g["day"]}=0,{g["no"]}=1,{blank(f"E{r}")}),0,MATCH(TRIM(E{r}&""),{MEALS},0)))'
+    Gs[g["tbl"]] = f'=IF({g["ok"]}=0,0,IF(OR({g["no"]}=1,{blank(f"G{r}")}),0,N(G{r})))'
+    Gs[g["diet"]] = f'=IF({g["ok"]}=0,0,IF({g["no"]}=1,0,IF({blank(f"F{r}")},0,1)))'
     Gs[f"I{r}"] = (f'=IF({g["ok"]}=0,{g["check"]},IF({g["no"]}=1,"Not coming",IF({g["yes"]}=1,"Coming: "&IF({g["day"]}=1,"day","evening"),'
                    f'"Waiting for RSVP"))&IF(AND({g["day"]}=1,{g["no"]}=0,{blank(f"E{r}")}),", no meal chosen yet",""))')
     for col in "ABCDEFGH":
@@ -473,7 +473,7 @@ tile(9, "A", "Paid so far", f"=SUM({bl('paid')})")
 tile(10, "A", "Still to pay", f"=SUM({bl('left')})")
 tile(11, "A", "Left to pay on overdue lines", f"=SUMPRODUCT({bl('overdue')},{bl('left')})")
 tile(12, "A", "Left to pay on lines due soon", f"=SUMPRODUCT({bl('soon')},{bl('left')})")
-tile(13, "A", "Next payment due", f'=IF(COUNTIF({bl("due")},">0")=0,"None",IF(MIN(IF(1,{bl("due")}+(({bl("due")})=0)*99999))=0,"None",SMALL({bl("due")},COUNTIF({bl("due")},0)+1)))', DATE)
+tile(13, "A", "Earliest payment date not yet paid", f'=IF(COUNTIF({bl("due")},">0")=0,"None",IF(MIN(IF(1,{bl("due")}+(({bl("due")})=0)*99999))=0,"None",SMALL({bl("due")},COUNTIF({bl("due")},0)+1)))', DATE)
 Db["B13"] = f'=IF(COUNTIF({bl("due")},">0")=0,"None",SMALL({bl("due")},COUNTIF({bl("due")},0)+1))'
 Db["D5"] = "GUESTS"; Db["D5"].font = BOLD
 gt = [("Invited to the day", f"=SUM({gl('day')})"), ("Invited to the evening only", f"=SUM({gl('eve')})"),
@@ -486,7 +486,7 @@ for i, (lab, f_) in enumerate(gt):
 Db["G5"] = "MEALS (day guests not saying No)"; Db["G5"].font = BOLD
 for i in range(6):
     r = 6 + i
-    Db[f"G{r}"] = f'=IF(TRIM(Settings!B{12 + i}&"")="","",TRIM(Settings!B{12 + i}&""))'
+    Db[f"G{r}"] = f'=IF(ISERROR(Settings!B{12 + i}),"",IF(TRIM(Settings!B{12 + i}&"")="","",TRIM(Settings!B{12 + i}&"")))'
     Db[f"H{r}"] = f'=IF(G{r}="","",COUNTIF({gl("meal")},{i + 1}))'
     Db[f"H{r}"].fill = OUTFILL; Db[f"H{r}"].border = BOX; Db[f"H{r}"].number_format = "0"
 Db["D15"] = "CHECKLIST"; Db["D15"].font = BOLD
@@ -513,7 +513,7 @@ for i, cat in enumerate(CATS):
     for col in "BDE":
         Db[f"{col}{r}"].number_format = GBP; Db[f"{col}{r}"].fill = OUTFILL
 ch_ = BarChart(); ch_.type = "bar"; ch_.grouping = "stacked"; ch_.overlap = 100; ch_.title = "Paid and still to pay, by category"
-ch_.height = 10; ch_.width = 16; ch_.gapWidth = 50
+ch_.height = 10; ch_.width = 11.5; ch_.gapWidth = 50
 ch_.add_data(Reference(Db, min_col=4, min_row=23, max_row=23 + len(CATS)), titles_from_data=True)
 ch_.add_data(Reference(Db, min_col=5, min_row=23, max_row=23 + len(CATS)), titles_from_data=True)
 ch_.set_categories(Reference(Db, min_col=1, min_row=24, max_row=23 + len(CATS)))
