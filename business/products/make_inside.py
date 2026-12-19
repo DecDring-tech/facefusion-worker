@@ -7,6 +7,8 @@ from openpyxl import load_workbook
 HERE = os.path.dirname(os.path.abspath(__file__))
 OVERRIDE = {  # (product folder prefix, tab) -> description, where A1 is a column header or blank
     ("27", "Dashboard"): "To-do list, totals, job lookup with the revised price",
+    ("27", "To do"): "Printable to-do: chase, invoice, confirm in writing",
+    ("27", "Customer sheet"): "One job's extras and new price, for that customer",
     ("27", "Settings"): "VAT and when to chase an answer",
     ("27", "Jobs"): "Each job's original price and what's outstanding",
     ("27", "Extras"): "Every extra: price, answer, who agreed, how, invoiced",
@@ -89,6 +91,8 @@ def main():
             rows.append(f'<div class="t"><div class="n">{ws.title}</div><div class="d">{desc.split(" (")[0][:60]}</div></div>')
         title = tabs[0]["A1"].value if isinstance(tabs[0]["A1"].value, str) else os.path.basename(path)
         html = TPL.replace("__TITLE__", title.split(" — ")[0]).replace("__N__", str(len(tabs))).replace("__ROWS__", "".join(rows))
+        if len(tabs) > 7:  # tighter rows so 8+ tabs fit above the footer badge
+            html = html.replace("</style>", ".t{padding:13px 30px;margin-bottom:11px} .n{font-size:32px} .d{font-size:27px} .s{margin-bottom:28px} .w{padding-top:60px}</style>")
         hp = os.path.join(tmp, os.path.basename(path) + ".html"); open(hp, "w").write(html)
         out = os.path.join(os.path.dirname(path), "etsy-whats-inside.png")
         js = ("const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();"

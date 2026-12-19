@@ -28,12 +28,13 @@ REASONS = ["Hidden damage found", "Customer asked for it", "Customer asked to le
            "Material change / upgrade", "Extra time (delay not our fault)", "Other"]
 NREAS = 15
 ANSWERS = ["Priced, waiting for answer", "Agreed", "Declined", "Withdrawn (we took it back)"]
-HOWS = ["Signed (paper or e-sign)", "Email", "Text / WhatsApp message", "Verbal (in person or phone)"]
+HOWS = ["Signed (paper or e-sign)", "Email", "Text / WhatsApp message", "Verbal (in person or phone)",
+        "Verbal, then confirmed by text / email"]
 WORKS = ["Not started", "In progress", "Done"]
 
 
 def key(x):
-    return f'IF(ISERROR({x}),"",UPPER(TRIM(SUBSTITUTE({x}&"",CHAR(160)," "))))'
+    return f'IF(ISERROR({x}),"",UPPER(TRIM(SUBSTITUTE({x}&""," "," "))))'
 
 
 def chain(tests, final):
@@ -70,8 +71,9 @@ lines = [
     ("   When it's agreed, fill in when, who agreed and how, and where the proof is (photo, text, email, signed sheet).", NORM),
     ("   Then update 'Work' (not started / in progress / done) and the invoice number and date when you bill it.", NORM),
     ("4. 'Dashboard': a to-do list (chase answers, extras done but not invoiced, work started before a yes, word-only", NORM),
-    ("   agreements to confirm in writing), totals, and a job lookup with the revised price and a list of that job's extras", NORM),
-    ("   you can print or copy to the customer.", NORM),
+    ("   agreements to confirm in writing), totals, and a job lookup with the revised price and that job's extras.", NORM),
+    ("5. 'To do': the same to-do list, printable.  'Customer sheet': one job's extras and revised price to print for that", NORM),
+    ("   customer (it shows nothing about your other jobs). Pick the job in the Dashboard's job lookup.", NORM),
     ("Use the empty rows: don't insert rows above the first row (the Dashboard warns if you do). To remove a row, select its", NORM),
     ("yellow cells and press Delete. Don't type over the green cells. If you rename a job, change it on Extras too.", NORM),
     ("", NORM),
@@ -85,7 +87,8 @@ lines = [
     ("• For jobs for householders, the price and what's included should be clear before the work is done; check gov.uk or", NORM),
     ("  Citizens Advice guidance on consumer contracts if you're unsure. This file is a record-keeper, not legal advice.", NORM),
     ("• VAT: the job lookup adds VAT at the Settings rate to the whole revised price. If part of a job is at a different rate,", NORM),
-    ("  ask your accountant and work that part out separately.", NORM),
+    ("  ask your accountant and work that part out separately. If you work as a subcontractor under CIS, the VAT domestic", NORM),
+    ("  reverse charge may mean you don't charge VAT at all: ask your accountant.", NORM),
     ("", NORM),
     ("• Made for desktop Microsoft Excel. Uses only long-standing functions and no macros. Not tested in Google Sheets or Numbers.", NORM),
     ("Made with the help of AI. The formulas were checked against worked examples.", GREY),
@@ -113,6 +116,8 @@ for i in range(2, NREAS + 2):
 Ls.column_dimensions["E"].hidden = True
 Ls["F1"] = "To add your own reason, type it in an empty yellow row under the list (up to 15). Don't change the other lists."
 Ls["F1"].font = GREY
+Ls.page_setup.orientation = "landscape"; Ls.page_setup.fitToWidth = 1; Ls.page_setup.fitToHeight = 1
+Ls.sheet_properties.pageSetUpPr.fitToPage = True
 RL = f"Lists!$A$2:$A${NREAS + 1}"; RK = f"Lists!$E$2:$E${NREAS + 1}"
 AL = f"Lists!$B$2:$B${len(ANSWERS) + 1}"; HL = f"Lists!$C$2:$C${len(HOWS) + 1}"; WL = f"Lists!$D$2:$D${len(WORKS) + 1}"
 
@@ -131,11 +136,12 @@ for r, lab, val, fmt, note in ((4, "Business name (optional)", "Example Roofing"
     S[f"C{r}"] = note; S[f"C{r}"].font = GREY
 S["A6"] = "Today used"; S["A6"].font = BOLD
 S["B6"] = '=IF(ISNUMBER(B5),INT(B5),TODAY())'; S["B6"].number_format = DATE; S["B6"].fill = OUTFILL; S["B6"].border = BOX
-S["E7"] = '=IF(ISERROR(B7),"",UPPER(TRIM(B7&"")))'; S["E7"].font = GREY; S.column_dimensions["E"].hidden = True
+S["E7"] = '=IF(ISERROR(B7),"",UPPER(TRIM(B7&"")))'; S["E7"].font = GREY
+S["E9"] = '=IFERROR(IF(AND(ISNUMBER(B9),B9>=1,B9<=365,INT(B9)=B9),B9,7),7)'; S["E9"].font = GREY; S.column_dimensions["E"].hidden = True
 S["D11"] = ('=IF(ISERROR(B5),"Test date: error value, clear it. ",IF(AND(TRIM(B5&"")<>"",OR(NOT(ISNUMBER(B5)),N(B5)<36526)),"Test date: type a date or leave blank. ",""))'
             '&IF(AND(E7<>"YES",E7<>"NO"),"VAT registered: type Yes or No. ","")'
             '&IF(E7="YES",IF(ISERROR(B8),"VAT rate: error value. ",IF(OR(NOT(ISNUMBER(B8)),N(B8)<=0,N(B8)>0.5),"VAT rate: type a rate like 20%. ","")),"")'
-            '&IF(ISERROR(B9),"Chase days: error value. ",IF(OR(NOT(ISNUMBER(B9)),N(B9)<1,N(B9)>365),"Chase days: type a number from 1 to 365. ",""))')
+            '&IF(E9<>B9,"Chase days: type a whole number from 1 to 365 (7 is used until you do). ","")')
 S["D11"].font = GREY; S.column_dimensions["D"].hidden = True
 S["A11"] = "CHECKS"; S["A11"].font = BOLD
 S["B11"] = '=IF(D11="","All OK",TRIM(D11))'; S["B11"].font = BOLD; S["B11"].border = BOX
@@ -148,7 +154,9 @@ for rng_, kw in (("B5", dict(type="date", operator="between", formula1="36526", 
     dv = DataValidation(allow_blank=True, showErrorMessage=True, errorTitle="Check", **kw)
     S.add_data_validation(dv); dv.add(rng_)
 S.print_area = "A1:C11"
-VATON = '(Settings!$E$7="YES")'; CHASE = "Settings!$B$9"
+S.page_setup.orientation = "landscape"; S.page_setup.fitToWidth = 1; S.page_setup.fitToHeight = 1
+S.sheet_properties.pageSetUpPr.fitToPage = True
+VATON = '(Settings!$E$7="YES")'; CHASE = "Settings!$E$9"
 
 # ---------- Jobs ----------
 Jb = wb.create_sheet("Jobs")
@@ -163,7 +171,7 @@ for j, (h, w) in enumerate(zip(jh, [26, 22, 28, 15, 13, 20, 13, 15, 13, 13, 40, 
     c.alignment = Alignment(wrap_text=True, vertical="center"); Jb.column_dimensions[c.column_letter].width = w
 Jb.row_dimensions[5].height = 32
 for j, h in enumerate(["h: any", "h: key", "h: agreed", "h: waiting", "h: done not inv", "h: bad rows", "h: n waiting",
-                       "h: n chase", "h: n started", "h: n verbal", "h: typed over", "h: invoiced"], 13):
+                       "h: n chase", "h: n started", "h: n verbal", "h: typed over", "h: savings", "h: n waiting+started"], 13):
     Jb.cell(row=5, column=j, value=h).font = GREY
 
 
@@ -200,6 +208,7 @@ for r in range(J1, J2 + 1):
     Jb[f"U{r}"] = f'=IF({ok},SUMPRODUCT({m}*({er("AK")}=1)),0)'
     Jb[f"V{r}"] = f'=IF({ok},SUMPRODUCT({m}*({er("AJ")}=1)),0)'
     Jb[f"X{r}"] = f'=IF({ok},SUMPRODUCT({m}*({er("U")}=2)*({er("AF")}=1)*({er("AI")}=0)*{er("Y")}),0)'
+    Jb[f"Y{r}"] = f'=IF({ok},SUMPRODUCT({m}*({er("U")}=1)*({er("AK")}=1)),0)'
     Jb[f"G{r}"] = f'=IF({ok},O{r},"")'
     Jb[f"H{r}"] = f'=IF({ok},ROUND(D{r}+O{r},2),"")'
     Jb[f"I{r}"] = f'=IF({ok},P{r},"")'
@@ -210,7 +219,7 @@ for r in range(J1, J2 + 1):
                    f'&IF(Q{r}<>0,"Done, not invoiced: "&TEXT(Q{r},"£#,##0.00;-£#,##0.00")&". ","")'
                    f'&IF(U{r}>0,"Work started before a yes: "&U{r}&". ","")'
                    f'&IF(T{r}>0,"To chase: "&T{r}&". ","")'
-                   f'&IF(S{r}-T{r}>0,"Waiting: "&(S{r}-T{r})&". ","")'
+                   f'&IF(S{r}-T{r}-Y{r}>0,"Waiting: "&(S{r}-T{r}-Y{r})&". ","")'
                    f'&IF(V{r}>0,"Confirm in writing: "&V{r}&". ","")'
                    f'&IF(X{r}<0,"Saving to take off the invoice: "&TEXT(-X{r},"£#,##0.00")&". ","")))))')
     for col in "ABCDEF":
@@ -220,9 +229,9 @@ for r in range(J1, J2 + 1):
     for col in "DGHIJ":
         Jb[f"{col}{r}"].number_format = GBP
     Jb[f"E{r}"].number_format = DATE
-    for col in "MNOPQRSTUVWX":
+    for col in "MNOPQRSTUVWXY":
         Jb[f"{col}{r}"].font = GREY
-Jb.column_dimensions.group("M", "X", hidden=True)
+Jb.column_dimensions.group("M", "Y", hidden=True)
 Jb.freeze_panes = "B6"
 Jb.conditional_formatting.add(f"L{J1}:L{J2}", FormulaRule(formula=[f'AND($L{J1}<>"",$L{J1}<>"OK")'], fill=PINK))
 Jb.conditional_formatting.add(f"K{J1}:K{J2}", FormulaRule(formula=[f'$K{J1}="FIX THIS ROW"'], fill=PINK))
@@ -257,7 +266,7 @@ for j, (h, w) in enumerate(zip(eh, [22, 12, 7, 38, 22, 12, 24, 12, 18, 22, 22, 1
 Ex.row_dimensions[5].height = 32
 for j, h in enumerate(["h: any", "h: job#", "h: answer#", "h: how#", "h: work#", "h: ok", "h: price", "h: job key",
                        "h: todo key", "h: problem key", "h: raw job key", "h: lookup key", "h: reason#", "h: saving",
-                       "h: done not inv", "h: chase", "h: started early", "h: verbal", "h: invoiced"], 19):
+                       "h: saving", "h: done not inv", "h: chase", "h: invoiced", "h: verbal", "h: started early", "h: check", "h: next step"], 19):
     Ex.cell(row=5, column=j, value=h).font = GREY
 JK = jr("N")
 for r in range(E1, E2 + 1):
@@ -267,8 +276,8 @@ for r in range(E1, E2 + 1):
     Ex[f"V{r}"] = "=" + pick(f"J{r}", HL)
     Ex[f"W{r}"] = "=" + pick(f"L{r}", WL)
     Ex[f"AE{r}"] = f'=IF(ISERROR(E{r}),0,IF(TRIM(E{r}&"")="",0,IFERROR(MATCH(TRUE,INDEX({RK}={key(f"E{r}")},0),0),0)))'
-    Ex[f"AI{r}"] = f'=IF(OR(TRIM(M{r}&"")<>"",TRIM(N{r}&"")<>""),1,0)'
-    Ex[f"R{r}"] = "=" + chain([
+    Ex[f"AI{r}"] = f'=IFERROR(IF(OR(TRIM(M{r}&"")<>"",TRIM(N{r}&"")<>""),1,0),0)'
+    Ex[f"AL{r}"] = "=" + chain([
         (f"SUMPRODUCT(--ISERROR(A{r}:O{r}))>0", '"ERROR VALUE IN ROW: RETYPE IT"'),
         (f"S{r}=0", '""'),
         (f'TRIM(A{r}&"")=""', '"WHICH JOB?"'),
@@ -283,6 +292,7 @@ for r in range(E1, E2 + 1):
         (f"NOT(ISNUMBER(F{r}))", '"PRICE IS TEXT: TYPE A NUMBER"'),
         (f'TRIM(G{r}&"")=""', '"PICK AN ANSWER (PRICED, WAITING IF NO ANSWER YET)"'),
         (f"U{r}=0", '"ANSWER NOT IN LIST"'),
+        (f'AND(U{r}=1,TRIM(H{r}&"")<>"")', '"ANSWER DATE FILLED BUT STILL WAITING: PICK THE ANSWER"'),
         (f'AND(OR(U{r}=2,U{r}=3),TRIM(H{r}&"")="")', '"WHEN DID THEY ANSWER?"'),
         (baddate(f"H{r}"), '"ANSWER DATE: TYPE A REAL DATE, NOT IN THE FUTURE"'),
         (f"AND(ISNUMBER(H{r}),INT(N(H{r}))<INT(B{r}))", '"ANSWER DATE IS BEFORE THE DATE RAISED"'),
@@ -294,27 +304,29 @@ for r in range(E1, E2 + 1):
         (f"AND(ISNUMBER(N{r}),INT(N(N{r}))<INT(B{r}))", '"INVOICED BEFORE IT WAS RAISED?"'),
         (f"AND(AI{r}=1,U{r}<>2)", '"INVOICED BUT NOT AGREED?"'),
     ], '"OK"')
-    Ex[f"X{r}"] = f'=IF(R{r}="OK",1,0)'
+    Ex[f"R{r}"] = f"=AL{r}"
+    Ex[f"X{r}"] = f'=IF(AL{r}="OK",1,0)'
     Ex[f"Y{r}"] = f'=IF(X{r}=1,ROUND(F{r},2),0)'
     Ex[f"AF{r}"] = f'=IF(AND(X{r}=1,Y{r}<0),1,0)'
     started = f"OR(W{r}=2,W{r}=3)"
     Ex[f"P{r}"] = f'=IF(AND(X{r}=1,U{r}=1),{TODAY}-INT(B{r}),"")'
     # flags (numbers) then the words
-    Ex[f"AG{r}"] = f'=IF(AND(X{r}=1,U{r}=2,W{r}=3,AI{r}=0),1,0)'
-    Ex[f"AH{r}"] = f'=IF(AND(X{r}=1,U{r}=1,NOT({started}),{TODAY}-INT(N(B{r}))>=N({CHASE})),1,0)'
-    Ex[f"AJ{r}"] = f'=IF(AND(X{r}=1,U{r}=2,V{r}=4),1,0)'
-    Ex[f"AK{r}"] = f'=IF(AND(X{r}=1,U{r}<>2,{started}),1,0)'
-    Ex[f"Q{r}"] = (f'=IF(X{r}=0,"",TRIM(' + chain([
+    Ex[f"AG{r}"] = f'=IF(X{r}<>1,0,IF(AND(U{r}=2,W{r}=3,AI{r}=0,Y{r}>0),1,0))'
+    Ex[f"AH{r}"] = f'=IF(X{r}<>1,0,IF(AND(U{r}=1,NOT({started}),{TODAY}-INT(B{r})>={CHASE}),1,0))'
+    Ex[f"AJ{r}"] = f'=IF(X{r}<>1,0,IF(AND(U{r}=2,V{r}=4),1,0))'
+    Ex[f"AK{r}"] = f'=IF(X{r}<>1,0,IF(AND(U{r}<>2,{started}),1,0))'
+    Ex[f"Q{r}"] = f"=AM{r}"
+    Ex[f"AM{r}"] = (f'=IF(X{r}=0,"",TRIM(' + chain([
         (f"AK{r}=1", f'IF(U{r}=1,"WORK STARTED BEFORE A YES: GET THE PRICE AGREED IN WRITING NOW","NOT AGREED BUT WORK SHOWS STARTED: CHECK")'),
         (f"AG{r}=1", '"DONE, NOT INVOICED: ADD IT TO THE INVOICE"'),
-        (f"AH{r}=1", f'"CHASE: NO ANSWER FOR "&P{r}&" DAYS"'),
-        (f"U{r}=1", f'"Waiting for an answer ("&P{r}&IF(P{r}=1," day)"," days)")'),
+        (f"AH{r}=1", f'"CHASE: NO ANSWER FOR "&({TODAY}-INT(B{r}))&" DAYS"'),
+        (f"U{r}=1", f'"Waiting for an answer ("&({TODAY}-INT(B{r}))&IF({TODAY}-INT(B{r})=1," day)"," days)")'),
         (f"U{r}=3", '"Declined: don\'t do it"'),
         (f"U{r}=4", '"Withdrawn"'),
         (f"AI{r}=1", '"Invoiced"'),
         (f"Y{r}<0", '"Agreed saving: take it off the final invoice"'),
         (f"W{r}=2", '"Agreed, in progress"'),
-    ], '"Agreed, not started"') + f'&IF(AJ{r}=1," + AGREED BY WORD ONLY: CONFIRM IN WRITING","")))')
+    ], f'IF(W{r}=1,"Agreed, not started","Agreed: set Work when you start")') + f'&IF(AJ{r}=1," + AGREED BY WORD ONLY: CONFIRM IN WRITING","")))')
     Ex[f"AA{r}"] = f'=IF(AND(X{r}=1,AG{r}+AH{r}+AJ{r}+AK{r}>0),ROW(),"")'
     Ex[f"AB{r}"] = f'=IF(AND(R{r}<>"",R{r}<>"OK"),ROW(),"")'
     Ex[f"Z{r}"] = f'=IF(X{r}=1,INDEX({JK},T{r}),"")'
@@ -327,9 +339,9 @@ for r in range(E1, E2 + 1):
     for col in "BHN":
         Ex[f"{col}{r}"].number_format = DATE
     Ex[f"F{r}"].number_format = GBP; Ex[f"P{r}"].number_format = "0"
-    for col in ["S", "T", "U", "V", "W", "X", "Y", "Z", "AA", "AB", "AC", "AD", "AE", "AF", "AG", "AH", "AI", "AJ", "AK"]:
+    for col in ["S", "T", "U", "V", "W", "X", "Y", "Z", "AA", "AB", "AC", "AD", "AE", "AF", "AG", "AH", "AI", "AJ", "AK", "AL", "AM"]:
         Ex[f"{col}{r}"].font = GREY
-Ex.column_dimensions.group("S", "AK", hidden=True)
+Ex.column_dimensions.group("S", "AM", hidden=True)
 Ex.freeze_panes = "B6"
 Ex.conditional_formatting.add(f"R{E1}:R{E2}", FormulaRule(formula=[f'AND($R{E1}<>"",$R{E1}<>"OK")'], fill=PINK))
 Ex.conditional_formatting.add(f"Q{E1}:Q{E2}", FormulaRule(formula=[f'ISNUMBER($AA{E1})'], fill=AMBER))
@@ -347,7 +359,7 @@ dv = DataValidation(type="decimal", operator="between", formula1="-10000000", fo
                     showErrorMessage=True, errorTitle="Price", error="Type a number (a minus number for a saving).")
 Ex.add_data_validation(dv); dv.add(f"F{E1}:F{E2}")
 WAIT, AGREED, DECL, WDRAWN = ANSWERS
-SIGNED, EMAIL, TEXT_, VERBAL = HOWS
+SIGNED, EMAIL, TEXT_, VERBAL = HOWS[:4]
 NS, INPROG, DONE = WORKS
 eex = [("Elm Rd re-roof", D(2026, 11, 18), "V1", "Replace rotten rafter feet (6) found when stripped", REASONS[0], 420, AGREED,
         D(2026, 11, 18), "Mrs A Example", TEXT_, "Text 18/11 + photos", DONE, "INV-1042", D(2026, 12, 2)),
@@ -407,9 +419,10 @@ nof_j = f'IFERROR(SUMPRODUCT((LEN(TRIM({jr("A")}&{jr("B")}&{jr("D")}))>0)*({jr("
 nof_e = f'IFERROR(SUMPRODUCT((LEN(TRIM({er("A")}&{er("D")}&{er("F")}&{er("G")}))>0)*({er("R")}="")),0)'
 Db["J16"] = ('=IF(Settings!B11<>"All OK","Settings: "&Settings!B11&" ","")'
              '&IF(ISNUMBER(Settings!B5),"Today is fixed at "&TEXT(Settings!B5,"dd/mm/yyyy")&" by the test date in Settings: clear it for real use. ","")'
-             f'&IF(OR(ROW(Jobs!$A${J1})<>{J1},ROW(Extras!$A${E1})<>{E1}),'
-             '"Rows were inserted above the first row of Jobs or Extras: undo it (Ctrl+Z) and use the empty rows. ","")'
+             f'&IF(OR(ROWS(Jobs!$A$1:$A${J2})<>{J2},ROWS(Extras!$A$1:$A${E2})<>{E2}),'
+             '"Rows were inserted or deleted on Jobs or Extras: undo it (Ctrl+Z). Use the empty rows, and to remove a row clear its yellow cells. ","")'
              f'&IF(SUM({jr("W")})>0,"A green (worked-out) cell has been typed over on Jobs: copy the formula back from the row above. ","")'
+             f'&IF(SUMPRODUCT(--({er("R")}<>{er("AL")}))+SUMPRODUCT(--({er("Q")}<>{er("AM")}))>0,"A green (worked-out) cell has been typed over on Extras: copy the formula back from the row above. ","")'
              f'&IF(SUMPRODUCT(--ISERROR({RL}))>0,"Lists tab: a reason has an error value. ","")'
              f'&IF(SUM({er("S")})>{E2 - E1 + 1 - 25},"Extras is nearly full: save a copy as an archive and clear finished jobs. ","")'
              f'&IF({nof_j}>0,"A Jobs row has no formulas (inserted row?): it is left out. ","")'
@@ -439,28 +452,34 @@ look = [(20, "Customer / site", f'=IF({g}=0,IF(J19="","Pick a job",IF(J20=0,"Job
         (21, "Original price", f'=IF({g}=0,"",{jv("D")})', GBP),
         (22, "Agreed extras (savings taken off)", f'=IF({g}=0,"",{jv("O")})', GBP),
         (23, "Revised price before VAT", f'=IF({g}=0,"",ROUND({jv("D")}+{jv("O")},2))', GBP),
-        (24, "VAT", f'=IF({g}=0,"",IF(AND({VATON},Settings!$B$11="All OK"),ROUND(B23*Settings!$B$8,2),0))', GBP),
-        (25, "Revised price including VAT", f'=IF({g}=0,"",B23+B24)', GBP),
+        (24, "VAT", f'=IF({g}=0,"",IF(NOT({VATON}),0,IFERROR(IF(AND(ISNUMBER(Settings!$B$8),Settings!$B$8>0,Settings!$B$8<=0.5),'
+                    f'ROUND(B23*Settings!$B$8,2),"Fix the VAT rate in Settings"),"Fix the VAT rate in Settings")))', GBP),
+        (25, "Revised price", f'=IF({g}=0,"",IF(ISNUMBER(B24),B23+B24,""))', GBP),
         (26, "Extras already invoiced", f'=IF({g}=0,"",SUMPRODUCT(({er("Z")}=$J$19)*({er("AI")}=1)*{er("Y")}))', GBP),
-        (27, "Extras done, not invoiced yet", f'=IF({g}=0,"",{jv("Q")})', GBP),
-        (28, "Agreed savings not yet on an invoice", f'=IF({g}=0,"",{jv("X")})', GBP),
-        (29, "Waiting for an answer", f'=IF({g}=0,"",{jv("P")})', GBP),
-        (30, "Extras rows for this job left out (problems)",
+        (27, "Agreed extras not invoiced yet (any work stage)",
+         f'=IF({g}=0,"",SUMPRODUCT(({er("Z")}=$J$19)*({er("U")}=2)*({er("AI")}=0)*({er("Y")}>0)*{er("Y")}))', GBP),
+        (28, "   of which done", f'=IF({g}=0,"",{jv("Q")})', GBP),
+        (29, "Agreed savings not yet on an invoice", f'=IF({g}=0,"",{jv("X")})', GBP),
+        (30, "Waiting for an answer", f'=IF({g}=0,"",{jv("P")})', GBP),
+        (31, "Extras rows for this job left out (problems)",
          f'=IF(J19="","",SUMPRODUCT(({er("AC")}=$J$19)*({er("S")}=1)*({er("X")}=0)))', "0")]
 for r, lab, fml, fmt in look:
     Db[f"A{r}"] = lab; Db[f"B{r}"] = fml; Db[f"B{r}"].number_format = fmt; Db[f"B{r}"].fill = OUTFILL; Db[f"B{r}"].border = BOX
 Db.merge_cells("B20:D20")
-Db["A24"] = f'=IF({VATON},"VAT at "&IF(ISNUMBER(Settings!$B$8),TEXT(Settings!$B$8*100,"0.##")&"%","?"),"VAT (not VAT registered)")'
+Db["A24"] = (f'=IF({VATON},IF(AND(ISNUMBER(Settings!$B$8),N(Settings!$B$8)>0,N(Settings!$B$8)<=0.5),'
+             f'"VAT at "&TEXT(Settings!$B$8*100,"0.##")&"%","VAT (rate in Settings needs fixing)"),"VAT (not VAT registered)")')
+Db["A25"] = f'=IF({VATON},"Revised price including VAT","Revised price (no VAT)")'
 Db["B23"].font = BOLD; Db["B25"].font = BOLD
-Db.conditional_formatting.add("B27", FormulaRule(formula=["N($B$27)<>0"], fill=PINK))
-Db.conditional_formatting.add("B30", FormulaRule(formula=["N($B$30)>0"], fill=PINK))
-Db["A31"] = "   Savings already invoiced are included in 'Extras already invoiced' (as minus amounts)."; Db["A31"].font = GREY
-NJL = 30
-Db["A33"] = "EXTRAS ON THIS JOB (all answers, in row order)"; Db["A33"].font = BOLD
+Db.conditional_formatting.add("B28", FormulaRule(formula=["N($B$28)<>0"], fill=PINK))
+Db.conditional_formatting.add("B31", FormulaRule(formula=["N($B$31)>0"], fill=PINK))
+Db.conditional_formatting.add("B24", FormulaRule(formula=["ISTEXT($B$24)"], fill=PINK))
+Db["A32"] = "   Savings already invoiced are included in 'Extras already invoiced' (as minus amounts)."; Db["A32"].font = GREY
+NJL = 30; LH = 35          # list header row; lines LH+1 .. LH+NJL
+Db[f"A{LH - 1}"] = "EXTRAS ON THIS JOB (all answers, in Extras row order)"; Db[f"A{LH - 1}"].font = BOLD
 for j, h in enumerate(["What (ref)", "Date raised", "Price £", "Answer", "Work"], 1):
-    c = Db.cell(row=34, column=j, value=h); c.font = H2; c.fill = HFILL; c.border = BOX
+    c = Db.cell(row=LH, column=j, value=h); c.font = H2; c.fill = HFILL; c.border = BOX
 for k in range(1, NJL + 1):
-    r = 34 + k
+    r = LH + k
     rr = f"SMALL({er('AD')},{k})"
     has = f"COUNT({er('AD')})<{k}"
     Db[f"A{r}"] = f'=IF({has},"",TRIM(INDEX(Extras!$D:$D,{rr})&"")&IF(TRIM(INDEX(Extras!$C:$C,{rr})&"")="",""," ("&TRIM(INDEX(Extras!$C:$C,{rr})&"")&")"))'
@@ -470,30 +489,92 @@ for k in range(1, NJL + 1):
     Db[f"E{r}"] = f'=IF({has},"",IF(INDEX(Extras!$W:$W,{rr})=0,"",INDEX(Lists!$D:$D,INDEX(Extras!$W:$W,{rr})+1)))'
     Db[f"B{r}"].number_format = DATE; Db[f"C{r}"].number_format = GBP
     Db[f"A{r}"].alignment = Alignment(wrap_text=True, vertical="top")
-Db.conditional_formatting.add(f"A35:E{34 + NJL}", FormulaRule(formula=['$A35<>""'], border=BOX))
-Db[f"A{35 + NJL}"] = f'=IF(COUNT({er("AD")})>{NJL},"...and "&(COUNT({er("AD")})-{NJL})&" more on the Extras tab","")'
-Db[f"A{35 + NJL}"].font = GREY
-# to-do and problem lists
+Db.conditional_formatting.add(f"A{LH + 1}:E{LH + NJL}", FormulaRule(formula=[f'$A{LH + 1}<>""'], border=BOX))
+LEND = LH + NJL + 1
+Db[f"A{LEND}"] = f'=IF(COUNT({er("AD")})>{NJL},"...and "&(COUNT({er("AD")})-{NJL})&" more on the Extras tab","")'
+Db[f"A{LEND}"].font = GREY
+# on-screen to-do and problem lists (column H; printed on the To do tab instead)
 NTD, NPL = 30, 20
-Db["H4"] = "TO DO (oldest row first)"; Db["H4"].font = BOLD
+Db["H4"] = "TO DO (in Extras row order; print it from the 'To do' tab)"; Db["H4"].font = BOLD
 for k in range(1, NTD + 1):
     rr = f"SMALL({er('AA')},{k})"
     Db[f"H{4 + k}"] = (f'=IF(COUNT({er("AA")})<{k},"",TRIM(INDEX(Extras!$A:$A,{rr})&"")&": "&TRIM(INDEX(Extras!$D:$D,{rr})&"")'
-                       f'&" ("&TEXT(INDEX(Extras!$Y:$Y,{rr}),"£#,##0.00;-£#,##0.00")&")  -  "&INDEX(Extras!$Q:$Q,{rr}))')
+                       f'&" ("&TEXT(INDEX(Extras!$Y:$Y,{rr}),"£#,##0.00;-£#,##0.00")&")  -  "&INDEX(Extras!$AM:$AM,{rr}))')
     Db[f"H{4 + k}"].font = SMALLF
-Db[f"H{5 + NTD}"] = f'=IF(COUNT({er("AA")})>{NTD},"...and "&(COUNT({er("AA")})-{NTD})&" more: see Next step on the Extras tab","")'
+Db[f"H{5 + NTD}"] = f'=IF(COUNT({er("AA")})>{NTD},"...and "&(COUNT({er("AA")})-{NTD})&" more: see the To do tab","")'
 Db[f"H{5 + NTD}"].font = GREY
 pl = 7 + NTD
 Db[f"H{pl}"] = "EXTRAS ROWS TO FIX"; Db[f"H{pl}"].font = BOLD
 for k in range(1, NPL + 1):
     rr = f"SMALL({er('AB')},{k})"
     Db[f"H{pl + k}"] = (f'=IF(COUNT({er("AB")})<{k},"","Row "&{rr}&": "&IFERROR(TRIM(INDEX(Extras!$A:$A,{rr})&""),"")'
-                        f'&"  -  "&INDEX(Extras!$R:$R,{rr}))')
+                        f'&"  -  "&INDEX(Extras!$AL:$AL,{rr}))')
     Db[f"H{pl + k}"].font = Font(name=F, size=9, color="C00000")
 Db[f"H{pl + NPL + 1}"] = f'=IF(COUNT({er("AB")})>{NPL},"...and more: see the Check column on Extras","")'
-Db.print_area = f"A1:H{max(35 + NJL, pl + NPL + 1)}"
-Db.page_setup.orientation = "landscape"; Db.page_setup.fitToWidth = 1; Db.page_setup.fitToHeight = 0
+Db.print_area = f"A1:E{LEND}"
+Db.page_setup.orientation = "portrait"; Db.page_setup.fitToWidth = 1; Db.page_setup.fitToHeight = 1
 Db.sheet_properties.pageSetUpPr.fitToPage = True
+
+# ---------- To do (printable) ----------
+NT = 60
+Td = wb.create_sheet("To do", 2)
+Td["A1"] = "To do"; Td["A1"].font = H1
+Td["A2"] = ('="In Extras row order. "&COUNT(' + er("AA") + ')&" item(s). Today: "&TEXT(Settings!B6,"dd/mm/yyyy")'
+            '&IF(COUNT(' + er("AB") + ')>0,"  |  "&COUNT(' + er("AB") + ')&" Extras row(s) need fixing first: see the Dashboard.","")')
+Td["A2"].font = GREY
+for j, (h, w) in enumerate(zip(["Job", "What (ref)", "Price £", "Next step", "Extras row"], [24, 40, 12, 58, 9]), 1):
+    c = Td.cell(row=4, column=j, value=h); c.font = H2; c.fill = HFILL; c.border = BOX
+    c.alignment = Alignment(wrap_text=True, vertical="center"); Td.column_dimensions[c.column_letter].width = w
+for k in range(1, NT + 1):
+    r = 4 + k
+    rr = f"SMALL({er('AA')},{k})"
+    has = f"COUNT({er('AA')})<{k}"
+    Td[f"A{r}"] = f'=IF({has},"",TRIM(INDEX(Extras!$A:$A,{rr})&""))'
+    Td[f"B{r}"] = f'=IF({has},"",TRIM(INDEX(Extras!$D:$D,{rr})&"")&IF(TRIM(INDEX(Extras!$C:$C,{rr})&"")="",""," ("&TRIM(INDEX(Extras!$C:$C,{rr})&"")&")"))'
+    Td[f"C{r}"] = f'=IF({has},"",INDEX(Extras!$Y:$Y,{rr}))'
+    Td[f"D{r}"] = f'=IF({has},"",INDEX(Extras!$AM:$AM,{rr}))'
+    Td[f"E{r}"] = f'=IF({has},"",{rr})'
+    Td[f"C{r}"].number_format = GBP
+    for col in "ABCDE":
+        Td[f"{col}{r}"].alignment = Alignment(wrap_text=True, vertical="top")
+Td.conditional_formatting.add(f"A5:E{4 + NT}", FormulaRule(formula=['$A5<>""'], border=BOX))
+Td[f"A{5 + NT}"] = f'=IF(COUNT({er("AA")})>{NT},"...and "&(COUNT({er("AA")})-{NT})&" more: see Next step on the Extras tab","")'
+Td.print_title_rows = "4:4"; Td.page_setup.orientation = "landscape"
+Td.page_setup.fitToWidth = 1; Td.page_setup.fitToHeight = 0; Td.sheet_properties.pageSetUpPr.fitToPage = True
+
+# ---------- Customer sheet (one job, nothing about other jobs) ----------
+Cs = wb.create_sheet("Customer sheet", 3)
+for col, w in zip("ABCD", [52, 14, 16, 26]):
+    Cs.column_dimensions[col].width = w
+Cs["A1"] = '=IF(ISERROR(Settings!B4),"",TRIM(Settings!B4&""))'; Cs["A1"].font = H1
+Cs["A2"] = '="Extras and changes: "&IF(ISERROR(Dashboard!B19),"",TRIM(Dashboard!B19&""))'; Cs["A2"].font = Font(name=F, bold=True, size=13)
+Cs["A3"] = '="Date: "&TEXT(Settings!B6,"dd/mm/yyyy")'; Cs["A3"].font = GREY
+for i, (src, lab) in enumerate([(20, "Customer / site"), (21, "Original price"), (22, "Agreed extras (savings taken off)"),
+                                 (23, "Revised price before VAT"), (24, None), (25, None)]):
+    r = 5 + i
+    Cs[f"A{r}"] = lab if lab else f"=Dashboard!A{src}"
+    Cs[f"B{r}"] = f'=IF(Dashboard!$J$21=0,IF({src}=20,Dashboard!B20,""),Dashboard!B{src})'
+    Cs[f"B{r}"].number_format = "@" if src == 20 else GBP; Cs[f"B{r}"].border = BOX
+Cs.merge_cells("B5:D5")
+Cs["A8"].font = BOLD; Cs["B8"].font = BOLD; Cs["A10"].font = BOLD; Cs["B10"].font = BOLD
+Cs["A12"] = "EXTRAS AND CHANGES"; Cs["A12"].font = BOLD
+for j, h in enumerate(["What (ref)", "Date raised", "Price £ (before VAT)", "Answer"], 1):
+    c = Cs.cell(row=13, column=j, value=h); c.font = H2; c.fill = HFILL; c.border = BOX
+    c.alignment = Alignment(wrap_text=True, vertical="center")
+for k in range(1, NJL + 1):
+    r = 13 + k; d = LH + k
+    for col in "ABCD":
+        Cs[f"{col}{r}"] = f'=IF(Dashboard!$A${d}="","",Dashboard!{col}{d})'
+        Cs[f"{col}{r}"].alignment = Alignment(wrap_text=True, vertical="top")
+    Cs[f"B{r}"].number_format = DATE; Cs[f"C{r}"].number_format = GBP
+Cs.conditional_formatting.add(f"A14:D{13 + NJL}", FormulaRule(formula=['$A14<>""'], border=BOX))
+Cs[f"A{14 + NJL}"] = f'=Dashboard!A{LEND}'; Cs[f"A{14 + NJL}"].font = GREY
+Cs[f"A{15 + NJL}"] = "Please tell us straight away if anything here doesn't match what you agreed."; Cs[f"A{15 + NJL}"].font = GREY
+Cs["F1"] = "Pick the job in the Dashboard's job lookup. This sheet shows that job only, so you can print it for that customer."
+Cs["F1"].font = GREY
+Cs.print_area = f"A1:D{15 + NJL}"
+Cs.page_setup.orientation = "portrait"; Cs.page_setup.fitToWidth = 1; Cs.page_setup.fitToHeight = 1
+Cs.sheet_properties.pageSetUpPr.fitToPage = True
 
 wb.move_sheet("Lists", offset=10)
 wb.active = 0
@@ -505,7 +586,8 @@ def dyn(sheet, anycol, r1, r2, ncols):
     return (f"OFFSET({q}!$A$1,0,0,MAX({r1},SUMPRODUCT(MAX(({q}!${anycol}${r1}:${anycol}${r2}=1)*ROW({q}!${anycol}${r1}:${anycol}${r2})))),{ncols})")
 
 
-names = {"Jobs": dyn("Jobs", "M", J1, J2, 12), "Extras": dyn("Extras", "S", E1, E2, 18)}
+names = {"Jobs": dyn("Jobs", "M", J1, J2, 12), "Extras": dyn("Extras", "S", E1, E2, 18),
+         "To do": f"OFFSET('To do'!$A$1,0,0,5+MAX(1,MIN({NT},COUNT(Extras!$AA${E1}:$AA${E2}))),5)"}
 tmp = OUT + ".tmp"
 with zipfile.ZipFile(OUT) as zin, zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as zout:
     for item in zin.infolist():

@@ -37,7 +37,7 @@ SIGN = {1: 0, 2: 1, 3: -1, 4: 1, 5: -1}
 
 def key(x):
     """Upper-case, trimmed, non-breaking spaces made normal; blank for an error value."""
-    return f'IF(ISERROR({x}),"",UPPER(TRIM(SUBSTITUTE({x}&"",CHAR(160)," "))))'
+    return f'IF(ISERROR({x}),"",UPPER(TRIM(SUBSTITUTE({x}&""," "," "))))'
 
 
 def chain(tests, final):
