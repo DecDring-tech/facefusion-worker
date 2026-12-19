@@ -56,7 +56,7 @@ Pick one recent **finished** job you priced yourself (a re-roof, flat roof, roof
 | 33 | 41 UK wedding planner | Open it in Excel. Put in a made-up (or a friend's) wedding: 5 suppliers, 10 guests, a new date. Does it all make sense? | 15 min |
 | 34 | 42 UK debt payoff planner | Open it in Excel. Put in 2–3 debts from real statements. Does month 1 interest look about right? Do the debt-free dates make sense? | 10 min |
 | 35 | 43 UK side income tracker | Open it in Excel. Type 3–4 sales from a real platform statement (or made-up ones). Do the totals match? Does the Dashboard say All OK? | 10 min |
-| 36 | 44 Visual routine cards | Print page 2 and page 9 of the A4 PDF at actual size. Do the boxes and cards look right and cut out cleanly? | 5 min |
+| 36 | 44 Visual routine cards | Print pages 2, 9 and 19 of the A4 PDF at actual size. Do the boxes and cards look right, cut out cleanly, and does a card fit in the Done box? | 5 min |
 
 ## Sitting 3 — print & photos (about 45 min)
 - Print: 08 pack (6 pages), 10 log book (5–6 pages), 16 survey (2 pages). Use them on the next real
