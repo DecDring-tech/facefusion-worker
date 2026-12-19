@@ -5,7 +5,7 @@ reseller tax trackers are a real, seasonal demand, and January (the 31 January S
 Honest warning from the same report: **direct UK evidence is weak** (one UK shop selling MTD sheets shows 4 sales). The expected result is
 **0–15 sales, mostly in January**. It's a cheap test, listed in time for January.
 
-**File:** `UK-Side-Income-Tracker.xlsx`. Rebuild with `build_side.py`; it has 9,324 formulas and 0 errors.
+**File:** `UK-Side-Income-Tracker.xlsx`. Rebuild with `build_side.py`; it has 9,325 formulas and 0 errors.
 It uses only long-standing Excel functions (SUM, SUMPRODUCT, COUNTIF, IF, DATE, YEAR, MONTH, ROUND, TEXT) and no macros.
 Made for desktop Excel and tested in LibreOffice; not tested in Google Sheets or Numbers.
 Tabs: Start Here · Dashboard · Sales (500 lines) · Other Costs (200 lines) · Settings.
@@ -30,6 +30,11 @@ Tabs: Start Here · Dashboard · Sales (500 lines) · Other Costs (200 lines) ·
 **Rules used (checked on gov.uk on 19/12/2026; in the file as short quotes and pointers, not advice):**
 - Trading allowance "up to £1,000 a year", gross income; £1,000 or less: usually no need to tell HMRC; over: register by 5 October after
   the tax year; allowance OR expenses, not both — https://www.gov.uk/guidance/tax-free-allowances-on-property-and-trading-income
+- **Allowance rising to £3,000 (found 19/12/2026, after the first build):** "The government is increasing the trading allowance to £3,000
+  from 6 April 2027"; "for the tax year 2027 to 2028 onwards"; the Self Assessment reporting threshold rises with it; "Legislation in the
+  Finance Bill 2026-27" (not law yet) — https://www.gov.uk/government/publications/income-tax-increasing-the-trading-allowance/increasing-the-trading-allowance
+  (published 28 October 2026). The file now uses £1,000 up to 2026-27 and £3,000 from 2027-28 (both editable in Settings), and says so.
+  **Seasonal re-check:** once the Finance Bill passes (spring 2027), confirm, then update the title/description to mention £3,000.
 - Personal possessions: "you probably do not have to pay Income Tax"; over £6,000 "you may need to pay Capital Gains Tax"; sets count
   together; "You're probably trading if you sell goods that you have: bought intending to sell for a profit; made, including items you make
   for a hobby" — https://www.gov.uk/guidance/check-if-you-need-to-tell-hmrc-about-your-income-from-online-platforms
@@ -69,7 +74,7 @@ Keep track of what you sell online or on the side, and see your tax-year figures
 • Log up to 500 sales: where, what, amount received, item cost, fees and postage
 • Keeps your own unwanted items apart from trading (bought to resell, made to sell, services)
 • Tax-year totals (6 April to 5 April): sales, costs and profit
-• Compares the £1,000 trading allowance with your actual costs and shows which gives the lower profit
+• Compares the trading allowance with your actual costs and shows which gives the lower profit (£1,000 now; the announced rise to £3,000 from 6 April 2027 is built in and editable)
 • Shows the dates that apply to your figures (register by 5 October, file and pay by 31 January) and what to do if you've missed one
 • Checks each online platform against the 30 sales / 2,000 euros reporting thresholds
 • Flags any own item sold for over £6,000
@@ -88,10 +93,10 @@ How it was made: the spreadsheet was built with the help of AI tools, and its to
 ## How it was checked
 - **Independent Python model** of every Dashboard figure: tax-year totals, the allowance comparison and label, own items and the £6,000 count,
   sales/costs/own items by month, every platform row (counts, totals, wording) and every line's status.
-- **Random tests:** 85 random workbooks, 0 differences (the last 45 after the review fixes): 0–155 sales, 1–8 places, dates across 2023–2028
+- **Random tests:** 120 random workbooks, 0 differences (45 after the review fixes, then 30 more after the £1,000/£3,000 year-based allowance was added): 0–155 sales, 1–8 places, dates across 2023–2028
   including 1–10 April, own items over £6,000, £0 sales, platforms crossing 30 sales or £1,700, losses, bad dates, unknown places and types,
   text and negative amounts, case and space differences, and broken Settings (bad years, duplicate names, Yes/No typos).
-- **Error values** (=NA(), =1/0) in 42 input cells across Settings, Sales and Other Costs stay in their own cells. One leak (an error in Type
+- **Error values** (=NA(), =1/0) in 44 input cells across Settings, Sales and Other Costs stay in their own cells. One leak (an error in Type
   reached the Dashboard through AND()) was found and fixed.
 - **Real LibreOffice row operations,** each flagged by CHECKS: cutting a sale row, deleting or inserting Sales rows, clearing a row's
   formulas, typing over a profit or platform figure, deleting an Other Costs or Settings row, and typing below a table. Sorting the sales

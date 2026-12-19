@@ -124,6 +124,9 @@ lines = [
     ("  unless you need a tax return for another reason, or the income is from your employer or a company or partnership connected to you", NORM),
     ("  (then you can't use the allowance). If your costs are more than your sales, you may want to file anyway to claim the loss. Keep your records.", NORM),
     ("• Over £1,000: you need to tell HMRC. If you don't already send a tax return, register for Self Assessment by 5 October after the tax year ends.", NORM),
+    ("  CHANGE COMING: gov.uk (Budget, 28 October 2026) says the allowance, and the level at which you must report, rise to £3,000 'from 6 April 2027,", NORM),
+    ("  for the tax year 2027 to 2028 onwards', through the Finance Bill 2026-27 (not law yet when this was made). Settings uses £1,000 up to", NORM),
+    ("  2026-27 and £3,000 from 2027-28; change them there if the law ends up different.", NORM),
     ("  Missed 5 October? Register now: gov.uk says HMRC then sends a filing deadline 3 months from its letter, and penalties can apply.", NORM),
     ("  You then either take off the £1,000 allowance OR your actual costs, not both. The Dashboard shows which gives the lower profit.", NORM),
     ("• Deadlines: online return and payment by 31 January after the tax year ends (for 2025-26: 31 January 2027). Paper returns: 31 October.", NORM),
@@ -154,7 +157,8 @@ setl = [
     (4, "Tax year to show (the year it starts: 2025 = 6 April 2025 to 5 April 2026)", 2025, "0"),
     (5, "Calendar year for the platform check (1 January to 31 December)", 2025, "0"),
     (6, "2,000 euros in £ for the platform check (gov.uk says about £1,700)", 1700, GBP),
-    (7, "Trading allowance £ (gov.uk: up to £1,000 a year; change only if the law changes)", 1000, GBP),
+    (7, "Trading allowance £, tax years up to 2026-27 (gov.uk: £1,000)", 1000, GBP),
+    (8, "Trading allowance £, from 2027-28 (gov.uk: rising to £3,000 from 6 April 2027)", 3000, GBP),
 ]
 for r, lab, v, fmt in setl:
     St[f"A{r}"] = lab; St[f"B{r}"] = v; inp(St[f"B{r}"], fmt)
@@ -183,11 +187,11 @@ CHK_S = P2 + 2
 St[f"A{CHK_S}"] = "Settings check"; St[f"A{CHK_S}"].font = BOLD
 yr_bad = lambda c: f'OR(NOT(ISNUMBER({c})),N({c})<>INT(N({c})),N({c})<2000,N({c})>2100)'
 St[f"B{CHK_S}"] = "=" + chain([
-    (f"OR(SUMPRODUCT(--ISERROR(B4:B7))>0,SUMPRODUCT(--ISERROR(B{P1}:C{P2}))>0)", '"ERROR VALUE IN SETTINGS: RETYPE IT"'),
+    (f"OR(SUMPRODUCT(--ISERROR(B4:B8))>0,SUMPRODUCT(--ISERROR(B{P1}:C{P2}))>0)", '"ERROR VALUE IN SETTINGS: RETYPE IT"'),
     (yr_bad("B4"), '"TAX YEAR: A YEAR LIKE 2026"'),
     (yr_bad("B5"), '"CALENDAR YEAR: A YEAR LIKE 2026"'),
     ("OR(NOT(ISNUMBER(B6)),N(B6)<=0)", '"2,000 EUROS IN £: A NUMBER ABOVE 0"'),
-    ("OR(NOT(ISNUMBER(B7)),N(B7)<0)", '"TRADING ALLOWANCE: A NUMBER, 0 OR MORE"'),
+    ("OR(NOT(ISNUMBER(B7)),N(B7)<0,NOT(ISNUMBER(B8)),N(B8)<0)", '"TRADING ALLOWANCE: A NUMBER, 0 OR MORE"'),
     (f'COUNTIF(F{P1}:F{P2},"?*")=0', '"ADD AT LEAST ONE PLACE YOU SELL"'),
     (f"MAX(G{P1}:G{P2})>1", '"TWO PLACES HAVE THE SAME NAME: MAKE THEM DIFFERENT"'),
     (f'SUMPRODUCT((TRIM(C{P1}:C{P2}&"")<>"")*(TRIM(C{P1}:C{P2}&"")<>"Yes")*(TRIM(C{P1}:C{P2}&"")<>"No"))>0', '"ONLINE PLATFORM?: TYPE YES OR NO"'),
@@ -202,7 +206,7 @@ St["E4"] = f'=IF(B{CHK_S}="All OK",1,0)'
 St["E5"] = f'=IF(E4=1,INT(B4),0)'
 St["E6"] = f'=IF(E4=1,INT(B5),0)'
 St["E7"] = f'=IF(E4=1,N(B6),0)'
-St["E8"] = f'=IF(E4=1,N(B7),0)'
+St["E8"] = f'=IF(E4=1,IF(E5>=2027,N(B8),N(B7)),0)'
 for c in ("E4", "E5", "E6", "E7", "E8"):
     St[c].font = GREY
 St.column_dimensions.group("E", "H", hidden=True)
@@ -402,7 +406,8 @@ Db["A16"] = ('=IF(' + SOK + '=0,"",IF(B5=0,"No trading sales in this tax year ye
 Db["A17"] = ('=IF(' + SOK + '=0,"",IF(B11=0,"No own unwanted items sold in this tax year.",IF(B13>0,"You sold an own item for over £6,000: gov.uk says '
              'Capital Gains Tax may be due. See gov.uk HS293 (personal possessions).","Own unwanted items: gov.uk says you probably don\'t pay Income Tax on these. '
              'None is over £6,000 (sets count together: add those up yourself).")))')
-Db["A18"] = "Other income (a job, other self-employment) can change the answer. Check gov.uk, the HMRC helpline or an accountant."
+Db["A18"] = (f'=IF({TY}>=2027,"From 2027-28 the allowance used is "&TEXT({ALW},"£#,##0")&" (announced in Budget 2026; check it became law). ","")'
+             '&"Other income (a job, other self-employment) can change the answer. Check gov.uk, the HMRC helpline or an accountant."')
 for r in (16, 17):
     Db.merge_cells(f"A{r}:H{r}"); Db[f"A{r}"].alignment = Alignment(wrap_text=True, vertical="top"); Db.row_dimensions[r].height = 48 if r == 16 else 30
 Db["A18"].font = GREY
