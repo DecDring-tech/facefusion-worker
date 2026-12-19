@@ -89,7 +89,7 @@ IMAGES_MAX = 20                     # S: image_ids "can include up to 20 images"
 # =====================================================================================================
 
 HELD_PRODUCTS = {"18"}  # 18 = workmanship guarantee: HELD until a solicitor approves the wording. Never list.
-PRODUCT_FILE_TYPES = {".xlsx", ".docx", ".pdf"}
+PRODUCT_FILE_TYPES = {".xlsx", ".docx", ".pdf", ".zip"}  # .zip: packs of many files (e.g. 40)
 IMAGE_NAMES = ["etsy-thumbnail.png", "etsy-whats-inside.png"]   # rank 1, rank 2
 BRAND_WORDS = ["marley", "redland", "sandtoft", "forticrete", "russell roof", "checkatrade", "trustatrade",
                "mybuilder", "rated people", "hmrc", "excel", "microsoft", "google", "sheets", "canva", "etsy",
