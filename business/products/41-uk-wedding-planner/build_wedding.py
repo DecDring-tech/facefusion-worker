@@ -230,7 +230,7 @@ rngJ = f"A{B1_}:J{B2_}"
 B.conditional_formatting.add(rngJ, FormulaRule(formula=[f'OR(LEFT($J{B1_},7)="OVERDUE",AND($J{B1_}<>"",EXACT(UPPER($J{B1_}),$J{B1_})))'], fill=PINK))
 B.conditional_formatting.add(rngJ, FormulaRule(formula=[f'OR(LEFT($J{B1_},8)="Due soon",LEFT($J{B1_},4)="Paid ")'], fill=AMBER))
 B.conditional_formatting.add(f"J{B1_}:J{B2_}", FormulaRule(formula=[f'$J{B1_}="Paid in full"'], fill=GREEN))
-dvc = DataValidation(type="list", formula1=f"={CATRNG}", allow_blank=True, showErrorMessage=True, errorTitle="Category", error="Choose a category from the list.")
+dvc = DataValidation(type="list", formula1=CATRNG, allow_blank=True, showErrorMessage=True, errorTitle="Category", error="Choose a category from the list.")
 B.add_data_validation(dvc); dvc.add(f"A{B1_}:A{B2_}")
 dvn = DataValidation(type="decimal", operator="between", formula1="0", formula2="10000000", allow_blank=True, showErrorMessage=True, errorTitle="Amount", error="An amount, 0 or more.")
 B.add_data_validation(dvn); dvn.add(f"C{B1_}:E{B2_}")
@@ -309,7 +309,7 @@ Gs.conditional_formatting.add(f"I{G1}:I{G2}", FormulaRule(formula=[f'LEFT($I{G1}
 for rng, lst in ((f"C{G1}:C{G2}", '"Day,Evening"'), (f"D{G1}:D{G2}", '"Yes,No"')):
     dv = DataValidation(type="list", formula1=lst, allow_blank=True, showErrorMessage=True, errorTitle="Choose", error="Choose from the list.")
     Gs.add_data_validation(dv); dv.add(rng)
-dvm = DataValidation(type="list", formula1=f"={MEALS}", allow_blank=True, showErrorMessage=True, errorTitle="Meal", error="Choose a meal from Settings.")
+dvm = DataValidation(type="list", formula1=MEALS, allow_blank=True, showErrorMessage=True, errorTitle="Meal", error="Choose a meal from Settings.")
 Gs.add_data_validation(dvm); dvm.add(f"E{G1}:E{G2}")
 dvt = DataValidation(type="whole", operator="between", formula1="1", formula2=str(NT), allow_blank=True, showErrorMessage=True, errorTitle="Table", error=f"A table number from 1 to {NT}.")
 Gs.add_data_validation(dvt); dvt.add(f"G{G1}:G{G2}")

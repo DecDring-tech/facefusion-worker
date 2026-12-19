@@ -68,7 +68,8 @@ lines = [
     ("   Type the usual amount in 'Each month'. If a month is different (no council tax in Feb and March, a yearly bill),", NORM),
     ("   type that month's amount in its own column; type 0 for a month with nothing.", NORM),
     ("3. 'Money in & out': one line per payment or payday (copy them from your banking app). Date, what, category, amount.", NORM),
-    ("   Amounts are always positive: the category decides whether it's money in or out.", NORM),
+    ("   Type amounts WITHOUT a minus sign: the category decides whether it's money in or out. Many banks show spending as minus", NORM),
+    ("   numbers: remove the minus when you copy them. A minus amount counts as a refund (it takes money off that category).", NORM),
     ("4. 'This month': plan against actual for each category, and what's left. 'Actual by month': the whole year.", NORM),
     ("5. 'Dashboard': money in, spending, saving and what's left, month by month, with a chart.", NORM),
     ("6. 'Savings goals': what you're saving for, by when, and how much a month that takes.", NORM),
@@ -82,7 +83,8 @@ lines = [
     ("COLOUR KEY", BOLD),
     ("Blue text on yellow = type here.   Green = worked out (locked so it can't be typed over; Review > Unprotect Sheet, no password).", NORM),
     ("Pink = over budget, or something to fix.   The example figures are made up: clear them before you start", NORM),
-    ("(select the yellow cells on 'Plan' and 'Money in & out' and press Delete).", NORM),
+    ("(select the yellow cells on 'Plan', 'Money in & out' and 'Savings goals' and press Delete; on 'Settings' type your name and empty B6).", NORM),
+    ("Next year: save a copy, change the first month in Settings, and clear 'Money in & out'. Your plan carries over.", NORM),
     ("Don't insert, delete or cut rows: there are 60 category rows and 1,500 lines ready to use. Sorting isn't needed.", NORM),
     ("• Made for desktop Microsoft Excel. Uses only long-standing functions and no macros. Not tested in Google Sheets or Numbers.", NORM),
     ("Made with the help of AI. The formulas were checked against an independent calculation.", GREY),
@@ -109,7 +111,7 @@ S["E3"] = "Used (hidden)"
 S["E5"] = '=IF(ISERROR(B5),DATE(YEAR(TODAY()),1,1),IF(AND(ISNUMBER(B5),B5>=36526,B5<=73051),DATE(YEAR(B5),MONTH(B5),1),DATE(YEAR(TODAY()),1,1)))'
 S["E6"] = ('=IF(ISERROR(B6),1,IF(AND(ISNUMBER(B6),B6>=36526,B6<=73051),(YEAR(B6)-YEAR(E5))*12+MONTH(B6)-MONTH(E5)+1,'
            '(YEAR(TODAY())-YEAR(E5))*12+MONTH(TODAY())-MONTH(E5)+1))')
-S["E7"] = "=IF(OR(E6<1,E6>12),1,E6)"
+S["E7"] = "=IF(E6<1,1,IF(E6>12,12,E6))"
 S["E5"].number_format = DATE
 S.column_dimensions["E"].hidden = True
 START = "Settings!$E$5"; VM = "Settings!$E$7"
@@ -124,7 +126,7 @@ S["B17"] = "=" + chain([
     ("OR(ISERROR(B5),ISERROR(B6))", '"ERROR VALUE: RETYPE IT"'),
     (f'OR({blank("B5")},{date_bad("B5")})', '"FIRST MONTH: TYPE A DATE"'),
     (date_bad("B6"), '"MONTH TO SHOW: A DATE OR EMPTY"'),
-    ('OR(E6<1,E6>12)', '"MONTH TO SHOW ISN\'T IN YOUR 12 MONTHS: SHOWING THE FIRST MONTH"'),
+    (f'AND(NOT({blank("B6")}),OR(E6<1,E6>12))', '"MONTH TO SHOW ISN\'T IN YOUR 12 MONTHS: SHOWING THE NEAREST ONE"'),
 ], '"All OK"')
 S["B17"].font = BOLD
 S.conditional_formatting.add("B17", FormulaRule(formula=['$B$17<>"All OK"'], fill=PINK))
@@ -193,7 +195,7 @@ for r in range(C1, C2 + 1):
 P.column_dimensions.group(CL_(EP), Ph["nm"], hidden=True)
 P.freeze_panes = "C6"
 P.conditional_formatting.add(f"Q{C1}:Q{C2}", FormulaRule(formula=[f'AND($Q{C1}<>"",$Q{C1}<>"OK")'], fill=PINK))
-dvg = DataValidation(type="list", formula1="=Settings!$A$10:$A$15", allow_blank=True, showErrorMessage=True,
+dvg = DataValidation(type="list", formula1="Settings!$A$10:$A$15", allow_blank=True, showErrorMessage=True,
                      errorTitle="Group", error="Choose Income, Bills, Everyday, Fun, Savings or Debt.")
 P.add_data_validation(dvg); dvg.add(f"A{C1}:A{C2}")
 dva = DataValidation(type="decimal", operator="between", formula1="0", formula2="10000000", allow_blank=True,
@@ -226,7 +228,7 @@ hd = ["Date", "What", "Category (from Plan)", "Amount £", "Notes", "Status"]
 for j, (h, w) in enumerate(zip(hd, [12, 28, 22, 12, 22, 46]), 1):
     c = T.cell(row=5, column=j, value=h); c.font = H2; c.fill = HFILL; c.border = BOX
     T.column_dimensions[CL_(j)].width = w
-th = ["any", "moved", "mi", "ci", "check", "ok", "amt", "kci", "kmi"]
+th = ["any", "moved", "mi", "ci0", "ci", "check", "ok", "amt", "kci", "kmi"]
 Th = {h: CL_(8 + i) for i, h in enumerate(th)}
 for h, col in Th.items():
     T[f"{col}5"] = "h: " + h; T[f"{col}5"].font = GREY
@@ -236,7 +238,8 @@ for r in range(T1, T2 + 1):
     T[g["moved"]] = ("=IFERROR(IF(AND(" + ",".join(f"ROW({c}{r})=ROW(),COLUMN({c}{r})={i}" for i, c in enumerate("ABCDE", 1)) + "),0,1),1)")
     T[g["mi"]] = (f'=IF(ISERROR(A{r}),0,IF(NOT(ISNUMBER(A{r})),0,IF(OR(A{r}<36526,A{r}>73051),0,'
                   f'(YEAR(A{r})-YEAR({START}))*12+MONTH(A{r})-MONTH({START})+1)))')
-    T[g["ci"]] = f'=IF(ISERROR(C{r}),0,IFERROR(MATCH(TRIM(C{r}&""),Plan!${Ph["nm"]}${C1}:${Ph["nm"]}${C2},0),0))'
+    T[g["ci0"]] = f'=IF(ISERROR(C{r}),0,IFERROR(MATCH(TRIM(C{r}&""),Plan!${Ph["nm"]}${C1}:${Ph["nm"]}${C2},0),0))'
+    T[g["ci"]] = f'=IF({g["ci0"]}=0,0,IF(INDEX(Plan!${Ph["nm"]}${C1}:${Ph["nm"]}${C2},{g["ci0"]})=TRIM(C{r}&""),{g["ci0"]},0))'
     T[g["check"]] = "=" + chain([
         (f"SUMPRODUCT(--ISERROR(A{r}:E{r}))>0", '"ERROR VALUE IN ROW: RETYPE IT"'),
         (f'{g["moved"]}<>0', '"ROW WAS CUT OR DRAGGED: UNDO IT (CTRL+Z)"'),
@@ -245,7 +248,7 @@ for r in range(T1, T2 + 1):
         (blank(f"C{r}"), '"CHOOSE A CATEGORY"'),
         (f'{g["ci"]}=0', '"CATEGORY NOT ON THE PLAN TAB: CHECK THE SPELLING OR ADD IT"'),
         (f'INDEX(Plan!${Ph["ok"]}${C1}:${Ph["ok"]}${C2},{g["ci"]})=0', '"THAT CATEGORY\'S ROW ON PLAN NEEDS FIXING"'),
-        (f'OR({blank(f"D{r}")},NOT(ISNUMBER(D{r})),N(D{r})<0)', '"AMOUNT: A NUMBER, 0 OR MORE (NO MINUS SIGN)"'),
+        (f'OR({blank(f"D{r}")},NOT(ISNUMBER(D{r})))', '"AMOUNT: TYPE A NUMBER"'),
         (f'OR({g["mi"]}<1,{g["mi"]}>12)', '"NOT IN YOUR 12 MONTHS (SEE SETTINGS): NOT COUNTED"'),
     ], '"OK"')
     T[g["ok"]] = f'=IF({g["check"]}="OK",1,0)'
@@ -253,7 +256,7 @@ for r in range(T1, T2 + 1):
     T[g["kci"]] = f'=IF({g["ok"]}=1,{g["ci"]},0)'
     T[g["kmi"]] = f'=IF({g["ok"]}=1,{g["mi"]},0)'
     T[f"F{r}"] = (f'=IF({g["ok"]}=1,INDEX(Plan!${Ph["grp"]}${C1}:${Ph["grp"]}${C2},{g["ci"]})&IF(INDEX(Plan!${Ph["grp"]}${C1}:${Ph["grp"]}${C2},{g["ci"]})="Income",'
-                  f'": money in",": money out"),{g["check"]})')
+                  f'": money in",": money out")&IF(D{r}<0," (minus: a refund)",""),{g["check"]})')
     for col in "ABCDE":
         c = T[f"{col}{r}"]; c.font = BLUE; c.fill = INFILL; c.border = BOX; c.protection = UNLOCK
     T[f"A{r}"].number_format = DATE; T[f"D{r}"].number_format = GBP
@@ -263,17 +266,18 @@ for r in range(T1, T2 + 1):
 T.column_dimensions.group(Th["any"], Th["kmi"], hidden=True)
 T.freeze_panes = "A6"
 T.conditional_formatting.add(f"F{T1}:F{T2}", FormulaRule(formula=[f'AND($F{T1}<>"",EXACT(UPPER($F{T1}),$F{T1}))'], fill=PINK))
-dvc = DataValidation(type="list", formula1=f"=Plan!$B${C1}:$B${C2}", allow_blank=True, showErrorMessage=False)
+dvc = DataValidation(type="list", formula1=f"Plan!$B${C1}:$B${C2}", allow_blank=True, showErrorMessage=False)
 T.add_data_validation(dvc); dvc.add(f"C{T1}:C{T2}")
 dvt = DataValidation(type="date", operator="between", formula1="36526", formula2="73051", allow_blank=True,
                      showErrorMessage=True, errorTitle="Date", error="Type a date.")
 T.add_data_validation(dvt); dvt.add(f"A{T1}:A{T2}")
-dvn = DataValidation(type="decimal", operator="between", formula1="0", formula2="10000000", allow_blank=True,
-                     showErrorMessage=True, errorTitle="Amount", error="An amount, 0 or more (no minus sign).")
+dvn = DataValidation(type="decimal", operator="between", formula1="-10000000", formula2="10000000", allow_blank=True,
+                     showErrorMessage=True, errorTitle="Amount", error="Type an amount. A minus amount counts as a refund.")
 T.add_data_validation(dvn); dvn.add(f"D{T1}:D{T2}")
+T.auto_filter.ref = f"A5:F{T2}"
 T.page_setup.orientation = "portrait"; T.page_setup.fitToWidth = 1; T.page_setup.fitToHeight = 0
 T.sheet_properties.pageSetUpPr.fitToPage = True; T.print_title_rows = "5:5"; T.print_area = f"A1:F{T2}"
-protect(T)
+protect(T); T.protection.autoFilter = False
 # example money in/out lines: Apr–Nov 2026, made up, deterministic
 random.seed(39)
 tx = []
@@ -323,8 +327,12 @@ A["A2"] = "Worked out: one row per category on Plan. Lines with a pink status ar
 A["A5"] = "Group"; A["B5"] = "Category"
 for i in range(12):
     A.cell(row=5, column=3 + i, value=f"=Settings!$G${5 + i}").number_format = "mmm yy"
-A["O5"] = "Year £"; A["P5"] = "Year plan £"; A["Q5"] = "Difference £"
-for j, w in enumerate([11, 24] + [10] * 12 + [12, 12, 12], 1):
+VMTXT = f'TEXT(DATE(YEAR({START}),MONTH({START})+{VM}-1,1),"mmm yy")'
+A["O5"] = f'="Actual to "&{VMTXT}&" £"'; A["P5"] = f'="Plan to "&{VMTXT}&" £"'; A["Q5"] = "Difference to date £"; A["R5"] = "Full-year plan £"
+A["B4"] = "month no. →"; A["B4"].font = GREY
+for i in range(12):
+    A.cell(row=4, column=3 + i, value=i + 1).font = GREY
+for j, w in enumerate([11, 24] + [10] * 12 + [12, 12, 12, 12], 1):
     A.column_dimensions[CL_(j)].width = w
     c = A.cell(row=5, column=j); c.font = H2; c.fill = HFILL; c.border = BOX; c.alignment = Alignment(wrap_text=True)
 for r in range(C1, C2 + 1):
@@ -333,18 +341,19 @@ for r in range(C1, C2 + 1):
     A[f"B{r}"] = f'=IF(Plan!{Ph["ok"]}{r}=1,TRIM(Plan!B{r}&""),"")'
     for i in range(12):
         A.cell(row=r, column=3 + i, value=f'=IF($A{r}="","",SUMIFS({tcol("amt")},{tcol("kci")},{k},{tcol("kmi")},{i + 1}))')
-    A[f"O{r}"] = f'=IF($A{r}="","",SUM(C{r}:N{r}))'
-    A[f"P{r}"] = f'=IF($A{r}="","",SUM(Plan!{CL_(EP)}{r}:{CL_(EP + 11)}{r}))'
-    A[f"Q{r}"] = f'=IF($A{r}="","",IF($A{r}="Income",O{r}-P{r},P{r}-O{r}))'
-    for j in range(1, 18):
+    A[f"O{r}"] = f'=IF($A{r}="","",SUMIF($C$4:$N$4,"<="&{VM},C{r}:N{r}))'
+    A[f"P{r}"] = f'=IF($A{r}="","",SUMIF($C$4:$N$4,"<="&{VM},Plan!{CL_(EP)}{r}:{CL_(EP + 11)}{r}))'
+    A[f"Q{r}"] = f'=IF($A{r}="","",IF(OR($A{r}="Income",$A{r}="Savings",$A{r}="Debt"),O{r}-P{r},P{r}-O{r}))'
+    A[f"R{r}"] = f'=IF($A{r}="","",SUM(Plan!{CL_(EP)}{r}:{CL_(EP + 11)}{r}))'
+    for j in range(1, 19):
         c = A.cell(row=r, column=j); c.fill = OUTFILL; c.border = BOX
         if j >= 3:
             c.number_format = GBP
-A["A67"] = "Positive difference = better than plan (more in, or less out). Negative = worse than plan."; A["A67"].font = GREY
+A["A67"] = "To date = from your first month to the month shown on 'This month' (Settings B6). Positive difference = better than plan: more money in, less spent, or more saved or paid off."; A["A67"].font = GREY
 A.freeze_panes = "C6"
 A.conditional_formatting.add(f"Q{C1}:Q{C2}", FormulaRule(formula=[f'AND(ISNUMBER($Q{C1}),$Q{C1}<-0.004)'], fill=PINK))
 A.page_setup.orientation = "landscape"; A.page_setup.fitToWidth = 1; A.page_setup.fitToHeight = 0
-A.sheet_properties.pageSetUpPr.fitToPage = True; A.print_area = f"A1:Q{C2}"
+A.sheet_properties.pageSetUpPr.fitToPage = True; A.print_area = f"A1:R{C2}"
 protect(A)
 
 
@@ -361,7 +370,7 @@ def grp_sum(gname, m, src):
 M = wb.create_sheet("This month")
 M["A1"] = '="This month: "&TEXT(DATE(YEAR(' + START + '),MONTH(' + START + ')+' + VM + '-1,1),"mmmm yyyy")'
 M["A1"].font = H1
-M["A2"] = "Change the month in Settings (B6). Spending groups: left = plan minus actual. Income: actual minus plan."; M["A2"].font = GREY
+M["A2"] = "Change the month in Settings (B6). Spending: left = plan minus actual. Income, Savings and Debt: actual minus plan (more is better)."; M["A2"].font = GREY
 for j, w in enumerate([13, 24, 13, 13, 13, 34], 1):
     M.column_dimensions[CL_(j)].width = w
 M["A4"] = "Group"; M["C4"] = "Plan £"; M["D4"] = "Actual £"; M["E4"] = "Left / extra £"
@@ -374,7 +383,7 @@ for i, gname in enumerate(GROUPS):
     pl = f"SUMIF(Plan!${Ph['grp']}${C1}:${Ph['grp']}${C2},\"{gname}\",INDEX(Plan!${CL_(EP)}${C1}:${CL_(EP + 11)}${C2},0,{VMc}))"
     ac = f"SUMIF({AN}!$A${C1}:$A${C2},\"{gname}\",INDEX({AN}!$C${C1}:$N${C2},0,{VMc}))"
     M[f"C{r}"] = f"={pl}"; M[f"D{r}"] = f"={ac}"
-    M[f"E{r}"] = f"=D{r}-C{r}" if gname == "Income" else f"=C{r}-D{r}"
+    M[f"E{r}"] = f"=D{r}-C{r}" if gname in ("Income", "Savings", "Debt") else f"=C{r}-D{r}"
 M["A11"] = "Left over"; M["A11"].font = BOLD
 M["C11"] = "=C5-SUM(C6:C10)"; M["D11"] = "=D5-SUM(D6:D10)"; M["E11"] = "=D11-C11"
 for r in range(5, 12):
@@ -382,7 +391,7 @@ for r in range(5, 12):
         M[f"{col}{r}"].border = BOX
     for col in "CDE":
         M[f"{col}{r}"].fill = OUTFILL; M[f"{col}{r}"].number_format = GBP
-M["F11"] = '=IF(D11<0,"You spent more than came in this month","")'; M["F11"].font = BOLD
+M["F11"] = '=IF(D11<0,"More went out than came in this month","")'; M["F11"].font = BOLD
 M.conditional_formatting.add("E5:E11", FormulaRule(formula=['E5<-0.004'], fill=PINK))
 M["A13"] = "By category"; M["A13"].font = BOLD
 for j, h in enumerate(["Group", "Category", "Plan £", "Actual £", "Left / extra £", "Status"], 1):
@@ -394,9 +403,10 @@ for k in range(C2 - C1 + 1):
     M[f"B{r}"] = f"={AN}!B{pr}"
     M[f"C{r}"] = f'=IF($A{r}="","",INDEX(Plan!${CL_(EP)}{pr}:${CL_(EP + 11)}{pr},1,{VMc}))'
     M[f"D{r}"] = f'=IF($A{r}="","",INDEX({AN}!$C{pr}:$N{pr},1,{VMc}))'
-    M[f"E{r}"] = f'=IF($A{r}="","",IF($A{r}="Income",D{r}-C{r},C{r}-D{r}))'
+    M[f"E{r}"] = f'=IF($A{r}="","",IF(OR($A{r}="Income",$A{r}="Savings",$A{r}="Debt"),D{r}-C{r},C{r}-D{r}))'
     M[f"F{r}"] = (f'=IF($A{r}="","",IF($A{r}="Income",IF(E{r}<-0.004,"£"&TEXT(-E{r},"#,##0.00")&" less in than planned",""),'
-                  f'IF(E{r}<-0.004,"OVER by £"&TEXT(-E{r},"#,##0.00"),IF(AND(C{r}>0,E{r}<=0.004),"On plan",IF(AND(C{r}>0,D{r}>=C{r}*0.9),"Nearly all used: £"&TEXT(E{r},"#,##0.00")&" left","")))))')
+                  f'IF(OR($A{r}="Savings",$A{r}="Debt"),IF(E{r}<-0.004,"£"&TEXT(-E{r},"#,##0.00")&" less than planned",IF(E{r}>0.004,"£"&TEXT(E{r},"#,##0.00")&" more than planned",IF(C{r}>0,"On plan",""))),'
+                  f'IF(E{r}<-0.004,"OVER by £"&TEXT(-E{r},"#,##0.00"),IF(AND(C{r}>0,E{r}<=0.004),"On plan",IF(AND(C{r}>0,D{r}>=C{r}*0.9),"Nearly all used: £"&TEXT(E{r},"#,##0.00")&" left",""))))))')
     for col in "ABCDEF":
         M[f"{col}{r}"].border = BOX; M[f"{col}{r}"].font = SMALLF
     for col in "CDE":
@@ -449,6 +459,10 @@ for (a, b, c_, d_) in [("Emergency fund (3 months' bills)", 4500, D(2027, 12, 31
     G[f"A{r}"] = a; G[f"B{r}"] = b; G[f"D{r}"] = d_
     if c_:
         G[f"C{r}"] = c_
+for rng_, typ, f1, f2, msg in (("B5:B16", "decimal", "0", "10000000", "An amount, 0 or more."), ("D5:D16", "decimal", "0", "10000000", "An amount, 0 or more."),
+                               ("C5:C16", "date", "36526", "73051", "Type a date.")):
+    dv_ = DataValidation(type=typ, operator="between", formula1=f1, formula2=f2, allow_blank=True, showErrorMessage=True, errorTitle="Check", error=msg)
+    G.add_data_validation(dv_); dv_.add(rng_)
 G.page_setup.orientation = "landscape"; G.page_setup.fitToWidth = 1; G.page_setup.fitToHeight = 1
 G.sheet_properties.pageSetUpPr.fitToPage = True; G.print_area = "A1:I16"
 protect(G)
@@ -476,16 +490,22 @@ for m in range(1, 13):
         Db[f"{col}{r}"].border = BOX
     for col in "BCDEF":
         Db[f"{col}{r}"].number_format = GBP; Db[f"{col}{r}"].fill = OUTFILL
-Db["A17"] = "Year"; Db["A17"].font = BOLD
+Db["A17"] = f'="To "&TEXT(DATE(YEAR({START}),MONTH({START})+{VM}-1,1),"mmm yy")'; Db["A17"].font = BOLD
+Db["A18"] = "Full year"; Db["A18"].font = BOLD
 for col in "BCDEF":
-    Db[f"{col}17"] = f"=SUM({col}5:{col}16)"; Db[f"{col}17"].font = BOLD; Db[f"{col}17"].number_format = GBP
-    Db[f"{col}17"].fill = OUTFILL; Db[f"{col}17"].border = BOX
-Db.conditional_formatting.add("E5:E17", FormulaRule(formula=['E5<-0.004'], fill=PINK))
-kf = [(4, "Money in so far", "=B17"), (5, "Spent so far", "=C17"), (6, "Saved + paid off debt", "=D17"),
-      (7, "Left over so far", "=E17"), (8, "Savings rate (saved ÷ money in)", '=IF(B17=0,"",D17/B17)'),
+    Db[f"{col}17"] = f"=SUMPRODUCT((ROW({col}5:{col}16)-4<={VM})*{col}5:{col}16)"
+    Db[f"{col}18"] = f"=SUM({col}5:{col}16)"
+    for rr in (17, 18):
+        Db[f"{col}{rr}"].font = BOLD; Db[f"{col}{rr}"].number_format = GBP; Db[f"{col}{rr}"].fill = OUTFILL; Db[f"{col}{rr}"].border = BOX
+Db.conditional_formatting.add("E5:E18", FormulaRule(formula=['E5<-0.004'], fill=PINK))
+kf = [(3, "So far = up to the month shown on This month", None), (4, "Money in so far", "=B17"), (5, "Spent so far", "=C17"), (6, "Saved + paid off debt", "=D17"),
+      (7, "Left over so far", "=E17"), (8, "Saved + debt paid ÷ money in", '=IF(B17=0,"",D17/B17)'),
       (9, "Months with more out than in", '=COUNTIF(E5:E16,"<-0.004")')]
 for r, lab, f_ in kf:
-    Db[f"H{r}"] = lab; Db[f"I{r}"] = f_; Db[f"I{r}"].fill = OUTFILL; Db[f"I{r}"].border = BOX; Db[f"I{r}"].font = BOLD
+    Db[f"H{r}"] = lab
+    if f_ is None:
+        Db[f"H{r}"].font = GREY; continue
+    Db[f"I{r}"] = f_; Db[f"I{r}"].fill = OUTFILL; Db[f"I{r}"].border = BOX; Db[f"I{r}"].font = BOLD
     Db[f"I{r}"].number_format = GBP
 Db["I8"].number_format = "0%"; Db["I9"].number_format = "0"
 bar = BarChart(); bar.type = "col"; bar.title = "Money in vs money out, by month"; bar.height = 8; bar.width = 22
@@ -496,8 +516,8 @@ bar.set_categories(Reference(Db, min_col=1, min_row=5, max_row=16))
 bar.y_axis.numFmt = '£#,##0'; bar.x_axis.number_format = 'mmm yy'; bar.gapWidth = 60
 bar.roundedCorners = False; bar.legend.position = "b"; bar.legend.overlay = False; bar.title.overlay = False
 bar.x_axis.delete = False; bar.y_axis.delete = False
-Db.add_chart(bar, "A19")
-CK = 36
+Db.add_chart(bar, "A20")
+CK = 37
 Db[f"A{CK}"] = "CHECKS"; Db[f"A{CK}"].font = BOLD
 pprob = f'SUMPRODUCT((Plan!${Ph["check"]}${C1}:${Ph["check"]}${C2}<>"OK")*(Plan!${Ph["check"]}${C1}:${Ph["check"]}${C2}<>""))'
 tprob = f'SUMPRODUCT(({tcol("check")}<>"OK")*({tcol("check")}<>""))'
@@ -507,17 +527,21 @@ Db[f"K{CK}"] = ('=IF(Settings!B17<>"All OK","Settings: "&Settings!B17&" ","")'
                 f'&IF(OR(ROWS(Plan!$A$1:$A${C2})<>{C2},ROWS({TN}!$A$1:$A${T2})<>{T2}),"Rows were inserted or deleted: undo it (Ctrl+Z). ","")'
                 f'&IF(OR(COUNT(Plan!${Ph["any"]}${C1}:${Ph["any"]}${C2})<>{C2 - C1 + 1},COUNT({tcol("any")})<>{T2 - T1 + 1}),"A row has lost its formulas (cut or cleared): undo it or get a fresh copy. ","")'
                 f'&IF(COUNTA({TN}!$A${T2 + 1}:$E$1048576)+COUNTA(Plan!$A${C2 + 1}:$O$1048576)>0,"Something is typed below the tables: it isn\'t counted. ","")'
-                f'&IF(OR(ROUND(SUM({tcol("amt")})-SUM({AN}!$O${C1}:$O${C2}),2)<>0,ROUND(B17+C17+D17-SUM({AN}!$O${C1}:$O${C2}),2)<>0,'
-                f'ROUND(SUM(E5:E16)-(B17-C17-D17),2)<>0,ROUND(SUM(F5:F16)-(2*SUMIF(Plan!${Ph["grp"]}${C1}:${Ph["grp"]}${C2},"Income",Plan!$P${C1}:$P${C2})-SUM(Plan!$P${C1}:$P${C2})),2)<>0),'
+                f'&IF(OR(ROUND(SUM({tcol("amt")})-SUM({AN}!$C${C1}:$N${C2}),2)<>0,ROUND(B18+C18+D18-SUM({AN}!$C${C1}:$N${C2}),2)<>0,'
+                f'ROUND(SUM(E5:E16)-(B18-C18-D18),2)<>0,ROUND(SUM({AN}!$O${C1}:$O${C2})-(B17+C17+D17),2)<>0,ROUND(SUM(F5:F16)-(2*SUMIF(Plan!${Ph["grp"]}${C1}:${Ph["grp"]}${C2},"Income",Plan!$P${C1}:$P${C2})-SUM(Plan!$P${C1}:$P${C2})),2)<>0),'
                 f'"Totals don\'t add up (a worked-out cell was typed over?): undo it or get a fresh copy. ","")')
 Db.merge_cells(f"B{CK}:I{CK + 1}"); Db[f"B{CK}"] = f'=IF(ISERROR(K{CK}),"A ROW WAS DELETED OR A FORMULA BROKE: UNDO IT (CTRL+Z) OR GET A FRESH COPY",IF(K{CK}="","All OK",TRIM(K{CK})))'
 Db[f"B{CK}"].font = BOLD; Db[f"B{CK}"].border = BOX; Db[f"B{CK}"].alignment = Alignment(wrap_text=True, vertical="top")
 Db.row_dimensions[CK].height = 30; Db.row_dimensions[CK + 1].height = 30
 Db.conditional_formatting.add(f"B{CK}", FormulaRule(formula=[f'$B${CK}<>"All OK"'], fill=PINK))
-Db[f"A{CK + 2}"] = "Only as good as what you type. Not financial advice. Free money and debt help: moneyhelper.org.uk."
-Db[f"A{CK + 2}"].font = GREY
+Db[f"B{CK + 2}"] = (f'=IF(COUNTIF({tcol("amt")},"<0")=0,"",COUNTIF({tcol("amt")},"<0")&" minus amount(s) counted as refunds. '
+                     f'If you copied spending from your bank with minus signs, remove them.")')
+Db[f"B{CK + 2}"].font = BOLD
+Db.conditional_formatting.add(f"B{CK + 2}", FormulaRule(formula=[f'$B${CK + 2}<>""'], fill=AMBER))
+Db[f"A{CK + 3}"] = "Only as good as what you type. Not financial advice. Free money and debt help: moneyhelper.org.uk."
+Db[f"A{CK + 3}"].font = GREY
 Db.column_dimensions["K"].hidden = True; Db[f"K{CK}"].font = GREY
-Db.print_area = f"A1:I{CK + 2}"
+Db.print_area = f"A1:I{CK + 3}"
 Db.page_setup.orientation = "landscape"; Db.page_setup.fitToWidth = 1; Db.page_setup.fitToHeight = 1
 Db.sheet_properties.pageSetUpPr.fitToPage = True
 protect(Db)
