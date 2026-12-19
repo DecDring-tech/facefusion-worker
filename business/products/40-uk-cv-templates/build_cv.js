@@ -5,7 +5,7 @@ const fs = require("fs");
 const path = require("path");
 const {
   Document, Packer, Paragraph, TextRun, AlignmentType, BorderStyle, Table, TableRow, TableCell, WidthType,
-  ShadingType, TabStopType, LevelFormat, VerticalAlign, TableLayoutType,
+  ShadingType, TabStopType, LevelFormat, VerticalAlign, TableLayoutType, HeadingLevel, Footer, PageNumber,
 } = require("docx");
 
 const OUT = path.join(__dirname, "out");
@@ -40,9 +40,9 @@ const P = {
       points: ["Served customers, handled cash and card payments, and helped with stock counts and deliveries."] },
   ],
   edu: [
-    { what: "Level 3 Diploma in Business Administration", where: "Manchester College", dates: "2019 – 2020" },
-    { what: "A levels: English Language (B), Business (B), Psychology (C)", where: "Ashton Sixth Form College", dates: "2015 – 2017" },
-    { what: "GCSEs: 9 at grades 9–4, including English and Maths", where: "Hollins High School", dates: "2010 – 2015" },
+    { what: "Level 3 Diploma in Business Administration", where: "Northfield College", dates: "2019 – 2020" },
+    { what: "A levels: English Language (B), Business (B), Psychology (C)", where: "Riverside Sixth Form College", dates: "2015 – 2017" },
+    { what: "GCSEs: 9 at grades A*–C, including English and Maths", where: "Westbrook High School", dates: "2010 – 2015" },
   ],
   extra: ["Full UK driving licence", "First Aid at Work certificate (2025)", "Conversational Spanish"],
   interests: "Five-a-side football, volunteering at a local food bank, and cooking for friends.",
@@ -62,8 +62,8 @@ const SZ = 21; // 10.5 pt body
 function run(text, d, o = {}) { return new TextRun({ text, font: d.font, size: o.size || SZ, bold: o.bold, italics: o.italics, color: o.color }); }
 function para(children, o = {}) { return new Paragraph({ children, spacing: { before: o.before || 0, after: o.after === undefined ? 60 : o.after, line: o.line || 264 }, alignment: o.align, tabStops: o.tabs, keepNext: o.keepNext, numbering: o.numbering, border: o.border, indent: o.indent }); }
 function heading(t, d, w) {
-  return para([run(d.upper ? t.toUpperCase() : t, d, { bold: true, size: d.upper ? 22 : 25, color: d.head })], {
-    before: 200, after: 80, keepNext: true,
+  return new Paragraph({ heading: HeadingLevel.HEADING_2, children: [run(d.upper ? t.toUpperCase() : t, d, { bold: true, size: d.upper ? 22 : 25, color: d.head })],
+    spacing: { before: 200, after: 80, line: 264 }, keepNext: true,
     border: d.rule ? { bottom: { style: BorderStyle.SINGLE, size: 6, color: d.accent, space: 2 } } : undefined,
   });
 }
@@ -102,7 +102,7 @@ function cvSingle(d) {
   const w = FULLW;
   const c = [...nameBlock(d, w)];
   c.push(heading("Personal profile", d, w), para([run(P.profile, d)]));
-  c.push(heading("Key skills", d, w), skillsTable(d, w));
+  c.push(heading("Key skills", d, w), para([run(P.skills.join("  ·  "), d)]));
   c.push(heading("Employment history", d, w));
   P.jobs.forEach((j) => c.push(...jobBlock(j, d, w)));
   c.push(heading("Education and qualifications", d, w));
@@ -181,13 +181,17 @@ function references(d) {
   c.push(para([run("Ask each referee before you give their details, and tell them about the job you've applied for.", d, { italics: true, size: 18, color: "777777" })], { before: 240 }));
   return c;
 }
-function doc(children, d) {
+function doc(children, d, footer = true) {
+  const foot = footer ? { default: new Footer({ children: [new Paragraph({ alignment: AlignmentType.RIGHT, children: [
+    new TextRun({ text: P.name + "  ·  page ", font: d.font, size: 16, color: "999999" }),
+    new TextRun({ children: [PageNumber.CURRENT], font: d.font, size: 16, color: "999999" })] })] }) } : undefined;
   return new Document({
     creator: "", title: "",
-    styles: { default: { document: { run: { font: d.font, size: SZ } } } },
+    styles: { default: { document: { run: { font: d.font, size: SZ, language: { value: "en-GB" } } },
+      heading2: { run: { font: d.font, size: 22, bold: true, color: d.head }, paragraph: { spacing: { before: 200, after: 80 }, keepNext: true } } } },
     numbering: { config: [{ reference: "dots", levels: [{ level: 0, format: LevelFormat.BULLET, text: "•", alignment: AlignmentType.LEFT,
       style: { paragraph: { indent: { left: 300, hanging: 220 } }, run: { color: d.accent } } }] }] },
-    sections: [{ properties: { page: { size: A4, margin: { top: M, bottom: M, left: M, right: M } } }, children }],
+    sections: [{ properties: { page: { size: A4, margin: { top: M, bottom: M, left: M, right: M, footer: 400 } } }, footers: foot, children }],
   });
 }
 function guide() {
@@ -215,15 +219,18 @@ function guide() {
     "Put your most recent job first. Use dates as month and year.",
     "Write about what you achieved, with numbers where you can (\"trained 15 new starters\").",
     "Change your profile and cover letter for each job, so they match what the advert asks for.",
-    "\"References available on request\" is fine; give referees' details when an employer asks, and ask your referees first.",
+    "Many UK careers advisers suggest leaving out \"References available on request\" to save space: employers assume it. Delete that section if you need the room, and ask your referees before you give their details.",
     "Check the spelling and use UK spelling (organised, colour).",
   ].forEach((x) => c.push(bullet(x, d)));
+  c.push(H("Words that help (start bullet points with them)"));
+  c.push(T("Achieved · Arranged · Built · Cut · Delivered · Handled · Improved · Introduced · Led · Managed · Organised · Planned · " +
+    "Reduced · Resolved · Set up · Supported · Trained · Won. Then add a number: how many, how much, how often, or how fast."));
   c.push(H("Good to know"));
   c.push(T("These are templates to help you lay out your own CV. They don't guarantee an interview or a job. " +
     "For free careers advice in England, see the National Careers Service (nationalcareers.service.gov.uk); " +
     "in Scotland, My World of Work; in Wales, Careers Wales; in Northern Ireland, nidirect Careers."));
   c.push(para([run("Made with the help of AI. Fonts used: Arial, Calibri and Georgia, which come with Word.", d, { italics: true, size: 18, color: "777777" })], { before: 200 }));
-  return doc(c, d);
+  return doc(c, d, false);
 }
 
 (async () => {
