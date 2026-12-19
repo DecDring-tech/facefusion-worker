@@ -1,4 +1,4 @@
-# Test day: try all the products in about 7¾ hours, in 3 sittings
+# Test day: try all the products in about 8 hours, in 3 sittings
 
 Etsy's rules (since 22 Oct 2026) and plain honesty both need **you** to use each product before it's listed. Doing them one by one
 would take 6–8 hours. Most of them can be tested on **the same real job**, so follow this order instead.
@@ -24,7 +24,7 @@ Pick one recent **finished** job you priced yourself (a re-roof, flat roof, roof
 | 7b | 24 Roof inspection report | Write up this job's inspection (or a recent storm job) from your notes and photos. Would you hand that report to a customer? | 10 min |
 | 7c | 27 Variations & extras log | Put in this job's extras (and 2 other recent jobs that had extras). Did every agreed extra make it onto the invoice? Is the to-do list what you'd chase? | 10 min |
 
-## Sitting 2 — your business numbers (about 5¼ hours)
+## Sitting 2 — your business numbers (about 5½ hours)
 
 | Step | Product | What to do | Time |
 |---|---|---|---|
@@ -50,6 +50,7 @@ Pick one recent **finished** job you priced yourself (a re-roof, flat roof, roof
 | 27 | 35 VAT threshold tracker | Your real monthly sales (from invoices) for the last 12–24 months. Does the 12-month total look right? Re-check £90k/£88k on gov.uk. | 15 min |
 | 28 | 36 Retention tracker | Your real jobs with retention: do the amounts and due dates match your payment notices? | 15 min |
 | 29 | 37 MTD for Income Tax checker | Your turnover (and any rent) from your last two tax returns. Does the answer match what HMRC or your accountant said? Re-check the thresholds on gov.uk. | 15 min |
+| 30 | 38 Employee cost calculator | One real worker (or a job you're thinking of creating). Compare a month with a payslip or your payroll's employer costs (×12). Re-check rates on gov.uk. | 15 min |
 
 ## Sitting 3 — print & photos (about 45 min)
 - Print: 08 pack (6 pages), 10 log book (5–6 pages), 16 survey (2 pages). Use them on the next real

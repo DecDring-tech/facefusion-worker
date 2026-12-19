@@ -8,6 +8,9 @@ SOFFICE = "/root/.claude/skills/synced/48cc2af2-5ee5-4080-b7ea-030a3a4242e1_ae0e
 
 # product folder, file, page of the rendered PDF to show, title, bullets
 JOBS = [
+    ("38-employee-cost-calculator", "Employee-Cost-Calculator-UK.xlsx", 2,
+     "Employee Cost Calculator", ["True yearly cost per person", "Employer NI and allowance", "Pension and minimum wage",
+                                  "Compare with a subcontractor"], ".xlsx spreadsheet · UK 2026-27", "Example data shown"),
     ("37-mtd-income-tax-checker", "MTD-Income-Tax-Checker-Deadlines.xlsx", 2,
      "MTD for Income Tax Checker", ["Do I need it? From when?", "£50k / £30k / £20k tests", "Every quarterly deadline",
                                     "Late and due-soon flags"], ".xlsx spreadsheet · UK", "Example data shown"),
