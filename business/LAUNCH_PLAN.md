@@ -30,13 +30,13 @@ The new products are for households, couples and job seekers, so the shop should
 - **Shop title:** Simple spreadsheets and templates for UK life: budgets, weddings, CVs and tax.
 - **About:** "Clear, UK-specific templates in pounds and UK spelling. Every spreadsheet has built-in checks, and its formulas are tested
   against an independent calculation. I use AI tools to help build them, and I check and test each one before it's listed."
-  Only say "I test each one" once Dec has done the step for that product in `products/TEST_DAY.md` (steps 29, 31, 32 and 33).
+  Only say "I test each one" once Dec has done the step for that product in `products/TEST_DAY.md` (steps 29, 31, 32, 33 and 34).
 
 ## 3. What Dec does (about 2 hours in total, spread over a week)
 1. **Open the Etsy shop** in your own name, with your own bank details (60–90 min). Etsy may charge a one-off set-up fee, which it shows at sign-up.
    Never paste passwords or bank details into this chat.
 2. **Make an Etsy developer app** so Claude can create draft listings (`etsy_lister/README`). Give Claude the key through the secure form only.
-3. **Test the 4 built products** in real Excel or Word (`products/TEST_DAY.md` steps 29, 31, 32, 33; about 55 min). Tell Claude anything odd.
+3. **Test the 5 wave-1 products** in real Excel or Word (`products/TEST_DAY.md` steps 29, 31, 32, 33, 34; about 65 min). Tell Claude anything odd.
 4. **Look over each draft** Claude creates, answer Etsy's "how it was made" (AI) question honestly, and press Publish.
 5. **Once a week (10 min):** send Claude the numbers from Etsy's Stats page (views, visits, favourites and orders for each listing), or a screenshot of it.
 
