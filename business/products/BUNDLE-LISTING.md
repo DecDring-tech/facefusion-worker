@@ -172,3 +172,26 @@ Some files are also in our other bundles: check before you buy.
 How it was made: designed for UK roofers and trades. Built with the help of AI tools.
 
 **Tags (13):** trades bundle · mileage allowance · supplier invoices · hire or buy · day rate · materials prices · cost calculator · sole trader uk · self employed uk · small business uk · roofer spreadsheet · trades spreadsheet · spreadsheet template
+
+# Bundle 8 — UK Money Bundle (list AFTER 39, 42, 43 are tested and live)
+
+**Contents:** 39 UK budget planner (£4) + 42 UK debt payoff planner (£4) + 43 UK side income tracker (£4) = £12 separately.
+No overlap with the other bundles. Chosen from sales evidence (DEMAND_EVIDENCE.md #1 and #5): budget and debt spreadsheets are the
+biggest category found, and bundles of related planners are common in it. Honest note: UK-only money shops found so far had 0–1 sales.
+
+**Price:** £9. Only say "save £3" while the individual prices really do total £12.
+
+**Title:** UK Money Planner Bundle | Budget Planner, Debt Snowball & Avalanche Payoff Planner, Side Hustle Income Tracker | Spreadsheets in £
+
+**Description:**
+Get on top of your money in pounds: plan it, pay debts off, and keep track of what you earn on the side. 3 spreadsheets in one download:
+• UK budget planner (plan 60 categories month by month, log money in and out, plan vs actual, savings goals, chart)
+• UK debt payoff planner (up to 10 debts, snowball vs avalanche side by side, debt-free date, interest with each method, chart)
+• UK side income tracker (log online and side-hustle sales, own items kept apart from trading, the £1,000 trading allowance vs your costs, tax-year totals, platform report check)
+
+3 Excel files, made for desktop Microsoft Excel (not made for Google Sheets, Apple Numbers or phones). Instant download.
+Each comes with made-up example data so you can see how it works. Clear it and add your own.
+Please note: these are planning and record-keeping tools, not financial, debt or tax advice. If you're struggling with debt, free and confidential help is available from MoneyHelper, StepChange, National Debtline and Citizens Advice.
+How it was made: built with the help of AI tools, and each file's results were checked against an independent calculation.
+
+**Tags (13):** money bundle · budget planner uk · debt payoff · debt snowball · side hustle tracker · uk budget · money planner · finance bundle · budget spreadsheet · debt tracker · income tracker · savings tracker · spreadsheet bundle

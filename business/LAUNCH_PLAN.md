@@ -19,7 +19,7 @@ sales history and reviews build slowly. This is a cheap, measured test, not a pr
 | 43 | UK Side Income & Online Selling Tracker | Evidence row 5: seller tax trackers sell mostly in January (Self Assessment), which is now. UK evidence is weak: expect 0–15 sales | £4 | Built, tested, reviewed (12 fixed) |
 
 **Wave 2** (weeks 2–4, only once wave 1 is live): narrow ADHD routine printables; more CV designs (a 2-page version, a graduate CV);
-a budget + debt bundle; a wedding "on the day" pack. We build more of whatever gets views and favourites, and drop what doesn't.
+a wedding "on the day" pack. **Ready to list once 39, 42 and 43 are live:** Bundle 8, the UK Money Planner Bundle (39 + 42 + 43, £9 instead of £12; `products/BUNDLE-LISTING.md`). We build more of whatever gets views and favourites, and drop what doesn't.
 
 The trade products (01–38) stay unlisted for now, apart from 37. Etsy evidence for trade templates is weak (shops show 1–10 sales).
 They're there if a buyer ever asks.
