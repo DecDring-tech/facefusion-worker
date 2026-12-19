@@ -238,7 +238,7 @@ class TestRealListings(unittest.TestCase):
     def test_every_listing_parsed(self):
         ids = [i["id"] for i in self.plan["items"]]
         self.assertEqual(ids, ["01", "02", "03", "04", "05", "07", "08", "09", "10", "11", "12", "13", "14", "15",
-                               "16", "17", "19", "20", "21", "22", "23", "24", "25", "26", "27", "B1", "B2", "B3", "B4"])
+                               "16", "17", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "B1", "B2", "B3", "B4"])
         for it in self.plan["items"]:
             self.assertTrue(it["title"] and it["description"] and it["price_gbp"], it["id"])
             self.assertEqual(len(it["tags"]), 13, it["id"])

@@ -1,4 +1,4 @@
-# Test day: try all the products in about 5 hours, in 3 sittings
+# Test day: try all the products in about 5½ hours, in 3 sittings
 
 Etsy's rules (since 22 Oct 2026) and plain honesty both need **you** to use each product before it's listed. Doing them one by one
 would take 6–8 hours. Most of them can be tested on **the same real job**, so follow this order instead.
@@ -24,7 +24,7 @@ Pick one recent **finished** job you priced yourself (a re-roof, flat roof, roof
 | 7b | 24 Roof inspection report | Write up this job's inspection (or a recent storm job) from your notes and photos. Would you hand that report to a customer? | 10 min |
 | 7c | 27 Variations & extras log | Put in this job's extras (and 2 other recent jobs that had extras). Did every agreed extra make it onto the invoice? Is the to-do list what you'd chase? | 10 min |
 
-## Sitting 2 — your business numbers (about 2¾ hours)
+## Sitting 2 — your business numbers (about 3 hours)
 
 | Step | Product | What to do | Time |
 |---|---|---|---|
@@ -40,6 +40,7 @@ Pick one recent **finished** job you priced yourself (a re-roof, flat roof, roof
 | 17 | 23 Repeat work reminders | 10–20 past gutter/moss/roof-check customers (only ones you're allowed to contact). Is the contact list who you'd actually get in touch with? Read the reminder text out loud. | 15 min |
 | 18 | 25 Waste & tip log | Last month's skip and tip receipts, plus one look-up of your skip firm and tip on the public register. Do the totals match the receipts? Any waste types missing? | 15 min |
 | 19 | 26 Van & yard stock | Count what's in the van (10–15 items is enough to start). A week later, does it match the van? Is the reorder list what you'd order? | 20 min |
+| 20 | 28 Job booking diary | Your next 4–6 weeks of booked work. Do the finish dates and the planner look right? Is 'weeks booked ahead' what you'd tell a customer? | 15 min |
 
 ## Sitting 3 — print & photos (about 45 min)
 - Print: 08 pack (6 pages), 10 log book (5–6 pages), 16 survey (2 pages). Use them on the next real

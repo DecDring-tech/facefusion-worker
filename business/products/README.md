@@ -33,6 +33,7 @@ AI use is disclosed in every listing, no brand names, no "HMRC approved"/"MTD co
 | 25 | Waste & tip log (skips, tip runs, tickets/transfer notes, cost vs charged vs scrap by job, carrier register checks, keep-until dates) | ✅ File + listing ready — needs a month of Dec's real loads | £5 |
 | 26 | Van & yard stock tracker (stock counts, deliveries, used/returned per job, reorder list, stock value by place and category, price-change flags) | ✅ File + listing ready — needs Dec's real van count and two weeks of use | £5 |
 | 27 | Job variations & extras log (every extra and change: price, yes/no, who agreed and how, proof, done, invoiced; to-do list and revised job price) | ✅ File + listing ready — needs 2–3 of Dec's recent jobs with extras; reviewed, 7 bugs fixed | £5 |
+| 28 | Job booking diary & forward work planner (finish dates skip weekends + bank holidays, clash check, pre-start to-do, weeks booked ahead per team, 12-week planner) | ✅ File + listing ready — needs Dec's next 4–6 weeks of work; independent review next | £6 |
 | — | Roofer's Business Bundle (01, 02, 05, 07, 08) | ✅ Listing ready (`BUNDLE-LISTING.md`) — list after the five | £29 |
 | — | Self-Employed Trades Admin Bundle (03, 09, 13, 14, 15) | ✅ Listing ready (`BUNDLE-LISTING.md`, bundle 2) — list after the five | £22 |
 | — | Get Paid & Win Work Bundle (05, 17, 19, 20, 21) | ✅ Listing ready (`BUNDLE-LISTING.md`, bundle 3) — list after the five | £24 |
