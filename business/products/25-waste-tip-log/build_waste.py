@@ -25,7 +25,7 @@ NCLIST = 10         # carriers shown in the "to sort out" list
 TODAY = "Settings!$B$6"
 
 TYPES = [("Mixed construction waste", "No"), ("Roof tiles / slates / ridge", "No"), ("Bricks, rubble, soil", "No"),
-         ("Timber / battens", "No"), ("Felt / membrane / bitumen", "No"), ("Plasterboard", "No"),
+         ("Timber / battens", "No"), ("Felt / membrane (non-hazardous)", "No"), ("Plasterboard", "No"),
          ("Metal (lead, copper, steel)", "No"), ("Packaging / general", "No"), ("Green waste", "No"),
          ("Asbestos (e.g. cement sheets)", "Yes"), ("Other hazardous", "Yes"), ("Other", "No")]
 NT = len(TYPES)
@@ -58,7 +58,7 @@ lines = [
     ("3. 'Waste log': one row per load. 'Taken by' must match a name on the Carriers tab exactly (use the same spelling).", NORM),
     ("   Use the empty rows: don't insert rows in the middle (new rows have no formulas and the Dashboard flags them).", NORM),
     ("4. 'Dashboard': pick dates to see totals for a month or a year, type a job name to see that job's waste costs, and work", NORM),
-    ("   through the 'to sort out' lists.", NORM),
+    ("   through the 'to sort out' lists. To print the Waste log, File > Print prints only the rows you've used.", NORM),
     ("", NORM),
     ("COLOUR KEY", BOLD),
     ("Blue text on yellow = type here.   Green = worked out.   'Check' says OK or what's wrong with a row; rows that are not OK are left", NORM),
@@ -69,11 +69,13 @@ lines = [
     ("  gov.uk has the public register of waste carriers for England; Wales (NRW), Scotland (SEPA) and Northern Ireland (DAERA) have their own.", NORM),
     ("• Get a waste transfer note or ticket for each load and keep it. In England the usual periods are 2 years for waste transfer notes", NORM),
     ("  and 3 years for hazardous waste consignment notes. Check the current rules for your nation and change the years in Settings if needed.", NORM),
-    ("• If you carry waste in your own van, you will usually need to be registered as a carrier too: see 'register as a waste carrier' on gov.uk.", NORM),
+    ("• If you carry your own building waste (roofing waste counts), in England you usually need an upper-tier carrier registration,", NORM),
+    ("  not the free lower tier. Check 'register as a waste carrier' on gov.uk (Wales, Scotland and NI have their own rules).", NORM),
     ("• If waste you handed over is fly-tipped and you didn't take reasonable steps to check the carrier, you can be held responsible.", NORM),
     ("• Asbestos (for example old cement roof sheets) is hazardous waste. Don't break it up or remove it unless you're trained for that work;", NORM),
     ("  see the HSE's asbestos guidance, and use a carrier and site that are allowed to take it.", NORM),
-    ("• Scrap metal dealers need a council licence. You can ask to see it, and the number goes on the Carriers tab.", NORM),
+    ("• Old roofing felt can contain coal tar or asbestos, which are hazardous. If you're not sure, ask the site before you take it.", NORM),
+    ("• In England, Wales and Scotland scrap metal dealers need a licence from the council. You can ask to see it; the number goes on the Carriers tab.", NORM),
     ("• The file holds customer names and addresses. Keep it secure.", NORM),
     ("", NORM),
     ("• Made for Microsoft Excel. Uses only long-standing functions and no macros.", NORM),
@@ -92,14 +94,23 @@ for col, h, vals in (("A", "Waste type", [t for t, _ in TYPES]), ("B", "Hazardou
     Ls[f"{col}1"] = h; Ls[f"{col}1"].font = BOLD; Ls.column_dimensions[col].width = 32
     for i, v in enumerate(vals, 2):
         Ls[f"{col}{i}"] = v
-TL = f"Lists!$A$2:$A${NT + 1}"; HL = f"Lists!$B$2:$B${NT + 1}"
+NTL = 20                      # waste-type rows incl. spare rows the buyer can fill
+NCT = 10                      # carrier-type rows incl. spares
+TL = f"Lists!$A$2:$A${NTL + 1}"; HL = f"Lists!$B$2:$B${NTL + 1}"; CTL = f"Lists!$D$2:$D${NCT + 1}"
+Ls["F1"] = "To add your own waste type, type it in an empty row under the list (up to 20); put Yes in column B if it's hazardous."
+Ls["F2"] = "Carrier types work the same way (up to 10). Don't add rows below those limits, and don't insert rows."
+Ls["F1"].font = GREY; Ls["F2"].font = GREY
+for i in range(NT + 2, NTL + 2):
+    Ls[f"A{i}"].fill = INFILL; Ls[f"B{i}"].fill = INFILL
+for i in range(len(CTYPES) + 2, NCT + 2):
+    Ls[f"D{i}"].fill = INFILL
 
 # ---------- Settings ----------
 S = wb.create_sheet("Settings")
 S.column_dimensions["A"].width = 44; S.column_dimensions["B"].width = 22; S.column_dimensions["C"].width = 80
 S["A1"] = "Settings"; S["A1"].font = H1
 srows = [(4, "Business name (optional)", "Example Roofing", "@", ""),
-         (5, "Today (leave blank to use today's date)", None, DATE, "Only for checking the file: type a date to see it as on that day."),
+         (5, "Test date (normally leave blank)", None, DATE, "Only for trying the file: a date here freezes 'today', so reminders stop moving. Clear it for real use."),
          (7, "Keep waste transfer notes for (years)", 2, "0", "Usual period in England. Check the rules for your nation."),
          (8, "Keep hazardous consignment notes for (years)", 3, "0", "Usual period in England. Check the rules for your nation."),
          (9, "Re-check each carrier on the register every (months)", 12, "0", "Your choice: how often you look them up again."),
@@ -110,7 +121,7 @@ for r, lab, val, fmt, note in srows:
     S[f"C{r}"] = note; S[f"C{r}"].font = GREY
 S["A6"] = "Today used"; S["A6"].font = BOLD
 S["B6"] = '=IF(ISNUMBER(B5),INT(B5),TODAY())'; S["B6"].number_format = DATE; S["B6"].fill = OUTFILL; S["B6"].border = BOX
-S["D12"] = ('=IF(AND(B5<>"",OR(NOT(ISNUMBER(B5)),N(B5)<36526)),"Today override: type a date or leave blank. ","")'
+S["D12"] = ('=IF(ISERROR(B5),"Test date: error value, clear it. ",IF(AND(B5<>"",OR(NOT(ISNUMBER(B5)),N(B5)<36526)),"Test date: type a date or leave blank. ",""))'
             '&IF(OR(NOT(ISNUMBER(B7)),N(B7)<1,N(B7)>20),"Keep years: type 1 to 20. ","")'
             '&IF(OR(NOT(ISNUMBER(B8)),N(B8)<1,N(B8)>20),"Keep years (hazardous): type 1 to 20. ","")'
             '&IF(OR(NOT(ISNUMBER(B9)),N(B9)<1,N(B9)>60),"Re-check months: type 1 to 60. ","")'
@@ -141,28 +152,29 @@ for j, (h, w) in enumerate(zip(ch, [34, 24, 22, 15, 15, 30, 42, 30]), 1):
     c = C.cell(row=5, column=j, value=h); c.font = H2; c.fill = HFILL; c.border = BOX
     c.alignment = Alignment(wrap_text=True, vertical="center"); C.column_dimensions[c.column_letter].width = w
 C.row_dimensions[5].height = 32
-for j, h in enumerate(["h: any", "h: key"], 9):
+for j, h in enumerate(["h: any", "h: key", "h: name key"], 9):
     C.cell(row=5, column=j, value=h).font = GREY
 for r in range(C1, C2 + 1):
     C[f"I{r}"] = f'=IFERROR(IF(SUMPRODUCT(LEN(TRIM(A{r}:F{r})))>0,1,0),1)'
+    C[f"K{r}"] = f'=IF(ISERROR(A{r}),"",UPPER(TRIM(A{r})))'
     C[f"H{r}"] = "=" + chain([
         (f"SUMPRODUCT(--ISERROR(A{r}:F{r}))>0", '"ERROR VALUE IN ROW: RETYPE IT"'),
         (f"I{r}=0", '""'),
         (f'TRIM(A{r})=""', '"TYPE A NAME"'),
-        (f"SUMPRODUCT(--(UPPER(TRIM($A${C1}:$A${C2}))=UPPER(TRIM(A{r}))))>1", '"SAME NAME ON TWO ROWS"'),
+        (f"SUMPRODUCT(--($K${C1}:$K${C2}=K{r}))>1", '"SAME NAME ON TWO ROWS"'),
         (f'TRIM(B{r})=""', '"PICK A TYPE"'),
-        (f"SUMPRODUCT(--(UPPER(Lists!$D$2:$D${len(CTYPES) + 1})=UPPER(TRIM(B{r}))))=0", '"TYPE NOT IN LIST"'),
+        (f"SUMPRODUCT(--(UPPER(TRIM({CTL}))=UPPER(TRIM(B{r}))))=0", '"TYPE NOT IN LIST"'),
         (f'TRIM(C{r})=""', '"NO REGISTRATION / PERMIT / LICENCE NO."'),
-        (f'AND(D{r}<>"",OR(NOT(ISNUMBER(D{r})),N(D{r})<36526,N(D{r})>{TODAY}))', '"LAST CHECKED: DATE WRONG OR IN THE FUTURE"'),
+        (f'AND(D{r}<>"",OR(NOT(ISNUMBER(D{r})),N(D{r})<36526,INT(N(D{r}))>{TODAY}))', '"LAST CHECKED: DATE WRONG OR IN THE FUTURE"'),
         (f'AND(E{r}<>"",OR(NOT(ISNUMBER(E{r})),N(E{r})<36526))', '"EXPIRY: DATE WRONG"'),
     ], '"OK"')
     C[f"G{r}"] = "=" + chain([
         (f'H{r}=""', '""'),
         (f'H{r}<>"OK"', '"FIX THIS ROW"'),
-        (f"AND(ISNUMBER(E{r}),E{r}<{TODAY})", '"REGISTRATION EXPIRED: DON\'T USE UNTIL RENEWED"'),
-        (f"AND(ISNUMBER(E{r}),E{r}-{TODAY}<=Settings!$B$10)", f'"EXPIRES "&TEXT(E{r},"dd/mm/yyyy")&": CHECK IT\'S RENEWED"'),
+        (f"AND(ISNUMBER(E{r}),INT(E{r})<{TODAY})", f'IF(UPPER(TRIM(B{r}))="OWN VAN (YOU CARRY IT)","EXPIRED: DON\'T CARRY WASTE UNTIL RENEWED","EXPIRED: DON\'T GIVE THEM WASTE UNTIL RENEWED")'),
+        (f"AND(ISNUMBER(E{r}),INT(E{r})-{TODAY}<=N(Settings!$B$10))", f'"EXPIRES "&TEXT(E{r},"dd/mm/yyyy")&": CHECK IT\'S RENEWED"'),
         (f"NOT(ISNUMBER(D{r}))", '"NOT CHECKED: LOOK THEM UP ON THE REGISTER"'),
-        (f"{TODAY}>DATE(YEAR(D{r}),MONTH(D{r})+Settings!$B$9,DAY(D{r}))", f'"RE-CHECK THE REGISTER (last "&TEXT(D{r},"dd/mm/yyyy")&")"'),
+        (f"{TODAY}>EDATE(INT(D{r}),N(Settings!$B$9))", f'"RE-CHECK THE REGISTER (last "&TEXT(D{r},"dd/mm/yyyy")&")"'),
     ], '"OK"')
     C[f"J{r}"] = f'=IF(AND(G{r}<>"",G{r}<>"OK"),ROW(),"")'
     for col in "ABCDEF":
@@ -174,12 +186,13 @@ for r in range(C1, C2 + 1):
     C[f"C{r}"].number_format = "@"
     for col in "IJ":
         C[f"{col}{r}"].font = GREY
-C.column_dimensions.group("I", "J", hidden=True)
+    C[f"K{r}"].font = GREY
+C.column_dimensions.group("I", "K", hidden=True)
 C.freeze_panes = "B6"
 C.conditional_formatting.add(f"H{C1}:H{C2}", FormulaRule(formula=[f'AND($H{C1}<>"",$H{C1}<>"OK")'], fill=PINK))
-C.conditional_formatting.add(f"G{C1}:G{C2}", FormulaRule(formula=[f'OR(LEFT($G{C1},3)="FIX",LEFT($G{C1},4)="REGI")'], fill=PINK))
+C.conditional_formatting.add(f"G{C1}:G{C2}", FormulaRule(formula=[f'OR(LEFT($G{C1},3)="FIX",LEFT($G{C1},8)="EXPIRED:")'], fill=PINK))
 C.conditional_formatting.add(f"G{C1}:G{C2}", FormulaRule(formula=[f'AND($G{C1}<>"",$G{C1}<>"OK")'], fill=AMBER))
-dv = DataValidation(type="list", formula1=f"Lists!$D$2:$D${len(CTYPES) + 1}", allow_blank=True, showErrorMessage=True,
+dv = DataValidation(type="list", formula1=CTL, allow_blank=True, showErrorMessage=True,
                     errorTitle="Pick", error="Pick a type from the list.")
 C.add_data_validation(dv); dv.add(f"B{C1}:B{C2}")
 dv = DataValidation(type="date", operator="between", formula1="36526", formula2="73051", allow_blank=True,
@@ -210,13 +223,14 @@ for j, (h, w) in enumerate(zip(wh, [12, 26, 26, 7, 8, 28, 18, 11, 12, 12, 24, 12
     c.alignment = Alignment(wrap_text=True, vertical="center"); Wl.column_dimensions[c.column_letter].width = w
 Wl.row_dimensions[5].height = 32
 for j, h in enumerate(["h: any", "h: type#", "h: carrier#", "h: date", "h: in dates", "h: cost", "h: charged",
-                       "h: scrap", "h: hazardous", "h: alert key", "h: ok", "h: past keep"], 16):
+                       "h: scrap", "h: hazardous", "h: alert key", "h: ok", "h: past keep", "h: job key"], 16):
     Wl.cell(row=5, column=j, value=h).font = GREY
 CN = f"Carriers!$A${C1}:$A${C2}"
 for r in range(W1, W2 + 1):
     Wl[f"P{r}"] = f'=IFERROR(IF(SUMPRODUCT(LEN(TRIM(A{r}:K{r})))>0,1,0),1)'
-    Wl[f"Q{r}"] = f'=IF(ISERROR(C{r}),0,IF(TRIM(C{r})="",0,IFERROR(MATCH(TRIM(C{r}),{TL},0),0)))'
-    Wl[f"R{r}"] = f'=IF(ISERROR(F{r}),0,IF(TRIM(F{r})="",0,IFERROR(MATCH(TRIM(F{r}),{CN},0),0)))'
+    Wl[f"Q{r}"] = f'=IF(ISERROR(C{r}),0,IF(TRIM(C{r})="",0,IFERROR(MATCH(TRUE,INDEX(UPPER(TRIM({TL}))=UPPER(TRIM(C{r})),0),0),0)))'
+    Wl[f"R{r}"] = f'=IF(ISERROR(F{r}),0,IF(TRIM(F{r})="",0,IFERROR(MATCH(TRUE,INDEX(Carriers!$K${C1}:$K${C2}=UPPER(TRIM(F{r})),0),0),0)))'
+    Wl[f"AB{r}"] = f'=IF(ISERROR(B{r}),"",UPPER(TRIM(B{r})))'
     Wl[f"S{r}"] = f'=IF(ISNUMBER(A{r}),INT(A{r}),"")'
     Wl[f"O{r}"] = "=" + chain([
         (f"SUMPRODUCT(--ISERROR(A{r}:K{r}))>0", '"ERROR VALUE IN ROW: RETYPE IT"'),
@@ -229,26 +243,27 @@ for r in range(W1, W2 + 1):
         (f"Q{r}=0", '"WASTE TYPE NOT IN LIST"'),
         (f'TRIM(F{r})=""', '"WHO TOOK IT? FILL IN TAKEN BY"'),
         (f"R{r}=0", '"TAKEN BY: ADD THEM ON THE CARRIERS TAB (SAME SPELLING)"'),
-        (f'OR(AND(H{r}<>"",NOT(ISNUMBER(H{r}))),AND(I{r}<>"",NOT(ISNUMBER(I{r}))),AND(J{r}<>"",NOT(ISNUMBER(J{r}))))',
+        (f'OR(AND(TRIM(H{r}&"")<>"",NOT(ISNUMBER(H{r}))),AND(TRIM(I{r}&"")<>"",NOT(ISNUMBER(I{r}))),AND(TRIM(J{r}&"")<>"",NOT(ISNUMBER(J{r}))))',
          '"MONEY TYPED AS TEXT: NUMBERS ONLY"'),
         (f"OR(N(H{r})<0,N(I{r})<0,N(J{r})<0)", '"NEGATIVE MONEY"'),
-        (f'AND(D{r}<>"",NOT(ISNUMBER(D{r})))', '"QTY IS TEXT"'),
-        (f'TRIM(G{r})=""', '"NO TICKET / NOTE NUMBER"'),
+        (f'AND(TRIM(D{r}&"")<>"",NOT(ISNUMBER(D{r})))', '"QTY IS TEXT"'),
     ], '"OK"')
     Wl[f"Z{r}"] = f'=IF(O{r}="OK",1,0)'
     Wl[f"X{r}"] = f'=IF(Q{r}=0,0,IF(INDEX({HL},Q{r})="Yes",1,0))'
     Wl[f"U{r}"] = f'=IF(Z{r}=1,ROUND(N(H{r}),2),0)'
     Wl[f"V{r}"] = f'=IF(Z{r}=1,ROUND(N(I{r}),2),0)'
     Wl[f"W{r}"] = f'=IF(Z{r}=1,ROUND(N(J{r}),2),0)'
-    Wl[f"T{r}"] = (f'=IF(AND(Z{r}=1,OR(Dashboard!$B$5="",N(S{r})>=N(Dashboard!$B$5)),'
-                   f'OR(Dashboard!$B$6="",N(S{r})<=N(Dashboard!$B$6))),1,0)')
+    Wl[f"T{r}"] = (f'=IF(Z{r}=0,0,IF(OR(ISERROR(Dashboard!$B$5),ISERROR(Dashboard!$B$6)),0,'
+                   f'IF(AND(OR(Dashboard!$B$5="",N(S{r})>=INT(N(Dashboard!$B$5))),'
+                   f'OR(Dashboard!$B$6="",N(S{r})<=INT(N(Dashboard!$B$6)))),1,0)))')
     Wl[f"L{r}"] = (f'=IF(OR(Z{r}=0,NOT(ISNUMBER(Settings!$B$7)),NOT(ISNUMBER(Settings!$B$8))),"",DATE(YEAR(A{r})+IF(X{r}=1,Settings!$B$8,Settings!$B$7),MONTH(A{r}),DAY(A{r})))')
     Wl[f"M{r}"] = f'=IF(Z{r}=0,"",U{r}-V{r}-W{r})'
     Wl[f"N{r}"] = (f'=IF(Z{r}=0,"",TRIM(IF(INDEX(Carriers!$H${C1}:$H${C2},R{r})<>"OK","Carriers tab row needs fixing. ",'
                    f'IF(AND(ISNUMBER(INDEX(Carriers!$E${C1}:$E${C2},R{r})),INDEX(Carriers!$E${C1}:$E${C2},R{r})<S{r}),'
                    f'"Carrier\'s registration had run out by this date. ","")'
                    f'&IF(NOT(ISNUMBER(INDEX(Carriers!$D${C1}:$D${C2},R{r}))),"Carrier not yet checked on the register. ",""))'
-                   f'&IF(X{r}=1,"Hazardous: needs a carrier and site allowed to take it, and a consignment note. ","")))')
+                   f'&IF(TRIM(G{r}&"")="",IF(X{r}=1,"Hazardous waste: get the consignment note and record its number. ",'
+                   f'"No ticket / note number: ask the carrier or site for one. "),"")))')
     Wl[f"AA{r}"] = f'=IF(AND(Z{r}=1,ISNUMBER(L{r})),IF(L{r}<{TODAY},1,0),0)'
     for col in "ABCDEFGHIJK":
         c = Wl[f"{col}{r}"]; c.font = BLUE; c.fill = INFILL; c.border = BOX
@@ -257,9 +272,9 @@ for r in range(W1, W2 + 1):
     Wl[f"A{r}"].number_format = DATE; Wl[f"L{r}"].number_format = DATE; Wl[f"G{r}"].number_format = "@"
     for col in "HIJM":
         Wl[f"{col}{r}"].number_format = GBP
-    for col in ["P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z", "AA"]:
+    for col in ["P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z", "AA", "AB"]:
         Wl[f"{col}{r}"].font = GREY
-Wl.column_dimensions.group("P", "AA", hidden=True)
+Wl.column_dimensions.group("P", "AB", hidden=True)
 Wl.freeze_panes = "C6"
 Wl.conditional_formatting.add(f"O{W1}:O{W2}", FormulaRule(formula=[f'AND($O{W1}<>"",$O{W1}<>"OK")'], fill=PINK))
 Wl.conditional_formatting.add(f"N{W1}:N{W2}", FormulaRule(formula=[f'$N{W1}<>""'], fill=AMBER))
@@ -278,18 +293,18 @@ wex = [(D(2026, 11, 4), "Elm Rd re-roof", "Roof tiles / slates / ridge", 1, "Ski
        (D(2026, 11, 6), "Elm Rd re-roof", "Timber / battens", 1, "Skip", "Example Skips Ltd", "WTN 4480", 260, 260, None, ""),
        (D(2026, 11, 6), "Elm Rd re-roof", "Metal (lead, copper, steel)", 85, "kg", "Example Metals", "Receipt 0192", None, None, 120, "Old lead flashings"),
        (D(2026, 11, 20), "Station Rd repair", "Mixed construction waste", 6, "Bag", "Example Recycling Centre", "T-55102", 45, 45, None, ""),
-       (D(2026, 12, 2), "Mill Lane flat roof", "Felt / membrane / bitumen", 0.5, "Tonne", "Example Recycling Centre", "T-55877", 68, None, None, "Not in the quote"),
+       (D(2026, 12, 2), "Mill Lane flat roof", "Felt / membrane (non-hazardous)", 0.5, "Tonne", "Example Recycling Centre", "T-55877", 68, None, None, "Not in the quote"),
        (D(2026, 12, 9), "Church St chimney", "Bricks, rubble, soil", 8, "Bag", "Example Recycling Centre", "T-56110", 40, 40, None, "")]
 for i, row in enumerate(wex):
     for j, v in enumerate(row):
         if v not in (None, ""):
             Wl.cell(row=W1 + i, column=j + 1, value=v)
-Wl.print_area = f"A1:O{W2}"; Wl.print_title_rows = "5:5"; Wl.page_setup.orientation = "landscape"
+Wl.print_title_rows = "5:5"; Wl.page_setup.orientation = "landscape"
 Wl.page_setup.fitToWidth = 1; Wl.page_setup.fitToHeight = 0; Wl.sheet_properties.pageSetUpPr.fitToPage = True
 
 # ---------- Dashboard ----------
 Db = wb.create_sheet("Dashboard", 1)
-for col, w in zip("ABCDEFGH", [40, 14, 14, 14, 14, 14, 3, 100]):
+for col, w in zip("ABCDEFGH", [40, 14, 14, 14, 14, 14, 3, 75]):
     Db.column_dimensions[col].width = w
 Db["A1"] = '="Waste & Tip Log"&IF(TRIM(Settings!B4)="",""," - "&TRIM(Settings!B4))'; Db["A1"].font = H1
 Db["A2"] = '="Today: "&TEXT(Settings!B6,"dd/mm/yyyy")'; Db["A2"].font = GREY
@@ -329,14 +344,18 @@ nof = (f'IFERROR(SUMPRODUCT((LEN(TRIM({wr("A")}&{wr("B")}&{wr("C")}&{wr("F")}&{w
 nofc = (f'IFERROR(SUMPRODUCT((LEN(TRIM(Carriers!$A${C1}:$A${C2}&Carriers!$B${C1}:$B${C2}&Carriers!$C${C1}:$C${C2}))>0)'
         f'*(Carriers!$H${C1}:$H${C2}="")),0)')
 Db["J23"] = ('=IF(Settings!B12<>"All OK","Settings: "&Settings!B12&" ","")'
-             '&IF(OR(AND(B5<>"",NOT(ISNUMBER(B5))),AND(B6<>"",NOT(ISNUMBER(B6)))),"Dates: type real dates or leave blank. ","")'
-             '&IF(AND(ISNUMBER(B5),ISNUMBER(B6)),IF(B5>B6,"Dates: From is after To. ",""),"")'
+             '&IF(ISNUMBER(Settings!B5),"Today is fixed at "&TEXT(Settings!B5,"dd/mm/yyyy")&" by the test date in Settings: clear it for real use. ","")'
+             '&IF(OR(ISERROR(B5),ISERROR(B6)),"Dates: error value, clear From / To. ",IF(OR(AND(B5<>"",NOT(ISNUMBER(B5))),AND(B6<>"",NOT(ISNUMBER(B6)))),"Dates: type real dates or leave blank. ",'
+             'IF(AND(ISNUMBER(B5),ISNUMBER(B6)),IF(INT(B5)>INT(B6),"Dates: From is after To. ",""),"")))'
+             f'&IF(OR(ROW({WL}$A${W1})<>{W1},ROWS({WL}$A${W1}:$A${W2})<>{W2 - W1 + 1},ROW(Carriers!$A${C1})<>{C1},ROWS(Carriers!$A${C1}:$A${C2})<>{C2 - C1 + 1}),'
+             '"Rows were inserted or deleted at the top or bottom of the Waste log or Carriers tab: undo it (Ctrl+Z) and use the empty rows. ","")'
+             f'&IF(SUMPRODUCT(--ISERROR(Carriers!$A${C1}:$F${C2}))>0,"Carriers tab has an error value: retype it. ","")'
              f'&IF({nof}>0,"A Waste log row has no formulas (inserted row?): it is left out. Type in the empty rows. ","")'
              f'&IF(COUNTA({WL}$A${W2 + 1}:$K$3000)>0,"Something is typed below Waste log row {W2}: it is left out. ","")'
              f'&IF({nofc}>0,"A Carriers row has no formulas (inserted row?). ","")'
              f'&IF(COUNTA(Carriers!$A${C2 + 1}:$F$300)>0,"Something is typed below Carriers row {C2}: it is left out. ","")')
 Db["J23"].font = GREY; Db.column_dimensions["J"].hidden = True
-Db["A23"] = "CHECKS"; Db["A23"].font = BOLD
+Db["A23"] = "CHECKS"; Db["A23"].font = BOLD; Db["A23"].alignment = Alignment(vertical="top")
 Db.merge_cells("B23:F23"); Db.row_dimensions[23].height = 45
 Db["B23"] = '=IF(J23="","All OK",TRIM(J23))'; Db["B23"].font = BOLD; Db["B23"].border = BOX
 Db["B23"].alignment = Alignment(wrap_text=True, vertical="top")
@@ -344,41 +363,42 @@ Db.conditional_formatting.add("B23", FormulaRule(formula=['$B$23<>"All OK"'], fi
 # JOB LOOKUP
 Db["A25"] = "JOB LOOKUP (type the job name exactly as in the log; all dates)"; Db["A25"].font = BOLD
 Db["A26"] = "Job"; c = Db["B26"]; c.value = "Elm Rd re-roof"; c.font = BLUE; c.fill = INFILL; c.border = BOX
-jm = f'(UPPER(TRIM({wr("B")}))=UPPER(TRIM($B$26)))*(TRIM($B$26)<>"")'
+jm = f'({wr("AB")}=UPPER(TRIM($B$26&"")))*(TRIM($B$26&"")<>"")'
 job = [(27, "Loads", f'=SUMPRODUCT({wr("Z")}*{jm})', "0"),
        (28, "Cost", f'=SUMPRODUCT({wr("U")}*{jm})', GBP),
        (29, "Charged to customer", f'=SUMPRODUCT({wr("V")}*{jm})', GBP),
        (30, "Scrap money", f'=SUMPRODUCT({wr("W")}*{jm})', GBP),
-       (31, "Net cost to you on this job", "=B28-B29-B30", GBP)]
+       (31, "Net cost to you on this job", "=B28-B29-B30", GBP),
+       (32, "Rows for this job left out (problems)", f'=SUMPRODUCT(({wr("O")}<>"OK")*({wr("O")}<>"")*{jm})', "0")]
 for r, lab, fml, fmt in job:
     Db[f"A{r}"] = lab; Db[f"B{r}"] = fml; Db[f"B{r}"].number_format = fmt; Db[f"B{r}"].fill = OUTFILL; Db[f"B{r}"].border = BOX
 Db["B31"].font = BOLD
+Db.conditional_formatting.add("B32", FormulaRule(formula=["$B$32>0"], fill=PINK))
 # BY WASTE TYPE
-bt = 33
+bt = 34
 Db[f"A{bt}"] = "BY WASTE TYPE (these dates)"; Db[f"A{bt}"].font = BOLD
 for j, h in enumerate(["Waste type", "Loads", "Cost", "Charged", "Scrap", "Net cost"], 1):
     c = Db.cell(row=bt + 1, column=j, value=h); c.font = H2; c.fill = HFILL; c.border = BOX
-for k in range(1, NT + 1):
+for k in range(1, NTL + 1):
     r = bt + 1 + k
     m = f'({wr("Q")}={k})'
-    Db[f"A{r}"] = f"=INDEX({TL},{k})"
-    Db[f"B{r}"] = f'=SUMPRODUCT({wr("T")}*{m})'
-    Db[f"C{r}"] = f'=SUMPRODUCT({wr("T")}*{m}*{wr("U")})'
-    Db[f"D{r}"] = f'=SUMPRODUCT({wr("T")}*{m}*{wr("V")})'
-    Db[f"E{r}"] = f'=SUMPRODUCT({wr("T")}*{m}*{wr("W")})'
-    Db[f"F{r}"] = f"=C{r}-D{r}-E{r}"
-    for col in "ABCDEF":
-        Db[f"{col}{r}"].border = BOX
-        if col in "CDEF":
-            Db[f"{col}{r}"].number_format = GBP
-bc = bt + NT + 3
+    Db[f"A{r}"] = f'=IF(TRIM(INDEX({TL},{k})&"")="","",INDEX({TL},{k}))'
+    Db[f"B{r}"] = f'=IF(A{r}="","",SUMPRODUCT({wr("T")}*{m}))'
+    Db[f"C{r}"] = f'=IF(A{r}="","",SUMPRODUCT({wr("T")}*{m}*{wr("U")}))'
+    Db[f"D{r}"] = f'=IF(A{r}="","",SUMPRODUCT({wr("T")}*{m}*{wr("V")}))'
+    Db[f"E{r}"] = f'=IF(A{r}="","",SUMPRODUCT({wr("T")}*{m}*{wr("W")}))'
+    Db[f"F{r}"] = f'=IF(A{r}="","",C{r}-D{r}-E{r})'
+    for col in "CDEF":
+        Db[f"{col}{r}"].number_format = GBP
+Db.conditional_formatting.add(f"A{bt + 2}:F{bt + 1 + NTL}", FormulaRule(formula=[f'$A{bt + 2}<>""'], border=BOX))
+bc = bt + NTL + 3
 Db[f"A{bc}"] = "BY CARRIER / SITE (these dates)"; Db[f"A{bc}"].font = BOLD
 for j, h in enumerate(["Carrier / site", "Loads", "Cost", "Charged", "Scrap", "Net cost"], 1):
     c = Db.cell(row=bc + 1, column=j, value=h); c.font = H2; c.fill = HFILL; c.border = BOX
 for k in range(1, C2 - C1 + 2):
     r = bc + 1 + k
     m = f'({wr("R")}={k})'
-    Db[f"A{r}"] = f'=IF(TRIM(INDEX({CN},{k}))="","",INDEX({CN},{k}))'
+    Db[f"A{r}"] = f'=IF(INDEX(Carriers!$K${C1}:$K${C2},{k})="","",TRIM(INDEX({CN},{k})))'
     Db[f"B{r}"] = f'=IF(A{r}="","",SUMPRODUCT({wr("T")}*{m}))'
     Db[f"C{r}"] = f'=IF(A{r}="","",SUMPRODUCT({wr("T")}*{m}*{wr("U")}))'
     Db[f"D{r}"] = f'=IF(A{r}="","",SUMPRODUCT({wr("T")}*{m}*{wr("V")}))'
@@ -394,7 +414,7 @@ Db["H4"] = "CARRIERS TO SORT OUT"; Db["H4"].font = BOLD
 for k in range(1, NCLIST + 1):
     r = 4 + k
     ref = f"SMALL(Carriers!$J${C1}:$J${C2},{k})"
-    Db[f"H{r}"] = (f'=IF(COUNT(Carriers!$J${C1}:$J${C2})<{k},"",INDEX(Carriers!$A:$A,{ref})&"  -  "&INDEX(Carriers!$G:$G,{ref})'
+    Db[f"H{r}"] = (f'=IF(COUNT(Carriers!$J${C1}:$J${C2})<{k},"",IFERROR(INDEX(Carriers!$A:$A,{ref})&"","(name has an error value)")&"  -  "&INDEX(Carriers!$G:$G,{ref})'
                    f'&IF(INDEX(Carriers!$H:$H,{ref})="OK","",": "&INDEX(Carriers!$H:$H,{ref})))')
     Db[f"H{r}"].font = REDF
 Db[f"H{5 + NCLIST}"] = f'=IF(COUNT(Carriers!$J${C1}:$J${C2})>{NCLIST},"...and more: see the Carriers tab","")'
@@ -419,4 +439,22 @@ wb.move_sheet("Lists", offset=10)
 wb.active = 0
 
 wb.save(OUT)
+
+# Waste log prints only down to the last used row.
+import zipfile, shutil
+WL_DYNAMIC = (f"OFFSET('Waste log'!$A$1,0,0,MAX({W1},SUMPRODUCT(MAX(('Waste log'!$P${W1}:$P${W2}=1)"
+              f"*ROW('Waste log'!$P${W1}:$P${W2})))),15)")
+tmp = OUT + ".tmp"
+with zipfile.ZipFile(OUT) as zin, zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as zout:
+    for item in zin.infolist():
+        data = zin.read(item.filename)
+        if item.filename == "xl/workbook.xml":
+            x = data.decode("utf-8")
+            dn = (f'<definedName name="_xlnm.Print_Area" localSheetId="{wb.sheetnames.index("Waste log")}">'
+                  + WL_DYNAMIC.replace("'", "&apos;") + '</definedName>')
+            x = x.replace("<definedNames>", "<definedNames>" + dn, 1) if "<definedNames>" in x else \
+                x.replace("</sheets>", "</sheets><definedNames>" + dn + "</definedNames>", 1)
+            data = x.encode("utf-8")
+        zout.writestr(item, data)
+shutil.move(tmp, OUT)
 print("saved", OUT)
