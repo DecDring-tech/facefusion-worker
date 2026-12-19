@@ -68,7 +68,10 @@ lines = [
     ("• Taxable turnover is everything you sell that is not VAT exempt or 'out of scope'. Zero-rated and reduced-rated sales DO count,", NORM),
     ("  and so do domestic reverse charge building services. Most building and roofing work counts.", NORM),
     ("• Use the full value of the work and materials you charged that month, before any CIS deduction (CIS is tax taken off, not a", NORM),
-    ("  lower price). Count a sale in the month you did or invoiced the work, not when the money arrived.", NORM),
+    ("  lower price). Count a sale in the month you did (finished) the work, or earlier if you were paid first: a deposit counts", NORM),
+    ("  in the month you got it. Staged or ongoing work: ask an accountant.", NORM),
+    ("• Don't include selling your own van, tools or equipment (capital assets): gov.uk's VAT Notice 700/1 says you can leave them out.", NORM),
+    ("• The threshold was £85,000 before 1 April 2024. Months before then are tested against the Settings figure: check them yourself.", NORM),
     ("• Exempt or out-of-scope sales go in their own column: they're kept for your records but not counted.", NORM),
     ("", NORM),
     ("IF YOU GO OVER (gov.uk/register-for-vat)", BOLD),
@@ -77,12 +80,14 @@ lines = [
     ("• Going over in the next 30 days alone (e.g. one big contract): register by the end of those 30 days; it starts from the", NORM),
     ("  date you realised. See the 'Next 30 days' tab.", NORM),
     ("• Registering late: gov.uk says you must pay VAT on sales since the date you should have registered, and you might pay a penalty.", NORM),
+    ("• Gone over more than once? The first time is the one that counts: the Dashboard gives its dates.", NORM),
     ("• Only over for a short time? You can apply to HMRC for an 'exception' if you can show your taxable sales will not go over the", NORM),
     ("  deregistration threshold (£88,000 when this was made) in the next 12 months. Search gov.uk: 'exception from registering for VAT'.", NORM),
     ("", NORM),
     ("COLOUR KEY", BOLD),
     ("Blue text on yellow = type here.   Green = worked out (locked so it can't be typed over; Review > Unprotect Sheet, no password).", NORM),
     ("Amber = getting close.   Pink = over the threshold, or something to fix.   The example figures are made up: clear them first.", NORM),
+    ("Don't sort, cut or move the monthly figures: each one belongs to the month beside it.", NORM),
     ("", NORM),
     ("• It only adds up what you type. It isn't tax or accounting advice and it doesn't connect to HMRC or your bank.", NORM),
     ("• Made for desktop Microsoft Excel. Uses only long-standing functions and no macros. Not tested in Google Sheets or Numbers.", NORM),
@@ -105,11 +110,11 @@ rows = [(4, "Business name", "Example Roofing", None, "", None),
          '=IF(ISERROR(B6),88000,IF(AND(ISNUMBER(B6),B6>0),ROUND(B6,2),88000))'),
         (7, "Warn me when I reach (% of the threshold)", 0.8, "0%", "Amber from this point. 80% is £72,000.",
          '=IF(ISERROR(B7),0.8,IF(AND(ISNUMBER(B7),B7>0,B7<=1),B7,0.8))'),
-        (8, "First month in the table (empty = 23 months ago)", D(2025, 1, 1), MON, "Any day in the month will do.",
+        (8, "First month in the table", D(2025, 1, 1), MON, "Your first month of figures (any day in it). Don't change it after typing sales.",
          '=IF(ISERROR(B8),DATE(YEAR(TODAY()),MONTH(TODAY())-23,1),IF(AND(ISNUMBER(B8),B8>=36526,B8<=73051),'
          'DATE(YEAR(B8),MONTH(B8),1),DATE(YEAR(TODAY()),MONTH(TODAY())-23,1)))'),
         (9, "Date you started trading (optional)", D(2025, 1, 6), DATE,
-         "Only if it's within the table or after: months before it count as £0. Leave empty if older.",
+         "Optional: months before it count as £0. Leave empty if you started more than 3 years ago.",
          '=IF(ISERROR(B9),0,IF(AND(ISNUMBER(B9),B9>=36526,B9<=73051),DATE(YEAR(B9),MONTH(B9),1),0))')]
 S["E3"] = "Used (hidden)"
 for r, lab, v, fmt, note, used in rows:
@@ -127,10 +132,11 @@ S["B11"] = "=" + chain([
     ('OR(NOT(ISNUMBER(B5)),N(B5)<=0)', '"REGISTRATION THRESHOLD: A NUMBER (90000 IN DEC 2026)"'),
     ('OR(NOT(ISNUMBER(B6)),N(B6)<=0)', '"DEREGISTRATION THRESHOLD: A NUMBER (88000 IN DEC 2026)"'),
     ('OR(NOT(ISNUMBER(B7)),N(B7)<=0,N(B7)>1)', '"WARN AT: A PERCENTAGE UP TO 100%"'),
-    (date_bad("B8"), '"FIRST MONTH: A REAL DATE OR EMPTY"'),
+    ('TRIM(B8&"")=""', '"FIRST MONTH: TYPE IT (YOUR FIRST MONTH OF FIGURES)"'),
+    (date_bad("B8"), '"FIRST MONTH: A REAL DATE"'),
     (date_bad("B9"), '"DATE STARTED: A REAL DATE OR EMPTY"'),
     ('N(B6)>N(B5)', '"DEREGISTRATION THRESHOLD IS ABOVE THE REGISTRATION ONE: CHECK"'),
-    ('AND(ISNUMBER(B9),B9>=36526,DATE(YEAR(N(B9)),MONTH(N(B9)),1)>E8+1100)', '"DATE STARTED IS AFTER THE TABLE: CHECK THE FIRST MONTH"'),
+    ('AND(ISNUMBER(B9),B9>=36526,DATE(YEAR(N(B9)),MONTH(N(B9)),1)>=DATE(YEAR(E8),MONTH(E8)+36,1))', '"DATE STARTED IS AFTER THE TABLE: CHECK THE FIRST MONTH"'),
 ], '"All OK"')
 S["B11"].font = BOLD
 S.conditional_formatting.add("B11", FormulaRule(formula=['$B$11<>"All OK"'], fill=PINK))
@@ -154,7 +160,7 @@ for j, (h, w) in enumerate(zip(hd, wd), 1):
     c = W.cell(row=5, column=j, value=h); c.font = H2; c.fill = HFILL; c.border = BOX
     c.alignment = Alignment(wrap_text=True, vertical="center"); W.column_dimensions[CL_(j)].width = w
 W.row_dimensions[5].height = 32
-hl = ["typed", "bad", "known", "val", "moved", "missing", "roll", "pct", "next", "over", "first", "regby", "eff", "status",
+hl = ["typed", "bad", "known", "val", "moved", "missing", "roll", "pct", "next", "over", "carry", "first", "regby", "eff", "status",
       "typedrow", "firstrow", "typed over", "chart th"]
 Hc = {h: CL_(11 + i) for i, h in enumerate(hl)}
 for h, col in Hc.items():
@@ -171,16 +177,19 @@ for r in range(R1, R2 + 1):
     W[g["moved"]] = ("=IFERROR(IF(AND(" + ",".join(f"ROW({c}{r})=ROW(),COLUMN({c}{r})={i}" for i, c in enumerate("ABCD", 1))
                      + "),0,1),1)")
     before = 11 - (r - top)   # months of the 12-month window that fall before the table
-    before_unknown = f"IF(AND({BST}>0,{BST}>=DATE(YEAR({M0}),MONTH({M0}),1)),0,{before})" if before > 0 else "0"
+    gapm = f"MAX(0,(YEAR({M0})-YEAR({BST}))*12+MONTH({M0})-MONTH({BST}))"   # months before the table on/after the start month
+    before_unknown = f"IF({BST}=0,{before},MIN({before},{gapm}))" if before > 0 else "0"
     W[g["missing"]] = f'=COUNTIF({Hc["known"]}{top}:{Hc["known"]}{r},0)+{before_unknown}'
     W[g["roll"]] = f'=SUM({Hc["val"]}{top}:{Hc["val"]}{r})'
     W[g["pct"]] = f'={g["roll"]}/{TH}'
     before10 = 10 - (r - top10)
-    bu10 = f"IF(AND({BST}>0,{BST}>=DATE(YEAR({M0}),MONTH({M0}),1)),0,{before10})" if before10 > 0 else "0"
+    bu10 = f"IF({BST}=0,{before10},MIN({before10},{gapm}))" if before10 > 0 else "0"
     W[g["next"]] = (f'=IF(COUNTIF({Hc["known"]}{top10}:{Hc["known"]}{r},0)+{bu10}>0,"",'
                     f'MAX(0,{TH}-SUM({Hc["val"]}{top10}:{Hc["val"]}{r})))')
     W[g["over"]] = f'=IF(AND({g["typed"]}=1,{g["bad"]}=0,{g["roll"]}>{TH}),1,0)'
-    W[g["first"]] = f'=IF({g["over"]}=0,0,' + ("1)" if r == R1 else f'IF({Hc["over"]}{r - 1}=0,1,0))')
+    valid = f'AND({g["typed"]}=1,{g["bad"]}=0)'
+    W[g["carry"]] = f'=IF({valid},{g["over"]},' + ("0)" if r == R1 else f'{Hc["carry"]}{r - 1})')
+    W[g["first"]] = f'=IF({g["over"]}=0,0,' + ("1)" if r == R1 else f'IF({Hc["carry"]}{r - 1}=0,1,0))')
     W[g["regby"]] = f'=IF({g["over"]}=1,DATE(YEAR(A{r}),MONTH(A{r})+1,1)-1+30,"")'
     W[g["eff"]] = f'=IF({g["over"]}=1,DATE(YEAR(A{r}),MONTH(A{r})+2,1),"")'
     W[g["firstrow"]] = f'=IF({g["first"]}=1,ROW(),"")'
@@ -195,16 +204,16 @@ for r in range(R1, R2 + 1):
         (f'{g["first"]}=1', f'"OVER: REGISTER BY "&TEXT({g["regby"]},"dd/mm/yyyy")&" (STARTS "&TEXT({g["eff"]},"dd/mm/yyyy")&")"'),
         (f'{g["over"]}=1', '"Still over the threshold"'),
         (f'{g["missing"]}>0', f'"Add "&{g["missing"]}&" earlier month(s) (0 if none) for the full 12"'),
-        (f'{g["pct"]}>={WARN}', f'"Close: "&TEXT({g["pct"]},"0%")&" of the threshold"'),
+        (f'{g["pct"]}>={WARN}', f'"Close: "&TEXT(ROUNDDOWN({g["pct"]},3),"0.0%")&" of the threshold"'),
     ]
     W[g["status"]] = "=" + chain(tests, '"Under the threshold"')
     W[f"E{r}"] = f'=IF({g["typed"]}=0,"",{g["roll"]})'
     W[f"F{r}"] = f'=IF({g["typed"]}=0,"",{g["missing"]})'
-    W[f"G{r}"] = f'=IF({g["typed"]}=0,"",{g["pct"]})'
+    W[f"G{r}"] = f'=IF({g["typed"]}=0,"",ROUNDDOWN({g["pct"]},3))'
     W[f"H{r}"] = f'=IF({g["typed"]}=0,"",{g["next"]})'
     W[f"I{r}"] = f'={g["status"]}'
     W[g["typed over"]] = (f'=IFERROR(IF(OR(A{r}<>DATE(YEAR({M0}),MONTH({M0})+{k},1),E{r}&""<>IF({g["typed"]}=0,"",{g["roll"]})&"",'
-                          f'F{r}&""<>IF({g["typed"]}=0,"",{g["missing"]})&"",G{r}&""<>IF({g["typed"]}=0,"",{g["pct"]})&"",'
+                          f'F{r}&""<>IF({g["typed"]}=0,"",{g["missing"]})&"",G{r}&""<>IF({g["typed"]}=0,"",ROUNDDOWN({g["pct"]},3))&"",'
                           f'H{r}&""<>IF({g["typed"]}=0,"",{g["next"]})&"",I{r}<>{g["status"]}),1,0),1)')
     W[g["chart th"]] = f"={TH}"
     for col in "BCD":
@@ -214,7 +223,7 @@ for r in range(R1, R2 + 1):
     W[f"A{r}"].number_format = MON
     for col in "BCEH":
         W[f"{col}{r}"].number_format = GBP
-    W[f"G{r}"].number_format = "0%"
+    W[f"G{r}"].number_format = "0.0%"
     for col in (Hc["regby"], Hc["eff"]):
         W[f"{col}{r}"].number_format = DATE
     for col in Hc.values():
@@ -224,7 +233,7 @@ W.freeze_panes = "B6"
 W.conditional_formatting.add(f"I{R1}:I{R2}", FormulaRule(formula=[f'AND($I{R1}<>"",OR(LEFT($I{R1},4)="OVER",LEFT($I{R1},5)="Still",'
                                                                  f'EXACT(UPPER($I{R1}),$I{R1})))'], fill=PINK))
 W.conditional_formatting.add(f"I{R1}:I{R2}", FormulaRule(formula=[f'OR(LEFT($I{R1},5)="Close",LEFT($I{R1},3)="Add")'], fill=AMBER))
-W.conditional_formatting.add(f"G{R1}:G{R2}", FormulaRule(formula=[f'AND(ISNUMBER($G{R1}),$G{R1}>1)'], fill=PINK))
+W.conditional_formatting.add(f"G{R1}:G{R2}", FormulaRule(formula=[f'${Hc["over"]}{R1}=1'], fill=PINK))
 W.conditional_formatting.add(f"G{R1}:G{R2}", FormulaRule(formula=[f'AND(ISNUMBER($G{R1}),$G{R1}>={WARN})'], fill=AMBER))
 dv = DataValidation(type="decimal", operator="between", formula1="0", formula2="100000000", allow_blank=True,
                     showErrorMessage=True, errorTitle="Amount", error="An amount, 0 or more.")
@@ -267,7 +276,7 @@ N["B8"] = "=" + chain([
     ('TRIM(B6&"")=""', '"TYPE THE AMOUNT"'),
     (num_bad("B6"), '"AMOUNT: A NUMBER, 0 OR MORE"'),
     (f"N(B6)>{TH}", f'"OVER: REGISTER BY "&TEXT(INT(B5)+29,"dd/mm/yyyy")&". YOUR REGISTRATION STARTS "&TEXT(INT(B5),"dd/mm/yyyy")&" (THE DATE YOU REALISED)."'),
-], f'"Not over the threshold in those 30 days alone ("&TEXT(N(B6)/{TH},"0%")&"). The 12-month test on the Dashboard still applies."')
+], f'"Not over the threshold in those 30 days alone ("&TEXT(ROUNDDOWN(N(B6)/{TH},3),"0.0%")&"). The 12-month test on the Dashboard still applies."')
 N["B8"].font = BOLD; N.merge_cells("B8:C9"); N["B8"].alignment = Alignment(wrap_text=True, vertical="top")
 N.row_dimensions[8].height = 30
 N.conditional_formatting.add("B8", FormulaRule(formula=['LEFT($B$8,4)="OVER"'], fill=PINK))
@@ -296,9 +305,9 @@ def at(h):
 kf = [
     (4, "Latest month typed", f'=IF({LR}=0,"",INDEX(\'Monthly sales\'!$A${R1}:$A${R2},{LR}-{R1 - 1}))', MON),
     (5, "Taxable sales, last 12 months", f'=IF({LR}=0,"",{at("roll")})', GBP0),
-    (6, "% of the threshold", f'=IF({LR}=0,"",{at("pct")})', "0%"),
+    (6, "% of the threshold", f'=IF({LR}=0,"",ROUNDDOWN({at("pct")},3))', "0.0%"),
     (7, "Room left before the threshold", f'=IF({LR}=0,"",{TH}-{at("roll")})', GBP0),
-    (8, "Most you can take next month before going over", f'=IF({LR}=0,"",{at("next")})', GBP0),
+    (8, "Most you can take next month (this or less)", f'=IF({LR}=0,"",{at("next")})', GBP),
     (9, "Average of the last 3 months typed", '', GBP0),
 ]
 for r, lab, f_, fmt in kf:
@@ -311,11 +320,12 @@ Db["D5"] = f'=IF({LR}=0,"",IF({at("missing")}>0,{at("missing")}&" month(s) missi
 Db["D8"] = f'=IF({LR}=0,"",IF({at("next")}="","needs the last 11 months","in "&TEXT(DATE(YEAR(C4),MONTH(C4)+1,1),"mmmm yyyy")))'
 for c_ in ("D5", "D8"):
     Db[c_].font = GREY
-Db.conditional_formatting.add("C6", FormulaRule(formula=[f'AND(ISNUMBER($C$6),$C$6>1)'], fill=PINK))
+Db.conditional_formatting.add("C6", FormulaRule(formula=['ISNUMBER(C7)*(C7<0)'], fill=PINK))
 Db.conditional_formatting.add("C6", FormulaRule(formula=[f'AND(ISNUMBER($C$6),$C$6>={WARN})'], fill=AMBER))
 Db.conditional_formatting.add("C7", FormulaRule(formula=['AND(ISNUMBER($C$7),$C$7<0)'], fill=PINK))
 # status
-FR = f"MAX({col('firstrow')})"   # last 'first month over'
+FR = f"MIN({col('firstrow')})"   # the FIRST time over: that's when the duty to register arose
+NEP = f"COUNT({col('firstrow')})"
 fm = f"INDEX('Monthly sales'!$A${R1}:$A${R2},{FR}-{R1 - 1})"
 rb = f"INDEX({col('regby')},{FR}-{R1 - 1})"; ef = f"INDEX({col('eff')},{FR}-{R1 - 1})"
 Db["A11"] = "STATUS"; Db["A11"].font = BOLD; Db["A11"].alignment = Alignment(vertical="top")
@@ -323,15 +333,18 @@ Db["K11"] = ("=" + chain([
     (f"{LR}=0", '"Type your monthly sales on the Monthly sales tab."'),
     (f"AND({FR}>0,{at('over')}=1)",
      f'"OVER THE THRESHOLD since "&TEXT({fm},"mmmm yyyy")&": register by "&TEXT({rb},"dd/mm/yyyy")&"; your registration starts "'
-     f'&TEXT({ef},"dd/mm/yyyy")&" (gov.uk rule)."&IF({rb}<TODAY()," That date has passed: register now and speak to an accountant '
-     f'(you may owe VAT from the start date)."," Only over for a short time? See the exception note below.")'),
+     f'&TEXT({ef},"dd/mm/yyyy")&" (gov.uk rule)."&IF({at("missing")}>0," Could be earlier: "&{at("missing")}&" month(s) in the last 12 are missing.","")'
+     f'&IF({rb}<TODAY()," That date has passed: register now and speak to an accountant (gov.uk: VAT is due from the start date).",'
+     f'" Only over for a short time? See the exception note below.")'),
     (f"{FR}>0",
-     f'"You went over in "&TEXT({fm},"mmmm yyyy")&" (register by "&TEXT({rb},"dd/mm/yyyy")&"). You\'re under now, but if you didn\'t '
-     f'register or get an exception from HMRC, speak to an accountant."'),
-    (f"{at('missing')}>0", f'"Not enough months yet: add "&{at("missing")}&" earlier month(s) on the Monthly sales tab (0 if none)."'),
-    (f"{at('pct')}>={WARN}", f'"CLOSE: "&TEXT({at("pct")},"0%")&" of the threshold. Keep it under £"&TEXT({at("next")},"#,##0")'
-                             f'&" next month to stay under, or get ready to register (talk to an accountant)."'),
-], f'"Under the threshold ("&TEXT({at("pct")},"0%")&"). Keep updating it every month."'))
+     f'"You went over in "&TEXT({fm},"mmmm yyyy")&" (register by "&TEXT({rb},"dd/mm/yyyy")&", starts "&TEXT({ef},"dd/mm/yyyy")&"). '
+     f'You\'re under now, but going back under doesn\'t cancel that: if you didn\'t register or get an exception from HMRC, speak to an accountant."'),
+    (f"{at('missing')}>0", f'"Not enough months yet: add "&{at("missing")}&" earlier month(s) on the Monthly sales tab (0 if none)."'
+                           f'&IF({at("pct")}>={WARN}," Already at least "&TEXT(ROUNDDOWN({at("pct")},3),"0.0%")&" of the threshold: the missing months can only add to it.","")'),
+    (f"{at('pct')}>={WARN}", f'"CLOSE: "&TEXT(ROUNDDOWN({at("pct")},3),"0.0%")&" of the threshold. Take £"&TEXT({at("next")},"#,##0.00")'
+                             f'&" or less next month to stay under, or get ready to register (talk to an accountant)."'),
+], f'"Under the threshold ("&TEXT(ROUNDDOWN({at("pct")},3),"0.0%")&"). Keep updating it every month."')
+    + f'&IF({NEP}>1," You went over more than once: the first time is the one that counts (see the Check column).","")')
 Db.merge_cells("B11:I12"); Db["B11"] = "=K11"; Db["B11"].font = BOLD; Db["B11"].border = BOX
 Db["B11"].alignment = Alignment(wrap_text=True, vertical="top")
 Db.row_dimensions[11].height = 30; Db.row_dimensions[12].height = 30
@@ -364,7 +377,9 @@ Db["A17"] = "CHECKS"; Db["A17"].font = BOLD; Db["A17"].alignment = Alignment(ver
 prob = f"SUMPRODUCT(({col('status')}<>\"\")*EXACT(UPPER({col('status')}),{col('status')})*(LEFT({col('status')},4)<>\"OVER\"))"
 Db["K17"] = ('=IF(Settings!B11<>"All OK","Settings: "&Settings!B11&" ","")'
              f'&IF({prob}>0,{prob}&" month(s) on Monthly sales need fixing: see the Check column. ","")'
-             f'&IF(SUMPRODUCT(({col("typed")}=0)*(ROW({col("typed")})<{LR}))>0,"There\'s an empty month before your latest one: type 0 if there were no sales. ","")'
+             f'&IF(SUMPRODUCT(({col("known")}=0)*(ROW({col("known")})<{LR})*(ROW({col("known")})>={R1}))>0,"There\'s an empty month before your latest one: type 0 if there were no sales. ","")'
+             f'&IF(Settings!$E$8<DATE(2024,4,1),"Months before April 2024: the threshold was then £85,000, not the Settings figure: check those yourself. ","")'
+             f'&IF(SUM(P4:P14),"A Dashboard figure has been typed over: undo it or get a fresh copy. ","")'
              f'&IF(OR(ROWS(\'Monthly sales\'!$A$1:$A${R2})<>{R2},ROWS(Dashboard!$A$1:$A$20)<>20),"Rows were inserted or deleted: undo it (Ctrl+Z). ","")'
              f'&IF(SUM({col("typed over")})>0,"A green (worked-out) cell on Monthly sales has been typed over: undo it or get a fresh copy. ","")'
              f'&IF(COUNTA(\'Monthly sales\'!$A${R2 + 1}:$I$1048576)>0,"Something is typed below the table: it isn\'t counted. ","")'
@@ -379,7 +394,13 @@ for c_ in ("A19", "A20"):
     Db[c_].font = GREY
 for c_ in ("K11", "K14", "K17"):
     Db[c_].font = GREY
-for c_ in "KLMNO":
+for r in list(range(4, 10)) + [11, 14, 17]:   # typed-over checks for the Dashboard's worked-out cells
+    src = Db[f"K{r}"].value if r in (11, 14) else (Db[f"B{r}"].value if r == 17 else Db[f"C{r}"].value)
+    tgt = f"B{r}" if r in (11, 14, 17) else f"C{r}"
+    if r in (11, 14):
+        src = f"=K{r}"
+    Db[f"P{r}"] = f'=IFERROR(IF({tgt}&""<>({src[1:]})&"",1,0),1)'
+for c_ in "KLMNOP":
     Db.column_dimensions[c_].hidden = True
 bar = BarChart(); bar.type = "col"; bar.title = "Taxable sales, last 12 months (rolling)"; bar.height = 7.5; bar.width = 22
 ms = wb["Monthly sales"]

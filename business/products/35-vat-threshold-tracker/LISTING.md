@@ -1,6 +1,6 @@
 # Product 35 — VAT Threshold Tracker (UK)
 
-**File:** `VAT-Threshold-Tracker-UK.xlsx`. Rebuild with `build_vat.py`; it has 913 formulas and 0 errors.
+**File:** `VAT-Threshold-Tracker-UK.xlsx`. Rebuild with `build_vat.py`; it has 958 formulas and 0 errors.
 Only long-standing Excel functions are used (SUMIFS, SUMPRODUCT, INDEX, MATCH, DATE, TEXT; no macros) plus one chart. Made for
 desktop Excel; not tested in Google Sheets or Numbers.
 Tabs: Start Here · Dashboard · Settings · Monthly sales (36 months) · Next 30 days.
@@ -29,7 +29,7 @@ Thresholds are Settings cells, not hard-coded.
 - Last 12 months: £87,600 (97%), with £2,400 room left.
 - Most you can take in December 2026 before going over: £7,600.
 - At the last-3-month average of £8,100, it would go over in about December 2026.
-- Status: "CLOSE".
+- Status: "CLOSE: 97.3% of the threshold. Take £7,600.00 or less next month…".
 
 **How it was checked:** every month's rolling total, months missing, next-month limit, and "OVER" register-by and start dates were compared with an independent Python calculation (calendar months, gov.uk rules). 0 differences across 7 cases:
 - the example;
@@ -40,6 +40,24 @@ Thresholds are Settings cells, not hard-coded.
 - two random 36-month sets with different start months.
 
 Also tested in real LibreOffice: a cut row is flagged and not counted; deleted and inserted rows are flagged. Bad inputs flagged include text sales, minus figures, an exempt amount with no sales, an empty month before the latest, a threshold typed as text, and #N/A.
+
+**Independent review (19/12/2026):** 13 findings, all fixed and re-tested.
+- The Dashboard reported the latest "went over" month; it now reports the first, which is when the duty to register arose. It also says when you went over more than once.
+- A blank month during an over period restarted the dates.
+- An empty first month moved with today's date; it is now required.
+- A start date part-way through the table gave a false "empty month" warning.
+- Wording:
+  - when a sale counts: deposits count when received;
+  - capital assets (your own van or tools) can be left out;
+  - the threshold was £85,000 before April 2024;
+  - "take £X or less", shown to the penny;
+  - "at least X%" when months are missing;
+  - "could be earlier" when months are missing;
+  - typed-over Dashboard figures are flagged;
+  - the started-after-table check;
+  - "gov.uk: VAT is due from the start date".
+
+After the fixes: 0 differences in the 7 original cases, plus the reviewer's 11 cases checked by hand (going over twice, a gap during an over period, a start part-way through, a start before the table, over with months missing, pennies at the limit, before April 2024, close with months missing, an empty first month).
 
 ## ⚠️ Before listing — Dec
 1. Re-check the £90,000 and £88,000 figures on gov.uk on the day you list (and every April).
@@ -60,7 +78,7 @@ spreadsheet keeps that running total for you, so you can see how close you are a
 • If you go over: the register-by date and the date your registration would start, worked out from the gov.uk rules
 • A separate check for one big contract that could take you over in the next 30 days on its own
 • A rough projection at your recent average, clearly labelled as a guide, not a forecast
-• Notes on what counts (full value before CIS, zero-rated included, exempt left out) with gov.uk pages to check
+• Notes on what counts (full value before CIS, zero-rated included, exempt and your own van or tools left out) with gov.uk pages to check
 • Thresholds are settings you can update when they change
 • Flags missing months and mistyped entries
 
