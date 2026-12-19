@@ -193,7 +193,7 @@ def schedule(name, rank_h):
     W.cell(row=4, column=BC["after"], value="After minimums £ (working)").font = GREY
     for bname in blocks + ["after"]:
         for i in range(N):
-            c = W.cell(row=5, column=BC[bname] + i, value=f'=IF(Debts!$A${R1 + i}="","Debt {i + 1}",Debts!$A${R1 + i}&"")')
+            c = W.cell(row=5, column=BC[bname] + i, value=f'=IF(Debts!${Dh["ok"]}${R1 + i}=1,Debts!$A${R1 + i}&"","Debt {i + 1}")')
             c.font = H2 if bname != "after" else GREY; c.fill = HFILL if bname != "after" else PatternFill(); c.alignment = Alignment(wrap_text=True)
             W.column_dimensions[CL_(BC[bname] + i)].width = 11
             W.cell(row=3, column=BC[bname] + i, value=f"=Debts!${Dh[rank_h]}${R1 + i}").font = GREY
@@ -207,7 +207,7 @@ def schedule(name, rank_h):
     for m in range(1, MONTHS + 1):
         r = S1 + m - 1
         W[f"A{r}"] = m
-        W[f"B{r}"] = f"=DATE(YEAR(Debts!$C$3),MONTH(Debts!$C$3)+{m - 1},1)"; W[f"B{r}"].number_format = "mmm yy"
+        W[f"B{r}"] = f'=IF(Debts!$H$18=0,"",DATE(YEAR(Debts!$C$3),MONTH(Debts!$C$3)+{m - 1},1))'; W[f"B{r}"].number_format = "mmm yy"
         for i in range(N):
             ic, mc, xc, ec, ac = (CL_(BC[b] + i) for b in ("Interest £", "Minimum paid £", "Extra paid £", "Owed at month end £", "after"))
             prev = f"Debts!${Dh['bal']}${R1 + i}" if m == 1 else f"{ec}{r - 1}"
@@ -269,9 +269,9 @@ for k, (lab, key) in enumerate(rows_):
         elif key == "date":
             f_ = f'=IF(ISNUMBER({col}5),DATE(YEAR(Debts!$C$3),MONTH(Debts!$C$3)+{col}5-1,1),"-")'
         elif key == "int":
-            f_ = f'=IF(Debts!$H$18=0,"-",SUM({icols}))'
+            f_ = f'=IF(Debts!$H$18=0,"-",IF({col}5="Over 30 years","Not cleared",SUM({icols})))'
         else:
-            f_ = f'=IF(Debts!$H$18=0,"-",SUM({sheet}!$C${S1}:$C${LAST}))'
+            f_ = f'=IF(Debts!$H$18=0,"-",IF({col}5="Over 30 years","Not cleared",SUM({sheet}!$C${S1}:$C${LAST})))'
         c = Db[f"{col}{r}"]; c.value = f_; outc(c); c.font = BOLD
         c.number_format = {"months": "0", "date": "mmmm yyyy", "int": GBP, "paid": GBP}[key]
     Db[f"A{r}"].border = BOX
@@ -279,7 +279,7 @@ Db["A10"] = ('=IF(Debts!$H$18=0,"",IF(AND(ISNUMBER(B7),ISNUMBER(C7)),IF(ABS(B7-C
              'IF(C7<B7,"Avalanche saves "&TEXT(B7-C7,"£#,##0.00")&" in interest","Snowball saves "&TEXT(C7-B7,"£#,##0.00")&" in interest")'
              '&IF(AND(ISNUMBER(B5),ISNUMBER(C5)),IF(B5=C5,", and both finish in the same month.",IF(C5<B5,", and finishes "&(B5-C5)&" month(s) sooner.",", but finishes "&(C5-B5)&" month(s) later.")),".")),""))')
 Db["A10"].font = BIGF
-Db["A11"] = '=IF(OR(B5="Over 30 years",C5="Over 30 years"),"At this monthly amount the debts aren\'t cleared within 30 years: the interest is eating most of the payments. Get free debt advice (see Start Here).","")'
+Db["A11"] = '=IF(OR(B5="Over 30 years",C5="Over 30 years"),"At this monthly amount the debts aren\'t cleared within 30 years: the interest is eating most or all of the payments, so the totals can\'t be worked out. Get free debt advice (see Start Here).","")'
 Db["A11"].font = BOLD
 Db.conditional_formatting.add("A11", FormulaRule(formula=['$A$11<>""'], fill=PINK))
 # per debt payoff
@@ -324,13 +324,15 @@ lc.roundedCorners = False; lc.legend.position = "b"; lc.legend.overlay = False; 
 lc.x_axis.delete = False; lc.y_axis.delete = False
 Db.add_chart(lc, "E4")
 CK = 29
+def balchk(sh, BC):
+    ints = f"SUM({sh}!${CL_(BC['Interest £'])}${S1}:${CL_(BC['Interest £'] + N - 1)}${LAST})"
+    return f"ABS(Debts!$B$16+{ints}-SUM({sh}!$C${S1}:$C${LAST})-{sh}!$D${LAST})>0.005+1E-12*ABS({ints})"
 Db[f"A{CK}"] = "CHECKS"; Db[f"A{CK}"].font = BOLD
 Db[f"K{CK}"] = ('=IF(Debts!$B$18<>"All OK","Debts tab: "&Debts!$B$18&" ","")'
                 f'&IF(ROWS(Debts!$A$1:$A${R2})<>{R2},"Rows were inserted or deleted on Debts: undo it (Ctrl+Z). ","")'
                 f'&IF(COUNT(Debts!${Dh["any"]}${R1}:${Dh["any"]}${R2})<>{N},"A debt row has lost its formulas: undo it or get a fresh copy. ","")'
                 f'&IF(OR(COUNT(Snowball!$D${S1}:$D${LAST})<>{MONTHS},COUNT(Avalanche!$D${S1}:$D${LAST})<>{MONTHS}),"A month row has lost its formulas: get a fresh copy. ","")'
-                f'&IF(AND(Debts!$H$18=1,OR(ROUND(Debts!$B$16+SUM(Snowball!${CL_(SBC["Interest £"])}${S1}:${CL_(SBC["Interest £"] + N - 1)}${LAST})-SUM(Snowball!$C${S1}:$C${LAST})-Snowball!$D${LAST},2)<>0,'
-                f'ROUND(Debts!$B$16+SUM(Avalanche!${CL_(ABC["Interest £"])}${S1}:${CL_(ABC["Interest £"] + N - 1)}${LAST})-SUM(Avalanche!$C${S1}:$C${LAST})-Avalanche!$D${LAST},2)<>0)),'
+                f'&IF(AND(Debts!$H$18=1,OR({balchk("Snowball", SBC)},{balchk("Avalanche", ABC)})),'
                 '"Totals don\'t add up (a worked-out cell was typed over?): get a fresh copy. ","")')
 Db.merge_cells(f"B{CK}:F{CK + 1}")
 Db[f"B{CK}"] = f'=IF(ISERROR(K{CK}),"A ROW WAS DELETED OR A FORMULA BROKE: UNDO IT (CTRL+Z) OR GET A FRESH COPY",IF(K{CK}="","All OK",TRIM(K{CK})))'
