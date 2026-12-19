@@ -99,14 +99,21 @@ lines = [
     ("", NORM),
     ("HOW TO USE (about 10 minutes to set up)", BOLD),
     ("1. 'Settings': the tax year you want to see, the calendar year for the platform check, and where you sell (say if each is an online platform).", NORM),
+    ("   Filing the return due 31 January 2027? That's the 2025-26 tax year: set the tax year to 2025 (it's set to 2025 to start with).", NORM),
     ("2. 'Sales': one line per sale: date, where, what, and its type. The type matters most:", NORM),
     ("     Own unwanted item = something you owned and used yourself (clothes, furniture, the loft clear-out).", NORM),
     ("     Bought to resell / Made to sell / Service = what gov.uk calls trading (including things you make as a hobby and sell).", NORM),
     ("   Amount received = what the buyer paid you, including postage they paid. Then what the item cost you, the fees, and postage you paid.", NORM),
-    ("3. 'Other Costs': costs for your selling that aren't tied to one sale (for example packaging, labels, materials bought in bulk).", NORM),
+    ("   Refund? Lower 'Amount received' on the original line (0 if fully refunded) and say so in Notes.", NORM),
+    ("3. 'Other Costs': costs for your selling that aren't tied to one sale (for example packaging, labels, stall fees, materials bought in bulk).", NORM),
+    ("   COUNT EACH COST ONCE: on the sale line (Item cost) or in Other Costs, never both. Bulk materials go in Other Costs, not in Item cost.", BOLD),
+    ("   Most sole traders use the 'cash basis' (the default since April 2024): a cost counts in the tax year you paid it. So stock bought in one", NORM),
+    ("   tax year and sold in the next: put what you paid in Other Costs, dated when you paid, and leave Item cost empty when it sells.", NORM),
     ("4. 'Dashboard': trading sales, costs and profit for the tax year (6 April to 5 April), the £1,000 allowance compared with your costs,", NORM),
     ("   the dates that apply, sales by month, and a check of each online platform against the reporting thresholds.", NORM),
-    ("5. The example lines show how it works. Clear them (select the yellow cells, press Delete) and type your own. Blue = you type, green = worked out.", NORM),
+    ("5. Filter arrows work on Sales and Other Costs. Sorting is blocked by the protection: Review > Unprotect Sheet (no password), sort, then protect again.", NORM),
+    ("   Selling a lot? Use one copy of this file per tax year (500 sales each).", NORM),
+    ("6. The example lines show how it works. Clear them (select the yellow cells, press Delete) and type your own. Blue = you type, green = worked out.", NORM),
     ("", NORM),
     ("WHAT GOV.UK SAYS (pointers, checked 19/12/2026, not tax advice – rules change, so check gov.uk for your own situation)", BOLD),
     ("• Selling your own unwanted things: 'If you're selling personal possessions you probably do not have to pay Income Tax on these.'", NORM),
@@ -114,14 +121,19 @@ lines = [
     ("  This tracker flags single items over £6,000; it can't spot sets, so add those up yourself. Cars and short-life items have their own rules (gov.uk HS293).", NORM),
     ("• Trading: 'You're probably trading if you sell goods that you have: bought intending to sell for a profit; made, including items you make for a hobby'.", NORM),
     ("• The trading allowance is 'up to £1,000 a year' of gross trading income (before costs). At £1,000 or less you usually don't need to tell HMRC,", NORM),
-    ("  unless you need a tax return for another reason. Keep your records either way.", NORM),
+    ("  unless you need a tax return for another reason, or the income is from your employer or a company or partnership connected to you", NORM),
+    ("  (then you can't use the allowance). If your costs are more than your sales, you may want to file anyway to claim the loss. Keep your records.", NORM),
     ("• Over £1,000: you need to tell HMRC. If you don't already send a tax return, register for Self Assessment by 5 October after the tax year ends.", NORM),
+    ("  Missed 5 October? Register now: gov.uk says HMRC then sends a filing deadline 3 months from its letter, and penalties can apply.", NORM),
     ("  You then either take off the £1,000 allowance OR your actual costs, not both. The Dashboard shows which gives the lower profit.", NORM),
     ("• Deadlines: online return and payment by 31 January after the tax year ends (for 2025-26: 31 January 2027). Paper returns: 31 October.", NORM),
+    ("  Payments on account (advance payments towards next year's bill) may also be due on 31 January and 31 July: see gov.uk.", NORM),
     ("• Platform reports: since 1 January 2024 online platforms send sellers' details to HMRC each January, unless in the calendar year you made", NORM),
     ("  fewer than 30 sales of goods and received less than 2,000 euros (about £1,700). Own unwanted items count towards those numbers too.", NORM),
+    ("  The 30 / 2,000 euro limits are for goods: services are usually reported whatever the amount.", NORM),
     ("  gov.uk: 'A platform reporting your details to HMRC does not automatically mean you owe tax.' Each platform works out its own figures.", NORM),
     ("• Other income (a job, other self-employment), Scotland's income tax bands, VAT, National Insurance and Universal Credit reporting are not covered here.", NORM),
+    ("  It doesn't work out the tax or National Insurance you owe. Simplified expenses (mileage, working from home): see gov.uk 'Simplified expenses'.", NORM),
     ("  Free help: gov.uk (search 'trading allowance', 'selling online HMRC'), the HMRC helpline, or a qualified accountant.", NORM),
     ("", NORM),
     ("GOOD TO KNOW", BOLD),
@@ -139,8 +151,8 @@ St.column_dimensions["A"].width = 62; St.column_dimensions["B"].width = 26; St.c
 St["A1"] = "Settings"; St["A1"].font = H1
 St["A2"] = "Blue cells are yours to change."; St["A2"].font = GREY
 setl = [
-    (4, "Tax year to show (the year it starts: 2026 = 6 April 2026 to 5 April 2027)", 2026, "0"),
-    (5, "Calendar year for the platform check (1 January to 31 December)", 2026, "0"),
+    (4, "Tax year to show (the year it starts: 2025 = 6 April 2025 to 5 April 2026)", 2025, "0"),
+    (5, "Calendar year for the platform check (1 January to 31 December)", 2025, "0"),
     (6, "2,000 euros in £ for the platform check (gov.uk says about £1,700)", 1700, GBP),
     (7, "Trading allowance £ (gov.uk: up to £1,000 a year; change only if the law changes)", 1000, GBP),
 ]
@@ -213,7 +225,7 @@ def taxyear(c):
 Sa = wb.create_sheet("Sales")
 Sa["A1"] = "Sales"; Sa["A1"].font = H1
 Sa["A2"] = ("Amount received = what the buyer paid you (including postage they paid). Item cost = what you paid for it or its materials. "
-            "Profit is worked out for trading lines only.")
+            "Profit is worked out for trading lines only. Refund: lower the amount (0 if all refunded) and say so in Notes.")
 Sa["A2"].font = GREY
 header(Sa, 5, ["Date sold", "Where (from Settings)", "Item", "Type", "Amount received £", "Item cost £", "Fees £",
                "Postage you paid £", "Notes", "Profit £", "Status"], [12, 22, 34, 18, 13, 11, 10, 13, 22, 11, 44])
@@ -270,22 +282,22 @@ dvd = DataValidation(type="date", operator="between", formula1="36526", formula2
 for dv_, rng in ((dvp, f"B{S1}:B{S2}"), (dvt, f"D{S1}:D{S2}"), (dvd, f"A{S1}:A{S2}")):
     Sa.add_data_validation(dv_); dv_.add(rng)
 EX = [  # (date, where, item, type, received, cost, fees, postage)
-    (D(2026, 4, 12), "Clothes resale app", "Winter coat (own, worn)", TYPES[0], 38, None, None, None),
-    (D(2026, 4, 20), "Online auction site", "Vintage lamp (car boot find)", TYPES[1], 64.5, 8, 8.55, 6.2),
-    (D(2026, 5, 3), "Craft marketplace", "Hand-made earrings x3", TYPES[2], 42, 9.6, 4.9, 2.7),
-    (D(2026, 5, 18), "Online auction site", "Retro camera (charity shop)", TYPES[1], 120, 25, 15.4, 4.5),
-    (D(2026, 6, 2), "Local selling app", "Old sofa (own)", TYPES[0], 150, None, None, None),
-    (D(2026, 6, 21), "Craft marketplace", "Hand-made earrings x5", TYPES[2], 70, 16, 8.1, 4.5),
-    (D(2026, 7, 9), "Online auction site", "Box of vinyl records (bought to sell)", TYPES[1], 185, 60, 24.1, 9.8),
-    (D(2026, 7, 26), "Car boot / in person", "Hand-made earrings x6", TYPES[2], 60, 19.2, None, None),
-    (D(2026, 8, 14), "Clothes resale app", "Designer jeans (bought to resell)", TYPES[1], 55, 12, None, 3.2),
-    (D(2026, 9, 5), "Local selling app", "Garden mower repair (service)", TYPES[3], 45, 6, None, None),
-    (D(2026, 9, 28), "Craft marketplace", "Hand-made earrings x8", TYPES[2], 112, 25.6, 12.9, 5.4),
-    (D(2026, 10, 17), "Online auction site", "Antique clock (bought to resell)", TYPES[1], 240, 90, 30.2, 12.5),
-    (D(2026, 11, 8), "Clothes resale app", "Kids' clothes bundle (own)", TYPES[0], 22, None, None, None),
-    (D(2026, 11, 22), "Craft marketplace", "Christmas earrings x10", TYPES[2], 150, 32, 17.3, 6.8),
-    (D(2026, 12, 6), "Online auction site", "Games console (bought to resell)", TYPES[1], 210, 140, 26.6, 9.5),
-    (D(2026, 12, 13), "Craft marketplace", "Christmas earrings x9", TYPES[2], 135, 28.8, 15.6, 6.1),
+    (D(2025, 4, 12), "Clothes resale app", "Winter coat (own, worn)", TYPES[0], 38, None, None, None),
+    (D(2025, 4, 20), "Online auction site", "Vintage lamp (car boot find)", TYPES[1], 64.5, 8, 8.55, 6.2),
+    (D(2025, 5, 3), "Craft marketplace", "Hand-made earrings x3", TYPES[2], 42, 9.6, 4.9, 2.7),
+    (D(2025, 5, 18), "Online auction site", "Retro camera (charity shop)", TYPES[1], 120, 25, 15.4, 4.5),
+    (D(2025, 6, 2), "Local selling app", "Old sofa (own)", TYPES[0], 150, None, None, None),
+    (D(2025, 6, 21), "Craft marketplace", "Hand-made earrings x5", TYPES[2], 70, 16, 8.1, 4.5),
+    (D(2025, 7, 9), "Online auction site", "Box of vinyl records (bought to sell)", TYPES[1], 185, 60, 24.1, 9.8),
+    (D(2025, 7, 26), "Car boot / in person", "Hand-made earrings x6", TYPES[2], 60, 19.2, None, None),
+    (D(2025, 8, 14), "Clothes resale app", "Designer jeans (bought to resell)", TYPES[1], 55, 12, None, 3.2),
+    (D(2025, 9, 5), "Local selling app", "Garden mower repair (service)", TYPES[3], 45, 6, None, None),
+    (D(2025, 9, 28), "Craft marketplace", "Hand-made earrings x8", TYPES[2], 112, 25.6, 12.9, 5.4),
+    (D(2025, 10, 17), "Online auction site", "Antique clock (bought to resell)", TYPES[1], 240, 90, 30.2, 12.5),
+    (D(2025, 11, 8), "Clothes resale app", "Kids' clothes bundle (own)", TYPES[0], 22, None, None, None),
+    (D(2025, 11, 22), "Craft marketplace", "Christmas earrings x10", TYPES[2], 150, 32, 17.3, 6.8),
+    (D(2025, 12, 6), "Online auction site", "Games console (bought to resell)", TYPES[1], 210, 140, 26.6, 9.5),
+    (D(2025, 12, 13), "Craft marketplace", "Christmas earrings x9", TYPES[2], 135, 28.8, 15.6, 6.1),
 ]
 for i, row in enumerate(EX):
     r = S1 + i
@@ -301,7 +313,7 @@ Sa.protection.autoFilter = False
 Oc = wb.create_sheet("Other Costs")
 Oc["A1"] = "Other selling costs"; Oc["A1"].font = H1
 Oc["A2"] = ("Costs for your trading that aren't tied to one sale: packaging, labels, materials bought in bulk. Not things for personal use. "
-            "gov.uk 'Expenses if you're self-employed' explains what counts.")
+            "Count each cost once (here OR as Item cost on a sale). gov.uk 'Expenses if you're self-employed' and 'Simplified expenses' (mileage) explain what counts.")
 Oc["A2"].font = GREY
 header(Oc, 5, ["Date", "What for", "Amount £", "Notes", "Status"], [12, 34, 12, 30, 40])
 oh = ["any", "moved", "check", "ok", "ty", "tm", "amt"]
@@ -336,8 +348,8 @@ Oc.freeze_panes = "A6"
 Oc.conditional_formatting.add(f"A{E1}:E{E2}", FormulaRule(formula=[f'AND($E{E1}<>"",EXACT(UPPER($E{E1}),$E{E1}))'], fill=PINK))
 dvd2 = DataValidation(type="date", operator="between", formula1="36526", formula2="73051", allow_blank=True, showErrorMessage=True, errorTitle="Date", error="Type a date, e.g. 14/05/2026.")
 Oc.add_data_validation(dvd2); dvd2.add(f"A{E1}:A{E2}")
-for i, (d_, w, a) in enumerate([(D(2026, 4, 15), "Jewellery findings and wire (bulk)", 34.0), (D(2026, 6, 10), "Padded envelopes x100", 18.5),
-                                (D(2026, 10, 2), "Gift boxes and tissue paper", 22.75)]):
+for i, (d_, w, a) in enumerate([(D(2025, 4, 15), "Craft fair stall fee", 25.0), (D(2025, 6, 10), "Padded envelopes x100", 18.5),
+                                (D(2025, 10, 2), "Gift boxes and tissue paper", 22.75)]):
     r = E1 + i
     Oc[f"A{r}"], Oc[f"B{r}"], Oc[f"C{r}"], Oc[f"D{r}"] = d_, w, a, "Example – clear me"
 Oc.auto_filter.ref = f"A5:E{E2}"
@@ -378,20 +390,21 @@ for r, lab, f_ in tiles:
     outc(Db[f"B{r}"], "0" if r in (11, 13) else '£#,##0.00;-£#,##0.00;£0.00')
 Db["B8"].font = BOLD
 Db["A10"] = "Lower profit figure"
-Db["B10"] = ('=IF(B5=0,"No trading sales",IF(B5<=' + ALW + ',"Allowance covers it",IF(ROUND(B8-B9,2)<0,"Using your costs",'
-             'IF(ROUND(B8-B9,2)>0,"Using the allowance","The same either way"))))')
+Db["B10"] = ('=IF(B5=0,"No trading sales",IF(B8<0,"A loss: costs are more",IF(B5<=' + ALW + ',"Allowance covers it",IF(ROUND(B8-B9,2)<0,"Using your costs",'
+             'IF(ROUND(B8-B9,2)>0,"Using the allowance","The same either way")))))')
 outc(Db["B10"]); Db["B10"].font = BOLD
 Db["A15"] = "WHAT GOV.UK SAYS FOR THESE FIGURES (pointers, not advice)"; Db["A15"].font = BOLD
 Db["A16"] = ('=IF(' + SOK + '=0,"",IF(B5=0,"No trading sales in this tax year yet.",IF(B5<=' + ALW + ',"Trading sales are £"&TEXT(' + ALW +
-             ',"#,##0")&" or less: gov.uk says you usually don\'t need to tell HMRC, unless you need a tax return for another reason. Keep your records.",'
+             ',"#,##0")&" or less: gov.uk says you usually don\'t need to tell HMRC, unless you need a tax return for another reason or the income is from your employer or a connected company or partnership. Keep your records.",'
              '"Trading sales are over £"&TEXT(' + ALW + ',"#,##0")&": gov.uk says you need to tell HMRC. If you don\'t already send a tax return, register for Self Assessment by 5 October "&(' +
-             TY + '+1)&". File online and pay by 31 January "&(' + TY + '+2)&". Take off the allowance or your costs, not both.")))')
+             TY + '+1)&" (missed it? register now: HMRC then sets a deadline 3 months from its letter; penalties can apply). File online and pay by 31 January "&(' + TY + '+2)&", plus any payments on account. Take off the allowance or your costs, not both.")))'
+             '&IF(AND(' + SOK + '=1,B8<0)," Your costs are more than your trading sales: you may be able to claim the loss on a tax return.","")')
 Db["A17"] = ('=IF(' + SOK + '=0,"",IF(B11=0,"No own unwanted items sold in this tax year.",IF(B13>0,"You sold an own item for over £6,000: gov.uk says '
              'Capital Gains Tax may be due. See gov.uk HS293 (personal possessions).","Own unwanted items: gov.uk says you probably don\'t pay Income Tax on these. '
              'None is over £6,000 (sets count together: add those up yourself).")))')
 Db["A18"] = "Other income (a job, other self-employment) can change the answer. Check gov.uk, the HMRC helpline or an accountant."
 for r in (16, 17):
-    Db.merge_cells(f"A{r}:H{r}"); Db[f"A{r}"].alignment = Alignment(wrap_text=True, vertical="top"); Db.row_dimensions[r].height = 30
+    Db.merge_cells(f"A{r}:H{r}"); Db[f"A{r}"].alignment = Alignment(wrap_text=True, vertical="top"); Db.row_dimensions[r].height = 48 if r == 16 else 30
 Db["A18"].font = GREY
 Db.conditional_formatting.add("A17", FormulaRule(formula=['$B$13>0'], fill=AMBER))
 Db.conditional_formatting.add("A16", FormulaRule(formula=[f'$B$5>{ALW}'], fill=AMBER))
@@ -429,8 +442,9 @@ Db.add_chart(ch_, f"A{M2 + 3}")
 PH = M2 + 19
 Db[f"A{PH - 2}"] = f'=IF({SOK}=0,"","PLATFORM REPORTING CHECK: calendar year "&{CY}&" (1 January to 31 December)")'; Db[f"A{PH - 2}"].font = BOLD
 Db[f"A{PH - 1}"] = ('=IF(' + SOK + '=0,"","Online platforms report you to HMRC unless you made fewer than 30 sales of goods AND received less than 2,000 euros (about £"&TEXT(' + EUR +
-                    ',"#,##0")&") there in the year. All goods count, own items too. Being reported doesn\'t by itself mean you owe tax.")')
+                    ',"#,##0")&") there in the year. All goods count, own items too (refunded £0 lines don\'t). Services are usually reported whatever the amount. Being reported doesn\'t by itself mean you owe tax.")')
 Db[f"A{PH - 1}"].font = GREY
+Db.merge_cells(f"A{PH - 1}:H{PH - 1}"); Db[f"A{PH - 1}"].alignment = Alignment(wrap_text=True, vertical="top"); Db.row_dimensions[PH - 1].height = 26
 for j, h in enumerate(["Where", "Online platform?", "", "Sales of goods (number)", "Goods £", "Services (number)", "Services £"]):
     if h:
         c = Db.cell(row=PH, column=j + 1, value=h); c.font = H2; c.fill = HFILL; c.alignment = Alignment(wrap_text=True)
@@ -444,13 +458,13 @@ for i in range(NP):
     pm = f"({sl('pidx')}={i + 1})"
     Db[f"A{r}"] = f"=Settings!F{sr}"
     Db[f"B{r}"] = f'=IF(A{r}="","",IF(Settings!H{sr}="Yes","Yes","No"))'
-    Db[f"D{r}"] = f'=IF(A{r}="","",SUMPRODUCT({sl('ok')}*(1-{sl('svc')})*{incy}*{pm}))'
+    Db[f"D{r}"] = f'=IF(A{r}="","",SUMPRODUCT({sl('ok')}*(1-{sl('svc')})*{incy}*{pm}*({sl('amt')}>0)))'
     Db[f"E{r}"] = f'=IF(A{r}="","",SUMPRODUCT({sl('ok')}*(1-{sl('svc')})*{incy}*{pm}*{sl('amt')}))'
-    Db[f"F{r}"] = f'=IF(A{r}="","",SUMPRODUCT({sl('svc')}*{incy}*{pm}))'
+    Db[f"F{r}"] = f'=IF(A{r}="","",SUMPRODUCT({sl('svc')}*{incy}*{pm}*({sl('amt')}>0)))'
     Db[f"G{r}"] = f'=IF(A{r}="","",SUMPRODUCT({sl('svc')}*{incy}*{pm}*{sl('amt')}))'
     Db[f"H{r}"] = (f'=IF(OR({SOK}=0,A{r}=""),"",IF(B{r}<>"Yes",IF(D{r}+F{r}>0,"Not an online platform","")," "&IF(OR(D{r}>=30,E{r}>={EUR}),'
-                   f'"Over the threshold: likely to be reported to HMRC",IF(F{r}>0,"Under it for goods; services may be reported: ask the platform",'
-                   f'IF(D{r}>0,"Under 30 sales and 2,000 euros: not reported","")))))')
+                   f'"Over the threshold: likely to be reported to HMRC",IF(F{r}>0,"Services: usually reported, any amount",'
+                   f'IF(D{r}>0,"Under 30 sales and 2,000 euros: probably not reported","")))))')
     Db[f"H{r}"] = Db[f"H{r}"].value.replace('," "&IF(', ',IF(')
     for c in "ABDEFG":
         outc(Db[f"{c}{r}"], GBP if c in "EG" else ("0" if c in "DF" else None))

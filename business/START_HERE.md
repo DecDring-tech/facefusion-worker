@@ -3,14 +3,14 @@
 ## ⭐ UPDATE 19 Dec 2026 — the new plan (read this before the rest)
 You asked for "something that works, not something I'll like", so the roofing products are on hold and the next products were picked
 from **sales evidence** (`DEMAND_EVIDENCE.md`): what already sells in volume on Etsy, not what fits your trade.
-- **Wave 1 is built, tested and independently reviewed** (5 products, all in `products/`):
-  39 UK Budget Planner (£4) · 41 UK Wedding Planner (£5) · 40 UK CV Template Pack (£4) · 37 MTD for Income Tax checker (£4) · 42 UK Debt Payoff Planner (£4).
+- **Wave 1 is built, tested and independently reviewed** (6 products, all in `products/`):
+  39 UK Budget Planner (£4) · 41 UK Wedding Planner (£5) · 40 UK CV Template Pack (£4) · 37 MTD for Income Tax checker (£4) · 42 UK Debt Payoff Planner (£4) · 43 UK Side Income & Online Selling Tracker (£4, for the January tax-return rush).
   Each spreadsheet was checked against an independent calculation on dozens of random examples and has built-in error checks.
   Every reviewer finding was fixed.
 - **The whole plan is in `LAUNCH_PLAN.md`:** a new, non-roofing shop identity, your ~2 hours of steps, spend well under £500
   (about £65–£110 by week 6, nothing spent until the shop is open), a weekly measure-and-double-down table, and a day-45 stop rule.
 - **What only you can do:** open the Etsy shop in your name, make the Etsy developer app (key through the secure form only), test the
-  five files once in real Excel/Word (`products/TEST_DAY.md` steps 29, 31–34, about 65 min), then check and publish the drafts I create.
+  six files once in real Excel/Word (`products/TEST_DAY.md` steps 29, 31–35, about 75 min), then check and publish the drafts I create.
 - **Honest expectation:** not guaranteed. The same research found UK-only shops with 0–1 sales; most new listings take weeks to get seen.
   Money made so far: £0, because nothing is listed yet.
 

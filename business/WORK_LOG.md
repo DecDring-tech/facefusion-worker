@@ -122,3 +122,4 @@ Format: time (UTC) — what ran in the past hour (any gaps?) — what was built.
 - 15:41 40 CV pack: 3 preview images (each design: CV + matching cover letter, from the real .docx). All 5 wave-1 listings now have 4–5 images.
 - 16:35 Hourly check: heartbeat 62 lines 15:33:40–16:33:51, no gaps; runner pids 17792/17793 (idle); new watcher started.
 - 16:47 Built product 43 UK Side Income & Online Selling Tracker (gov.uk rules verified; 9,324 formulas, 0 errors; 45 random tests 0 diffs; 42 error cells contained after fixing an AND() leak; 11 LibreOffice row ops flagged/harmless); listing, images, README/TEST_DAY/LAUNCH_PLAN/lister entries; independent review running.
+- 16:54 Product 43 independent review: 12 points (2 must-fix: missed 5 Oct route; double-counted costs/cash basis), all fixed; example moved to 2025-26 for January buyers; re-tested (90 random runs in all, 0 diffs; errors contained); images remade; wave 1 is now 6 products.

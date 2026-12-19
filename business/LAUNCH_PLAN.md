@@ -16,7 +16,7 @@ sales history and reviews build slowly. This is a cheap, measured test, not a pr
 | 40 | UK CV Template Pack | Shops with 51k–115k sales; we only need a UK angle | £4 | Built, reviewed (6 fixed) |
 | 37 | MTD for Income Tax checker | Timely: MTD starts April 2026 (over £50k) and April 2027 (over £30k), and January is the Self Assessment month. It suits any sole trader or landlord, not just trades | £4 | Built, tested, reviewed (14 fixed) |
 | 42 | UK Debt Payoff Planner (snowball / avalanche) | A strong sub-niche of budgeting, and it pairs with 39 | £4 | Ready (reviewed, 14 points fixed) |
-| 43 | UK Side Income & Online Selling Tracker | Evidence row 5: seller tax trackers sell mostly in January (Self Assessment), which is now. UK evidence is weak: expect 0–15 sales | £4 | Built, tested; review in progress |
+| 43 | UK Side Income & Online Selling Tracker | Evidence row 5: seller tax trackers sell mostly in January (Self Assessment), which is now. UK evidence is weak: expect 0–15 sales | £4 | Built, tested, reviewed (12 fixed) |
 
 **Wave 2** (weeks 2–4, only once wave 1 is live): narrow ADHD routine printables; more CV designs (a 2-page version, a graduate CV);
 a budget + debt bundle; a wedding "on the day" pack. We build more of whatever gets views and favourites, and drop what doesn't.
