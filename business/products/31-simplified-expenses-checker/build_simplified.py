@@ -28,7 +28,7 @@ YS = "Settings!$B$8"; YE = "Settings!$B$9"
 VTYPES = [("Van or goods vehicle", "VAN"), ("Car", "CAR"), ("Motorcycle", "MOTO")]
 CTYPES = [("Fuel", "RUN"), ("Insurance", "RUN"), ("Repairs and servicing", "RUN"), ("Tyres", "RUN"), ("MOT", "RUN"),
           ("Road tax", "RUN"), ("Breakdown cover", "RUN"), ("Lease or hire payments", "RUN"), ("Finance interest", "RUN"),
-          ("Tolls and congestion charges", "RUN"), ("Other running cost", "RUN"), ("Parking (business trips)", "PARK")]
+          ("Tolls and congestion charges", "PARK"), ("Other running cost", "RUN"), ("Parking (business trips)", "PARK")]
 
 
 def key(x):
@@ -63,10 +63,10 @@ lines = [
     ("1. 'Settings': the tax year (2026 = 6 April 2026 to 5 April 2027). The mileage rates for 2025-26 and 2026-27 are filled in;", NORM),
     ("   for later years, type the new rates from gov.uk when HMRC publishes them.", NORM),
     ("2. 'Vehicles': one row per vehicle: type, total miles and business miles for the tax year (from your mileage log),", NORM),
-    ("   and two questions: have you already claimed capital allowances for it or put its cost in your expenses, and are you", NORM),
-    ("   already using the flat rate for it from an earlier year.", NORM),
+    ("   and two questions: have you ever claimed capital allowances for it, put its cost in your expenses, or claimed its actual", NORM),
+    ("   costs in an earlier year; and are you already using the flat rate for it from an earlier year.", NORM),
     ("3. 'Costs': every running cost for each vehicle (fuel, insurance, repairs, tyres, MOT, road tax, lease, interest...).", NORM),
-    ("   Parking for business trips goes in too: it can be claimed on top of either method.", NORM),
+    ("   Parking, tolls and congestion charges for business trips go in too: they can be claimed on top of either method.", NORM),
     ("4. 'Home': the hours you worked at home each month (only if you run the business from home).", NORM),
     ("5. 'Dashboard': each vehicle's two figures, which method you're allowed, which is more, and the home flat rate.", NORM),
     ("Use the empty rows; don't insert rows above the first one. To remove a row, select its yellow cells and press Delete.", NORM),
@@ -79,19 +79,21 @@ lines = [
     ("• Flat rates per business mile for 2026-27: cars and goods vehicles 55p for the first 10,000 miles, 25p after; motorcycles", NORM),
     ("  24p. Before 6 April 2026: 45p, 25p and 24p.", NORM),
     ("• The flat rate is instead of the actual costs of buying and running the vehicle (e.g. insurance, repairs, servicing, fuel).", NORM),
-    ("  Parking and other travel (e.g. train fares) can be claimed on top.", NORM),
+    ("  Parking, tolls and congestion charges for business trips, and other travel (e.g. train fares), can be claimed on top.", NORM),
     ("• Once you use the flat rate for a vehicle, you must keep using it for as long as you use that vehicle for the business.", NORM),
-    ("• You can't use the flat rate for a vehicle you've already claimed capital allowances for, or included as an expense", NORM),
-    ("  when working out your profits (e.g. a van bought and claimed as an expense under the cash basis).", NORM),
+    ("• You can't use the flat rate for a vehicle you've ever claimed capital allowances for, or included as an expense", NORM),
+    ("  when working out your profits (e.g. a van bought and claimed as an expense under the cash basis). HMRC's manual", NORM),
+    ("  (BIM75005) also says you can only change to or from actual costs when the vehicle is replaced.", NORM),
     ("• You don't have to use flat rates for all your vehicles. Sole traders and partnerships with no company partners only.", NORM),
     ("• Working from home: only if you work 25 hours or more a month at home: 25–50 hours £10, 51–100 £18, 101 or more £26 a", NORM),
     ("  month. It doesn't include phone or internet: claim the business part of those at actual cost.", NORM),
-    ("• gov.uk doesn't say whether the 10,000 miles is per vehicle or for all your vehicles together. This file applies it per", NORM),
-    ("  vehicle and warns you if two or more cars or vans add up to more than 10,000 business miles: ask your accountant then.", NORM),
+    ("• The 10,000 miles at the higher rate is for all your cars and vans on the flat rate together, not each one (the law:", NORM),
+    ("  ITTOIA 2005 section 94F). This file gives them to vehicles already on the flat rate first, then to the others in row order.", NORM),
     ("• Not worked out here: the cost of buying a vehicle (under the cash basis a van's price can usually be claimed as an", NORM),
     ("  expense, cars differ: that would add to the actual-costs side in the year you buy it, and rules out the flat rate),", NORM),
-    ("  restrictions on car leases, tolls (not mentioned on gov.uk's page, so only counted under actual costs), living at", NORM),
-    ("  your business premises. gov.uk has a simplified expenses checker too.", NORM),
+    ("  restrictions on car leases, living at your business premises, and your actual home costs (if you claim those instead", NORM),
+    ("  of the working-from-home flat rate, leave the Home tab empty). gov.uk has a simplified expenses checker too.", NORM),
+    ("• Printing Costs: select the rows you've used and choose Print Selection (the tab has 800 rows).", NORM),
     ("", NORM),
     ("• Made for desktop Microsoft Excel. Uses only long-standing functions and no macros. Not tested in Google Sheets or Numbers.", NORM),
     ("Made with the help of AI. The formulas were checked against worked examples.", GREY),
@@ -175,16 +177,16 @@ VN = "Vehicles"
 Vh["A1"] = "Vehicles"; Vh["A1"].font = H1
 Vh["A2"] = '="Tax year "&TEXT(Settings!B8,"dd/mm/yyyy")&" to "&TEXT(Settings!B9,"dd/mm/yyyy")&". Miles from your mileage log for this tax year."'
 Vh["A2"].font = GREY
-vh = ["Vehicle (name or reg)", "Type (pick)", "Already claimed capital\nallowances or its cost\nas an expense? (Yes/No)",
+vh = ["Vehicle (name or reg)", "Type (pick)", "Ever claimed capital\nallowances, its cost, or\nits actual costs? (Yes/No)",
       "Already using the\nflat rate for it from\nan earlier year? (Yes/No)", "Total miles\nthis tax year", "Business miles\nthis tax year", "Notes",
-      "Business\nshare", "Running costs £\n(all)", "Actual costs\nclaim £", "Flat rate\nclaim £", "Parking £\n(on top)", "What you can claim", "Check"]
+      "Business\nshare", "Running costs £\n(all)", "Actual costs\nclaim £", "Flat rate\nclaim £", "Parking, tolls £\n(on top)", "What you can claim", "Check"]
 vw = [22, 18, 20, 20, 12, 13, 16, 9, 13, 12, 12, 10, 46, 30]
 for j, (h, w) in enumerate(zip(vh, vw), 1):
     c = Vh.cell(row=5, column=j, value=h); c.font = H2; c.fill = HFILL; c.border = BOX
     c.alignment = Alignment(wrap_text=True, vertical="center"); Vh.column_dimensions[c.column_letter].width = w
 Vh.row_dimensions[5].height = 46
 vhelp = ["any", "name key", "type", "ca", "flat", "share", "run", "actual", "flatamt", "park", "ok", "check", "verdict", "best",
-         "typed over", "carvan"]
+         "typed over", "carvan", "fbm", "avail", "chosen"]
 VH = {h: CL_(15 + i) for i, h in enumerate(vhelp)}
 for h, col in VH.items():
     Vh[f"{col}5"] = "h: " + h; Vh[f"{col}5"].font = GREY
@@ -226,6 +228,8 @@ for r in range(V1, V2 + 1):
         (f'TRIM(F{r}&"")=""', '"TYPE THE BUSINESS MILES (0 IF NONE)"'),
         (num_bad(f"F{r}"), '"BUSINESS MILES: A NUMBER, 0 OR MORE"'),
         (f"N(F{r})>N(E{r})", '"BUSINESS MILES ARE MORE THAN TOTAL MILES"'),
+        (f'AND(N(E{r})=0,IFERROR(SUMPRODUCT(({cr("M")}={pos})*ISNUMBER({cr("D")})*({cr("D")}>0)),0)>0)',
+         '"TOTAL MILES IS 0 BUT IT HAS COSTS"'),
     ], '"OK"')
     Vh[f"N{r}"] = f'={g["check"]}'
     ok = g["ok"]
@@ -235,7 +239,12 @@ for r in range(V1, V2 + 1):
     Vh[g["park"]] = f'=IF({ok}<>1,0,ROUND(SUMPRODUCT(({cr("M")}={pos})*({cr("P")}=1)*({cr("N")}="PARK")*{cr("O")}),2))'
     Vh[g["actual"]] = f'=ROUND({g["run"]}*{g["share"]},2)'
     bm = f"N(F{r})"
-    Vh[g["flatamt"]] = (f'=IF({ok}<>1,0,ROUND(IF({g["type"]}="MOTO",{bm}*{RM},MIN({bm},10000)*{R1}+MAX(0,{bm}-10000)*{R2}),2))')
+    fb, ch, av = VH["fbm"], VH["chosen"], VH["avail"]
+    Vh[g["fbm"]] = f'=IF(AND({ok}=1,{g["flat"]}=1,{g["type"]}<>"MOTO"),{bm},0)'
+    Vh[g["avail"]] = (f'=IF({g["flat"]}=1,MAX(0,10000-SUM({fb}${V1 - 1}:{fb}{r - 1})),'
+                      f'MAX(0,10000-SUM({vr("fbm")})-SUM({ch}${V1 - 1}:{ch}{r - 1})))')
+    Vh[g["flatamt"]] = (f'=IF({ok}<>1,0,ROUND(IF({g["type"]}="MOTO",{bm}*{RM},MIN({bm},{g["avail"]})*{R1}+({bm}-MIN({bm},{g["avail"]}))*{R2}),2))')
+    Vh[g["chosen"]] = (f'=IF(AND({ok}=1,{g["flat"]}=0,{g["ca"]}=0,{g["type"]}<>"MOTO",{bm}>0,{g["flatamt"]}>{g["actual"]}),{bm},0)')
     Vh[g["carvan"]] = f'=IF(AND({ok}=1,{g["type"]}<>"MOTO"),{bm},0)'
     Vh[f"H{r}"] = f'=IF({ok}<>1,"",{g["share"]})'
     Vh[f"I{r}"] = f'=IF({ok}<>1,"",{g["run"]})'
@@ -246,7 +255,7 @@ for r in range(V1, V2 + 1):
     Vh[g["verdict"]] = "=" + chain([
         (f'{ok}<>1', '""'),
         (f'{g["flat"]}=1', f'"Flat rate (you must stay on it for this vehicle): "&TEXT({g["flatamt"]},"£#,##0.00")'),
-        (f'{g["ca"]}=1', f'"Actual costs (flat rate not allowed after claiming its cost): "&TEXT({g["actual"]},"£#,##0.00")'),
+        (f'{g["ca"]}=1', f'"Actual costs (you can\'t switch this vehicle to the flat rate): "&TEXT({g["actual"]},"£#,##0.00")'),
         (f'N(F{r})=0', '"No business miles: nothing to claim for this vehicle"'),
         (f'{g["flatamt"]}>{g["actual"]}', f'"Flat rate is "&{diff}&" more than running costs (buying the vehicle not included). Choosing it means staying on it for this vehicle"'),
         (f'{g["flatamt"]}<{g["actual"]}', f'"Actual costs are "&{diff}&" more (so far this year)"'),
@@ -331,7 +340,7 @@ Co.column_dimensions.group("L", "S", hidden=True)
 Co.freeze_panes = "A6"
 Co.conditional_formatting.add(f"G{C1}:G{C2}", FormulaRule(formula=[f'AND($G{C1}<>"",$G{C1}<>"OK")'], fill=PINK))
 Co.conditional_formatting.add(f"F{C1}:F{C2}", FormulaRule(formula=[f'LEFT($F{C1},2)="NO"'], fill=AMBER))
-dv = DataValidation(type="list", formula1=f"={VN}!$A${V1}:$A${V2}", allow_blank=True, showErrorMessage=False)
+dv = DataValidation(type="list", formula1=f"{VN}!$A${V1}:$A${V2}", allow_blank=True, showErrorMessage=False)
 Co.add_data_validation(dv); dv.add(f"B{C1}:B{C2}")
 dv = DataValidation(type="list", formula1=CTL, allow_blank=True, showErrorMessage=True, errorTitle="Pick", error="Pick a cost type.")
 Co.add_data_validation(dv); dv.add(f"C{C1}:C{C2}")
@@ -380,10 +389,11 @@ Hm["A18"] = "Total"; Hm["A18"].font = BOLD; Hm["C18"] = "=SUM(C6:C17)"; Hm["C18"
 Hm["A20"] = "Hours of 50.5 count in the 25–50 band and 100.5 in the 51–100 band (gov.uk's bands are whole hours)."
 Hm["A20"].font = GREY
 Hm["A21"] = "Phone and internet aren't covered by the flat rate: claim the business part at actual cost."; Hm["A21"].font = GREY
+Hm["A22"] = "If you claim your actual home costs instead of the flat rate, leave this tab empty."; Hm["A22"].font = GREY
 dv = DataValidation(type="decimal", operator="between", formula1="0", formula2="744", allow_blank=True,
                     showErrorMessage=True, errorTitle="Hours", error="Hours in the month, 0 to 744.")
 Hm.add_data_validation(dv); dv.add("B6:B17")
-Hm.print_area = "A1:D21"
+Hm.print_area = "A1:D22"
 
 # Dashboard
 Db = wb.create_sheet("Dashboard", 1)
@@ -395,7 +405,7 @@ Db["A2"] = ('="Tax year "&TEXT(Settings!B8,"dd/mm/yyyy")&" to "&TEXT(Settings!B9
             '&TEXT(Settings!B12*100,"0")&"p / "&TEXT(Settings!B13*100,"0")&"p (motorcycles "&TEXT(Settings!B14*100,"0")&"p)."')
 Db["A2"].font = GREY
 Db["A4"] = "VEHICLES"; Db["A4"].font = BOLD
-for j, h in enumerate(["Vehicle", "Business\nmiles", "Actual costs\nclaim £", "Flat rate\nclaim £", "Parking £\n(on top)", "What you can claim"], 1):
+for j, h in enumerate(["Vehicle", "Business\nmiles", "Actual costs\nclaim £", "Flat rate\nclaim £", "Parking, tolls\n£ (on top)", "What you can claim"], 1):
     c = Db.cell(row=5, column=j, value=h); c.font = H2; c.fill = HFILL; c.border = BOX
     c.alignment = Alignment(wrap_text=True, vertical="center")
 Db.row_dimensions[5].height = 30
@@ -415,15 +425,17 @@ TR = 6 + NV
 Db[f"A{TR}"] = "Vehicle claim (best allowed)"; Db[f"A{TR}"].font = BOLD
 Db[f"C{TR}"] = f'=SUM({vr("best")})'; Db[f"C{TR}"].number_format = GBP; Db[f"C{TR}"].font = BOLD
 Db[f"C{TR}"].fill = OUTFILL; Db[f"C{TR}"].border = BOX
-Db[f"A{TR + 1}"] = "Parking for business trips (on top)"; Db[f"C{TR + 1}"] = f'=SUM({vr("park")})'
-Db[f"A{TR + 2}"] = "Working from home flat rate (Home tab)"; Db[f"C{TR + 2}"] = "=Home!C18"
+Db[f"A{TR + 1}"] = "Parking, tolls, congestion (on top)"; Db[f"C{TR + 1}"] = f'=SUM({vr("park")})'
+Db[f"A{TR + 2}"] = "Working from home flat rate (if used)"; Db[f"C{TR + 2}"] = "=Home!C18"
 Db[f"A{TR + 3}"] = "Total of the three"; Db[f"A{TR + 3}"].font = BOLD; Db[f"C{TR + 3}"] = f"=SUM(C{TR}:C{TR + 2})"
 for r in range(TR + 1, TR + 4):
     Db[f"C{r}"].number_format = GBP; Db[f"C{r}"].fill = OUTFILL; Db[f"C{r}"].border = BOX
 Db[f"C{TR + 3}"].font = BOLD
-Db[f"A{TR + 4}"] = ("These go in your Self Assessment expenses: car, van and travel (with parking), and use of home. "
-                    "Not tax advice: check gov.uk or an accountant.")
+Db[f"A{TR + 4}"] = ("These are expenses for your Self Assessment. Not tax advice: check gov.uk or an accountant.")
 Db[f"A{TR + 4}"].font = GREY
+Db[f"A{TR + 5}"] = (f'=IF(SUM({vr("fbm")})+SUM({vr("chosen")})>10000,"Your cars and vans on the flat rate have "&TEXT(SUM({vr("fbm")})+SUM({vr("chosen")}),"#,##0")'
+                    f'&" business miles between them: only 10,000 get the higher rate in total (already-on-flat-rate vehicles first, then row order).","")')
+Db[f"A{TR + 5}"].font = GREY
 CK = TR + 6
 nof = f'IFERROR(SUMPRODUCT((LEN(TRIM({CN}!$A${C1}:$A${C2}&{CN}!$B${C1}:$B${C2}&{CN}!$D${C1}:$D${C2}))>0)*({CN}!$G${C1}:$G${C2}="")),0)'
 Db[f"H{CK}"] = ('=IF(Settings!B23<>"All OK","Settings: "&Settings!B23&" ","")'
@@ -431,8 +443,7 @@ Db[f"H{CK}"] = ('=IF(Settings!B23<>"All OK","Settings: "&Settings!B23&" ","")'
                 f'&IF(COUNT({cr("R")})>0,COUNT({cr("R")})&" Costs row(s) need fixing (left out). ","")'
                 f'&IF(SUMPRODUCT(({cr("Q")}="OK")*({cr("P")}=0))>0,SUMPRODUCT(({cr("Q")}="OK")*({cr("P")}=0))&" Costs row(s) are dated outside this tax year (left out). ","")'
                 f'&IF(COUNTIF(Home!$D$6:$D$17,"?*")>0,"Home: an hours figure needs fixing. ","")'
-                f'&IF(SUMPRODUCT(({vr("ok")}=1)*({vr("flat")}=0)*({vr("ca")}=0))>0,IF(SUM({vr("carvan")})>10000,IF(SUMPRODUCT(--({vr("carvan")}>0))>1,"Your cars and vans together have more than 10,000 business miles: gov.uk doesn\'t say if the 10,000 is per vehicle or in total (this file uses per vehicle): ask your accountant. ",""),""),"")'
-                f'&IF(OR(ROWS({CN}!$A$1:$A${C2})>{C2},ROWS({VN}!$A$1:$A${V2})>{V2}),"Rows were inserted on Vehicles or Costs: delete them and use the empty rows. ","")'
+                f'&IF(OR(ROWS({CN}!$A$1:$A${C2})<>{C2},ROWS({VN}!$A$1:$A${V2})<>{V2},ROWS(Home!$A$6:$A$17)<>12),"Rows were inserted or deleted on Vehicles, Costs or Home: undo it (Ctrl+Z). To empty a row, select its yellow cells and press Delete. ","")'
                 f'&IF(SUM({vr("typed over")})+SUM({cr("S")})>0,"A green (worked-out) cell has been typed over: copy the formula back from the row above. ","")'
                 f'&IF({nof}>0,"A Costs row has lost its formulas: copy a working row\'s formulas over it. ","")'
                 f'&IF(COUNTA({CN}!$A${C2 + 1}:$E$3000)>0,"Something is typed below row {C2} on Costs: it is left out. ","")')
