@@ -40,6 +40,7 @@ AI use is disclosed in every listing, no brand names, no "HMRC approved"/"MTD co
 | 32 | Supplier invoice & statement checker (merchant accounts: due dates from terms, overdue / due this week, oldest-first payments, disputed invoices, statement vs your records) | ✅ Reviewed (4 bugs + 12 points fixed) — needs one real supplier statement | £5 |
 | 33 | Hire or buy? tool & plant calculator (yearly hire vs owning cost, resale, running costs, cost of money, break-even hire days) | ✅ Reviewed (4 bugs + 10 points fixed) — needs two real hire invoices | £4 |
 | 34 | 13-week cash flow forecast (money in by how sure, money out, repeats, weekly balances, overdraft/buffer flags, chart) | ✅ File + listing ready, reviewed (9 findings fixed); needs Dec's real next 3 months | £5 |
+| 35 | VAT threshold tracker (rolling 12-month taxable sales vs £90k, room left, next-month limit, register-by and start dates from the gov.uk rules, next-30-days test, exception pointer) | ✅ File + listing ready — review pending; needs Dec's real sales + gov.uk re-check | £4 |
 | — | Roofer's Business Bundle (01, 02, 05, 07, 08) | ✅ Listing ready (`BUNDLE-LISTING.md`) — list after the five | £29 |
 | — | Self-Employed Trades Admin Bundle (03, 09, 13, 14, 15) | ✅ Listing ready (`BUNDLE-LISTING.md`, bundle 2) — list after the five | £22 |
 | — | Get Paid & Win Work Bundle (05, 17, 19, 20, 21) | ✅ Listing ready (`BUNDLE-LISTING.md`, bundle 3) — list after the five | £24 |
