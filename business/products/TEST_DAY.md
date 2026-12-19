@@ -1,4 +1,4 @@
-# Test day: try all the products in about 6 hours, in 3 sittings
+# Test day: try all the products in about 6¼ hours, in 3 sittings
 
 Etsy's rules (since 22 Oct 2026) and plain honesty both need **you** to use each product before it's listed. Doing them one by one
 would take 6–8 hours. Most of them can be tested on **the same real job**, so follow this order instead.
@@ -24,7 +24,7 @@ Pick one recent **finished** job you priced yourself (a re-roof, flat roof, roof
 | 7b | 24 Roof inspection report | Write up this job's inspection (or a recent storm job) from your notes and photos. Would you hand that report to a customer? | 10 min |
 | 7c | 27 Variations & extras log | Put in this job's extras (and 2 other recent jobs that had extras). Did every agreed extra make it onto the invoice? Is the to-do list what you'd chase? | 10 min |
 
-## Sitting 2 — your business numbers (about 3½ hours)
+## Sitting 2 — your business numbers (about 3¾ hours)
 
 | Step | Product | What to do | Time |
 |---|---|---|---|
@@ -43,6 +43,7 @@ Pick one recent **finished** job you priced yourself (a re-roof, flat roof, roof
 | 20 | 28 Job booking diary | Your next 4–6 weeks of booked work. Do the finish dates and the planner look right? Is 'weeks booked ahead' what you'd tell a customer? | 15 min |
 | 21 | 29 Sole trader cash book | One month from your business bank statement (all of it, including drawings and transfers). Does each line land in the box your accountant would use? Do the month's totals match the statement? | 20 min |
 | 22 | 30 Team holiday planner | Your team (or you plus one worker) and this year's holidays. Do the days left match what you'd tell them? Try bank holidays in and on top. | 15 min |
+| 23 | 31 Van mileage vs actual costs | Your van's miles and last year's van costs. Do both figures look right? Do the Yes/No answers match what your accountant did? | 15 min |
 
 ## Sitting 3 — print & photos (about 45 min)
 - Print: 08 pack (6 pages), 10 log book (5–6 pages), 16 survey (2 pages). Use them on the next real

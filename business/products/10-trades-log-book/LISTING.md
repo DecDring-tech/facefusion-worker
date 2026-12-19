@@ -44,7 +44,7 @@ Rebuilt from 91 to 126 pages after an independent check:
 1. Making Tax Digital note added (book and listings) — a paper book is not enough for traders in MTD for Income Tax.
 2. Vehicle costs: "choose ONE method per vehicle" box, method tick box, code V split into V1 (parking/fares — either method) and V2 (fuel/repairs/insurance — actual-cost method only), so buyers aren't led into double-claiming.
 3. Tax-year dates: April pages are "April (6–30)" and a 1–5 April page closes the year.
-4. Page totals on every job/expense page, brought/carried forward on mileage pages, year-to-date miles in each month summary, mileage-claim working (pence left blank: rates change — the reviewer reports gov.uk now shows a higher first-10,000-mile rate for 2026/27 than the old 45p; ⏳ verify before quoting any figure).
+4. Page totals on every job/expense page, brought/carried forward on mileage pages, year-to-date miles in each month summary, mileage-claim working (pence left blank: rates change — gov.uk checked 19 Dec 2026: cars and goods vehicles 55p a mile for the first 10,000 business miles and 25p after, motorcycles 24p, for 2026-27 (45p/25p/24p before 6 April 2026); ⏳ re-check each April).
 5. 3 mileage + 3 expense pages a month, plus 4 spare of each. 6. Expense codes grouped like the SA103 headings (wages, rent/use of home, repairs, bank charges, PPE added; entertaining not allowable).
 7. Page numbers + contents page. 8. Wider odometer columns; invoice no. and "paid by" columns; year summary over 3 pages with wide columns.
 9. Even page count, 0.65 in margins, no Type 3 fonts, full PDF title. 10. Listing: A4 printing, page count, tags, shorter KDP subtitle, "cis record book" keyword dropped, "nothing goes unpaid" softened.
