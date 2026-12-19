@@ -8,6 +8,9 @@ SOFFICE = "/root/.claude/skills/synced/48cc2af2-5ee5-4080-b7ea-030a3a4242e1_ae0e
 
 # product folder, file, page of the rendered PDF to show, title, bullets
 JOBS = [
+    ("34-cash-flow-forecast", "13-Week-Cash-Flow-Forecast-Trades.xlsx", 2,
+     "13-Week Cash Flow", ["Bank balance each week", "Confirmed, likely, hopeful", "Weekly and monthly repeats",
+                           "Spots tight weeks early"], ".xlsx spreadsheet · UK", "Example data shown"),
     ("33-hire-or-buy-calculator", "Hire-or-Buy-Tool-and-Plant-Calculator.xlsx", 2,
      "Hire or Buy?", ["Yearly cost of hiring vs owning", "Break-even hire days a year", "Resale, running costs, finance",
                       "Up to 30 tools and plant"], ".xlsx spreadsheet · UK", "Example data shown"),
