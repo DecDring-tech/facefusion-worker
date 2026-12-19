@@ -235,6 +235,12 @@ class TestRealListings(unittest.TestCase):
         self.assertNotIn("18", [i["id"] for i in self.plan["items"]])
         self.assertTrue(any(x["folder"].startswith("18-") for x in self.plan["excluded"]))
 
+    def test_preview_images_follow_thumbnail_in_order(self):
+        rec = next(i for i in self.plan["items"] if i["id"] == "41")
+        names = [x.rsplit("/", 1)[1] for x in rec["images"]]
+        self.assertEqual(names[:2], ["etsy-thumbnail.png", "etsy-whats-inside.png"])
+        self.assertEqual(names[2:], ["etsy-preview-1.png", "etsy-preview-2.png", "etsy-preview-3.png"])
+
     def test_every_listing_parsed(self):
         ids = [i["id"] for i in self.plan["items"]]
         self.assertEqual(ids, ["01", "02", "03", "04", "05", "07", "08", "09", "10", "11", "12", "13", "14", "15",

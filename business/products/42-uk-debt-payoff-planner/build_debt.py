@@ -185,7 +185,7 @@ protect(Dt)
 def schedule(name, rank_h):
     W = wb.create_sheet(name)
     W["A1"] = f"{name}: month by month"; W["A1"].font = H1
-    W["A2"] = ("Smallest debt first." if name == "Snowball" else "Highest interest rate first.") + \
+    W["A2"] = ("Smallest starting balance first." if name == "Snowball" else "Highest interest rate first.") + \
         " Each block has one column per debt, in the order on the Debts tab. Rows stop changing once everything is paid."
     W["A2"].font = GREY
     blocks = ["Owed at month end £", "Interest £", "Minimum paid £", "Extra paid £"]
@@ -204,11 +204,14 @@ def schedule(name, rank_h):
             c = W.cell(row=5, column=BC[bname] + i, value=f'=IF(Debts!${Dh["ok"]}${R1 + i}=1,Debts!$A${R1 + i}&"","Debt {i + 1}")')
             c.font = H2 if bname != "after" else GREY; c.fill = HFILL if bname != "after" else PatternFill(); c.alignment = Alignment(wrap_text=True)
             W.column_dimensions[CL_(BC[bname] + i)].width = 11
-            W.cell(row=3, column=BC[bname] + i, value=f"=Debts!${Dh[rank_h]}${R1 + i}").font = GREY
+            if bname == "after":   # the working block uses the rank itself (99 = no debt)
+                W.cell(row=3, column=BC[bname] + i, value=f"=Debts!${Dh[rank_h]}${R1 + i}").font = GREY
+            else:
+                W.cell(row=3, column=BC[bname] + i, value=f'=IF(Debts!${Dh[rank_h]}${R1 + i}=99,"",Debts!${Dh[rank_h]}${R1 + i})').font = GREY
     for j in range(1, 5):
-        c = W.cell(row=5, column=j); c.font = H2; c.fill = HFILL
+        c = W.cell(row=5, column=j); c.font = H2; c.fill = HFILL; c.alignment = Alignment(wrap_text=True, vertical="bottom")
     W["A3"] = "priority →"; W["A3"].font = GREY
-    W.column_dimensions["A"].width = 5; W.column_dimensions["B"].width = 10; W.column_dimensions["C"].width = 12; W.column_dimensions["D"].width = 13
+    W.column_dimensions["A"].width = 5; W.column_dimensions["B"].width = 10; W.column_dimensions["C"].width = 12; W.column_dimensions["D"].width = 14
     W.row_dimensions[5].height = 30
     A0 = BC["after"]
     aft_first, aft_last = CL_(A0), CL_(A0 + N - 1)

@@ -77,7 +77,7 @@ In **Shop Manager → Listings → Drafts**, open each draft and:
 ```bash
 python3 business/etsy_lister/etsy_lister.py parse -v          # checks every listing against the shop rules
 python3 business/etsy_lister/etsy_lister.py list 01            # dry run: shows exactly what would be sent
-python3 business/etsy_lister/etsy_lister.py list 01 --create   # makes the DRAFT, uploads 2 images + the file
+python3 business/etsy_lister/etsy_lister.py list 01 --create   # makes the DRAFT, uploads its images (thumbnail, what's-inside, then any etsy-preview-N.png) + the file
 python3 business/etsy_lister/etsy_lister.py publish 01 --yes   # only after you've checked the draft and said so
 python3 -m unittest business/etsy_lister/test_etsy_lister.py   # tests (no internet)
 ```

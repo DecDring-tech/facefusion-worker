@@ -174,7 +174,10 @@ def _files_in(folder):
 
 
 def _images_in(folder):
-    return [folder / n for n in IMAGE_NAMES if (folder / n).is_file()]
+    named = [folder / n for n in IMAGE_NAMES if (folder / n).is_file()]
+    # extra previews (make_previews.py): etsy-preview-1.png, -2.png ... as images 3+, in number order
+    prev = sorted(folder.glob("etsy-preview-*.png"), key=lambda p: int(p.stem.rsplit("-", 1)[1]) if p.stem.rsplit("-", 1)[1].isdigit() else 999)
+    return (named + prev)[:IMAGES_MAX]
 
 
 def _readme_status(products_dir):
