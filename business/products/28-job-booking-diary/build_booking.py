@@ -540,7 +540,7 @@ with zipfile.ZipFile(OUT) as zin, zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED
         if item.filename == "xl/workbook.xml":
             x = data.decode("utf-8")
             dn = "".join(f'<definedName name="_xlnm.Print_Area" localSheetId="{wb.sheetnames.index(sh)}">'
-                         + f.replace("'", "&apos;") + "</definedName>" for sh, f in names.items())
+                         + f.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("'", "&apos;") + "</definedName>" for sh, f in names.items())
             x = x.replace("<definedNames>", "<definedNames>" + dn, 1) if "<definedNames>" in x else \
                 x.replace("</sheets>", "</sheets><definedNames>" + dn + "</definedNames>", 1)
             data = x.encode("utf-8")
