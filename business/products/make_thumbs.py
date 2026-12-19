@@ -8,6 +8,9 @@ SOFFICE = "/root/.claude/skills/synced/48cc2af2-5ee5-4080-b7ea-030a3a4242e1_ae0e
 
 # product folder, file, page of the rendered PDF to show, title, bullets
 JOBS = [
+    ("43-uk-side-income-tracker", "UK-Side-Income-Tracker.xlsx", 2,
+     "UK Side Income Tracker", ["Online selling and side hustles", "Own items vs trading sales",
+                                "£1,000 allowance vs your costs", "Platform report check"], ".xlsx spreadsheet · UK", "Example data shown"),
     ("42-uk-debt-payoff-planner", "UK-Debt-Payoff-Planner.xlsx", 2,
      "UK Debt Payoff Planner", ["Snowball vs avalanche", "Your debt-free date", "Interest with each method",
                                 "Month-by-month plan"], ".xlsx spreadsheet · UK", "Example data shown"),

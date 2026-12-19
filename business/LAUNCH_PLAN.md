@@ -8,7 +8,7 @@ sales history and reviews build slowly. This is a cheap, measured test, not a pr
 
 ---
 
-## 1. What goes up first (wave 1: 5 listings)
+## 1. What goes up first (wave 1: 6 listings)
 | # | Product | Why it's in wave 1 | Price | State |
 |---|---|---|---|---|
 | 39 | UK Budget Planner | The strongest evidence: the biggest digital category on Etsy. Few listings are UK-specific | £4 | Built, tested, reviewed (9 fixed) |
@@ -16,6 +16,7 @@ sales history and reviews build slowly. This is a cheap, measured test, not a pr
 | 40 | UK CV Template Pack | Shops with 51k–115k sales; we only need a UK angle | £4 | Built, reviewed (6 fixed) |
 | 37 | MTD for Income Tax checker | Timely: MTD starts April 2026 (over £50k) and April 2027 (over £30k), and January is the Self Assessment month. It suits any sole trader or landlord, not just trades | £4 | Built, tested, reviewed (14 fixed) |
 | 42 | UK Debt Payoff Planner (snowball / avalanche) | A strong sub-niche of budgeting, and it pairs with 39 | £4 | Ready (reviewed, 14 points fixed) |
+| 43 | UK Side Income & Online Selling Tracker | Evidence row 5: seller tax trackers sell mostly in January (Self Assessment), which is now. UK evidence is weak: expect 0–15 sales | £4 | Built, tested; review in progress |
 
 **Wave 2** (weeks 2–4, only once wave 1 is live): narrow ADHD routine printables; more CV designs (a 2-page version, a graduate CV);
 a budget + debt bundle; a wedding "on the day" pack. We build more of whatever gets views and favourites, and drop what doesn't.
@@ -30,13 +31,13 @@ The new products are for households, couples and job seekers, so the shop should
 - **Shop title:** Simple spreadsheets and templates for UK life: budgets, weddings, CVs and tax.
 - **About:** "Clear, UK-specific templates in pounds and UK spelling. Every spreadsheet has built-in checks, and its formulas are tested
   against an independent calculation. I use AI tools to help build them, and I check and test each one before it's listed."
-  Only say "I test each one" once Dec has done the step for that product in `products/TEST_DAY.md` (steps 29, 31, 32, 33 and 34).
+  Only say "I test each one" once Dec has done the step for that product in `products/TEST_DAY.md` (steps 29, 31, 32, 33, 34 and 35).
 
 ## 3. What Dec does (about 2 hours in total, spread over a week)
 1. **Open the Etsy shop** in your own name, with your own bank details (60–90 min). Etsy may charge a one-off set-up fee, which it shows at sign-up.
    Never paste passwords or bank details into this chat.
 2. **Make an Etsy developer app** so Claude can create draft listings (`etsy_lister/README`). Give Claude the key through the secure form only.
-3. **Test the 5 wave-1 products** in real Excel or Word (`products/TEST_DAY.md` steps 29, 31, 32, 33, 34; about 65 min). Tell Claude anything odd.
+3. **Test the 6 wave-1 products** in real Excel or Word (`products/TEST_DAY.md` steps 29, 31, 32, 33, 34, 35; about 75 min). Tell Claude anything odd.
 4. **Look over each draft** Claude creates, answer Etsy's "how it was made" (AI) question honestly, and press Publish.
 5. **Once a week (10 min):** send Claude the numbers from Etsy's Stats page (views, visits, favourites and orders for each listing), or a screenshot of it.
 

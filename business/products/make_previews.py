@@ -21,6 +21,9 @@ JOBS = [
     ("42-uk-debt-payoff-planner", "UK-Debt-Payoff-Planner.xlsx", [
         ("Monthly amount for debts", "Your debts", "Up to 10: what you owe, APR and minimum"),
         ("Smallest starting balance first", "Month by month", "What you pay on each debt and what's left")]),
+    ("43-uk-side-income-tracker", "UK-Side-Income-Tracker.xlsx", [
+        ("Amount received = what the buyer", "Log every sale", "Own unwanted items kept apart from trading sales"),
+        ("Costs for your trading that", "Other selling costs", "Packaging, materials and other costs by tax year")]),
     ("37-mtd-income-tax-checker", "MTD-Income-Tax-Checker-Deadlines.xlsx", [
         ("Income: does Making Tax Digital", "Do you need it, and from when?", "The £50k / £30k / £20k tests, tax year by tax year"),
         ("Deadlines: quarterly updates", "Every deadline in one place", "Quarterly updates and tax returns, with late flags")]),
