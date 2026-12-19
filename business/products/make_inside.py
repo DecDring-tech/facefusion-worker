@@ -6,6 +6,10 @@ from openpyxl import load_workbook
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OVERRIDE = {  # (product folder prefix, tab) -> description, where A1 is a column header or blank
+    ("37", "Dashboard"): "The answer, next deadline, late count, chart",
+    ("37", "Settings"): "Check date, update periods, thresholds",
+    ("37", "Income"): "Qualifying income per tax year, tested",
+    ("37", "Deadlines"): "Every update and return, sent or late",
     ("36", "Dashboard"): "Totals by status and a chase list",
     ("36", "Settings"): "Check date, due-soon days, usual terms",
     ("36", "Jobs"): "200 jobs: held, owed, overdue, next due",
