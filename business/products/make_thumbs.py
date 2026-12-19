@@ -8,6 +8,9 @@ SOFFICE = "/root/.claude/skills/synced/48cc2af2-5ee5-4080-b7ea-030a3a4242e1_ae0e
 
 # product folder, file, page of the rendered PDF to show, title, bullets
 JOBS = [
+    ("36-retention-tracker", "Retention-Money-Tracker.xlsx", 2,
+     "Retention Money Tracker", ["What contractors hold back", "Completion + defects dates", "Overdue and due soon",
+                                 "Chase list by date"], ".xlsx spreadsheet · UK", "Example data shown"),
     ("35-vat-threshold-tracker", "VAT-Threshold-Tracker-UK.xlsx", 2,
      "VAT Threshold Tracker", ["Rolling 12-month total", "Room left before £90k", "Register-by date if over",
                                "Next 30 days check"], ".xlsx spreadsheet · UK", "Example data shown"),
