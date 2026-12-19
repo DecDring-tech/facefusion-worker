@@ -38,6 +38,55 @@ p{font-size:30px;margin:0;color:#cfd8ea}
 <div class="r"><img src="data:image/png;base64,__IMG__"></div><div class="ex">Example data shown</div></body></html>"""
 
 
+# CV pack: one image per design, CV and cover letter side by side (page 1 of each, rendered from the real .docx)
+DOCX_JOBS = [
+    ("40-uk-cv-templates", [
+        (["out/CV-Classic.docx", "out/Cover-Letter-Classic.docx"], "Classic design", "CV and matching cover letter · Arial · A4"),
+        (["out/CV-Modern.docx", "out/Cover-Letter-Modern.docx"], "Modern design", "Two-column CV and matching cover letter · Calibri · A4"),
+        (["out/CV-Minimal.docx", "out/Cover-Letter-Minimal.docx"], "Minimal design", "CV and matching cover letter · Georgia · A4")]),
+]
+
+
+def docx_previews(prefixes, tmp):
+    from PIL import Image
+    for folder, shots in DOCX_JOBS:
+        if prefixes and not any(folder.startswith(p) for p in prefixes):
+            continue
+        work = os.path.join(tmp, folder); os.makedirs(work, exist_ok=True)
+        for old in glob.glob(os.path.join(HERE, folder, "etsy-preview-*.png")):
+            os.remove(old)
+        for k, (files, cap, sub) in enumerate(shots, 1):
+            pages = []
+            for f in files:
+                shutil.copy(os.path.join(HERE, folder, f), work)
+                name = os.path.basename(f)
+                subprocess.run(["python3", SOFFICE, "--headless", "--convert-to", "pdf", name], cwd=work,
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                stem = os.path.join(work, os.path.splitext(name)[0])
+                subprocess.run(["pdftoppm", "-png", "-r", "110", "-f", "1", "-l", "1", "-singlefile", stem + ".pdf", stem], check=True)
+                pages.append(Image.open(stem + ".png").convert("RGB"))
+            h = 835; gap = 30
+            pages = [im.resize((int(im.width * h / im.height), h), Image.LANCZOS) for im in pages]
+            sheet = Image.new("RGB", (sum(im.width for im in pages) + gap * (len(pages) - 1), h), (31, 56, 100))
+            x = 0
+            for im in pages:
+                sheet.paste(im, (x, 0)); x += im.width + gap
+            base = os.path.join(work, f"d{k}")
+            sheet.save(base + ".png")
+            img = base64.b64encode(open(base + ".png", "rb").read()).decode()
+            html = TPL.replace("__T__", cap).replace("__S__", sub).replace("__IMG__", img).replace("Example data shown", "Example details shown")
+            html = html.replace("</style>", ".r img{padding:0;background:none;border-radius:0}</style>")
+            hp = base + ".html"; open(hp, "w").write(html)
+            out = os.path.join(HERE, folder, f"etsy-preview-{k}.png")
+            js = ("const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();"
+                  "const p=await b.newPage({viewport:{width:1500,height:1125},deviceScaleFactor:2});"
+                  f"await p.goto('file://{hp}');await p.screenshot({{path:'{out}'}});await b.close()}})()")
+            subprocess.run(["node", "-e", js], check=True)
+            q = Image.open(out).convert("RGB").quantize(colors=256, method=Image.Quantize.MEDIANCUT)
+            q.save(out, optimize=True)
+            print("made", out, os.path.getsize(out) // 1024, "KB")
+
+
 def find_page(pdf, text, work):
     n = int([l.split()[-1] for l in subprocess.run(["pdfinfo", pdf], capture_output=True, text=True).stdout.splitlines()
              if l.startswith("Pages:")][0])
@@ -52,6 +101,7 @@ def find_page(pdf, text, work):
 def main(prefixes):
     from PIL import Image, ImageOps
     tmp = tempfile.mkdtemp()
+    docx_previews(prefixes, tmp)
     for folder, fname, shots in JOBS:
         if prefixes and not any(folder.startswith(p) for p in prefixes):
             continue
