@@ -262,7 +262,7 @@ for k in range(1, NR + 1):
     Db[f"I{r}"].font = GREY
 Db.conditional_formatting.add(f"E5:E{4 + NR}", FormulaRule(formula=['ISNUMBER(SEARCH("close call",$E5))'], fill=AMBER))
 TR = 5 + NR
-Db[f"A{TR}"] = "Saving a year if you buy where buying is cheaper (close calls included)"; Db[f"A{TR}"].font = BOLD
+Db[f"A{TR}"] = "Saving a year from buying (incl. close calls)"; Db[f"A{TR}"].font = BOLD
 SAVE = f'SUMPRODUCT(({ir("ok")}=1)*({ir("hire")}-{ir("own")}>=1)*({ir("hire")}-{ir("own")}))'
 Db[f"D{TR}"] = "=" + SAVE
 Db[f"A{TR + 1}"] = "Money needed to buy those items"
