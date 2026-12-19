@@ -1,7 +1,7 @@
 # Product 32 — Supplier Invoice & Statement Checker (UK trades)
 
-**File:** `Supplier-Invoice-and-Statement-Checker.xlsx`. Rebuild with `build_supplier.py`; it has 23,548 formulas and 0 errors.
-Only long-standing Excel functions are used (SUMPRODUCT, INDEX, MATCH, TEXT, DATE; no macros). Made for desktop Excel; not
+**File:** `Supplier-Invoice-and-Statement-Checker.xlsx`. Rebuild with `build_supplier.py`; it has 25,568 formulas and 0 errors.
+Only long-standing Excel functions are used (SUMIFS, COUNTIFS, SUMPRODUCT, INDEX, MATCH, TEXT, DATE; no macros). Made for desktop Excel; not
 tested in Google Sheets or Numbers.
 Tabs: Start Here · Dashboard · Settings · Suppliers (20) · Invoices (1,000 rows of invoices, credit notes and payments) · Lists (hidden).
 
@@ -31,6 +31,13 @@ under the supplier's terms or the late payment law, without giving figures.
   a payment bigger than all invoices (balance in credit, noted), bad settings (today used), real LibreOffice row deletes on
   Invoices and Suppliers and an insert (all warned; figures stay right).
 
+- Independent review: 4 bugs + 12 points, all fixed and re-tested. Fixed: a payment dated after the check date showed as
+  counted; a disputed invoice stayed "disputed £320" after being paid (payments now go to undisputed invoices first, then
+  any left over to disputed ones: £2,500 against £2,310 undisputed + £320 disputed → £130 disputed left); * and ? in names
+  matched other suppliers or types; typing over 'Left to pay' or the Dashboard totals wasn't caught; oldest-first sums
+  moved to SUMIFS/COUNTIFS (much faster in Excel); last payment ignores future-dated payments; days typed with "end of month
+  following" flagged; checks below row 5,000; taller CHECKS box; clearer wording on oldest-first and the colour key.
+
 ## ⚠️ Before listing — Dec
 1. Put in one real supplier's last statement and the invoices and payments behind it. Does the file's balance match the
    statement (or show the right difference)? Are the due dates what the merchant uses?
@@ -47,7 +54,7 @@ when it's due, and checks their monthly statement against your own records.
 
 • Type each invoice, credit note and payment (from the paperwork)
 • Due dates worked out from each supplier's terms: days after invoice, days after month end, or end of month following
-• Payments and credits clear the oldest invoices first, like most supplier statements
+• Payments and credits clear the oldest invoices first, as many supplier statements do
 • Overdue and due-in-the-next-7-days totals, so you can see what to pay this week
 • Disputed invoices kept separate
 • Statement check: your balance on the statement date next to theirs, with the difference

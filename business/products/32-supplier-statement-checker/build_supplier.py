@@ -36,6 +36,11 @@ def key(x):
     return f'IF(ISERROR({x}),"",UPPER(TRIM(SUBSTITUTE({x}&"","\u00a0"," "))))'
 
 
+def esc(k):
+    """Escape a key for MATCH/COUNTIF so * ? ~ are taken literally."""
+    return f'SUBSTITUTE(SUBSTITUTE(SUBSTITUTE({k},"~","~~"),"*","~*"),"?","~?")'
+
+
 def chain(tests, final):
     out = final
     for t, m in reversed(tests):
@@ -75,13 +80,17 @@ lines = [
     ("Use the empty rows; don't insert or delete rows. To empty a row, select its yellow cells and press Delete.", NORM),
     ("", NORM),
     ("COLOUR KEY", BOLD),
-    ("Blue text on yellow = type here.   Green = worked out.   Pink = needs fixing (left out until it's fixed).   Amber = worth a look.", NORM),
-    ("The example rows are made up: delete them before you start.", NORM),
+    ("Blue text on yellow = type here.   Green = worked out.   Pink = needs fixing (left out until it's fixed), or overdue.", NORM),
+    ("Amber = worth a look (due soon, disputed, or a statement that doesn't match).", NORM),
+    ("The example rows are made up: before you start, clear their yellow cells on Suppliers and Invoices (select, press Delete).", NORM),
+    ("Hidden helper columns hold the workings: leave them alone.", NORM),
     ("", NORM),
     ("HOW IT WORKS OUT WHAT'S LEFT TO PAY", BOLD),
-    ("• Payments and credit notes clear a supplier's oldest invoices first (by invoice date). Many suppliers do the same; if one", NORM),
-    ("  puts a payment against a particular invoice, the total you owe is the same, only which invoice shows as unpaid can differ.", NORM),
+    ("• Payments and credit notes clear a supplier's oldest invoices first (by invoice date). Many suppliers do the same. If a", NORM),
+    ("  payment or credit note is for a particular invoice, the total you owe is the same, but which invoice shows as unpaid, and", NORM),
+    ("  so the overdue and due-soon figures, can differ: use the supplier's paperwork for those.", NORM),
     ("• Disputed invoices are left out of overdue and due-soon (they still count in the balance, because the supplier counts them).", NORM),
+    ("  Payments and credits go to undisputed invoices first; only what's left over is put against disputed ones.", NORM),
     ("• Payment terms: 'Days after invoice date' (e.g. 30 days), 'Days after month end' (e.g. 30 days after the end of the invoice's", NORM),
     ("  month) and 'End of month following' (by the last day of the month after the invoice). Use the due-date column for others.", NORM),
     ("• Statement check: your balance on the statement date (invoices less credits and payments dated up to then) compared with", NORM),
@@ -161,7 +170,7 @@ Su["A1"] = "Suppliers"; Su["A1"].font = H1
 Su["A2"] = "One row per supplier. Statement date and balance: from the supplier's latest statement (leave both empty if none)."
 Su["A2"].font = GREY
 shelp = ["any", "name key", "terms", "days", "check", "ok", "pool", "bal", "overdue", "soon", "disputed", "stmtyours",
-         "diff", "lastpay", "typed over"]
+         "diff", "lastpay", "undisp", "typed over"]
 SH = {h: CL_(13 + i) for i, h in enumerate(shelp)}
 for h, col in SH.items():
     Su[f"{col}5"] = "h: " + h; Su[f"{col}5"].font = GREY
@@ -174,7 +183,7 @@ def sr(h):
 
 ih = ["Date", "Supplier (as on Suppliers)", "Type (pick)", "Their ref", "Amount £\n(with VAT)", "Due date\n(only if different)",
       "Disputed?\n(Yes/No)", "Job / notes", "Due date", "Left to pay £", "Status", "Check"]
-iw = [12, 24, 13, 13, 12, 13, 10, 22, 12, 12, 40, 30]
+iw = [11, 22, 12, 12, 11, 12, 10, 18, 11, 11, 36, 26]
 for j, (h, w) in enumerate(zip(ih, iw), 1):
     c = Iv.cell(row=5, column=j, value=h); c.font = H2; c.fill = HFILL; c.border = BOX
     c.alignment = Alignment(wrap_text=True, vertical="center"); Iv.column_dimensions[c.column_letter].width = w
@@ -184,7 +193,7 @@ Iv["A2"] = ('="Checked as at "&TEXT(Settings!$E$5,"dd/mm/yyyy")&". Amounts as on
             'Payments and credits clear the oldest invoices first."')
 Iv["A2"].font = GREY
 ihelp = ["any", "sup#", "type", "check", "ok", "amt", "inasat", "due", "dispraw", "disp", "dn", "cum", "left", "refkey",
-         "dup", "status", "signed", "problem", "typed over"]
+         "dup", "status", "signed", "problem", "sortkey", "elig", "typed over"]
 IH = {h: CL_(14 + i) for i, h in enumerate(ihelp)}
 for h, col in IH.items():
     Iv[f"{col}5"] = "h: " + h; Iv[f"{col}5"].font = GREY
@@ -201,15 +210,16 @@ for r in range(S1, S2 + 1):
     pos = f"ROWS($A${S1}:$A{r})"
     Su[g["any"]] = f'=IFERROR(IF(SUMPRODUCT(LEN(TRIM(A{r}:G{r})))>0,1,0),1)'
     Su[g["name key"]] = "=" + key(f"A{r}")
-    Su[g["terms"]] = f'=IF(ISERROR(C{r}),"?",IF(TRIM(C{r}&"")="","",IFERROR(INDEX({TK},MATCH({key(f"C{r}")},{TU},0)),"?")))'
+    Su[g["terms"]] = f'=IF(ISERROR(C{r}),"?",IF(TRIM(C{r}&"")="","",IFERROR(INDEX({TK},MATCH({esc(key(f"C{r}"))},{TU},0)),"?")))'
     Su[g["check"]] = "=" + chain([
         (f"SUMPRODUCT(--ISERROR(A{r}:G{r}))>0", '"ERROR VALUE IN ROW: RETYPE IT"'),
         (f'{g["any"]}=0', '""'),
         (f'{g["name key"]}=""', '"NO NAME"'),
-        (f'COUNTIF({sr("name key")},{g["name key"]})>1', '"SAME NAME TWICE"'),
+        (f'COUNTIF({sr("name key")},{esc(g["name key"])})>1', '"SAME NAME TWICE"'),
         (f'{g["terms"]}=""', '"PICK PAYMENT TERMS"'),
         (f'{g["terms"]}="?"', '"TERMS NOT IN THE LIST"'),
         (f'AND({g["terms"]}<>"EOMF",TRIM(D{r}&"")="")', '"TYPE THE DAYS (0 IF DUE ON THE DAY)"'),
+        (f'AND({g["terms"]}="EOMF",TRIM(D{r}&"")<>"")', '"DAYS AREN\'T USED WITH END OF MONTH FOLLOWING: CLEAR THEM"'),
         (f'AND(TRIM(D{r}&"")<>"",OR(NOT(ISNUMBER(D{r})),N(D{r})<0,N(D{r})>365,N(D{r})<>INT(N(D{r}))))', '"DAYS: A WHOLE NUMBER, 0 TO 365"'),
         (date_bad(f"E{r}"), '"STATEMENT DATE: A REAL DATE"'),
         (f'AND(TRIM(F{r}&"")<>"",NOT(ISNUMBER(F{r})))', '"STATEMENT BALANCE: A NUMBER"'),
@@ -224,11 +234,12 @@ for r in range(S1, S2 + 1):
     Su[g["overdue"]] = f'=IF({ok}<>1,0,ROUND(SUMPRODUCT(({ir("sup#")}={pos})*({ir("due")}>0)*({ir("due")}<{AS})*{ir("left")}),2))'
     Su[g["soon"]] = (f'=IF({ok}<>1,0,ROUND(SUMPRODUCT(({ir("sup#")}={pos})*({ir("due")}>={AS})*({ir("due")}<={AS}+{SOON})'
                      f'*{ir("left")}),2))')
-    Su[g["disputed"]] = f'=IF({ok}<>1,0,ROUND(SUMPRODUCT(({ir("sup#")}={pos})*({ir("disp")}=1)*({ir("inasat")}=1)*{ir("amt")}),2))'
+    Su[g["disputed"]] = f'=IF({ok}<>1,0,ROUND(SUMPRODUCT(({ir("sup#")}={pos})*({ir("disp")}=1)*{ir("left")}),2))'
+    Su[g["undisp"]] = f'=IF({ok}<>1,0,SUMPRODUCT(({ir("sup#")}={pos})*({ir("disp")}=0)*{ir("elig")}))'
     Su[g["stmtyours"]] = (f'=IF(OR({ok}<>1,TRIM(E{r}&"")=""),0,ROUND(SUMPRODUCT(({ir("sup#")}={pos})*({ir("dn")}>0)'
                           f'*({ir("dn")}<=INT(N(E{r})))*{ir("signed")}),2))')
     Su[g["diff"]] = f'=IF(OR({ok}<>1,TRIM(E{r}&"")=""),"",ROUND(N(F{r})-{g["stmtyours"]},2))'
-    Su[g["lastpay"]] = f'=IF({ok}<>1,0,SUMPRODUCT(MAX(({ir("sup#")}={pos})*({ir("type")}="PAY")*{ir("dn")})))'
+    Su[g["lastpay"]] = f'=IF({ok}<>1,0,SUMPRODUCT(MAX(({ir("sup#")}={pos})*({ir("type")}="PAY")*({ir("inasat")}=1)*{ir("dn")})))'
     Su[f"H{r}"] = f'=IF({ok}<>1,"",{g["bal"]})'
     Su[f"I{r}"] = f'=IF({ok}<>1,"",{g["overdue"]})'
     Su[f"J{r}"] = f'=IF({ok}<>1,"",{g["diff"]})'
@@ -271,8 +282,8 @@ Su.sheet_properties.pageSetUpPr.fitToPage = True
 for r in range(I1, I2 + 1):
     g = {h: f"{c}{r}" for h, c in IH.items()}
     Iv[g["any"]] = f'=IFERROR(IF(SUMPRODUCT(LEN(TRIM(A{r}:H{r})))>0,1,0),1)'
-    Iv[g["sup#"]] = f'=IF({key(f"B{r}")}="",0,IFERROR(MATCH({key(f"B{r}")},{sr("name key")},0),0))'
-    Iv[g["type"]] = f'=IF(ISERROR(C{r}),"?",IF(TRIM(C{r}&"")="","",IFERROR(INDEX({DK},MATCH({key(f"C{r}")},{DU},0)),"?")))'
+    Iv[g["sup#"]] = f'=IF({key(f"B{r}")}="",0,IFERROR(MATCH({esc(key(f"B{r}"))},{sr("name key")},0),0))'
+    Iv[g["type"]] = f'=IF(ISERROR(C{r}),"?",IF(TRIM(C{r}&"")="","",IFERROR(INDEX({DK},MATCH({esc(key(f"C{r}"))},{DU},0)),"?")))'
     Iv[g["dispraw"]] = "=" + yn(f"G{r}")
     Iv[g["check"]] = "=" + chain([
         (f"SUMPRODUCT(--ISERROR(A{r}:H{r}))>0", '"ERROR VALUE IN ROW: RETYPE IT"'),
@@ -302,23 +313,27 @@ for r in range(I1, I2 + 1):
                     f'IF({t}="EOMF",DATE(YEAR({g["dn"]}),MONTH({g["dn"]})+2,0),IF({t}="MEND",DATE(YEAR({g["dn"]}),MONTH({g["dn"]})+1,0)+{dd},'
                     f'{g["dn"]}+{dd}))))')
     Iv[g["disp"]] = f'=IF(AND({ok}=1,{g["type"]}="INV",{g["dispraw"]}=1),1,0)'
-    Iv[g["cum"]] = (f'=IF(OR({ok}<>1,{g["type"]}<>"INV",{g["disp"]}=1,{g["inasat"]}<>1),0,SUMPRODUCT(({ir("sup#")}={g["sup#"]})'
-                    f'*({ir("type")}="INV")*({ir("disp")}=0)*({ir("inasat")}=1)*(({ir("dn")}<{g["dn"]})+({ir("dn")}={g["dn"]})'
-                    f'*(ROW({ir("dn")})<=ROW())>0)*{ir("amt")}))')
+    # oldest first: undisputed invoices take payments and credits first; anything left over goes to disputed ones
+    Iv[g["sortkey"]] = f'=ROUND({g["dn"]}+ROW()/100000,5)'
+    Iv[g["elig"]] = f'=IF(AND({ok}=1,{g["type"]}="INV",{g["inasat"]}=1),{g["amt"]},0)'
+    Iv[g["cum"]] = (f'=IF({g["elig"]}=0,0,SUMIFS({ir("elig")},{ir("sup#")},{g["sup#"]},{ir("disp")},{g["disp"]},'
+                    f'{ir("sortkey")},"<="&{g["sortkey"]}))')
     pool = f'INDEX({sr("pool")},{g["sup#"]})'
-    Iv[g["left"]] = (f'=IF(OR({ok}<>1,{g["type"]}<>"INV",{g["disp"]}=1,{g["inasat"]}<>1),0,'
-                     f'ROUND(MAX(0,MIN({g["amt"]},{g["cum"]}-{pool})),2))')
+    avail = f'IF({g["disp"]}=1,MAX(0,{pool}-INDEX({sr("undisp")},{g["sup#"]})),{pool})'
+    Iv[g["left"]] = (f'=IF(OR({ok}<>1,{g["type"]}<>"INV",{g["inasat"]}<>1),0,'
+                     f'ROUND(MAX(0,MIN({g["amt"]},{g["cum"]}-{avail})),2))')
     Iv[g["refkey"]] = "=" + key(f"D{r}")
-    Iv[g["dup"]] = (f'=IF(OR({ok}<>1,{g["type"]}<>"INV",{g["refkey"]}=""),0,IF(SUMPRODUCT(({ir("sup#")}={g["sup#"]})'
-                    f'*({ir("type")}="INV")*({ir("ok")}=1)*({ir("refkey")}={g["refkey"]}))>1,1,0))')
+    Iv[g["dup"]] = (f'=IF(OR({ok}<>1,{g["type"]}<>"INV",{g["refkey"]}=""),0,IF(COUNTIFS({ir("sup#")},{g["sup#"]},'
+                    f'{ir("type")},"INV",{ir("ok")},1,{ir("refkey")},"="&{esc(g["refkey"])})>1,1,0))')
     Iv[g["signed"]] = f'=IF({ok}<>1,0,IF({g["type"]}="INV",{g["amt"]},-{g["amt"]}))'
     L_, U_ = g["left"], g["due"]
     Iv[g["status"]] = "=" + chain([
         (f'{ok}<>1', '""'),
+        (f'{g["inasat"]}<>1', '"Dated after the check date: not counted yet"'),
         (f'{g["type"]}="CRN"', '"Credit note: taken off the balance"'),
         (f'{g["type"]}="PAY"', '"Payment: taken off the balance (oldest invoices first)"'),
-        (f'{g["disp"]}=1', '"Disputed: left out of what\'s due"'),
-        (f'{g["inasat"]}<>1', '"Dated after the check date: not counted yet"'),
+        (f'AND({g["disp"]}=1,{L_}=0)', '"Disputed (covered by payments or credits)"'),
+        (f'{g["disp"]}=1', f'"Disputed: "&TEXT({L_},"£#,##0.00")&" left out of what\'s due"'),
         (f'{L_}=0', '"Cleared"'),
         (f'{U_}<{AS}', f'"OVERDUE "&({AS}-{U_})&" day(s): "&TEXT({L_},"£#,##0.00")&IF({L_}<{g["amt"]}," left (part paid)"," to pay")'),
         (f'{U_}<={AS}+{SOON}', f'"Due "&TEXT({U_},"dd/mm/yyyy")&": "&TEXT({L_},"£#,##0.00")&IF({L_}<{g["amt"]}," left (part paid)"," to pay")'),
@@ -326,10 +341,11 @@ for r in range(I1, I2 + 1):
     Iv[g["status"]] = f'={Iv[g["status"]].value[1:]}&IF({g["dup"]}=1," · SAME REF TWICE?","")'
     Iv[g["problem"]] = f'=IF(AND({g["check"]}<>"",{g["check"]}<>"OK"),ROW(),"")'
     Iv[f"I{r}"] = f'=IF({U_}=0,"",{U_})'
-    Iv[f"J{r}"] = f'=IF(OR({ok}<>1,{g["type"]}<>"INV",{g["inasat"]}<>1),"",IF({g["disp"]}=1,{g["amt"]},{L_}))'
+    Iv[f"J{r}"] = f'=IF(OR({ok}<>1,{g["type"]}<>"INV",{g["inasat"]}<>1),"",{L_})'
     Iv[f"K{r}"] = f'={g["status"]}'
     Iv[f"L{r}"] = f'={g["check"]}'
-    Iv[g["typed over"]] = (f'=IFERROR(IF(OR(L{r}<>{g["check"]},K{r}<>{g["status"]},N(I{r})<>{U_}),1,0),1)')
+    Iv[g["typed over"]] = (f'=IFERROR(IF(OR(L{r}<>{g["check"]},K{r}<>{g["status"]},I{r}&""<>IF({U_}=0,"",{U_})&"",'
+                           f'J{r}&""<>IF(OR({ok}<>1,{g["type"]}<>"INV",{g["inasat"]}<>1),"",{L_})&""),1,0),1)')
     for col in "ABCDEFGH":
         c = Iv[f"{col}{r}"]; c.font = BLUE; c.fill = INFILL; c.border = BOX
     for col in "IJKL":
@@ -427,15 +443,17 @@ Db[f"I{CK}"] = ('=IF(Settings!B8<>"All OK","Settings: "&Settings!B8&" ","")'
                 f'&IF(SUMPRODUCT(({sr("ok")}=1)*({sr("bal")}<0))>0,"A supplier balance is in credit (minus): they owe you, or a payment or credit was typed twice. ","")'
                 f'&IF(SUMPRODUCT(({ir("ok")}=1)*({ir("inasat")}=0))>0,SUMPRODUCT(({ir("ok")}=1)*({ir("inasat")}=0))&" row(s) dated after the check date (not counted yet). ","")'
                 f'&IF(OR(ROWS({IN}!$A$1:$A${I2})<>{I2},ROWS({SN}!$A$1:$A${S2})<>{S2}),"Rows were inserted or deleted on Suppliers or Invoices: undo it (Ctrl+Z). To empty a row, select its yellow cells and press Delete. ","")'
-                f'&IF(SUM({sr("typed over")})+SUM({ir("typed over")})>0,"A green (worked-out) cell has been typed over: copy the formula back from the row above. ","")'
+                f'&IF(SUM({sr("typed over")})+SUM({ir("typed over")})+IFERROR(IF(OR(C4<>SUM({sr("overdue")}),C5<>SUM({sr("soon")}),'
+                f'C6<>C4+C5,C7<>SUM({sr("disputed")}),C8<>SUM({sr("bal")}),SUM(C12:C{11 + NS})<>SUM({sr("overdue")}),'
+                f'SUM(B12:B{11 + NS})<>SUM({sr("bal")}),SUM(D12:D{11 + NS})<>SUM({sr("soon")})),1,0),1)>0,"A green (worked-out) cell has been typed over: copy the formula back from the row above. ","")'
                 f'&IF({nof}>0,"An Invoices row has lost its formulas: copy a working row\'s formulas over it. ","")'
-                f'&IF(COUNTA({IN}!$A${I2 + 1}:$H$5000)>0,"Something is typed below row {I2} on Invoices: it is left out. ","")')
+                f'&IF(COUNTA({IN}!$A${I2 + 1}:$H$1048576)>0,"Something is typed below row {I2} on Invoices: it is left out. ","")')
 Db[f"I{CK}"].font = GREY; Db.column_dimensions["I"].hidden = True
 Db[f"A{CK}"] = "CHECKS"; Db[f"A{CK}"].font = BOLD; Db[f"A{CK}"].alignment = Alignment(vertical="top")
 Db.merge_cells(f"B{CK}:G{CK + 1}")
 Db[f"B{CK}"] = f'=IF(I{CK}="","All OK",TRIM(I{CK}))'; Db[f"B{CK}"].font = BOLD; Db[f"B{CK}"].border = BOX
 Db[f"B{CK}"].alignment = Alignment(wrap_text=True, vertical="top")
-Db.row_dimensions[CK].height = 30; Db.row_dimensions[CK + 1].height = 30
+Db.row_dimensions[CK].height = 60; Db.row_dimensions[CK + 1].height = 60
 Db.conditional_formatting.add(f"B{CK}", FormulaRule(formula=[f'$B${CK}<>"All OK"'], fill=PINK))
 PL = CK + 3
 Db[f"A{PL}"] = "INVOICES ROWS TO FIX"; Db[f"A{PL}"].font = BOLD
