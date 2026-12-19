@@ -8,6 +8,9 @@ SOFFICE = "/root/.claude/skills/synced/48cc2af2-5ee5-4080-b7ea-030a3a4242e1_ae0e
 
 # product folder, file, page of the rendered PDF to show, title, bullets
 JOBS = [
+    ("27-job-variations-extras-log", "Job-Variations-and-Extras-Log-UK.xlsx", 2,
+     "Job Variations & Extras Log", ["Every extra: price, yes or no", "Who agreed, how, and the proof",
+                                     "Chase list and done-not-invoiced", "Revised job price with VAT"], ".xlsx spreadsheet · UK", "Example data shown"),
     ("26-van-yard-stock-tracker", "Van-and-Yard-Stock-Tracker-UK.xlsx", 2,
      "Van & Yard Stock Tracker", ["What's in the van and the yard", "Reorder list before the next job",
                                   "Stock value at your cost", "Materials used per job"], ".xlsx spreadsheet · UK", "Example data shown"),
