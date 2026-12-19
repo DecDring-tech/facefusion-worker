@@ -31,6 +31,7 @@ AI use is disclosed in every listing, no brand names, no "HMRC approved"/"MTD co
 | 23 | Repeat work & maintenance reminder tracker (gutter clears, moss, roof checks: who's due, call list, reminder text with STOP opt-out) | ✅ File + listing ready — needs Dec's past repeat customers (only those OK to contact) | £6 |
 | 24 | Roof inspection & storm damage report builder (findings by area, urgent first, photo refs, estimate, printable report) | ✅ File + listing ready — needs Dec's next real inspection (or a recent one from photos) | £6 |
 | 25 | Waste & tip log (skips, tip runs, tickets/transfer notes, cost vs charged vs scrap by job, carrier register checks, keep-until dates) | ✅ File + listing ready — needs a month of Dec's real loads | £5 |
+| 26 | Van & yard stock tracker (stock counts, deliveries, used/returned per job, reorder list, stock value by place and category, price-change flags) | ✅ File + listing ready — needs Dec's real van count and two weeks of use | £5 |
 | — | Roofer's Business Bundle (01, 02, 05, 07, 08) | ✅ Listing ready (`BUNDLE-LISTING.md`) — list after the five | £29 |
 | — | Self-Employed Trades Admin Bundle (03, 09, 13, 14, 15) | ✅ Listing ready (`BUNDLE-LISTING.md`, bundle 2) — list after the five | £22 |
 | — | Get Paid & Win Work Bundle (05, 17, 19, 20, 21) | ✅ Listing ready (`BUNDLE-LISTING.md`, bundle 3) — list after the five | £24 |
