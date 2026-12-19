@@ -69,3 +69,29 @@ Record-keeping and planning tools, not financial or legal advice. Please check t
 How it was made: designed for UK roofers. Built with the help of AI tools.
 
 **Tags (13):** trades bundle · job costing · timesheet template · repair price list · late payment uk · marketing tracker · invoice tracker · trades spreadsheet · roofer spreadsheet · builder spreadsheet · small business uk · spreadsheet template · self employed uk
+
+---
+
+# Bundle 4 — Roofer Site & Yard Bundle (list AFTER 22, 23, 24, 25, 26 are tested and live)
+
+**Contents:** 22 scaffold & skip hire tracker (£6) + 23 repeat work & maintenance reminder tracker (£6) + 24 roof inspection
+& storm damage report builder (£6) + 25 waste & tip log (£5) + 26 van & yard stock tracker (£5) = £28 separately.
+There's no overlap with Bundles 1, 2 or 3.
+
+**Price:** £18. Only say "save £10" while the individual prices really do total £28.
+
+**Title:** Roofer Site and Yard Bundle UK | Skip & Scaffold Hire Tracker, Inspection Report, Waste Log, Van Stock, Repeat Work Reminders
+
+**Description:**
+The paperwork around the job: what's on hire, what's in the van, where the waste went, what you found on the roof, and which customers are due again. 5 spreadsheets in one download:
+• Scaffold & skip hire tracker (cost so far, extra weeks, off-hire dates, permit end and inspection reminders)
+• Repeat work & maintenance reminder tracker (who's due a gutter clear or roof check, a contact list, reminder text with an opt-out)
+• Roof inspection & storm damage report builder (findings area by area, urgent first, photo refs, estimate, printable report)
+• Waste & tip log (skips and tip runs with ticket numbers, cost vs charged vs scrap by job, carrier register check reminders)
+• Van & yard stock tracker (stock counts, used and returned per job, reorder list, stock value by van and yard)
+
+Excel files, made for desktop Microsoft Excel (not tested in Google Sheets or Numbers). Instant download.
+Record-keeping templates, not legal, insurance or tax advice: each file's Start Here tab points to the official guidance.
+How it was made: designed for UK roofers. Built with the help of AI tools.
+
+**Tags (13):** roofer bundle · roofing templates · skip hire tracker · scaffold hire · inspection report · waste transfer note · van stock · repeat work · roofer spreadsheet · trades spreadsheet · small business uk · self employed uk · spreadsheet template
