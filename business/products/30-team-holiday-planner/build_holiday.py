@@ -101,7 +101,11 @@ lines = [
     ("• Booking: unless the contract says otherwise, a worker gives notice of at least twice the leave plus 1 day (3 days'", NORM),
     ("  notice for 1 day off); an employer refusing gives notice of the length of the leave plus 1 day.", NORM),
     ("• The leave year should be in the contract; if not, it starts on the worker's first day (for anyone who started after", NORM),
-    ("  1 October 1998). The contract says how many days can be carried over.", NORM),
+    ("  1 October 1998). The contract says how many days can be carried over, but by law leave missed through sickness (up to", NORM),
+    ("  4 weeks, to be used within 18 months) or maternity and other family leave must be carried over (Acas).", NORM),
+    ("• Bank holidays on top of the allowance ('No' in Settings): part-timers who don't work Mondays get fewer of them, so they", NORM),
+    ("  may need a top-up to stay pro rata with full-timers (Acas). Bank holidays after the last date on the list aren't counted:", NORM),
+    ("  the Dashboard warns when the leave year runs past it.", NORM),
     ("• Workers with irregular hours or who work only part of the year build up holiday differently (12.07% of hours worked for", NORM),
     ("  leave years starting on or after 1 April 2024). This file is for people with set working days: use gov.uk's holiday", NORM),
     ("  calculator for irregular-hours workers.", NORM),
@@ -133,17 +137,17 @@ rows = [(4, "Business name (optional)", "Example Roofing", "@", ""),
         (5, "Test date (normally leave blank)", None, DATE, "Only for trying the file: a date here freezes 'today'. Clear it for real use."),
         (7, "Leave year starts on", D(2026, 4, 1), DATE, "Check your contracts. Many firms use 1 January or 1 April."),
         (10, "Bank holidays come out of the holiday allowance?", "Yes", "@",
-         "Yes (common): each bank holiday on someone's working day uses a day of their allowance. No: bank holidays are extra."),
-        (11, "Extra company days (for a 5-day week)", 0, "0.0", "On top of the legal minimum. Pro rata for part-time. 0 if none."),
+         "Yes (common): a bank holiday on someone's working day uses a day of their allowance. No: extra (part-timers who don't work Mondays may need a top-up – Acas)."),
+        (11, "Extra company days (for a 5-day week)", 0, "0.0", "On top of the legal minimum. Pro rata for part-time (no more for 6- or 7-day workers). 0 if none."),
         (12, "Most people off at once before it's flagged", 1, "0", "The 12-week calendar goes pink above this.")]
 for r, lab, val, fmt, note in rows:
     S[f"A{r}"] = lab; S[f"A{r}"].font = BOLD
     c = S[f"B{r}"]; c.value = val; c.font = BLUE; c.fill = INFILL; c.border = BOX; c.number_format = fmt
     S[f"C{r}"] = note; S[f"C{r}"].font = GREY
 S["A6"] = "Today used"; S["A6"].font = BOLD
-S["B6"] = '=IF(AND(ISNUMBER(B5),N(B5)>=36526,N(B5)<=73051),INT(B5),TODAY())'
+S["B6"] = '=IFERROR(IF(AND(ISNUMBER(B5),N(B5)>=36526,N(B5)<=73051),INT(B5),TODAY()),TODAY())'
 S["A8"] = "Leave year from"; S["A9"] = "Leave year to"
-S["E7"] = '=IFERROR(IF(AND(ISNUMBER(B7),B7>=36526,B7<=73051),INT(B7),DATE(YEAR(TODAY()),1,1)),DATE(YEAR(TODAY()),1,1))'
+S["E7"] = '=IFERROR(IF(AND(ISNUMBER(B7),B7>=36526,B7<=73051,NOT(AND(MONTH(B7)=2,DAY(B7)=29))),INT(B7),DATE(YEAR(TODAY()),1,1)),DATE(YEAR(TODAY()),1,1))'
 S["B8"] = "=E7"; S["B9"] = "=EDATE(E7,12)-1"
 for c in ("B6", "B8", "B9"):
     S[c].number_format = DATE; S[c].fill = OUTFILL; S[c].border = BOX
@@ -152,7 +156,7 @@ S["E11"] = '=IFERROR(IF(AND(ISNUMBER(B11),B11>=0,B11<=30),B11,0),0)'
 S["E12"] = '=IFERROR(IF(AND(ISNUMBER(B12),B12>=0,INT(B12)=B12),B12,1),1)'
 S.column_dimensions["E"].hidden = True; S.column_dimensions["D"].hidden = True
 S["D14"] = (f'=IF(ISERROR(B5),"Test date: error value, clear it. ",IF({date_bad("B5")},"Test date: type a date or leave blank. ",""))'
-            f'&IF(E7<>B7,"Leave year start: type a date (1 January of this year is used until you do). ","")'
+            f'&IF(E7<>B7,"Leave year start: type a date, not 29 February (1 January of this year is used until you do). ","")'
             f'&IF(AND({key("B10")}<>"YES",{key("B10")}<>"NO"),"Bank holidays: type Yes or No (Yes is used until you do). ","")'
             f'&IF(IFERROR(E11<>B11,TRUE),"Extra company days: a number from 0 to 30 (0 is used until you do). ","")'
             f'&IF(IFERROR(E12<>B12,TRUE),"Most people off at once: a whole number, 0 or more (1 is used until you do). ","")')
@@ -184,8 +188,10 @@ BHs["C5"] = "h: date"
 for i, r in enumerate(range(B1, B2 + 1)):
     if i < len(BHS):
         BHs[f"A{r}"] = BHS[i]
-    BHs[f"C{r}"] = f'=IF(ISERROR(A{r}),36526,IF(AND(ISNUMBER(A{r}),N(A{r})>=36526,N(A{r})<=73051),INT(A{r}),36526))'
-    BHs[f"D{r}"] = f'=IF(ISERROR(A{r}),"ERROR VALUE: RETYPE IT",IF(AND(TRIM(A{r}&"")<>"",C{r}=36526),"NOT A DATE: LEFT OUT",""))'
+    dup = "FALSE" if r == B1 else f"COUNTIF($C${B1}:C{r - 1},INT(N(A{r})))>0"
+    BHs[f"C{r}"] = f'=IF(ISERROR(A{r}),36526,IF(AND(ISNUMBER(A{r}),N(A{r})>=36526,N(A{r})<=73051),IF({dup},36526,INT(A{r})),36526))'
+    BHs[f"D{r}"] = (f'=IF(ISERROR(A{r}),"ERROR VALUE: RETYPE IT",IF(AND(TRIM(A{r}&"")<>"",C{r}=36526),'
+                    f'IF(AND(ISNUMBER(A{r}),N(A{r})>=36526),"SAME DATE TWICE: COUNTED ONCE, DELETE ONE","NOT A DATE: LEFT OUT"),""))')
     BHs[f"D{r}"].font = Font(name=F, bold=True, color="C00000", size=9)
     for col in "AB":
         BHs[f"{col}{r}"].font = BLUE; BHs[f"{col}{r}"].fill = INFILL; BHs[f"{col}{r}"].border = BOX
@@ -267,7 +273,7 @@ for r in range(S1, S2 + 1):
     St[g["from"]] = f'=MAX({YS},IF(ISNUMBER(B{r}),INT(B{r}),0))'
     St[g["to"]] = f'=MIN({YE},IF(ISNUMBER(C{r}),INT(C{r}),{YE}))'
     St[g["frac"]] = f'=MAX(0,{g["to"]}-{g["from"]}+1)/({YE}-{YS}+1)'
-    St[g["full"]] = f'=MIN(5.6*{g["ndays"]},28)+Settings!$E$11*{g["ndays"]}/5+N(K{r})'
+    St[g["full"]] = f'=MIN(5.6*{g["ndays"]},28)+Settings!$E$11*MIN({g["ndays"]},5)/5+N(K{r})'
     St[g["check"]] = "=" + chain([
         (f"SUMPRODUCT(--ISERROR(A{r}:M{r}))>0", '"ERROR VALUE IN ROW: RETYPE IT"'),
         (f'{g["any"]}=0', '""'),
@@ -277,14 +283,14 @@ for r in range(S1, S2 + 1):
         (date_bad(f"C{r}"), '"LEAVING: TYPE A DATE OR LEAVE BLANK"'),
         (f'AND(ISNUMBER(B{r}),ISNUMBER(C{r}),N(C{r})<N(B{r}))', '"LEAVING DATE IS BEFORE THE START DATE"'),
         (f'{g["ndays"]}=0', '"PUT Y UNDER THE DAYS THEY WORK"'),
-        (f"OR({num_bad(f'K{r}')},N(K{r})>60)", '"EXTRA DAYS: A NUMBER, 0 OR MORE"'),
-        (f"OR({num_bad(f'L{r}')},N(L{r})>60)", '"CARRIED OVER: A NUMBER, 0 OR MORE"'),
+        (f"OR({num_bad(f'K{r}')},N(K{r})>60)", '"EXTRA DAYS: A NUMBER FROM 0 TO 60"'),
+        (f"OR({num_bad(f'L{r}')},N(L{r})>60)", '"CARRIED OVER: A NUMBER FROM 0 TO 60"'),
     ], '"OK"')
     St[f"V{r}"] = f'={g["check"]}'
     ok = g["ok"]
     St[ok] = f'=IF({g["check"]}="OK",1,0)'
-    idx = r - S1 + 1
-    hol = f'ROUND({g["full"]}*{g["frac"]}+N(L{r}),2)'
+    idx = f'ROWS($A${S1}:$A{r})'
+    hol = f'IF({g["frac"]}=0,0,ROUND({g["full"]}*{g["frac"]}+N(L{r}),2))'
     bh = f'IF({BH_ON},SUMPRODUCT(({HOLR}>={g["from"]})*({HOLR}<={g["to"]})*(MID({g["pat"]},WEEKDAY({HOLR},2),1)="1")),0)'
     St[f"N{r}"] = f'=IF({ok}<>1,"",{g["ndays"]})'
     St[f"O{r}"] = f'=IF({ok}<>1,"",{hol})'
@@ -298,7 +304,7 @@ for r in range(S1, S2 + 1):
     leaver = f'AND(ISNUMBER(C{r}),N(C{r})>={YS},N(C{r})<={YE})'
     St[g["next"]] = "=" + chain([
         (f'{ok}<>1', '""'),
-        (f'AND(ISNUMBER(C{r}),N(C{r})<{YS})', '"Left before this leave year: delete the row"'),
+        (f'AND(ISNUMBER(C{r}),N(C{r})<{YS})', '"Left before this leave year: clear the row\'s yellow cells"'),
         (f'AND(ISNUMBER(B{r}),N(B{r})>{YE})', '"Starts after this leave year"'),
         (f'AND({leaver},{g["left raw"]}>0)', f'"LEAVER: "&TEXT({g["left raw"]},"0.0#")&" days built up and not taken (normally paid in final pay)"'),
         (f'AND({leaver},{g["left raw"]}<0)', f'"LEAVER: "&TEXT(-{g["left raw"]},"0.0#")&" days more taken than built up (take back only if agreed in writing beforehand)"'),
@@ -358,13 +364,13 @@ for r in range(L1, L2 + 1):
     St_key = key(f"A{r}")
     Lv[g["any"]] = f'=IFERROR(IF(SUMPRODUCT(LEN(TRIM(A{r}:F{r})))>0,1,0),1)'
     Lv[g["staff#"]] = f'=IF({St_key}="",0,IFERROR(MATCH({St_key},{sr("name key")},0),0))'
-    Lv[g["type"]] = f'=IF(TRIM(B{r}&"")="","",IFERROR(INDEX({TYPEK},MATCH({key(f"B{r}")},{TYPEK},0)),IFERROR(INDEX({TYPEK},MATCH(TRUE,INDEX(UPPER({TYPEL})={key(f"B{r}")},0),0)),"?")))'
+    Lv[g["type"]] = f'=IF(ISERROR(B{r}),"?",IF(TRIM(B{r}&"")="","",IFERROR(INDEX({TYPEK},MATCH({key(f"B{r}")},{TYPEK},0)),IFERROR(INDEX({TYPEK},MATCH(TRUE,INDEX(UPPER({TYPEL})={key(f"B{r}")},0),0)),"?"))))'
     sn = g["staff#"]
-    Lv[g["pat"]] = f'=IF({sn}=0,"0000000",INDEX({sr("pat")},{sn}))'
-    Lv[g["s"]] = f'=IF(ISNUMBER(C{r}),INT(C{r}),0)'
-    Lv[g["e"]] = f'=IF(TRIM(D{r}&"")="",{g["s"]},IF(ISNUMBER(D{r}),INT(D{r}),0))'
-    Lv[g["emp from"]] = f'=IF({sn}=0,0,INDEX({SN}!$B${S1}:$B${S2},{sn}))'
-    Lv[g["emp to"]] = f'=IF({sn}=0,0,INDEX({SN}!$C${S1}:$C${S2},{sn}))'
+    Lv[g["pat"]] = f'=IFERROR(IF({sn}=0,"0000000",INDEX({sr("pat")},{sn})),"0000000")'
+    Lv[g["s"]] = f'=IF(ISERROR(C{r}),0,IF(ISNUMBER(C{r}),INT(C{r}),0))'
+    Lv[g["e"]] = f'=IF(ISERROR(D{r}),0,IF(TRIM(D{r}&"")="",{g["s"]},IF(ISNUMBER(D{r}),INT(D{r}),0)))'
+    Lv[g["emp from"]] = f'=IFERROR(IF({sn}=0,0,N(INDEX({SN}!$B${S1}:$B${S2},{sn}))),0)'
+    Lv[g["emp to"]] = f'=IFERROR(IF({sn}=0,0,N(INDEX({SN}!$C${S1}:$C${S2},{sn}))),0)'
     Lv[g["s in"]] = f'=MAX({g["s"]},{YS})'
     Lv[g["e in"]] = f'=MIN({g["e"]},{YE})'
     Lv[g["raw days"]] = "=" + wdays(g["s"], g["e"], g["pat"])
@@ -399,7 +405,7 @@ for r in range(L1, L2 + 1):
     Lv[g["taken"]] = f'=IF({ok}<>1,0,IF({g["half"]}=1,IF({g["s"]}<={TODAY},{g["days"]},0),{wdays(g["s in"], tk_e, g["pat"])}))'
     Lv[g["booked"]] = f'={g["days"]}-{g["taken"]}'
     Lv[f"G{r}"] = f'=IF({ok}<>1,"",{g["days"]})'
-    Lv[f"H{r}"] = f'=IF({ok}<>1,"",IF({g["days"]}=0,"",IF({g["booked"]}=0,"Taken",IF({g["taken"]}=0,"Booked","Part taken"))))'
+    Lv[f"H{r}"] = f'=IF({ok}<>1,"",IF({g["days"]}=0,"",IF({g["booked"]}=0,"Taken",IF({g["taken"]}=0,IF({g["type"]}="SICK","Future date?","Booked"),"Part taken"))))'
     Lv[f"I{r}"] = (f'=IF({ok}<>1,"",IF({g["days"]}=0,"NO: LEFT OUT",IF({g["days"]}<IF({g["half"]}=1,0.5,1)*{g["raw days"]},'
                    f'"PART: other year left out","Yes")))')
     Lv[g["problem key"]] = f'=IF(AND({g["check"]}<>"",{g["check"]}<>"OK"),ROW(),"")'
@@ -462,7 +468,7 @@ for k in range(1, NS + 1):
     r = 5 + k
     for j, col in enumerate(src, 1):
         c = Db.cell(row=r, column=j)
-        c.value = f'=IF(INDEX({SN}!${SH["ok"]}${S1}:${SH["ok"]}${S2},{k})<>1,"",INDEX({SN}!${col}${S1}:${col}${S2},{k}))'
+        c.value = f'=IFERROR(IF(INDEX({SN}!${SH["ok"]}${S1}:${SH["ok"]}${S2},{k})<>1,"",INDEX({SN}!${col}${S1}:${col}${S2},{k})),"")'
         c.border = BOX; c.font = SMALLF
         if j > 2:
             c.number_format = DAYS
@@ -470,6 +476,8 @@ Db.conditional_formatting.add(f"G6:G{5 + NS}", FormulaRule(formula=['AND(ISNUMBE
 LASTT = 5 + NS
 # right-hand: today, checks, problems
 Db["L4"] = "OFF TODAY"; Db["L4"].font = BOLD
+Db["L15"] = f'=IF(COUNT({sr("listkey")})>10,"...and "&(COUNT({sr("listkey")})-10)&" more: see the calendar","")'
+Db["L15"].font = SMALLF
 for k in range(1, 11):
     rr = f"SMALL({sr('listkey')},{k})"
     Db[f"L{4 + k}"] = (f'=IF(COUNT({sr("listkey")})<{k},IF({k}=1,"Nobody",""),INDEX({SN}!$A:$A,{rr})&" - "&INDEX({SN}!${SH["off today"]}:${SH["off today"]},{rr}))')
@@ -483,7 +491,9 @@ Db["N16"] = ('=IF(Settings!B14<>"All OK","Settings: "&Settings!B14&" ","")'
              f'&IF(COUNT({sr("problem key")})>0,COUNT({sr("problem key")})&" Staff row(s) need fixing (left out). ","")'
              f'&IF(COUNT({lr("problem key")})>0,COUNT({lr("problem key")})&" Leave row(s) need fixing (left out). ","")'
              f'&IF({nof_s}+{nof_l}>0,"A row has lost its formulas: copy a working row\'s formulas over it. ","")'
-             f'&IF(SUMPRODUCT(--(\'Bank holidays\'!$D${B1}:$D${B2}<>""))>0,"Bank holidays: a date isn\'t a real date. ","")'
+             f'&IF(SUMPRODUCT(--(\'Bank holidays\'!$D${B1}:$D${B2}<>""))>0,"Bank holidays: see the notes in column D of that tab. ","")'
+             f'&IF(MAX({HOLR})<{YE},"Bank holidays: the list stops at "&TEXT(MAX({HOLR}),"dd/mm/yyyy")&": add the dates up to "&TEXT({YE},"dd/mm/yyyy")&" (gov.uk/bank-holidays). ","")'
+             f'&IF({TODAY}>{YE},"Today is after the end of this leave year: start a new copy for the next one. ","")'
              f'&IF(SUM({lr("any")})>{L2 - L1 + 1 - 30},"Leave is nearly full: start a new copy for the next leave year. ","")'
              f'&IF(COUNTA({LN}!$A${L2 + 1}:$F$3000)+COUNTA({SN}!$A${S2 + 1}:$M$500)>0,"Something is typed below the last row on Staff or Leave: it is left out. ","")')
 Db["N16"].font = GREY; Db.column_dimensions["N"].hidden = True

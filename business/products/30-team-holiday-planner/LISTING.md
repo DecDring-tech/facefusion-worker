@@ -1,6 +1,6 @@
 # Product 30 — Team Holiday & Leave Planner (UK small firms and trades)
 
-**File:** `Team-Holiday-and-Leave-Planner-UK.xlsx`. Rebuild with `build_holiday.py`; it has 13,327 formulas and 0 errors.
+**File:** `Team-Holiday-and-Leave-Planner-UK.xlsx`. Rebuild with `build_holiday.py`; it has 13,328 formulas and 0 errors.
 Only long-standing Excel functions are used (SUMPRODUCT, INDEX, MATCH, MID, WEEKDAY, EDATE; no macros, no NETWORKDAYS.INTL). Made
 for desktop Excel; not tested in Google Sheets or Numbers.
 Tabs: Start Here · Dashboard · Settings · Bank holidays · Staff (30 people) · Leave (500 rows) · Lists (hidden).
@@ -8,7 +8,7 @@ Tabs: Start Here · Dashboard · Settings · Bank holidays · Staff (30 people) 
 What it does: each person has their own working days (Y under Mon–Sun). The file works out holiday for the leave year (5.6 weeks,
 28-day cap, pro rata for part-time, starters and leavers by calendar days, plus any extra company days and carry-over), the bank
 holidays on their working days (if bank holidays come out of the allowance), holiday taken and booked, and what's left. Leave rows
-count only that person's working days and skip bank holidays. Sick, unpaid and other leave are counted separately. Flags:
+count only that person's working days and skip bank holidays. Sick and unpaid days are counted on the Staff tab; other paid leave shows on the calendar. Flags:
 overlapping rows, leave before joining or after leaving, no working days in the dates, more booked than the allowance, and for
 leavers the days built up and not taken (or taken but not built up). The Dashboard shows everyone's balance, who's off today, and a
 12-week calendar of how many people are off each day (pink above your limit, grey on bank holidays). England and Wales bank
@@ -35,6 +35,21 @@ part-year workers use 12.07% of hours (leave years starting from 1 April 2024), 
   before joining / after leaving, a misspelt name, Thu–Fri leave for a Mon–Wed worker, half day on a multi-day row, a text last
   day, a duplicate name (any case), no working days ticked and leaving before starting are all flagged and left out; lower-case
   types work; unpaid days count separately.
+
+- Independent review (19 Dec): 3 bugs and 7 smaller points, all fixed and re-tested:
+  - deleting or sorting a whole Staff row gave people the wrong person's leave (a leaver's final-pay figure went from 7.1 to
+    14.1 days) and #REF! on the Dashboard: Staff now matches leave by its own position; re-tested with a real row delete in
+    LibreOffice: everyone's figures stay right and the deleted person's leave rows are flagged;
+  - an error value pasted into a Leave date or type (or the test date) turned every balance and the calendar into #N/A: now
+    only that row is flagged;
+  - leave years running past the bank holiday list (into 2029) silently missed bank holidays: the Dashboard now warns;
+  - a bank holiday typed twice was taken off twice: now counted once and flagged; "Off today" says "...and N more" past 10;
+    extra company days no longer grow for 6- or 7-day workers; Settings and Start Here now mention the part-timer top-up when
+    bank holidays are on top (Acas) and the legal carry-over for sickness and family leave (Acas); a leaver from before the year
+    shows 0; future sick dates say "Future date?"; 29 February can't be a leave-year start; a warning when today is past the
+    leave year.
+  - The reviewer checked the working-day formula against Python for all 127 working patterns × 14 start dates × 60 lengths,
+    and 500 random rows: all matched. Leap years, a 15 March year start and 500 rows (about 3 seconds) were fine.
 
 ## ⚠️ Before listing — Dec
 1. Put in your real team (or yourself plus one worker) and this year's holidays. Do the balances match what you'd tell them?
