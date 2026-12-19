@@ -125,3 +125,4 @@ Format: time (UTC) — what ran in the past hour (any gaps?) — what was built.
 - 16:54 Product 43 independent review: 12 points (2 must-fix: missed 5 Oct route; double-counted costs/cash basis), all fixed; example moved to 2025-26 for January buyers; re-tested (90 random runs in all, 0 diffs; errors contained); images remade; wave 1 is now 6 products.
 - 17:35 Hourly check: heartbeat 60 lines 16:34:51–17:33:51, no gaps; runner pids 17792/17793 (idle); new watcher started.
 - 17:35 Bundle 8 UK Money Planner Bundle (39+42+43, £9 vs £12) listing + image; lister parses 49 listings, 0 errors; 14 tests pass.
+- 17:36 SHOP_SETUP §0 for the new shop: announcement, wave-1 FAQ (checked: no macros or external links in any wave-1 file), launch order (43 + 37 first for January), photos note; LAUNCH_PLAN points to it.

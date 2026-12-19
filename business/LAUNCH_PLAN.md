@@ -38,7 +38,7 @@ The new products are for households, couples and job seekers, so the shop should
    Never paste passwords or bank details into this chat.
 2. **Make an Etsy developer app** so Claude can create draft listings (`etsy_lister/README`). Give Claude the key through the secure form only.
 3. **Test the 6 wave-1 products** in real Excel or Word (`products/TEST_DAY.md` steps 29, 31, 32, 33, 34, 35; about 75 min). Tell Claude anything odd.
-4. **Look over each draft** Claude creates, answer Etsy's "how it was made" (AI) question honestly, and press Publish.
+4. **Look over each draft** Claude creates (launch order, announcement and FAQ: `products/SHOP_SETUP.md` §0; 43 and 37 first, for January), answer Etsy's "how it was made" (AI) question honestly, and press Publish.
 5. **Once a week (10 min):** send Claude the numbers from Etsy's Stats page (views, visits, favourites and orders for each listing), or a screenshot of it.
 
 ## 4. Money (well under £500; nothing spent until the shop is open)

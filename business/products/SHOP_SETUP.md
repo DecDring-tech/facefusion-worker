@@ -1,5 +1,38 @@
 # Etsy shop set-up pack (for Dec — about 60–90 minutes the first time)
 
+## ⭐ 0. Use this section for the new shop (wave 1, 19 Dec 2026)
+The new shop sells UK money, wedding, CV and tax templates (`../LAUNCH_PLAN.md`), not roofing tools. Use the shop name, title and
+About text from LAUNCH_PLAN §2, and the announcement, FAQ and launch order below. **Don't use the roofer About text in §2 further down**
+("I'm a working UK roofer…"): it doesn't fit these products. Sections 1–7 below are kept for the roofing products, which stay unlisted.
+
+**Announcement:** New for January: a UK side income & online selling tracker (the £1,000 trading allowance, tax-year totals and the
+platform reporting thresholds) and a Making Tax Digital checker. Instant downloads, in pounds, made for Microsoft Excel.
+_(Change it in February to the budget and debt planners.)_
+
+**FAQ (paste into the shop's FAQ):**
+- **What do I need to open the files?** The spreadsheets are made for Microsoft Excel on a computer, and the CV pack for Microsoft Word.
+  They aren't made for Google Sheets, Apple Numbers or phones. (Only change this once a file has been opened and checked there.)
+- **Why are some cells pink?** Each spreadsheet checks what you type. Pink means something needs fixing, and the CHECKS line on the
+  Dashboard says where. The sheets are protected without a password so formulas aren't typed over by accident.
+- **Is it financial, debt or tax advice?** No. They're planning and record-keeping tools that work on what you type. The tax and
+  legal points are short pointers to GOV.UK, checked on the date in each file. For debt, free help: MoneyHelper, StepChange, National Debtline, Citizens Advice.
+- **Is my information private?** The files have no macros and no links to anything online. What you type stays in your copy on your computer.
+- **How do I start?** Open the 'Start Here' tab. Each file comes with made-up example data: clear it and type your own.
+- **Something's wrong or won't open?** Message me and I'll fix it or refund you.
+- **Can I share it?** Please don't: it's for your own household or business. Bundles contain the same files as the single listings, so check before buying both.
+
+**Launch order** (one or two a day once each is tested in `TEST_DAY.md`; seasonal ones first, because January is their month):
+- Day 1: shop set-up + **43 UK side income tracker** + **37 MTD for Income Tax checker** (January Self Assessment rush)
+- Day 2: **39 UK budget planner** (January is also "sort your money out" month)
+- Day 3: **42 UK debt payoff planner**
+- Day 4: **41 UK wedding planner**
+- Day 5: **40 UK CV template pack**
+- Once 39, 42 and 43 are live: **Bundle 8, UK Money Planner Bundle** (`BUNDLE-LISTING.md`).
+
+**Photos:** each wave-1 folder already has `etsy-thumbnail.png` (first photo), `etsy-whats-inside.png` and 2–3 `etsy-preview-N.png`,
+all made from the real files with example data. The lister uploads them in that order. Add your own screenshot only if you like.
+
+
 Rules to keep the shop safe (from `../03-marketplace-products-research.md`):
 - A real person (you) must be involved in every product: you test it on real jobs, and you look over and publish every listing yourself. Claude's lister (`business/etsy_lister/`) only uses Etsy's official API to make DRAFTS of named products in your own shop; nothing goes live until you've checked the draft, answered Etsy's "how it was made" AI question and pressed publish (or told Claude "publish NN" after checking it). No mass auto-posting.
 - Disclose AI use on every listing (the "How it was made" line is already in each `LISTING.md`) and tick Etsy's AI question honestly.
