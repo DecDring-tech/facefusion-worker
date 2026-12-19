@@ -248,7 +248,8 @@ def parse_bundles(path, products):
                 if block and (not line.strip() or line.startswith("**")):
                     break
                 block.append(line)
-            rec["components"] = re.findall(r"(?<![\d£.])(\d{2})(?= [A-Za-z])", " ".join(block))
+            found = re.findall(r"(?<![\d£.])(\d{2})(?= [A-Za-z])", " ".join(block))
+            rec["components"] = list(dict.fromkeys(found))   # an "Overlap: 07 is also in..." note repeats ids
         rec["title"], _ = _field(lines, "Title")
         price, _ = _field(lines, "Price")
         if price:

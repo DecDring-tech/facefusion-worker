@@ -120,3 +120,29 @@ Some files are also in our other bundles: check before you buy.
 How it was made: designed for UK roofers. Built with the help of AI tools.
 
 **Tags (13):** roofer bundle · roofing templates · job planner · quote template · invoice template · variations log · late payment · enquiry tracker · roofer spreadsheet · trades spreadsheet · small business uk · self employed uk · spreadsheet template
+
+# Bundle 6 — Sole Trader & Small Team Bundle (list AFTER 29, 09, 10, 17, 30 are tested and live)
+
+**Contents:** 29 sole trader cash book (£6) + 09 tax pot & irregular income planner (£8) + 10 trades job, mileage & expenses log
+book, Etsy printable (£5) + 17 team timesheet & labour cost tracker (£7) + 30 team holiday & leave planner (£6) = £32 separately.
+Overlap: 09 is also in Bundle 2; 17 is also in Bundle 3. Say so in the shop FAQ so nobody buys the same file twice.
+
+**Price:** £20. Only say "save £12" while the individual prices really do total £32.
+
+**Title:** Sole Trader and Small Team Bundle UK | Cash Book, Tax Pot Planner, Mileage Log Book, Timesheet, Staff Holiday Planner
+
+**Description:**
+The office side of a small trades business: the books, the tax pot, the miles, the hours and the holidays. 5 files in one download:
+• Sole trader cash book (every payment sorted into the Self Assessment boxes, CIS added up, profit month by month)
+• Tax pot & irregular income planner (how much to put aside from each payment)
+• Job, mileage & expenses log book (printable PDF: jobs, miles and receipts by hand)
+• Team timesheet & labour cost tracker (hours and labour cost by job)
+• Team holiday & leave planner (holiday left for each person, pro rata for part-time, who's off when)
+
+4 Excel files, made for desktop Microsoft Excel (not tested in Google Sheets or Numbers), and 1 printable PDF. Instant download.
+Record-keeping templates, not tax or legal advice: each file's Start Here tab points to the official guidance. The cash book
+isn't Making Tax Digital software.
+Some files are also in our other bundles: check before you buy.
+How it was made: designed for UK roofers and trades. Built with the help of AI tools.
+
+**Tags (13):** trades bundle · bookkeeping uk · cash book · tax pot · mileage log · timesheet · holiday planner · sole trader · self employed uk · small business uk · roofer spreadsheet · trades spreadsheet · spreadsheet template

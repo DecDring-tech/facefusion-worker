@@ -1,5 +1,5 @@
 """Bundle thumbnails (3000 x 2250) made from the REAL thumbnails of the products in each bundle.
-Usage: python3 make_bundle_images.py  -> bundles/B1-thumbnail.png ... B5-...  (run make_thumbs.py first)."""
+Usage: python3 make_bundle_images.py  -> bundles/B1-thumbnail.png ... B6-...  (run make_thumbs.py first)."""
 import os
 from PIL import Image, ImageDraw, ImageFont
 HERE=os.path.dirname(os.path.abspath(__file__))
@@ -9,7 +9,8 @@ BUNDLES=[("B1","Roofing Business Bundle",["01","02","05","07","08"],"5 products 
 ("B2","Self-Employed Trades Admin Bundle",["03","09","13","14","15"],"5 spreadsheets · UK"),
 ("B3","Get Paid & Win Work Bundle",["05","17","19","20","21"],"5 spreadsheets · UK"),
 ("B4","Roofer Site & Yard Bundle",["22","23","24","25","26"],"5 spreadsheets · UK"),
-           ("B5","Win It, Book It, Bill It Bundle",["21","07","28","27","20"],"5 spreadsheets · UK")]
+           ("B5","Win It, Book It, Bill It Bundle",["21","07","28","27","20"],"5 spreadsheets · UK"),
+           ("B6","Sole Trader & Small Team Bundle",["29","09","10","17","30"],"4 spreadsheets + 1 printable · UK")]
 def folder(pid): return [d for d in os.listdir(HERE) if d.startswith(pid+"-")][0]
 def main():
     for bid,title,ids,sub in BUNDLES:
