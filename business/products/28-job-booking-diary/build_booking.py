@@ -10,7 +10,7 @@ from openpyxl.worksheet.datavalidation import DataValidation
 from openpyxl.formatting.rule import FormulaRule
 from openpyxl.utils import get_column_letter as CL_
 
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Job-Booking-Diary-and-Work-Planner-UK.xlsx")
+OUT = os.environ.get("OUT_XLSX") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "Job-Booking-Diary-and-Work-Planner-UK.xlsx")
 F = "Arial"
 BLUE = Font(name=F, color="0000FF"); BOLD = Font(name=F, bold=True); NORM = Font(name=F)
 H1 = Font(name=F, bold=True, size=16, color="1F3864"); H2 = Font(name=F, bold=True, color="FFFFFF")
