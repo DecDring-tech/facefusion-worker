@@ -1,6 +1,6 @@
 # Product 38 — Employee Cost Calculator UK 2026-27 (vs a subcontractor)
 
-**File:** `Employee-Cost-Calculator-UK.xlsx`. Rebuild with `build_empcost.py`; it has 568 formulas and 0 errors.
+**File:** `Employee-Cost-Calculator-UK.xlsx`. Rebuild with `build_empcost.py`; it has 588 formulas and 0 errors.
 It uses only long-standing Excel functions (SUMPRODUCT, ROUND, MIN/MAX, TEXT) and no macros. Made for desktop Excel; not tested in Google Sheets or Numbers.
 Tabs: Start Here · Dashboard · Settings · People (20 rows).
 
@@ -12,6 +12,8 @@ Tabs: Start Here · Dashboard · Settings · People (20 rows).
 - **Employment Allowance:** up to £10,500 for the team, shared in proportion to each person's NI. The user can switch it off.
 - **Employer's pension:** for anyone auto-enrolled (aged 22 to State Pension age and earning over £10,000) or in the scheme anyway, 3% of qualifying earnings (£6,240 to £50,270).
 - **Total yearly cost**, and the **cost per hour actually worked** (5.6 weeks of holiday is paid but not worked).
+- **Pension opt-in cost:** for staff not auto-enrolled, what the employer must pay if they ask to join (anyone earning over £6,240).
+- **Hours warnings:** under-18s over 40 hours a week are flagged pink; over 48 hours notes the written opt-out.
 - **A subcontractor comparison:** optionally, what a sub on a given day rate would cost for the same working hours.
 
 The Dashboard shows the team's pay, the holiday pay within it, NI before and after the allowance, pension, total, per month, and anyone below the minimum wage. It also has a stacked chart per person.
@@ -46,6 +48,20 @@ The Dashboard shows the team's pay, the holiday pay within it, NI before and aft
   - a wrong apprentice or pension choice;
   - a negative day rate;
   - error values pasted into any input (contained in that row).
+- **Independent review (19/12/2026):** 13 findings (4 medium, 9 low, none blocking), all fixed and re-tested:
+  - the pension opt-in cost is shown for staff who aren't auto-enrolled;
+  - under-18 hours over 40 are flagged, and over 48 notes the opt-out;
+  - a director's own salary is mentioned (add yourself as a row: it uses part of the allowance);
+  - the sub comparison says "before insurance, van, tools, sick pay" and that it assumes the sub is booked for every hour;
+  - a blank allowance setting now means "not claimed";
+  - Settings mistakes stop the People rows ("FIX SETTINGS FIRST");
+  - £12.705 an hour no longer passes the £12.71 minimum;
+  - "over £10,000" wording;
+  - notes on the 28-day holiday cap, college days, and veterans' relief not being included;
+  - clearer messages;
+  - the "payroll planner" tag was swapped.
+
+  After the fixes: 0 differences on 100 more random people, and the reviewer's cases give the right answers.
 - **Real LibreOffice row operations.** These are all flagged, with no double counting:
   - cutting a row;
   - deleting a row;
@@ -82,4 +98,4 @@ status checker. Not tax, legal or employment advice.
 
 How it was made: designed for UK trades businesses. The spreadsheet was built with the help of AI tools, and the formulas were checked against an independent calculation.
 
-**Tags (13):** employee cost · hiring staff uk · employer ni · small business uk · payroll planner · minimum wage · trades spreadsheet · roofer spreadsheet · subcontractor · staff cost · business planner · sole trader uk · first employee
+**Tags (13):** employee cost · hiring staff uk · employer ni · small business uk · cost of employee · minimum wage · trades spreadsheet · roofer spreadsheet · subcontractor · staff cost · business planner · sole trader uk · first employee

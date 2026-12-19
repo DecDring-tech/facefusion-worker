@@ -71,14 +71,20 @@ lines = [
     ("  claim it, and only one company in a connected group can. Check gov.uk 'Employment Allowance' before relying on it.", NORM),
     ("• Minimum wage from 1 April 2026: £12.71 (21 and over), £10.85 (18–20), £8.00 (under 18), £8.00 (apprentice: under 19,", NORM),
     ("  or 19 and over in the first year of the apprenticeship).", NORM),
-    ("• Workplace pension: staff aged 22 to State Pension age earning £10,000+ must be enrolled; you pay at least 3% of pay", NORM),
-    ("  between £6,240 and £50,270 ('qualifying earnings', the usual basis). Others can ask to join. Check The Pensions Regulator.", NORM),
+    ("• Workplace pension: staff aged 22 to State Pension age earning over £10,000 must be enrolled (also when someone turns 22 or", NORM),
+    ("  goes over £10,000); you pay at least 3% of pay between £6,240 and £50,270 ('qualifying earnings'). Others can ask to join:", NORM),
+    ("  if they earn over £6,240 (£120 a week) you must pay in for them too. The People Status shows that cost. Check The Pensions Regulator.", NORM),
     ("• Holiday: 5.6 weeks' paid holiday a year (28 days for a 5-day week; it can include bank holidays). Paid, but not worked.", NORM),
+    ("  The legal minimum is capped at 28 days, so for someone working 6 days a week it's less than 5.6 weeks (Settings B20 is for everyone).", NORM),
+    ("• Hours: under-18s can't work more than 40 hours a week (8 a day). Adults: 48 a week on average unless they opt out in writing.", NORM),
+    ("• Paying yourself a salary through your own company? Add yourself as a row: your employer's NI uses part of the Employment", NORM),
+    ("  Allowance too. Paid training (like an apprentice's college day) is counted as hours worked here.", NORM),
     ("", NORM),
     ("WHAT IT DOESN'T DO", BOLD),
     ("• It isn't payroll software and doesn't work out the employee's own tax or NI. Payroll works NI out each pay period, so", NORM),
     ("  real figures can differ a little from these yearly ones (for example with uneven pay).", NORM),
-    ("• It leaves out sick pay (SSP from 2026-27: £123.25 a week or 80% of average weekly earnings, whichever is lower),", NORM),
+    ("• It leaves out other NI reliefs (for example for veterans and freeports), and sick pay (SSP 2026-27: £123.25 a week or 80% of", NORM),
+    ("  average weekly earnings, whichever is lower),", NORM),
     ("  employer's liability insurance (a legal must for most employers), training, tools, van, PPE and time spent managing.", NORM),
     ("• Employee or subcontractor is NOT your choice to make on cost: it depends on how the work is done (control, substitution,", NORM),
     ("  own tools, financial risk). Getting it wrong can mean back tax and NI. Use HMRC's 'Check employment status for tax' tool.", NORM),
@@ -114,10 +120,10 @@ rows = [
     numset(6, "Secondary threshold £ a year", 5000, GBP0, "Employer's NI is paid on pay above this.", 0, 1000000, 5000),
     numset(7, "Upper threshold for under-21s / apprentices under 25 £", 50270, GBP0, "0% employer's NI up to this for them.", 0, 1000000, 50270),
     (8, "Can you claim the Employment Allowance? (Yes / No)", "Yes", None,
-     "No if, for example, your company's only employee is its one director, or another company in your group claims it.",
-     '=IF(ISERROR(B8),1,IF(LOWER(TRIM(B8&""))="no",0,1))', None, None),
+     "No if your company's only employee is its one director, or another group company claims it. Paying yourself a director's salary? Add yourself on People: your NI uses part of it.",
+     '=IF(ISERROR(B8),0,IF(LOWER(TRIM(B8&""))="yes",1,0))', None, None),
     numset(9, "Employment Allowance £ a year", 10500, GBP0, "Up to this comes off your employer's NI (2026-27).", 0, 1000000, 10500),
-    numset(10, "Pension: earnings trigger £ a year", 10000, GBP0, "Aged 22 to State Pension age and earning this: must be enrolled.", 0, 1000000, 10000),
+    numset(10, "Pension: earnings trigger £ a year", 10000, GBP0, "Aged 22 to State Pension age and earning OVER this: must be enrolled.", 0, 1000000, 10000),
     numset(11, "Pension: qualifying earnings from £", 6240, GBP0, "Employer pays the % on pay between these two figures.", 0, 1000000, 6240),
     numset(12, "Pension: qualifying earnings up to £", 50270, GBP0, "", 0, 1000000, 50270),
     numset(13, "Employer's pension contribution %", 0.03, "0.0%", "The legal minimum is 3% (your scheme may say more).", 0, 1, 0.03),
@@ -148,7 +154,7 @@ tests = [("SUMPRODUCT(--ISERROR(B5:B21))>0", '"ERROR VALUE: RETYPE IT"'),
          ('AND(LOWER(TRIM(B8&""))<>"yes",LOWER(TRIM(B8&""))<>"no")', '"EMPLOYMENT ALLOWANCE: YES OR NO"')]
 for r, lab, v, fmt, note, used, lo, hi in rows:
     if lo is not None:
-        tests.append((f'OR(NOT(ISNUMBER(B{r})),N(B{r})<{lo},N(B{r})>{hi})', f'"ROW {r} ({lab.upper()[:40]}): A NUMBER FROM {lo} TO {hi}"'))
+        tests.append((f'OR(NOT(ISNUMBER(B{r})),N(B{r})<{lo},N(B{r})>{hi})', f'"B{r}: A NUMBER FROM {lo} TO {hi}"'))
 tests.append(('N(B11)>N(B12)', '"PENSION: \'FROM\' IS MORE THAN \'UP TO\'"'))
 tests.append(('N(B20)>=N(B19)', '"HOLIDAY WEEKS MUST BE LESS THAN WEEKS PAID"'))
 S["A23"] = "CHECKS"; S["A23"].font = BOLD
@@ -165,7 +171,8 @@ P["A2"] = ('="2026-27 rates. Employer\'s NI "&TEXT(' + E[5] + ',"0%")&" over £"
            + '&" weeks paid, not worked."')
 P["A2"].font = GREY
 P["A3"] = ("Apprentice: No / 1st year / Later year.  Pension: Auto (enrolled if aged 22 to State Pension age and earning over the trigger),"
-           " Yes (in the scheme anyway), No (they opted out themselves: you can't choose this for them).")
+           " Yes (in the scheme anyway), No (they opted out themselves: you can't choose this for them). The sub comparison assumes you'd"
+           " book the sub for every hour the employee works.")
 P["A3"].font = GREY
 hd = ["Name / role", "Age", "Apprentice?", "Hourly rate £", "Paid hours\na week", "Pension\n(Auto/Yes/No)", "Compare: sub's\nday rate £",
       "Notes", "Yearly pay £", "Minimum\nwage £/hr", "Employer's NI £\n(after allowance)", "Employer's\npension £",
@@ -176,7 +183,7 @@ for j, (h, w) in enumerate(zip(hd, wd), 1):
     c.alignment = Alignment(wrap_text=True, vertical="center"); P.column_dimensions[CL_(j)].width = w
 P.row_dimensions[5].height = 44
 hl = ["any", "moved", "check", "ok", "pay", "minw", "relief", "ni0", "enrol", "pen", "ni", "total", "workh", "perh", "sub",
-      "status", "hol", "typed over"]
+      "status", "hol", "typed over", "optin"]
 Hc = {h: CL_(18 + i) for i, h in enumerate(hl)}
 for h, col in Hc.items():
     P[f"{col}5"] = "h: " + h; P[f"{col}5"].font = GREY
@@ -191,7 +198,8 @@ for r in range(P1, P2 + 1):
         (f"SUMPRODUCT(--ISERROR(A{r}:H{r}))>0", '"ERROR VALUE IN ROW: RETYPE IT"'),
         (f'{g["moved"]}<>0', '"ROW WAS CUT OR DRAGGED: UNDO IT (CTRL+Z)"'),
         (f'{g["any"]}=0', '""'),
-        (f'OR(NOT(ISNUMBER(B{r})),N(B{r})<16,N(B{r})>100,N(B{r})<>INT(N(B{r})))', '"AGE: WHOLE YEARS, 16 TO 100"'),
+        ('Settings!$B$23<>"All OK"', '"FIX SETTINGS FIRST (SEE SETTINGS B23)"'),
+        (f'OR(NOT(ISNUMBER(B{r})),N(B{r})<16,N(B{r})>100,N(B{r})<>INT(N(B{r})))', '"AGE: A NUMBER (WHOLE YEARS, 16 TO 100), NOT TEXT"'),
         (f'AND({app}<>"",{app}<>"no",{app}<>"1st year",{app}<>"later year")', '"APPRENTICE: NO, 1ST YEAR OR LATER YEAR"'),
         (f'OR(NOT(ISNUMBER(D{r})),N(D{r})<=0)', '"HOURLY RATE: A NUMBER OVER 0"'),
         (f'OR(NOT(ISNUMBER(E{r})),N(E{r})<=0,N(E{r})>100)', '"HOURS A WEEK: A NUMBER, OVER 0 AND UP TO 100"'),
@@ -213,13 +221,17 @@ for r in range(P1, P2 + 1):
     P[g["workh"]] = f'=IF({g["ok"]}=0,0,N(E{r})*({E[19]}-{E[20]}))'
     P[g["perh"]] = f'=IF({g["workh"]}<=0,0,ROUND({g["total"]}/{g["workh"]},2))'
     P[g["sub"]] = f'=IF({g["ok"]}=0,0,IF(N(G{r})=0,0,ROUND(N(G{r})/{E[21]}*{g["workh"]},2)))'
+    P[g["optin"]] = f'=IF(OR({g["ok"]}=0,{g["enrol"]}=1,{pen}="no"),0,ROUND(MAX(0,MIN({g["pay"]},{E[12]})-{E[11]})*{E[13]},2))'
     P[g["hol"]] = f'=IF({g["ok"]}=0,0,ROUND({g["pay"]}*{E[20]}/{E[19]},2))'
     P[g["status"]] = "=" + chain([
         (f'{g["ok"]}=0', g["check"]),
-        (f'ROUND(N(D{r}),2)<{g["minw"]}', f'"BELOW THE MINIMUM WAGE (£"&TEXT({g["minw"]},"0.00")&" AN HOUR FOR THEM)"'),
+        (f'N(D{r})<{g["minw"]}', f'"BELOW THE MINIMUM WAGE (£"&TEXT({g["minw"]},"0.00")&" AN HOUR FOR THEM)"'),
+        (f'AND(N(B{r})<18,N(E{r})>40)', '"UNDER 18: NO MORE THAN 40 HOURS A WEEK (8 A DAY)"'),
+        (f'N(E{r})>48', '"Over 48 hours a week: only if they\'ve opted out of the 48-hour limit in writing"'),
+        (f'{g["optin"]}>0', f'"OK. Not auto-enrolled, but if they ask to join the pension you must pay about £"&TEXT({g["optin"]},"#,##0")&" a year"'),
         (f'N(G{r})=0', '"OK"'),
-        (f'{g["sub"]}>{g["total"]}', f'"Employing costs £"&TEXT({g["sub"]}-{g["total"]},"#,##0")&" a year LESS than the sub, same working hours"'),
-    ], f'"Employing costs £"&TEXT({g["total"]}-{g["sub"]},"#,##0")&" a year MORE than the sub, same working hours"')
+        (f'{g["sub"]}>{g["total"]}', f'"Employing costs £"&TEXT({g["sub"]}-{g["total"]},"#,##0")&" a year LESS than the sub for the same hours (before insurance, van, tools, sick pay)"'),
+    ], f'"Employing costs £"&TEXT({g["total"]}-{g["sub"]},"#,##0")&" a year MORE than the sub for the same hours (before insurance, van, tools, sick pay)"')
     outs = {"I": g["pay"], "J": g["minw"], "K": g["ni"], "L": g["pen"], "M": g["total"], "N": g["perh"],
             "O": f'IF(N(G{r})=0,"",{g["sub"]})'}
     for colL, src in outs.items():
@@ -283,7 +295,7 @@ kf = [(4, "People counted", f'=SUMPRODUCT(({col("ok")}=1)*({col("any")}=1))', "0
       (11, "TOTAL yearly cost", f"=SUM({col('total')})", GBP),
       (12, "Per month (÷12)", "=ROUND(B11/12,2)", GBP),
       (13, "Total on top of pay (NI + pension)", "=B11-B5", GBP),
-      (14, "People paid below the minimum wage", f'=SUMPRODUCT(({col("ok")}=1)*(LEFT({col("status")},5)="BELOW"))', "0")]
+      (14, "People with a pink warning (minimum wage, under-18 hours)", f'=SUMPRODUCT(({col("ok")}=1)*((LEFT({col("status")},5)="BELOW")+(LEFT({col("status")},8)="UNDER 18")))', "0")]
 for r, lab, f_, fmt in kf:
     Db[f"A{r}"] = lab; Db[f"B{r}"] = f_; Db[f"B{r}"].number_format = fmt
     Db[f"B{r}"].fill = OUTFILL; Db[f"B{r}"].border = BOX
@@ -315,7 +327,7 @@ Db[f"A{CK}"] = "CHECKS"; Db[f"A{CK}"].font = BOLD; Db[f"A{CK}"].alignment = Alig
 prob = f"SUMPRODUCT(({col('check')}<>\"OK\")*({col('check')}<>\"\"))"
 Db[f"K{CK}"] = ('=IF(Settings!B23<>"All OK","Settings: "&Settings!B23&" ","")'
                 f'&IF({prob}>0,{prob}&" row(s) on People need fixing and are LEFT OUT of the totals: see the Status column. ","")'
-                f'&IF(B14>0,B14&" person/people paid below the minimum wage: see People. ","")'
+                f'&IF(B14>0,B14&" person/people below the minimum wage or over the under-18 hours limit: see People. ","")'
                 f'&IF(ROWS(People!$A$1:$A${P2})<>{P2},"Rows were inserted or deleted: undo it (Ctrl+Z). ","")'
                 f'&IF(COUNT({col("any")})<>{P2 - P1 + 1},"A People row has lost its formulas (cut or cleared): undo it or get a fresh copy. ","")'
                 f'&IF(SUM(L4:L14),"A Dashboard figure has been typed over: undo it or get a fresh copy. ","")'
