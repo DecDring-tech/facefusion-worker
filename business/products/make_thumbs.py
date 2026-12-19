@@ -8,6 +8,9 @@ SOFFICE = "/root/.claude/skills/synced/48cc2af2-5ee5-4080-b7ea-030a3a4242e1_ae0e
 
 # product folder, file, page of the rendered PDF to show, title, bullets
 JOBS = [
+    ("30-team-holiday-planner", "Team-Holiday-and-Leave-Planner-UK.xlsx", 2,
+     "Team Holiday & Leave Planner", ["Holiday left for each person", "Part-time and starters pro rata",
+                                      "Bank holidays in or on top", "12-week who's-off calendar"], ".xlsx spreadsheet · UK", "Example data shown"),
     ("29-sole-trader-cash-book", "Sole-Trader-Cash-Book-UK.xlsx", 2,
      "Sole Trader Cash Book", ["Every payment sorted by tax return box", "CIS taken off added up for you",
                                "Profit so far and month by month", "Part-personal costs split out"], ".xlsx spreadsheet · UK", "Example data shown"),

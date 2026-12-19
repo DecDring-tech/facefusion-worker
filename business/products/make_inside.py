@@ -6,6 +6,12 @@ from openpyxl import load_workbook
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OVERRIDE = {  # (product folder prefix, tab) -> description, where A1 is a column header or blank
+    ("30", "Dashboard"): "Holiday left, who's off today, 12-week calendar",
+    ("30", "Settings"): "Leave year, bank holidays in or on top, limits",
+    ("30", "Bank holidays"): "England & Wales 2026–2028 filled in; change for your area",
+    ("30", "Staff"): "Each person's working days, holiday and days left",
+    ("30", "Leave"): "Every spell of leave: who, type, dates, half days",
+    ("30", "Lists"): "Drop-down choices: leave types",
     ("29", "Dashboard"): "Totals by tax return box, profit, CIS, month by month",
     ("29", "Settings"): "Business name and which tax year",
     ("29", "Money in and out"): "Every payment: date, category, amount, receipt ref",
