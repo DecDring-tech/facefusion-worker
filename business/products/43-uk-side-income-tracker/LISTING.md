@@ -64,7 +64,7 @@ January and April. Keep "HMRC-approved", "tax-proof", "avoid tax" and income pro
 4. List it before January if possible: the demand is mostly in January.
 
 ## Etsy listing
-**Title:** UK Side Hustle Income Tracker Spreadsheet | Online Selling & Reseller Profit Log, £1,000 Trading Allowance, Self Employed
+**Title:** UK Side Hustle Income Tracker Spreadsheet, Online Selling and Reseller Profit Log, £1,000 Trading Allowance
 
 **Price:** £4
 

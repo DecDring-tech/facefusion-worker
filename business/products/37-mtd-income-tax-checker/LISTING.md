@@ -75,7 +75,7 @@ After the fixes: 0 differences on 20 more random scenarios, the reviewer's repro
 3. Screenshots: the Dashboard and the Deadlines tab.
 
 ## Etsy listing
-**Title:** Making Tax Digital Income Tax Checker UK | Do I Need MTD, Start Date and Quarterly Deadlines | Sole Trader Landlord Spreadsheet
+**Title:** Making Tax Digital for Income Tax Checker, UK Sole Trader and Landlord Deadlines Spreadsheet
 
 **Price:** £4
 
@@ -96,6 +96,6 @@ or send anything to HMRC. You'll still need software that works with MTD. Rules 
 
 What you get: 1 × Excel file (.xlsx), made for desktop Microsoft Excel. Instant download.
 
-How it was made: designed for UK sole traders and trades. The spreadsheet was built with the help of AI tools, and the formulas were checked against an independent calculation.
+How it was made: designed for UK sole traders and landlords. The spreadsheet was built with the help of AI tools, and the formulas were checked against an independent calculation.
 
-**Tags (13):** making tax digital · mtd income tax · quarterly updates · sole trader uk · self assessment · tax deadlines · landlord uk · self employed uk · small business uk · roofer spreadsheet · trades spreadsheet · tax planner · income tax uk
+**Tags (13):** making tax digital · mtd income tax · quarterly updates · sole trader uk · self assessment · tax deadlines · landlord uk · self employed uk · small business uk · landlord tax · quarterly deadlines · tax planner · income tax uk

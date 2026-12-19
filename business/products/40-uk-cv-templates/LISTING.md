@@ -39,7 +39,7 @@ There's a small footer with the name and page number, for when a CV runs to a se
 3. Screenshots: the 3 CVs side by side (already in `etsy-thumbnail.png`), and one cover letter close up.
 
 ## Etsy listing
-**Title:** UK CV Template Pack | 3 Designs with Cover Letter & References Page | Editable CV (.docx), A4, UK Spelling | Simple Professional CV
+**Title:** UK CV Template Pack, 3 Editable .docx Designs with Cover Letter and References, A4
 
 **Price:** £4
 

@@ -63,7 +63,7 @@ could stray into credit promotion or debt advice, which need FCA authorisation).
 3. Screenshots: Dashboard and Debts. Use the clean file (example data).
 
 ## Etsy listing
-**Title:** UK Debt Payoff Planner Spreadsheet | Debt Snowball & Avalanche Calculator, Debt Free Date, Credit Card Payoff Plan in £
+**Title:** UK Debt Payoff Planner Spreadsheet in £, Snowball and Avalanche Calculator, Credit Card Plan
 
 **Price:** £4
 

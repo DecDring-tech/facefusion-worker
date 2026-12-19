@@ -38,7 +38,7 @@ medical-claims policy). "ADHD" is used only as the routine's audience, the way b
 2. Screenshots aren't needed: the thumbnail and 3 previews are made from the real pages.
 
 ## Etsy listing
-**Title:** Visual Routine Cards Printable | Morning and Bedtime Routine Chart for Kids and Adults | ADHD Routine Picture Cards | A4 + US Letter
+**Title:** Visual Routine Cards Printable for Kids and Adults, Morning and Bedtime Chart, ADHD Picture Schedule
 
 **Price:** £4
 

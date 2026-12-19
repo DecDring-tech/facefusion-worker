@@ -48,7 +48,7 @@ the file, so days to go, overdue and due soon move with the buyer's date):
 3. Screenshots: Dashboard, Guests and Budget. Use the clean file (example data).
 
 ## Etsy listing
-**Title:** UK Wedding Planner Spreadsheet | Wedding Budget, Guest List & RSVP Tracker, Table Plan, Checklist | Wedding Planning Template in £
+**Title:** UK Wedding Planner Spreadsheet in £, Budget, Guest List, RSVP Tracker, Table Plan and Checklist
 
 **Price:** £5
 

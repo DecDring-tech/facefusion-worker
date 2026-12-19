@@ -58,7 +58,7 @@ It points to MoneyHelper (free, government-backed) for debt help.
 3. Screenshots: Dashboard (chart), This month, and Plan. Use the clean file (example data).
 
 ## Etsy listing
-**Title:** UK Budget Planner Spreadsheet | Monthly Budget, Expense Tracker, Savings Goals & Spending Tracker in £ | Household Budget Template
+**Title:** UK Budget Planner Spreadsheet in £, Monthly Expense and Savings Tracker for Households
 
 **Price:** £4
 

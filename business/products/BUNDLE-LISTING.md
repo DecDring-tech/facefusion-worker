@@ -181,7 +181,7 @@ biggest category found, and bundles of related planners are common in it. Honest
 
 **Price:** £9. Only say "save £3" while the individual prices really do total £12.
 
-**Title:** UK Money Planner Bundle | Budget Planner, Debt Snowball & Avalanche Payoff Planner, Side Hustle Income Tracker | Spreadsheets in £
+**Title:** UK Money Planner Bundle, Budget, Debt Payoff and Side Hustle Income Spreadsheets in £
 
 **Description:**
 Get on top of your money in pounds: plan it, pay debts off, and keep track of what you earn on the side. 3 spreadsheets in one download:
