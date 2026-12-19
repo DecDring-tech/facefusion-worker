@@ -52,16 +52,20 @@ wb = Workbook()
 s = wb.active; s.title = "Start Here"; s.column_dimensions["A"].width = 120
 lines = [
     ("Hire or Buy? Tool & Plant Calculator – is it cheaper to keep hiring it or to buy one?", H1),
-    ("For scaffold towers, access kit, mixers, nail guns, diggers, skips you could own, anything you hire more than now and then.", NORM),
+    ("For scaffold towers, access kit, mixers, nail guns, diggers: anything you hire more than now and then.", NORM),
     ("", NORM),
     ("HOW TO USE", BOLD),
     ("1. 'Settings': your business name, and (optional) the yearly interest you pay, or could earn, on money: the cost of the", NORM),
-    ("   money tied up in kit you buy. Leave it at 0% to ignore it. One item on finance? Type its rate in that item's row.", NORM),
+    ("   money tied up in kit you buy. Leave it at 0% to ignore it. One item on finance? Type its APR in that item's row (not", NORM),
+    ("   the 'flat rate' some finance quotes show, which looks about half as much).", NORM),
     ("2. 'Items': one row per thing. Hire side: the day rate, delivery and collection per hire, days per hire and hires a year.", NORM),
     ("   Buy side: the price, how many years you'd keep it, what you'd sell it for at the end, and yearly running costs if you", NORM),
     ("   own it (servicing, inspections, repairs, insurance, storage, fuel the hire price included).", NORM),
-    ("3. 'Dashboard': each item's yearly cost both ways, which is cheaper and by how much, and the break-even hire days a year.", NORM),
-    ("Use the empty rows; don't insert or delete rows. To empty a row, select its yellow cells and press Delete.", NORM),
+    ("   Hired by the week or weekend? Type that price ÷ the days. Include any damage waiver or hire insurance in the day rate.", NORM),
+    ("   Keeping it under a year? Type 1 and the price you'd sell it for after that year.", NORM),
+    ("3. 'Dashboard': each item's yearly cost both ways, which is cheaper and by how much, the break-even hire days a year, the", NORM),
+    ("   saving a year from buying the items where that's cheaper, the money needed to buy them, and a CHECKS box.", NORM),
+    ("Use the empty rows; don't insert or delete rows on any tab. To empty a row, select its yellow cells and press Delete.", NORM),
     ("Use the same VAT basis everywhere: prices without VAT if you're VAT registered, with VAT if you're not.", NORM),
     ("", NORM),
     ("COLOUR KEY", BOLD),
@@ -71,15 +75,18 @@ lines = [
     ("HOW IT WORKS IT OUT (all figures per year, before tax)", BOLD),
     ("• Hiring: hires a year × (days per hire × day rate + delivery and collection per hire).", NORM),
     ("• Owning: (price − what you'd sell it for) ÷ years you keep it, + yearly running costs, + interest on the money tied up", NORM),
-    ("  (rate × the average of the price and the end value). Owning includes nothing for your time collecting hire kit.", NORM),
-    ("• Break-even: the hire days a year at which both cost the same. Hire more days than that and buying is cheaper.", NORM),
+    ("  (an estimate: rate × the average of the price and the end value, not your actual loan interest).", NORM),
+    ("  Hiring includes nothing for your time collecting and returning it.", NORM),
+    ("• Break-even: the hire days a year at which both cost the same, if you keep hiring for the same number of days each time.", NORM),
+    ("  Hire more days than that and buying is cheaper.", NORM),
     ("• 'Close call' = within 10% of each other: then the things the sums leave out matter more.", NORM),
     ("", NORM),
     ("WHAT THE SUMS LEAVE OUT", BOLD),
     ("• Tax: hire is a business expense; bought kit usually gets tax relief too, but at different times. Not worked out here:", NORM),
     ("  ask your accountant. This is not tax or financial advice.", NORM),
-    ("• Owning means you're responsible for its safety checks: e.g. lifting equipment and some access kit need inspections by", NORM),
-    ("  law (see HSE guidance on PUWER and LOLER). Put their cost in running costs. Hire firms usually include them.", NORM),
+    ("• Owning means you're responsible for keeping it safe and inspected: e.g. towers and other access kit (Work at Height", NORM),
+    ("  Regulations 2005) and lifting equipment (LOLER), and all work equipment (PUWER): see HSE guidance. Put the cost of", NORM),
+    ("  inspections in running costs. Hiring doesn't remove your own duties as the user (e.g. checks after putting it up).", NORM),
     ("• Theft, breakdowns and downtime, storage space, newer models, and having it on the day you need it.", NORM),
     ("", NORM),
     ("• Made for desktop Microsoft Excel. Uses only long-standing functions and no macros. Not tested in Google Sheets or Numbers.", NORM),
@@ -98,7 +105,7 @@ S["A1"] = "Settings"; S["A1"].font = H1
 S["A4"] = "Business name"; S["B4"] = "Example Roofing"
 S["A5"] = "Cost of money (yearly interest %)"; S["B5"] = 0
 S["C5"] = "Optional. 0% ignores it. E.g. your loan or overdraft rate, or what the cash could earn."
-S["E3"] = "Used"; S["E3"].font = GREY
+S["E3"] = "Used (hidden)"; S["E3"].font = GREY; S.column_dimensions["E"].hidden = True
 S["E5"] = '=IF(ISERROR(B5),0,IF(AND(ISNUMBER(B5),B5>=0,B5<=0.3),B5,0))'; S["E5"].number_format = PCT
 for c in ("B4", "B5"):
     S[c].font = BLUE; S[c].fill = INFILL; S[c].border = BOX
@@ -146,7 +153,7 @@ for r in range(R1, R2 + 1):
         (f"SUMPRODUCT(--ISERROR(A{r}:K{r}))>0", '"ERROR VALUE IN ROW: RETYPE IT"'),
         (f'{g["any"]}=0', '""'),
         (f'{g["name key"]}=""', '"NO NAME"'),
-        (f'COUNTIF({ir("name key")},{esc(g["name key"])})>1', '"SAME NAME TWICE"'),
+        (f'SUMPRODUCT(--({ir("name key")}={g["name key"]}))>1', '"SAME NAME TWICE"'),
         (blank(f"B{r}"), '"TYPE THE HIRE DAY RATE"'),
         (bad(f"B{r}", 0, 1000000), '"DAY RATE: A NUMBER, 0 OR MORE"'),
         (bad(f"C{r}", 0, 1000000), '"DELIVERY: A NUMBER, 0 OR MORE (OR EMPTY)"'),
@@ -158,11 +165,11 @@ for r in range(R1, R2 + 1):
         (blank(f"F{r}"), '"TYPE THE PRICE TO BUY"'),
         (bad(f"F{r}", 0, 100000000), '"PRICE: A NUMBER, 0 OR MORE"'),
         (blank(f"G{r}"), '"TYPE THE YEARS YOU\'D KEEP IT"'),
-        (bad(f"G{r}", 0.5, 50), '"YEARS: 0.5 TO 50"'),
+        (bad(f"G{r}", 1, 50), '"YEARS: 1 TO 50 (UNDER A YEAR: TYPE 1)"'),
         (bad(f"H{r}", 0, 100000000), '"END VALUE: A NUMBER, 0 OR MORE (OR EMPTY)"'),
         (f"N(H{r})>N(F{r})", '"END VALUE IS MORE THAN THE PRICE"'),
         (bad(f"I{r}", 0, 100000000), '"RUNNING COSTS: A NUMBER, 0 OR MORE (OR EMPTY)"'),
-        (bad(f"J{r}", 0, 0.3), '"INTEREST: 0% TO 30% (OR EMPTY)"'),
+        (bad(f"J{r}", 0, 0.3), '"INTEREST: 0% TO 30% (TYPE 6% NOT 6), OR EMPTY"'),
         (f'N(B{r})+N(C{r})=0', '"HIRE COSTS NOTHING? CHECK THE DAY RATE"'),
     ], '"OK"')
     ok = g["ok"]
@@ -187,7 +194,7 @@ for r in range(R1, R2 + 1):
     It[f"O{r}"] = f'={g["verdict"]}'
     It[f"P{r}"] = f'=IF({ok}<>1,"",{g["be"]})'
     It[f"Q{r}"] = f'={g["check"]}'
-    It[g["typed over"]] = (f'=IFERROR(IF(OR(Q{r}<>{g["check"]},O{r}<>{g["verdict"]}),1,IF({ok}<>1,0,IF(OR(N(L{r})<>{g["days"]},'
+    It[g["typed over"]] = (f'=IFERROR(IF(OR(Q{r}<>{g["check"]},O{r}<>{g["verdict"]}),1,IF({ok}<>1,IF(L{r}&M{r}&N{r}&P{r}<>"",1,0),IF(OR(N(L{r})<>{g["days"]},'
                            f'N(M{r})<>{g["hire"]},N(N{r})<>{g["own"]},N(P{r})<>{g["be"]}),1,0))),1)')
     for col in "ABCDEFGHIJK":
         c = It[f"{col}{r}"]; c.font = BLUE; c.fill = INFILL; c.border = BOX
@@ -205,8 +212,8 @@ It.column_dimensions.group(H["any"], H[help_[-1]], hidden=True)
 It.freeze_panes = "B6"
 It.conditional_formatting.add(f"Q{R1}:Q{R2}", FormulaRule(formula=[f'AND($Q{R1}<>"",$Q{R1}<>"OK")'], fill=PINK))
 It.conditional_formatting.add(f"O{R1}:O{R2}", FormulaRule(formula=[f'ISNUMBER(SEARCH("close call",$O{R1}))'], fill=AMBER))
-for rng_, lo, hi, msg in ((f"B{R1}:C{R2}", "0", "1000000", "An amount, 0 or more."), (f"D{R1}:E{R2}", "0", "366", "0 to 366."),
-                          (f"F{R1}:F{R2}", "0", "100000000", "An amount, 0 or more."), (f"G{R1}:G{R2}", "0.5", "50", "0.5 to 50 years."),
+for rng_, lo, hi, msg in ((f"B{R1}:C{R2}", "0", "1000000", "An amount, 0 or more."), (f"D{R1}:D{R2}", "0.5", "366", "0.5 to 366 days."), (f"E{R1}:E{R2}", "0", "366", "0 to 366."),
+                          (f"F{R1}:F{R2}", "0", "100000000", "An amount, 0 or more."), (f"G{R1}:G{R2}", "1", "50", "1 to 50 years."),
                           (f"H{R1}:I{R2}", "0", "100000000", "An amount, 0 or more."), (f"J{R1}:J{R2}", "0", "0.3", "0% to 30%.")):
     dv = DataValidation(type="decimal", operator="between", formula1=lo, formula2=hi, allow_blank=True,
                         showErrorMessage=True, errorTitle="Check", error=msg)
@@ -248,12 +255,18 @@ for k in range(1, NR + 1):
             c.number_format = '0.0'
         if j == 2:
             c.number_format = '0.#'
+for k in range(1, NR + 1):
+    r = 4 + k
+    exp = [f'IFERROR(IF(INDEX({ir("ok")},{k})<>1,"",INDEX({IN}!${col}${R1}:${col}${R2},{k})),"")' for col in ["A", "L", "M", "N", "O", "P"]]
+    Db[f"I{r}"] = "=IFERROR(IF(OR(" + ",".join(f'{CL_(j)}{r}&""<>{e}&""' for j, e in enumerate(exp, 1)) + "),1,0),1)"
+    Db[f"I{r}"].font = GREY
 Db.conditional_formatting.add(f"E5:E{4 + NR}", FormulaRule(formula=['ISNUMBER(SEARCH("close call",$E5))'], fill=AMBER))
 TR = 5 + NR
-Db[f"A{TR}"] = "Saving a year if you buy where buying is cheaper"; Db[f"A{TR}"].font = BOLD
-Db[f"D{TR}"] = f'=SUMPRODUCT(({ir("ok")}=1)*({ir("own")}<{ir("hire")})*({ir("hire")}-{ir("own")}))'
+Db[f"A{TR}"] = "Saving a year if you buy where buying is cheaper (close calls included)"; Db[f"A{TR}"].font = BOLD
+SAVE = f'SUMPRODUCT(({ir("ok")}=1)*({ir("hire")}-{ir("own")}>=1)*({ir("hire")}-{ir("own")}))'
+Db[f"D{TR}"] = "=" + SAVE
 Db[f"A{TR + 1}"] = "Money needed to buy those items"
-Db[f"D{TR + 1}"] = f'=SUMPRODUCT(({ir("ok")}=1)*({ir("own")}<{ir("hire")})*{ir("price")})'
+Db[f"D{TR + 1}"] = f'=SUMPRODUCT(({ir("ok")}=1)*({ir("hire")}-{ir("own")}>=1)*{ir("price")})'
 for rr in (TR, TR + 1):
     Db[f"D{rr}"].number_format = GBP0; Db[f"D{rr}"].fill = OUTFILL; Db[f"D{rr}"].border = BOX
 Db[f"D{TR}"].font = BOLD
@@ -264,9 +277,13 @@ Db[f"H{CK}"] = ('=IF(Settings!B7<>"All OK","Settings: "&Settings!B7&" ","")'
                 f'&IF(COUNTIF({IN}!$Q${R1}:$Q${R2},"?*")-COUNTIF({IN}!$Q${R1}:$Q${R2},"OK")>0,'
                 f'(COUNTIF({IN}!$Q${R1}:$Q${R2},"?*")-COUNTIF({IN}!$Q${R1}:$Q${R2},"OK"))&" Items row(s) need fixing (left out): see the Check column. ","")'
                 f'&IF(ROWS({IN}!$A$1:$A${R2})<>{R2},"Rows were inserted or deleted on Items: undo it (Ctrl+Z). To empty a row, select its yellow cells and press Delete. ","")'
+                f'&IF(ROWS(Dashboard!$A$1:$A${4 + NR})<>{4 + NR},"Rows were deleted or inserted on the Dashboard: undo it (Ctrl+Z). ","")'
                 f'&IF(SUM({ir("typed over")})>0,"A green (worked-out) cell on Items has been typed over: copy the formula back from the row above. ","")'
+                f'&IF(IFERROR(OR(SUM(I5:I{4 + NR})>0,D{TR}<>{SAVE},D{TR + 1}<>SUMPRODUCT(({ir("ok")}=1)*({ir("hire")}-{ir("own")}>=1)*{ir("price")})),TRUE),'
+                f'"A Dashboard figure has been typed over: undo it (Ctrl+Z). ","")'
+                f'&IF(IFERROR(Settings!E5<>IF(AND(ISNUMBER(Settings!B5),Settings!B5>=0,Settings!B5<=0.3),Settings!B5,0),TRUE),"Settings: a hidden cell has been changed: use B5. ","")'
                 f'&IF(COUNTA({IN}!$A${R2 + 1}:$K$1048576)>0,"Something is typed below row {R2} on Items: it is left out. ","")')
-Db[f"H{CK}"].font = GREY; Db.column_dimensions["H"].hidden = True
+Db[f"H{CK}"].font = GREY; Db.column_dimensions["H"].hidden = True; Db.column_dimensions["I"].hidden = True
 Db[f"A{CK}"] = "CHECKS"; Db[f"A{CK}"].font = BOLD; Db[f"A{CK}"].alignment = Alignment(vertical="top")
 Db.merge_cells(f"B{CK}:F{CK + 1}")
 Db[f"B{CK}"] = f'=IF(H{CK}="","All OK",TRIM(H{CK}))'; Db[f"B{CK}"].font = BOLD; Db[f"B{CK}"].border = BOX
