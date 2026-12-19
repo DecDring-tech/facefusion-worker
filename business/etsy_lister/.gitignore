@@ -8,3 +8,4 @@ state.json.tmp
 plan.json
 build/
 __pycache__/
+.auth_pending.json

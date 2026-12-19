@@ -59,6 +59,6 @@ The example details (Sam Taylor) are made up: type over them with your own.
 
 Please note: these are templates to help you lay out your own CV. They don't guarantee an interview or a job.
 
-How it was made: the templates and example text were made with the help of AI tools, and checked by hand.
+How it was made: the templates and example text were made with the help of AI tools, and every page was checked for layout and spelling.
 
 **Tags (13):** cv template · uk cv · cv template uk · cover letter · references page · editable cv · professional cv · simple cv · a4 cv · modern cv · minimal cv · job application · cv design

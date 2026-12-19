@@ -34,7 +34,7 @@ all made from the real files with example data. The lister uploads them in that 
 
 
 Rules to keep the shop safe (from `../03-marketplace-products-research.md`):
-- A real person (you) must be involved in every product: you test it on real jobs, and you look over and publish every listing yourself. Claude's lister (`business/etsy_lister/`) only uses Etsy's official API to make DRAFTS of named products in your own shop; nothing goes live until you've checked the draft, answered Etsy's "how it was made" AI question and pressed publish (or told Claude "publish NN" after checking it). No mass auto-posting.
+- A real person (you) must be involved in every product: you test it on real jobs, and you look over and publish every listing yourself. Claude's lister (`business/etsy_lister/`) only uses Etsy's official API to make DRAFTS of named products in your own shop; nothing goes live until you've checked it (the one-page review in `../review-page/` counts) and told Claude "publish", or pressed publish yourself. No mass auto-posting: wave 1 goes live over 5 days.
 - Disclose AI use on every listing (the "How it was made" line is already in each `LISTING.md`) and tick Etsy's AI question honestly.
 - No brand names in titles, tags or images (Marley, Redland, Checkatrade, HMRC logo, Excel logo…). Writing "made for Microsoft Excel" in the description is fine. Only add "works in Google Sheets" for a file once it has been checked there.
 - No fake reviews, and don't ask friends to buy and review — that's illegal (DMCC Act 2024) and against Etsy's rules.

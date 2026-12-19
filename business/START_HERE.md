@@ -2,7 +2,7 @@
 
 ## ⚡ SHORT PATH (19 Dec 2026, evening) — your whole job is 3 steps
 1. Open the Etsy shop at etsy.com/sell in your own name (ID, bank, card; ~30 min).
-2. Make the developer app at developers.etsy.com, tell Claude "done", put the two codes in the secure form Claude sends, click Allow once.
+2. Make the developer app at developers.etsy.com. Send Claude "done" + the keystring (public app id); the shared secret goes only in the secure form Claude sends. Click Allow once.
 3. Look through the six listings on one page (`review-page/index.html`, also a private claude.ai page Claude made) and say "publish".
 Claude then uploads everything and puts them live on the planned days. The Excel/Word test day (`products/TEST_DAY.md`) is now
 optional: the files were tested in LibreOffice, not in Microsoft Excel/Word, and any buyer problem gets a fixed file.

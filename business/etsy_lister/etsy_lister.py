@@ -42,6 +42,8 @@ PRODUCTS_DIR = REPO / "business" / "products"
 PLAN_PATH = HERE / "plan.json"
 STATE_PATH = HERE / "state.json"
 TOKENS_PATH = HERE / ".tokens.json"
+PENDING_AUTH_PATH = HERE / ".auth_pending.json"   # PKCE verifier between `auth --start` and `auth --finish`
+SHOP_SETUP_PATH = REPO / "business" / "products" / "SHOP_SETUP.md"
 BUILD_DIR = HERE / "build"
 
 # =====================================================================================================
@@ -56,7 +58,7 @@ BUILD_DIR = HERE / "build"
 API_BASE = "https://api.etsy.com/v3/application"                # A, T, S
 AUTHORIZE_URL = "https://www.etsy.com/oauth/connect"             # A, S
 TOKEN_URL = "https://api.etsy.com/v3/public/oauth/token"         # A (S lists openapi.etsy.com; same API)
-SCOPES = ["listings_r", "listings_w", "shops_r"]                 # A (scope names), S (listings_w on writes)
+SCOPES = ["listings_r", "listings_w", "shops_r", "shops_w"]     # A (scope names), S (listings_w on writes; shops_w for updateShop)
 DEFAULT_REDIRECT_URI = "https://localhost:3003/etsy-callback"    # A: must start https:// and match the app exactly
 # x-api-key is "keystring:shared_secret" on every request (A, T, S securitySchemes.api_key)
 
@@ -668,6 +670,16 @@ def publish_item(client, shop_id, item, state, state_path=STATE_PATH, log=print)
 
 
 # ------------------------------------------------------------------------------------------------ commands
+def _client():
+    """The keystring is the app's public id (it is in every Etsy approval link). The shared secret comes from
+    ETSY_SHARED_SECRET, or, in a Claude cloud session with ETSY_VIA_PROXY=1, the session's network proxy puts the real
+    `keystring:shared_secret` into the x-api-key header itself, so the secret is never in this process."""
+    secret = os.environ.get("ETSY_SHARED_SECRET", "").strip()
+    if not secret and os.environ.get("ETSY_VIA_PROXY") == "1":
+        secret = "set-by-proxy"
+    return Etsy(_env("ETSY_API_KEY"), secret)
+
+
 def _env(name, required=True):
     v = os.environ.get(name, "").strip()
     if required and not v:
@@ -706,7 +718,7 @@ def cmd_list(args):
     shop = os.environ.get("ETSY_SHOP_ID", "").strip() or "{ETSY_SHOP_ID}"
     state = load_state()
     if args.create:
-        client = Etsy(_env("ETSY_API_KEY"), _env("ETSY_SHARED_SECRET"))
+        client = _client()
         shop = _env("ETSY_SHOP_ID")
         for it in items:
             print("== %s %s" % (it["id"], it["title"]))
@@ -760,7 +772,7 @@ def cmd_publish(args):
         print("Would set these drafts LIVE (each costs Etsy's listing fee): %s\nAdd --yes to do it."
               % " ".join(i["id"] for i in items))
         return 0
-    client = Etsy(_env("ETSY_API_KEY"), _env("ETSY_SHARED_SECRET"))
+    client = _client()
     shop = _env("ETSY_SHOP_ID")
     state = load_state()
     for it in items:
@@ -786,12 +798,17 @@ def parse_redirect(pasted, expected_state):
 
 
 def cmd_auth(args):
-    client = Etsy(_env("ETSY_API_KEY"), _env("ETSY_SHARED_SECRET"))
+    client = _client()
     redirect = os.environ.get("ETSY_REDIRECT_URI", "").strip() or DEFAULT_REDIRECT_URI
     if TOKENS_PATH.is_file() and not args.force:
         client.access_token()   # refreshes if needed
         print("Already approved; token is valid (refreshed if it had expired). Use --force to approve again.")
         return 0
+    if args.finish:
+        pend = json.loads(PENDING_AUTH_PATH.read_text()) if PENDING_AUTH_PATH.is_file() else None
+        if not pend:
+            raise SystemExit("Run `auth --start` first.")
+        return _finish_auth(client, args.finish, pend["state"], pend["verifier"], pend["redirect"])
     verifier, challenge = pkce_pair()
     state = secrets.token_urlsafe(16)
     url = AUTHORIZE_URL + "?" + urllib.parse.urlencode({
@@ -802,11 +819,21 @@ def cmd_auth(args):
     print("   " + url + "\n")
     print("2. Your browser then goes to %s... and may show 'can't connect' — that's fine." % redirect)
     print("   Copy the WHOLE address from the address bar and paste it here (in this terminal, not in a chat).\n")
-    pasted = input("Paste the address here: ")
+    if args.start:
+        PENDING_AUTH_PATH.write_text(json.dumps({"state": state, "verifier": verifier, "redirect": redirect}))
+        os.chmod(PENDING_AUTH_PATH, 0o600)
+        print("Then run:  python3 etsy_lister.py auth --finish '<the whole address>'  (the code in it works once, "
+              "only with this machine's saved verifier, and expires in minutes)")
+        return 0
+    return _finish_auth(client, input("Paste the address here: "), state, verifier, redirect)
+
+
+def _finish_auth(client, pasted, state, verifier, redirect):
     code = parse_redirect(pasted, state)
     tok = client.token_request({"grant_type": "authorization_code", "client_id": client.keystring,
                                 "redirect_uri": redirect, "code": code, "code_verifier": verifier})
     client.save_tokens(tok)
+    PENDING_AUTH_PATH.unlink(missing_ok=True)
     print("Approved. Saved to %s (private; never commit it)." % TOKENS_PATH.name)
     try:
         me = client.call("GET", "/users/me")
@@ -816,8 +843,30 @@ def cmd_auth(args):
     return 0
 
 
+def shop_announcement(path=SHOP_SETUP_PATH):
+    """The announcement text from SHOP_SETUP.md section 0 (one paragraph after '**Announcement:**')."""
+    m = re.search(r"\*\*Announcement:\*\*(.*?)(?:\n_|\n\n)", Path(path).read_text(), re.S)
+    if not m:
+        raise SystemExit("No **Announcement:** paragraph found in %s" % path)
+    return " ".join(m.group(1).split())
+
+
+def cmd_shop_text(args):
+    text = shop_announcement()
+    if len(text) > 5000:   # VERIFY: Etsy's announcement limit; ours is far shorter
+        raise SystemExit("Announcement too long")
+    if not args.yes:
+        print("Would set the shop announcement to:\n  %s\nAdd --yes to do it." % text)
+        return 0
+    client = _client()
+    # updateShop: PUT /shops/{shop_id}, form field `announcement`, scope shops_w (S; VERIFY on first use)
+    client.call("PUT", "/shops/%s" % _env("ETSY_SHOP_ID"), form={"announcement": text})
+    print("Shop announcement set.")
+    return 0
+
+
 def cmd_taxonomy(args):
-    client = Etsy(_env("ETSY_API_KEY"), _env("ETSY_SHARED_SECRET"))
+    client = _client()
     res = client.call("GET", "/seller-taxonomy/nodes", auth=False)
     rows = []
 
@@ -842,6 +891,11 @@ def main(argv=None):
     p.add_argument("--strict", action="store_true", help="exit 1 if any listing has errors")
     p = sub.add_parser("auth", help="one-time Etsy approval (PKCE)")
     p.add_argument("--force", action="store_true")
+    g = p.add_mutually_exclusive_group()
+    g.add_argument("--start", action="store_true", help="print the approval link and save the verifier (cloud use)")
+    g.add_argument("--finish", metavar="ADDRESS", help="finish with the address Etsy sent the browser to")
+    p = sub.add_parser("shop-text", help="set the shop announcement from SHOP_SETUP.md section 0 (needs --yes)")
+    p.add_argument("--yes", action="store_true")
     p = sub.add_parser("taxonomy", help="search Etsy seller categories")
     p.add_argument("--search", nargs="*", default=["template"])
     p = sub.add_parser("list", help="dry-run (default) or create DRAFT listings")
@@ -858,7 +912,7 @@ def main(argv=None):
         ap.print_help()
         return 0
     return {"parse": cmd_parse, "auth": cmd_auth, "taxonomy": cmd_taxonomy, "list": cmd_list,
-            "publish": cmd_publish}[args.cmd](args)
+            "publish": cmd_publish, "shop-text": cmd_shop_text}[args.cmd](args)
 
 
 if __name__ == "__main__":

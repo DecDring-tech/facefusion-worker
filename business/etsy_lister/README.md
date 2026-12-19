@@ -10,6 +10,21 @@ press Publish (or tell Claude to publish that product). See `../products/SHOP_SE
 
 ---
 
+## Cloud route (19 Dec 2026): Claude runs it, Dec never opens a terminal
+1. Dec opens the shop and makes the app (steps 1–2 below), then tells Claude "done" plus the app's **keystring**. The keystring
+   is the app's public id: it appears in the Etsy approval link anyway. The **shared secret is never put in chat**.
+2. Claude calls the secure credential form for host `api.etsy.com`, header `x-api-key`. Dec types `keystring:shared_secret`
+   (the two codes joined by a colon) into the form. The session's network proxy adds that header to every call; this
+   process only ever holds a placeholder (`ETSY_VIA_PROXY=1`).
+3. Claude runs `ETSY_VIA_PROXY=1 ETSY_API_KEY=<keystring> python3 etsy_lister.py auth --start` and sends Dec the link.
+   Dec clicks **Allow**. The browser then shows "can't connect" at localhost. That's expected. Dec copies that whole address and
+   sends it to Claude. The code in it works once, only with the verifier saved on Claude's machine, and expires in minutes.
+   Claude runs `auth --finish '<address>'`.
+4. Claude runs `shop-text --yes` (shop announcement), `list 43 37 --create`, then `publish 43 37 --yes`, and the
+   rest on the days in `../products/SHOP_SETUP.md` §0, after Dec has looked through `../review-page/` and said "publish".
+⏳ The approval (`.tokens.json`) lives only on Claude's cloud machine. If that machine is replaced, step 3 is done again
+(one more Allow click). `state.json` (listing ids) is also not in git, so Claude copies each new listing id into `../WORK_LOG.md` to rebuild it if needed.
+
 ## What YOU have to do (about 1 hour, once)
 
 ### 1. Open your Etsy shop (in your own name)

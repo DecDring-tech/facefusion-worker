@@ -224,6 +224,51 @@ class TestAuthBits(unittest.TestCase):
         self.assertEqual(el.parse_redirect("  abc123 \n", "xyz"), "abc123")
 
 
+class TestCloudMode(Base):
+    def test_auth_start_then_finish(self):
+        pend, toks = self.tmp / "pend.json", self.tmp / "new_tokens.json"
+        fake = self.fake
+        real = el.Etsy
+        mk = lambda k, s, **kw: real(k, s, tokens_path=toks, transport=fake, clock=lambda: 1.9e9)
+        env = {"ETSY_API_KEY": "KEYSTRING", "ETSY_VIA_PROXY": "1"}
+        with mock.patch.dict("os.environ", env, clear=True), mock.patch.object(el, "PENDING_AUTH_PATH", pend), \
+                mock.patch.object(el, "TOKENS_PATH", toks), mock.patch.object(el, "Etsy", side_effect=mk), \
+                mock.patch("builtins.print") as pr:
+            self.assertEqual(el.main(["auth", "--start"]), 0)
+            link = [c.args[0] for c in pr.call_args_list if "oauth/connect" in str(c.args[0])][0]
+            q = urllib.parse.parse_qs(urllib.parse.urlparse(link.strip()).query)
+            self.assertEqual(q["client_id"], ["KEYSTRING"])
+            self.assertIn("shops_w", q["scope"][0])
+            st = json.loads(pend.read_text())["state"]
+            with self.assertRaises(SystemExit):   # wrong state is refused
+                el.main(["auth", "--finish", "https://localhost:3003/etsy-callback?code=c1&state=bad"])
+            el.main(["auth", "--finish", "https://localhost:3003/etsy-callback?code=c1&state=" + st])
+        self.assertTrue(toks.is_file())
+        self.assertFalse(pend.exists())
+        body = urllib.parse.parse_qs(self.fake.calls[0]["body"].decode())
+        self.assertEqual(body["code"], ["c1"])
+        self.assertEqual(body["client_id"], ["KEYSTRING"])
+        # the secret never reaches this process: the header carries the proxy placeholder
+        self.assertEqual(self.fake.calls[1]["headers"]["x-api-key"], "KEYSTRING:set-by-proxy")
+
+    def test_no_secret_and_no_proxy_stops(self):
+        with mock.patch.dict("os.environ", {"ETSY_API_KEY": "K"}, clear=True), self.assertRaises(SystemExit):
+            el._client()
+
+    def test_shop_text(self):
+        ann = el.shop_announcement()
+        self.assertTrue(ann.startswith("New for January"))
+        self.assertNotIn("Change it in February", ann)
+        with mock.patch.dict("os.environ", {"ETSY_API_KEY": "K", "ETSY_SHARED_SECRET": "S", "ETSY_SHOP_ID": "123"}), \
+                mock.patch.object(el, "Etsy", return_value=self.client), mock.patch("builtins.print"):
+            el.main(["shop-text"])
+            self.assertEqual(self.fake.calls, [])   # without --yes nothing is sent
+            el.main(["shop-text", "--yes"])
+        c = self.fake.calls[-1]
+        self.assertEqual((c["method"], c["url"]), ("PUT", el.API_BASE + "/shops/123"))
+        self.assertEqual(urllib.parse.parse_qs(c["body"].decode())["announcement"], [ann])
+
+
 class TestRealListings(unittest.TestCase):
     """Parses the real business/products files (read-only)."""
 
