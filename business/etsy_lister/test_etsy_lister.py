@@ -266,7 +266,10 @@ class TestCloudMode(Base):
             el.main(["shop-text", "--yes"])
         c = self.fake.calls[-1]
         self.assertEqual((c["method"], c["url"]), ("PUT", el.API_BASE + "/shops/123"))
-        self.assertEqual(urllib.parse.parse_qs(c["body"].decode())["announcement"], [ann])
+        body = urllib.parse.parse_qs(c["body"].decode())
+        self.assertEqual(body["announcement"], [ann])
+        self.assertTrue(body["digital_sale_message"][0].startswith("Thank you for your order."))
+        self.assertTrue(body["digital_sale_message"][0].endswith("refund you."))
 
 
 class TestRealListings(unittest.TestCase):

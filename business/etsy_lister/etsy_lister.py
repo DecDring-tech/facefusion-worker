@@ -277,7 +277,7 @@ def parse_bundles(path, products):
         bimg = products_dir_for_bundles(path) / "bundles" / ("%s-thumbnail.png" % rec["id"])
         if bimg.exists():
             rec["images"].append(str(bimg.relative_to(REPO)) if bimg.is_absolute() else str(bimg))
-        rec["zip_as"] = "%s.zip" % re.sub(r"[^A-Za-z0-9]+", "-", (rec["title"] or rec["id"]).split("|")[0]).strip("-")
+        rec["zip_as"] = "%s.zip" % re.sub(r"[^A-Za-z0-9]+", "-", re.split(r"[|,]", rec["title"] or rec["id"])[0]).strip("-")
         rec["warnings"].append("list only after its products are tested and live: %s" % ", ".join(rec["components"]))
         rec["warnings"].append("files are sent as one .zip (%s) because a listing takes at most %d files"
                                % (rec["zip_as"], DIGITAL_FILES_MAX))
@@ -818,7 +818,11 @@ def cmd_auth(args):
     print("1. Open this link in the browser where you're logged in to YOUR Etsy shop, and click 'Allow access':\n")
     print("   " + url + "\n")
     print("2. Your browser then goes to %s... and may show 'can't connect' — that's fine." % redirect)
-    print("   Copy the WHOLE address from the address bar and paste it here (in this terminal, not in a chat).\n")
+    if args.start:
+        print("   Copy the WHOLE address from the address bar and send it back to whoever runs this tool (the code in"
+              " it is single-use and useless without this machine's saved verifier).\n")
+    else:
+        print("   Copy the WHOLE address from the address bar and paste it here.\n")
     if args.start:
         PENDING_AUTH_PATH.write_text(json.dumps({"state": state, "verifier": verifier, "redirect": redirect}))
         os.chmod(PENDING_AUTH_PATH, 0o600)
@@ -851,17 +855,27 @@ def shop_announcement(path=SHOP_SETUP_PATH):
     return " ".join(m.group(1).split())
 
 
+def digital_sale_message(path=SHOP_SETUP_PATH):
+    """The buyer message from SHOP_SETUP.md section 0 (paragraph after '**Message to buyers of digital items**')."""
+    m = re.search(r"\*\*Message to buyers of digital items\*\*[^\n]*\n(.*?)\n\n", Path(path).read_text(), re.S)
+    if not m:
+        raise SystemExit("No buyer message found in %s" % path)
+    return " ".join(m.group(1).split())
+
+
 def cmd_shop_text(args):
     text = shop_announcement()
+    dmsg = digital_sale_message()
     if len(text) > 5000:   # VERIFY: Etsy's announcement limit; ours is far shorter
         raise SystemExit("Announcement too long")
     if not args.yes:
-        print("Would set the shop announcement to:\n  %s\nAdd --yes to do it." % text)
+        print("Would set the shop announcement to:\n  %s\nand the message to buyers of digital items to:\n  %s\n"
+              "Add --yes to do it." % (text, dmsg))
         return 0
     client = _client()
-    # updateShop: PUT /shops/{shop_id}, form field `announcement`, scope shops_w (S; VERIFY on first use)
-    client.call("PUT", "/shops/%s" % _env("ETSY_SHOP_ID"), form={"announcement": text})
-    print("Shop announcement set.")
+    # updateShop: PUT /shops/{shop_id}, form fields `announcement`, `digital_sale_message`, scope shops_w (S; VERIFY on first use)
+    client.call("PUT", "/shops/%s" % _env("ETSY_SHOP_ID"), form={"announcement": text, "digital_sale_message": dmsg})
+    print("Shop announcement and buyer message set.")
     return 0
 
 

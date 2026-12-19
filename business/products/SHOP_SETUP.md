@@ -9,6 +9,12 @@ About text from LAUNCH_PLAN §2, and the announcement, FAQ and launch order belo
 platform reporting thresholds) and a Making Tax Digital checker. Instant downloads, in pounds, made for Microsoft Excel.
 _(Change it in February to the budget and debt planners.)_
 
+**Message to buyers of digital items** (Etsy shows it with the download; set by `etsy_lister.py shop-text`):
+Thank you for your order. Your files are under Purchases and reviews on Etsy (on a computer is easiest). The spreadsheets are made
+for Microsoft Excel on a computer: open the 'Start Here' tab first, clear the example data and type your own. Pink cells mean
+something needs checking, and the CHECKS line says where. If anything doesn't open or look right, message me and I'll fix it or
+refund you.
+
 **FAQ (paste into the shop's FAQ):**
 - **What do I need to open the files?** The spreadsheets are made for Microsoft Excel on a computer, and the CV pack for Microsoft Word.
   They aren't made for Google Sheets, Apple Numbers or phones. (Only change this once a file has been opened and checked there.)
