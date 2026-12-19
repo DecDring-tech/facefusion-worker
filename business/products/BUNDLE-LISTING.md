@@ -95,3 +95,28 @@ Record-keeping templates, not legal, insurance or tax advice: each file's Start 
 How it was made: designed for UK roofers. Built with the help of AI tools.
 
 **Tags (13):** roofer bundle · roofing templates · skip hire tracker · scaffold hire · inspection report · waste transfer note · van stock · repeat work · roofer spreadsheet · trades spreadsheet · small business uk · self employed uk · spreadsheet template
+
+# Bundle 5 — Win It, Book It, Bill It Bundle (list AFTER 07, 20, 21, 27, 28 are tested and live)
+
+**Contents:** 21 enquiry & marketing tracker (£7) + 07 quote & invoice template (£7) + 28 job booking diary & work planner (£6)
++ 27 job variations & extras log (£5) + 20 late payment & invoice chaser (£7) = £32 separately.
+Overlap: 07 is also in Bundle 1; 20 and 21 are also in Bundle 3. Say so in the shop FAQ so nobody buys the same file twice.
+
+**Price:** £20. Only say "save £12" while the individual prices really do total £32.
+
+**Title:** Roofer Job Admin Bundle UK | Enquiry Tracker, Quote & Invoice, Job Booking Diary, Variations Log, Late Payment Chaser
+
+**Description:**
+From the first phone call to getting paid. 5 spreadsheets in one download:
+• Enquiry & marketing tracker (where your work comes from, quotes won, cost per job won)
+• Quote & invoice template (no VAT, VAT, or CIS reverse charge)
+• Job booking diary & work planner (finish dates that skip weekends and bank holidays, clash check, weeks booked ahead)
+• Job variations & extras log (every extra: price, yes or no, who agreed and how, done, invoiced)
+• Late payment & invoice chaser (who owes what, chase dates, business-to-business late payment interest)
+
+Excel files, made for desktop Microsoft Excel (not tested in Google Sheets or Numbers). Instant download.
+Record-keeping templates, not legal or tax advice: each file's Start Here tab points to the official guidance.
+Some files are also in our other bundles: check before you buy.
+How it was made: designed for UK roofers. Built with the help of AI tools.
+
+**Tags (13):** roofer bundle · roofing templates · job planner · quote template · invoice template · variations log · late payment · enquiry tracker · roofer spreadsheet · trades spreadsheet · small business uk · self employed uk · spreadsheet template
