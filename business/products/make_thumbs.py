@@ -8,6 +8,9 @@ SOFFICE = "/root/.claude/skills/synced/48cc2af2-5ee5-4080-b7ea-030a3a4242e1_ae0e
 
 # product folder, file, page of the rendered PDF to show, title, bullets
 JOBS = [
+    ("32-supplier-statement-checker", "Supplier-Invoice-and-Statement-Checker.xlsx", 2,
+     "Supplier Invoices & Statements", ["What you owe each supplier", "Overdue and due this week", "Does their statement match?",
+                                        "Disputed invoices kept apart"], ".xlsx spreadsheet · UK", "Example data shown"),
     ("31-simplified-expenses-checker", "Van-Mileage-vs-Actual-Costs-Checker-UK.xlsx", 2,
      "Van Mileage vs Actual Costs", ["55p a mile or real costs: which is more?", "Which method you're allowed",
                                     "Parking and tolls on top", "Working from home flat rate"], ".xlsx spreadsheet · UK", "Example data shown"),
