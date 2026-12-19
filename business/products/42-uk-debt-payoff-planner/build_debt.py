@@ -61,7 +61,7 @@ def outc(c, fmt=None):
 wb = Workbook()
 s = wb.active; s.title = "Start Here"; s.column_dimensions["A"].width = 118
 lines = [
-    ("UK Debt Payoff Planner – see when you'll be debt-free, and whether snowball or avalanche suits you", H1),
+    ("UK Debt Payoff Planner – see when you could be debt-free, and compare the snowball and avalanche methods", H1),
     ("", NORM),
     ("HOW TO USE (about 10 minutes)", BOLD),
     ("1. 'Debts': each debt's name, what you owe now, its interest rate (APR %) and the minimum monthly payment. Up to 10.", NORM),
@@ -71,14 +71,17 @@ lines = [
     ("", NORM),
     ("THE TWO METHODS", BOLD),
     ("• Both pay every minimum each month, then put all the money left over on ONE debt at a time until it's cleared, then the next.", NORM),
-    ("• Snowball: the smallest debt first. You clear whole debts sooner, which many people find keeps them going.", NORM),
+    ("• Snowball: the smallest starting balance first. You clear whole debts sooner, which many people find keeps them going.", NORM),
     ("• Avalanche: the highest interest rate first. Usually costs less interest overall.", NORM),
     ("", NORM),
     ("GOOD TO KNOW", BOLD),
-    ("• It's a simple model: interest is worked out monthly from the APR (APR ÷ 12), and rates, minimums and fees stay as you typed them.", NORM),
-    ("  Real statements will differ a little (daily interest, promotional 0% periods ending, minimums that fall as the balance falls).", NORM),
+    ("• PRIORITY BILLS FIRST: keep up with rent or mortgage, council tax, energy, court fines and hire-purchase car finance before paying", BOLD),
+    ("  extra on anything here. This planner is for credit cards, store cards, overdrafts, catalogues, loans and similar.", NORM),
+    ("• It's a simple model: each APR is turned into a monthly rate, interest is added monthly, and rates and minimums stay as you typed them.", NORM),
+    ("  Real statements will differ (daily interest, fees, 0% deals ending, minimums that fall as the balance falls). Use it as a guide.", NORM),
+    ("• Printing a schedule prints the month, what you pay and what's owed on each debt.", NORM),
     ("• It isn't financial advice. If you're struggling, free, confidential debt help: MoneyHelper (moneyhelper.org.uk), StepChange,", NORM),
-    ("  National Debtline or Citizens Advice. Talk to them before taking any new loan to pay off debts.", NORM),
+    ("  National Debtline or Citizens Advice. Talk to them before taking any new loan to pay off debts, or if you can't pay the minimums.", NORM),
     ("", NORM),
     ("COLOUR KEY", BOLD),
     ("Blue text on yellow = type here.   Blue-grey = worked out (locked; Review > Unprotect Sheet, no password).   Pink = something to fix.", NORM),
@@ -118,11 +121,13 @@ for r in range(R1, R2 + 1):
         (blank(f"A{r}"), '"TYPE A NAME FOR THE DEBT"'),
         (f'OR({blank(f"B{r}")},NOT(ISNUMBER(B{r})),N(B{r})<0)', '"OWED NOW: AN AMOUNT, 0 OR MORE"'),
         (f'OR({blank(f"C{r}")},NOT(ISNUMBER(C{r})),N(C{r})<0,N(C{r})>100)', '"APR %: A NUMBER FROM 0 TO 100 (E.G. 24.9)"'),
+        (f'AND(N(C{r})>0,N(C{r})<1)', '"APR UNDER 1: FOR 24.9% TYPE 24.9, NOT 0.249 OR 24.9%"'),
         (f'OR({blank(f"D{r}")},NOT(ISNUMBER(D{r})),N(D{r})<0)', '"MINIMUM: AN AMOUNT, 0 OR MORE"'),
+        (f'AND(N(B{r})>0,N(D{r})>0,N(D{r})<1)', '"MINIMUM UNDER £1: TYPE THE AMOUNT IN £ (E.G. 25), NOT A %"'),
     ], '"OK"')
     Dt[g["ok"]] = f'=IF({g["check"]}="OK",1,0)'
     Dt[g["bal"]] = f'=IF({g["ok"]}=1,ROUND(B{r},2),0)'
-    Dt[g["apr"]] = f'=IF({g["ok"]}=1,N(C{r})/100,0)'
+    Dt[g["apr"]] = f'=IF({g["ok"]}=1,(1+N(C{r})/100)^(1/12)-1,0)'   # monthly rate from the APR
     Dt[g["min"]] = f'=IF({g["ok"]}=1,ROUND(D{r},2),0)'
     bal_r, apr_r, ok_r = (f"${Dh[h]}${R1}:${Dh[h]}${R2}" for h in ("bal", "apr", "ok"))
     rows_ = f"ROW(${Dh['bal']}${R1}:${Dh['bal']}${R2})"
@@ -139,7 +144,7 @@ for r in range(R1, R2 + 1):
         Dt[f"{col}{r}"].font = GREY
 Dt.column_dimensions.group(Dh["any"], Dh["raval"], hidden=True)
 Dt["A16"] = "Totals"; Dt["A16"].font = BOLD
-Dt["B16"] = f"=SUM({Dh['bal']}{R1}:{Dh['bal']}{R2})"; Dt["D16"] = f"=SUM({Dh['min']}{R1}:{Dh['min']}{R2})"
+Dt["B16"] = f"=SUM({Dh['bal']}{R1}:{Dh['bal']}{R2})"; Dt["D16"] = f"=SUMPRODUCT(({Dh['bal']}{R1}:{Dh['bal']}{R2}>0)*{Dh['min']}{R1}:{Dh['min']}{R2})"
 for c in ("B16", "D16"):
     outc(Dt[c], GBP); Dt[c].font = BOLD
 Dt["A18"] = "CHECKS"; Dt["A18"].font = BOLD
@@ -150,13 +155,15 @@ Dt["B18"] = "=" + chain([
     (f'OR({blank("C3")},NOT(ISNUMBER(C3)),N(C3)<36526,N(C3)>73051)', '"FIRST MONTH: TYPE A DATE"'),
     (f'SUMPRODUCT(({Dh["check"]}{R1}:{Dh["check"]}{R2}<>"OK")*({Dh["check"]}{R1}:{Dh["check"]}{R2}<>""))>0', '"A DEBT ROW NEEDS FIXING (SEE ITS CHECK)"'),
     (f'SUM({Dh["ok"]}{R1}:{Dh["ok"]}{R2})=0', '"TYPE AT LEAST ONE DEBT"'),
-    ('ROUND(N(C2),2)<D16', '"THE MONTHLY AMOUNT IS LESS THAN THE MINIMUMS ADDED UP: RAISE IT"'),
+    ('ROUND(N(C2),2)<D16', '"THE MONTHLY AMOUNT DOES NOT COVER THE MINIMUMS. IF YOU CANNOT PAY MORE, GET FREE HELP NOW: STEPCHANGE, NATIONAL DEBTLINE, CITIZENS ADVICE"'),
 ], '"All OK"')
 Dt.merge_cells("B18:F18"); Dt["B18"].font = BOLD
 Dt["H18"] = '=IF(B18="All OK",1,0)'; Dt["H18"].font = GREY
 Dt.conditional_formatting.add("B18", FormulaRule(formula=['$B$18<>"All OK"'], fill=PINK))
 Dt.conditional_formatting.add(f"F{R1}:F{R2}", FormulaRule(formula=[f'AND($F{R1}<>"",$F{R1}<>"OK")'], fill=PINK))
-Dt["A20"] = "APR is the yearly rate on your statement. For a 0% card, type 0, but note when the 0% ends: after that the rate rises and this plan will be out of date."
+Dt["A20"] = "APR is the yearly rate on your statement (type 24.9 for 24.9%). For a 0% card, type 0, but note when the 0% ends: after that the rate rises and this plan will be out of date."
+Dt["A21"] = "Priority bills first: rent or mortgage, council tax, energy, court fines and hire-purchase car finance come before paying extra here."
+Dt["A21"].font = Font(name=F, bold=True, color="9C0006")
 Dt["A20"].font = GREY
 for rng_, f1, f2, msg in ((f"B{R1}:B{R2}", "0", "100000000", "An amount, 0 or more."), (f"C{R1}:C{R2}", "0", "100", "A rate from 0 to 100, e.g. 24.9."),
                           (f"D{R1}:D{R2}", "0", "100000000", "An amount, 0 or more."), ("C2", "0", "100000000", "An amount over 0.")):
@@ -171,7 +178,7 @@ for i, row in enumerate(ex):
         Dt.cell(row=R1 + i, column=1 + j).value = v
 Dt.freeze_panes = "A6"
 Dt.page_setup.orientation = "landscape"; Dt.page_setup.fitToWidth = 1; Dt.page_setup.fitToHeight = 1
-Dt.sheet_properties.pageSetUpPr.fitToPage = True; Dt.print_area = "A1:F20"; Dt.page_setup.paperSize = 9
+Dt.sheet_properties.pageSetUpPr.fitToPage = True; Dt.print_area = "A1:F21"; Dt.page_setup.paperSize = 9
 protect(Dt)
 
 
@@ -181,7 +188,7 @@ def schedule(name, rank_h):
     W["A2"] = ("Smallest debt first." if name == "Snowball" else "Highest interest rate first.") + \
         " Each block has one column per debt, in the order on the Debts tab. Rows stop changing once everything is paid."
     W["A2"].font = GREY
-    blocks = ["Interest £", "Minimum paid £", "Extra paid £", "Owed at month end £"]
+    blocks = ["Owed at month end £", "Interest £", "Minimum paid £", "Extra paid £"]
     # columns: A month no, B month date, C total paid, D total owed at end, then blocks of N
     W["A5"] = "#"; W["B5"] = "Month"; W["C5"] = "Paid £"; W["D5"] = "Owed at end £"
     col0 = 5
@@ -216,7 +223,7 @@ def schedule(name, rank_h):
         for i in range(N):
             ic, mc, xc, ec, ac = (CL_(BC[b] + i) for b in ("Interest £", "Minimum paid £", "Extra paid £", "Owed at month end £", "after"))
             prev = f"Debts!${Dh['bal']}${R1 + i}" if m == 1 else f"{ec}{r - 1}"
-            W[f"{ic}{r}"] = f"=IF(Debts!{SETOK}=0,0,ROUND({prev}*Debts!${Dh['apr']}${R1 + i}/12,2))"
+            W[f"{ic}{r}"] = f"=IF(Debts!{SETOK}=0,0,ROUND({prev}*Debts!${Dh['apr']}${R1 + i},2))"
             W[f"{mc}{r}"] = f"=IF(Debts!{SETOK}=0,0,MIN(Debts!${Dh['min']}${R1 + i},{prev}+{ic}{r}))"
             W[f"{ac}{r}"] = f"={prev}+{ic}{r}-{mc}{r}"
             W[f"{xc}{r}"] = (f"=MAX(0,MIN({ac}{r},$C{r}-SUM(${CL_(BC['Minimum paid £'])}{r}:${CL_(BC['Minimum paid £'] + N - 1)}{r})"
@@ -231,7 +238,7 @@ def schedule(name, rank_h):
             W[f"{CHKC}{r}"] = 0
         else:
             W[f"{CHKC}{r}"] = (f"=IF(Debts!{SETOK}=0,0,ROUND({intsum}-SUMPRODUCT(ROUND({CL_(BC['Owed at month end £'])}{r - 1}:"
-                               f"{CL_(BC['Owed at month end £'] + N - 1)}{r - 1}*${aft_first}$2:${aft_last}$2/12,2)),2))")
+                               f"{CL_(BC['Owed at month end £'] + N - 1)}{r - 1}*${aft_first}$2:${aft_last}$2,2)),2))")
         W[f"{CHKC}{r}"].font = GREY
         for j in range(3, A0 + N):
             W.cell(row=r, column=j).number_format = GBP
@@ -239,7 +246,7 @@ def schedule(name, rank_h):
     W.freeze_panes = f"E{S1}"
     W.column_dimensions.group(CL_(A0), CL_(A0 + N), hidden=True)
     W.page_setup.orientation = "landscape"; W.page_setup.fitToWidth = 1; W.page_setup.fitToHeight = 0
-    W.sheet_properties.pageSetUpPr.fitToPage = True; W.print_title_rows = "4:5"; W.print_area = f"A1:{CL_(A0 - 1)}{last}"; W.page_setup.paperSize = 9
+    W.sheet_properties.pageSetUpPr.fitToPage = True; W.print_title_rows = "4:5"; W.print_area = f"A1:{CL_(BC['Owed at month end £'] + N - 1)}{last}"; W.page_setup.paperSize = 9
     protect(W)
     return W, BC, last
 
@@ -250,7 +257,7 @@ AW, ABC, _ = schedule("Avalanche", "raval")
 # Dashboard
 Db = wb.create_sheet("Dashboard", 1)
 Db["A1"] = "Debt payoff dashboard"; Db["A1"].font = H1
-Db["A2"] = '=IF(Debts!$H$18=1,"Paying "&TEXT(Debts!C2,"£#,##0.00")&" a month towards "&TEXT(Debts!B16,"£#,##0.00")&" of debt, from "&TEXT(Debts!C3,"mmmm yyyy")&".","FIX THE DEBTS TAB FIRST: "&Debts!B18)'
+Db["A2"] = '=IF(Debts!$H$18=1,"Paying "&TEXT(Debts!C2,"£#,##0.00")&" a month towards "&TEXT(Debts!B16,"£#,##0.00")&" of debt, from "&TEXT(Debts!C3,"mmmm yyyy")&"."&IF(Debts!C3<TODAY()-31,"  Note: that month is in the past, so \'Owed now\' should be what you owed then.",""),"FIX THE DEBTS TAB FIRST: "&Debts!B18)'
 Db["A2"].font = BOLD
 for col, w in zip("ABCDEF", [34, 18, 18, 3, 26, 12]):
     Db.column_dimensions[col].width = w
@@ -278,7 +285,7 @@ for k, (lab, key) in enumerate(rows_):
         if key == "months":
             f_ = f'=IF(Debts!$H$18=0,"-",IF(Debts!$B$16<0.005,0,IF({sheet}!$D${LAST}>=0.005,"Over 30 years",COUNTIF({dcol},">=0.005")+1)))'
         elif key == "date":
-            f_ = f'=IF(ISNUMBER({col}5),DATE(YEAR(Debts!$C$3),MONTH(Debts!$C$3)+{col}5-1,1),"-")'
+            f_ = f'=IF(ISNUMBER({col}5),IF({col}5=0,"Nothing owed",DATE(YEAR(Debts!$C$3),MONTH(Debts!$C$3)+{col}5-1,1)),"-")'
         elif key == "int":
             f_ = f'=IF(Debts!$H$18=0,"-",IF({col}5="Over 30 years","Not cleared",SUM({icols})))'
         else:
@@ -290,7 +297,9 @@ Db["A10"] = ('=IF(Debts!$H$18=0,"",IF(AND(ISNUMBER(B7),ISNUMBER(C7)),IF(ABS(B7-C
              'IF(C7<B7,"Avalanche saves "&TEXT(B7-C7,"£#,##0.00")&" in interest","Snowball saves "&TEXT(C7-B7,"£#,##0.00")&" in interest")'
              '&IF(AND(ISNUMBER(B5),ISNUMBER(C5)),IF(B5=C5,", and both finish in the same month.",IF(C5<B5,", and finishes "&(B5-C5)&" month(s) sooner.",", but finishes "&(C5-B5)&" month(s) later.")),".")),""))')
 Db["A10"].font = BIGF
-Db["A11"] = '=IF(OR(B5="Over 30 years",C5="Over 30 years"),"At this monthly amount the debts aren\'t cleared within 30 years: the interest is eating most or all of the payments, so the totals can\'t be worked out. Get free debt advice (see Start Here).","")'
+undercov = f'SUMPRODUCT((Debts!${Dh["bal"]}${R1}:${Dh["bal"]}${R2}>0)*(Debts!${Dh["min"]}${R1}:${Dh["min"]}${R2}<ROUND(Debts!${Dh["bal"]}${R1}:${Dh["bal"]}${R2}*Debts!${Dh["apr"]}${R1}:${Dh["apr"]}${R2},2)))'
+Db["A11"] = ('=IF(OR(B5="Over 30 years",C5="Over 30 years"),"At this monthly amount the debts aren\'t cleared within 30 years: the interest is eating most or all of the payments, so the totals can\'t be worked out. Get free debt advice (see Start Here).",'
+             f'IF(AND(Debts!$H$18=1,{undercov}>0),"Note: on "&{undercov}&" debt(s) the minimum is less than a month\'s interest, so the minimum alone would never clear it. Check the minimum on your statement.",""))')
 Db["A11"].font = BOLD
 Db.conditional_formatting.add("A11", FormulaRule(formula=['$A$11<>""'], fill=PINK))
 # per debt payoff
@@ -303,7 +312,7 @@ for i in range(N):
     for col, sheet, BC in (("B", "Snowball", SBC), ("C", "Avalanche", ABC)):
         ec = CL_(BC["Owed at month end £"] + i)
         rng = f"{sheet}!${ec}${S1}:${ec}${LAST}"
-        Db[f"{col}{r}"] = (f'=IF($A{r}="","",IF({sheet}!${ec}${LAST}>=0.005,"Over 30 years",'
+        Db[f"{col}{r}"] = (f'=IF(OR($A{r}="",Debts!$H$18=0),"",IF({sheet}!${ec}${LAST}>=0.005,"Over 30 years",'
                            f'DATE(YEAR(Debts!$C$3),MONTH(Debts!$C$3)+COUNTIF({rng},">=0.005"),1)))')
         Db[f"{col}{r}"].number_format = "mmm yyyy"
     for col in "ABC":
@@ -312,26 +321,28 @@ for i in range(N):
         Db[f"{col}{r}"].fill = OUTFILL
 Db["A26"] = "A debt with nothing owed shows its first month. Debts are cleared in order of priority, but a debt with a high minimum can finish first anyway."
 Db["A26"].font = GREY
-# chart data (yearly, hidden columns H:J)
+# chart data (hidden columns H:J): 41 points, spaced to cover the longer payoff (up to 360 months)
+Db["H3"] = '=IF(AND(ISNUMBER(B5),ISNUMBER(C5)),MAX(1,ROUNDUP(MAX(B5,C5)/40,0)),9)'
 Db["H4"] = "Month"; Db["I4"] = "Snowball"; Db["J4"] = "Avalanche"
-for k in range(0, 121):
+for k in range(0, 41):
     r = 5 + k
-    srow = S1 + k * 3 if k > 0 else None
-    Db[f"H{r}"] = k * 3
+    Db[f"H{r}"] = f"={k}*$H$3"
     if k == 0:
         Db[f"I{r}"] = "=Debts!$B$16"; Db[f"J{r}"] = "=Debts!$B$16"
     else:
-        Db[f"I{r}"] = f"=Snowball!$D${S1 + k * 3 - 1}"; Db[f"J{r}"] = f"=Avalanche!$D${S1 + k * 3 - 1}"
+        Db[f"I{r}"] = f"=INDEX(Snowball!$D${S1}:$D${LAST},H{r})"; Db[f"J{r}"] = f"=INDEX(Avalanche!$D${S1}:$D${LAST},H{r})"
 for col in "HIJ":
     Db.column_dimensions[col].hidden = True
-lc = LineChart(); lc.title = "Total owed, first 10 years"; lc.height = 8; lc.width = 17
+lc = LineChart(); lc.title = "Total owed over time"; lc.height = 8; lc.width = 17
 lc.visible_cells_only = False   # the chart data sits in hidden columns
 lc.add_data(Reference(Db, min_col=9, min_row=4, max_row=5 + 40), titles_from_data=True)
 lc.add_data(Reference(Db, min_col=10, min_row=4, max_row=5 + 40), titles_from_data=True)
 lc.set_categories(Reference(Db, min_col=8, min_row=5, max_row=5 + 40))
 lc.y_axis.numFmt = '£#,##0'; lc.x_axis.title = "Months from the start"
-for se in lc.series:
+for k_, se in enumerate(lc.series):
     se.smooth = False
+    se.graphicalProperties.line.width = 38100 if k_ == 0 else 19050   # snowball thicker, so both lines show when they overlap
+    se.graphicalProperties.line.solidFill = "4472C4" if k_ == 0 else "C00000"
 lc.roundedCorners = False; lc.legend.position = "b"; lc.legend.overlay = False; lc.title.overlay = False; lc.x_axis.title.overlay = False
 lc.x_axis.delete = False; lc.y_axis.delete = False
 Db.add_chart(lc, "A33")
