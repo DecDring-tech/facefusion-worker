@@ -1,4 +1,4 @@
-# Test day: try all the products in about 4½ hours, in 3 sittings
+# Test day: try all the products in about 4¾ hours, in 3 sittings
 
 Etsy's rules (since 22 Oct 2026) and plain honesty both need **you** to use each product before it's listed. Doing them one by one
 would take 6–8 hours. Most of them can be tested on **the same real job**, so follow this order instead.
@@ -23,7 +23,7 @@ Pick one recent **finished** job you priced yourself (a re-roof, flat roof, roof
 | 7 | 08 Paperwork pack (+ 18 Guarantee for your own use) | Fill in the completion sheet. Product 18 is held back from sale (it needs a solicitor), but you can edit it and use it on your own jobs. | 10 min |
 | 7b | 24 Roof inspection report | Write up this job's inspection (or a recent storm job) from your notes and photos. Would you hand that report to a customer? | 10 min |
 
-## Sitting 2 — your business numbers (about 2¼ hours)
+## Sitting 2 — your business numbers (about 2½ hours)
 
 | Step | Product | What to do | Time |
 |---|---|---|---|
@@ -37,6 +37,7 @@ Pick one recent **finished** job you priced yourself (a re-roof, flat roof, roof
 | 15 | 21 Enquiry & marketing tracker | Last 2–3 months of enquiries + what you paid for leads/adverts. Does it match your gut feeling? | 15 min |
 | 16 | 22 Scaffold & skip hire tracker | Your current and last few scaffold/skip hires. Does the cost match the supplier's invoice? (Check whether they count the day it goes up as day 1.) | 15 min |
 | 17 | 23 Repeat work reminders | 10–20 past gutter/moss/roof-check customers (only ones you're allowed to contact). Is the contact list who you'd actually get in touch with? Read the reminder text out loud. | 15 min |
+| 18 | 25 Waste & tip log | Last month's skip and tip receipts, plus one look-up of your skip firm and tip on the public register. Do the totals match the receipts? Any waste types missing? | 15 min |
 
 ## Sitting 3 — print & photos (about 45 min)
 - Print: 08 pack (6 pages), 10 log book (5–6 pages), 16 survey (2 pages). Use them on the next real
