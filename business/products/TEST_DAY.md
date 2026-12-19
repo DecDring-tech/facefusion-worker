@@ -54,6 +54,7 @@ Pick one recent **finished** job you priced yourself (a re-roof, flat roof, roof
 | 31 | 39 UK budget planner | One month from your own (household or personal) bank statement, on a copy. Do the month's totals match the statement? Is anything confusing? | 15 min |
 | 32 | 40 UK CV templates | Open one CV in Word, type your name and one job over the example, delete a bullet, save as PDF. If you can, try it in Google Docs too and say if the layout holds. | 10 min |
 | 33 | 41 UK wedding planner | Open it in Excel. Put in a made-up (or a friend's) wedding: 5 suppliers, 10 guests, a new date. Does it all make sense? | 15 min |
+| 34 | 42 UK debt payoff planner | Open it in Excel. Put in 2–3 debts from real statements. Does month 1 interest look about right? Do the debt-free dates make sense? | 10 min |
 
 ## Sitting 3 — print & photos (about 45 min)
 - Print: 08 pack (6 pages), 10 log book (5–6 pages), 16 survey (2 pages). Use them on the next real

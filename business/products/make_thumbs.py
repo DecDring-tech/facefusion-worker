@@ -8,6 +8,9 @@ SOFFICE = "/root/.claude/skills/synced/48cc2af2-5ee5-4080-b7ea-030a3a4242e1_ae0e
 
 # product folder, file, page of the rendered PDF to show, title, bullets
 JOBS = [
+    ("42-uk-debt-payoff-planner", "UK-Debt-Payoff-Planner.xlsx", 2,
+     "UK Debt Payoff Planner", ["Snowball vs avalanche", "Your debt-free date", "Interest with each method",
+                                "Month-by-month plan"], ".xlsx spreadsheet · UK", "Example data shown"),
     ("41-uk-wedding-planner", "UK-Wedding-Planner.xlsx", 2,
      "UK Wedding Planner", ["Budget and payments due", "Guest list and RSVPs", "Meals, dietary needs, tables",
                             "Checklist from your date"], ".xlsx spreadsheet · UK", "Example data shown"),

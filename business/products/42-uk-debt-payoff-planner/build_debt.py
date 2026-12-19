@@ -89,7 +89,8 @@ lines = [
 for i, (t, f) in enumerate(lines, 1):
     s.cell(row=i, column=1, value=t).font = f
 s.page_setup.orientation = "portrait"; s.page_setup.fitToWidth = 1; s.page_setup.fitToHeight = 1
-s.sheet_properties.pageSetUpPr.fitToPage = True; s.print_area = f"A1:A{len(lines)}"; s.page_setup.paperSize = 9
+s.column_dimensions["B"].width = 12; s.column_dimensions["C"].width = 12
+s.sheet_properties.pageSetUpPr.fitToPage = True; s.print_area = f"A1:C{len(lines)}"; s.page_setup.paperSize = 9
 
 # Debts
 Dt = wb.create_sheet("Debts")
@@ -323,7 +324,8 @@ for k in range(0, 121):
         Db[f"I{r}"] = f"=Snowball!$D${S1 + k * 3 - 1}"; Db[f"J{r}"] = f"=Avalanche!$D${S1 + k * 3 - 1}"
 for col in "HIJ":
     Db.column_dimensions[col].hidden = True
-lc = LineChart(); lc.title = "Total owed, first 10 years"; lc.height = 8; lc.width = 18
+lc = LineChart(); lc.title = "Total owed, first 10 years"; lc.height = 8; lc.width = 17
+lc.visible_cells_only = False   # the chart data sits in hidden columns
 lc.add_data(Reference(Db, min_col=9, min_row=4, max_row=5 + 40), titles_from_data=True)
 lc.add_data(Reference(Db, min_col=10, min_row=4, max_row=5 + 40), titles_from_data=True)
 lc.set_categories(Reference(Db, min_col=8, min_row=5, max_row=5 + 40))
@@ -332,7 +334,7 @@ for se in lc.series:
     se.smooth = False
 lc.roundedCorners = False; lc.legend.position = "b"; lc.legend.overlay = False; lc.title.overlay = False; lc.x_axis.title.overlay = False
 lc.x_axis.delete = False; lc.y_axis.delete = False
-Db.add_chart(lc, "E4")
+Db.add_chart(lc, "A33")
 CK = 29
 def intchk(sh, BC):
     c = CL_(BC["after"] + N)
@@ -355,7 +357,7 @@ Db[f"A{CK + 2}"] = "A simple monthly model, not financial advice. Free debt help
 Db[f"A{CK + 2}"].font = GREY
 Db.column_dimensions["K"].hidden = True; Db[f"K{CK}"].font = GREY
 Db.page_setup.orientation = "landscape"; Db.page_setup.fitToWidth = 1; Db.page_setup.fitToHeight = 1
-Db.sheet_properties.pageSetUpPr.fitToPage = True; Db.print_area = f"A1:F{CK + 2}"; Db.page_setup.paperSize = 9
+Db.sheet_properties.pageSetUpPr.fitToPage = True; Db.print_area = f"A1:F{CK + 20}"; Db.page_setup.paperSize = 9
 protect(Db)
 
 order = ["Start Here", "Dashboard", "Debts", "Snowball", "Avalanche"]
