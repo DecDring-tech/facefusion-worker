@@ -170,3 +170,16 @@ The common rule of thumb is that **BSR about 100,000 ≈ 1 sale a day**, and it 
 - [s44] https://payhip.com/pricing
 - [s45] https://sellertoolshq.com/guides/etsy-success-rate/
 - [s46] https://craftybase.com/blog/digital-products-etsy-profitability
+
+## Update 19 Dec 2026 (evening): row 5 competition and a rule change
+- **Competitors seen** (web search snippets; sellers' own claims, not checked): a UK side hustle income tracker at **£2.99**, a Vinted &
+  eBay tax tracker at **£9.00**, a UK online seller tax spreadsheet at **£9.99**, and a UK reseller profit & tax tracker at **£16.99**
+  (not on Etsy). Etsy has several 2026/27 UK seller bookkeeping listings. So the niche has competition at £3–£17; our product 43 at
+  £4 sits at the low end. No sales counts were visible, so this says nothing about demand. [REPORTED, search snippets]
+- **Rule change:** gov.uk says the trading allowance and the Self Assessment reporting threshold for trading income rise from £1,000
+  to **£3,000 from 6 April 2027** (2027-28 onwards), through the Finance Bill 2026-27 (not law yet, 19/12/2026)
+  [VERIFIED, GOV.UK policy paper, 28 Oct 2026]. Fewer people will need a tax return from 2027-28, which may shrink this niche
+  after January 2027. One more reason to treat 43 as a January 2027 test, not a long-term product.
+- Sources: https://www.gov.uk/government/publications/income-tax-increasing-the-trading-allowance/increasing-the-trading-allowance ;
+  https://www.etsy.com/listing/4621758215 ; https://getsmartsaver.co.uk/product/uk-online-seller-tax-spreadsheet-2026-27/ ;
+  https://whop.com/joined/reseller-spreadsheets/products/uk-reseller-profit-tax-track/
