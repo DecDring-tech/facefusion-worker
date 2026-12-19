@@ -61,15 +61,17 @@ lines = [
     ("HOW TO USE", BOLD),
     ("1. 'Settings': your business name, the date to check against (empty = today), how many days ahead counts as 'due soon',", NORM),
     ("   and your usual terms: the share released at practical completion and the defects period. Rows can override these.", NORM),
-    ("2. 'Jobs': one row per job. The value retention is taken on and the % (or the retention figure from your statements),", NORM),
+    ("2. 'Jobs': one row per job. The value retention is taken on and the % (or the total retention taken on the job),", NORM),
     ("   the practical completion date when you know it, anything paid back so far, and notes.", NORM),
     ("3. 'Dashboard': what's held, what's overdue, what's due soon, what's waiting for completion, and a chase list by date.", NORM),
     ("", NORM),
     ("HOW IT WORKS", BOLD),
-    ("• Held = value × retention %, unless you type the retention figure yourself (use the figure on your payment notices).", NORM),
+    ("• Held = value × retention %, unless you type the total retention taken on the job yourself: the full amount BEFORE anything", NORM),
+    ("  was released or paid back (later payment notices may show it net of releases: don't use that figure).", NORM),
     ("• Part 1 (the share at completion) is due on the practical completion date; the rest at the end of the defects period", NORM),
     ("  (that many months after completion). Money paid back is set against part 1 first, then part 2.", NORM),
-    ("• Due on or before the 'check date' = overdue until it's paid back. Due within the 'due soon' days = amber.", NORM),
+    ("• Released on or before the 'check date' = DUE NOW: ask for it. When they must actually pay (and whether you have to apply", NORM),
+    ("  or invoice first) is in your subcontract's payment terms. Due within the 'due soon' days = amber.", NORM),
     ("• No completion date yet = 'waiting for completion': it's counted as held but not given a date.", NORM),
     ("", NORM),
     ("CHECK YOUR SUBCONTRACT", BOLD),
@@ -79,7 +81,8 @@ lines = [
     ("", NORM),
     ("COLOUR KEY", BOLD),
     ("Blue text on yellow = type here.   Green = worked out (locked so it can't be typed over; Review > Unprotect Sheet, no password).", NORM),
-    ("Pink = overdue, or something to fix.   Amber = due soon.   The example jobs and firms are made up: clear them first.", NORM),
+    ("Pink = due now, or something to fix.   Amber = due soon.   The example jobs and firms are made up: clear them first,", NORM),
+    ("and clear the example check date in Settings (B5) so it uses today.", NORM),
     ("Use the empty rows; don't insert, delete, sort or cut rows. To empty a row, select its yellow cells and press Delete.", NORM),
     ("", NORM),
     ("• It only adds up what you type. It isn't legal, tax or accounting advice.", NORM),
@@ -97,7 +100,7 @@ S = wb.create_sheet("Settings")
 S.column_dimensions["A"].width = 46; S.column_dimensions["B"].width = 16; S.column_dimensions["C"].width = 64
 S["A1"] = "Settings"; S["A1"].font = H1
 rows = [(4, "Business name", "Example Roofing", None, "", None),
-        (5, "Check against this date (empty = today)", D(2026, 12, 18), DATE, "Due on or before this date counts as due now.",
+        (5, "Check against this date (empty = today)", D(2026, 12, 18), DATE, "Released on or before this date = due now. The example uses 18/12/2026: clear it to use today.",
          '=IF(ISERROR(B5),INT(TODAY()),IF(AND(ISNUMBER(B5),B5>=36526,B5<=73051),INT(B5),INT(TODAY())))'),
         (6, "'Due soon' means within (days)", 60, "0", "Amber, and on the chase list.",
          '=IF(ISERROR(B6),60,IF(AND(ISNUMBER(B6),B6>=0,B6<=3650),INT(B6),60))'),
@@ -139,7 +142,7 @@ J["A2"] = ('="Checked against "&TEXT(' + ASAT + ',"dd/mm/yyyy")&". Usual terms: 
 J["A2"].font = GREY
 hd = ["Job / site", "Main contractor\n(holding it)", "Value retention\nis taken on £", "Retention\n%", "Or retention\nheld £ (optional)",
       "Practical\ncompletion date", "Share at\ncompletion %", "Defects period\n(months)", "Paid back\nso far £", "Notes",
-      "Held £", "Still owed £", "Overdue now £", "Next due £", "Next due date", "Check"]
+      "Held £", "Still owed £", "Due now £", "Next due £", "Next due date", "Check"]
 wd = [24, 22, 14, 10, 14, 13, 11, 12, 12, 22, 12, 12, 12, 12, 12, 40]
 for j, (h, w) in enumerate(zip(hd, wd), 1):
     c = J.cell(row=5, column=j, value=h); c.font = H2; c.fill = HFILL; c.border = BOX
@@ -155,26 +158,27 @@ for r in range(R1, R2 + 1):
     J[g["any"]] = f'=IFERROR(IF(SUMPRODUCT(LEN(TRIM(A{r}:J{r})))>0,1,0),1)'
     J[g["moved"]] = ("=IFERROR(IF(AND(" + ",".join(f"ROW({c}{r})=ROW(),COLUMN({c}{r})={i}" for i, c in enumerate("ABCDEFGHIJ", 1))
                      + "),0,1),1)")
-    J[g["share"]] = f'=IF({blank(f"G{r}")},{SHARE},N(G{r}))'
-    J[g["months"]] = f'=IF({blank(f"H{r}")},{DEFM},INT(N(H{r})))'
+    J[g["share"]] = f'=IF({g["ok"]}=0,0,IF({blank(f"G{r}")},{SHARE},N(G{r})))'
+    J[g["months"]] = f'=IF({g["ok"]}=0,0,IF({blank(f"H{r}")},{DEFM},INT(N(H{r}))))'
     J[g["h0"]] = f'=ROUND(IF({blank(f"E{r}")},N(C{r})*N(D{r}),N(E{r})),2)'
     J[g["held"]] = f'=IF({g["ok"]}=1,{g["h0"]},0)'
     fd = f"INT(N(F{r}))"
-    J[g["d1"]] = f'=IF({blank(f"F{r}")},"",{fd})'
+    J[g["d1"]] = f'=IF({g["ok"]}=0,"",IF({blank(f"F{r}")},"",{fd}))'
     # end of defects period: same day number, n months on (31st -> last day of a shorter month)
-    J[g["d2"]] = (f'=IF({blank(f"F{r}")},"",DATE(YEAR({fd}),MONTH({fd})+{g["months"]},1)+'
-                  f'MIN(DAY({fd}),DAY(DATE(YEAR({fd}),MONTH({fd})+{g["months"]}+1,0)))-1)')
+    J[g["d2"]] = (f'=IF({g["ok"]}=0,"",IF({blank(f"F{r}")},"",DATE(YEAR({fd}),MONTH({fd})+{g["months"]},1)+'
+                  f'MIN(DAY({fd}),DAY(DATE(YEAR({fd}),MONTH({fd})+{g["months"]}+1,0)))-1))')
     J[g["a1"]] = f'=ROUND({g["held"]}*{g["share"]},2)'
     J[g["a2"]] = f'={g["held"]}-{g["a1"]}'
     I_ = f"ROUND(N(I{r}),2)"
-    J[g["rem1"]] = f'=MAX(0,{g["a1"]}-{I_})'
-    J[g["rem2"]] = f'=MAX(0,{g["held"]}-MAX({I_},{g["a1"]}))'
+    J[g["rem1"]] = f'=IF({g["ok"]}=0,0,MAX(0,{g["a1"]}-{I_}))'
+    J[g["rem2"]] = f'=IF({g["ok"]}=0,0,MAX(0,{g["held"]}-MAX({I_},{g["a1"]})))'
     J[g["owed"]] = f'={g["rem1"]}+{g["rem2"]}'
     J[g["overdue"]] = f'=IF({g["d1"]}="",0,IF({g["d1"]}<={ASAT},{g["rem1"]},0)+IF({g["d2"]}<={ASAT},{g["rem2"]},0))'
     J[g["odsince"]] = f'=IF({g["overdue"]}=0,"",IF(AND({g["rem1"]}>0,{g["d1"]}<={ASAT}),{g["d1"]},{g["d2"]}))'
-    J[g["nextamt"]] = (f'=IF({g["d1"]}="",0,IF(AND({g["d1"]}>{ASAT},{g["rem1"]}>0),{g["rem1"]},'
-                       f'IF(AND({g["d2"]}>{ASAT},{g["rem2"]}>0),{g["rem2"]},0)))')
-    J[g["nextdate"]] = (f'=IF({g["nextamt"]}=0,"",IF(AND({g["d1"]}>{ASAT},{g["rem1"]}>0),{g["d1"]},{g["d2"]}))')
+    c1 = f'AND({g["d1"]}<>"",N({g["d1"]})>{ASAT},{g["rem1"]}>0)'; c2 = f'AND({g["d1"]}<>"",N({g["d2"]})>{ASAT},{g["rem2"]}>0)'
+    J[g["nextdate"]] = f'=IF({c1},{g["d1"]},IF({c2},{g["d2"]},""))'   # d1 <= d2 always
+    J[g["nextamt"]] = (f'=IF({g["nextdate"]}="",0,IF(AND({c1},N({g["d1"]})=N({g["nextdate"]})),{g["rem1"]},0)'
+                       f'+IF(AND({c2},N({g["d2"]})=N({g["nextdate"]})),{g["rem2"]},0))')
     J[g["soonamt"]] = (f'=IF({g["d1"]}="",0,IF(AND({g["d1"]}>{ASAT},{g["d1"]}<={ASAT}+{SOON}),{g["rem1"]},0)'
                        f'+IF(AND({g["d2"]}>{ASAT},{g["d2"]}<={ASAT}+{SOON}),{g["rem2"]},0))')
     J[g["later"]] = (f'=IF({g["d1"]}="",0,IF({g["d1"]}>{ASAT}+{SOON},{g["rem1"]},0)+IF({g["d2"]}>{ASAT}+{SOON},{g["rem2"]},0))')
@@ -202,8 +206,10 @@ for r in range(R1, R2 + 1):
         (f'{g["held"]}=0', '"No retention on this job"'),
         (f'{g["owed"]}=0', '"All paid back"'),
         (f'{g["d1"]}=""', f'"Waiting for completion: £"&TEXT({g["owed"]},"#,##0.00")&" held"'),
-        (f'{g["overdue"]}>0', f'"OVERDUE: £"&TEXT({g["overdue"]},"#,##0.00")&" due since "&TEXT({g["odsince"]},"dd/mm/yyyy")&": chase it"'),
-        (f'{g["soonamt"]}>0', f'"Due soon: £"&TEXT({g["nextamt"]},"#,##0.00")&" on "&TEXT({g["nextdate"]},"dd/mm/yyyy")'),
+        (f'{g["overdue"]}>0', f'"DUE NOW: £"&TEXT({g["overdue"]},"#,##0.00")&" since "&TEXT({g["odsince"]},"dd/mm/yyyy")&": ask for it"'
+                              f'&IF({g["soonamt"]}>0," (+ £"&TEXT({g["soonamt"]},"#,##0.00")&" due soon, from "&TEXT({g["nextdate"]},"dd/mm/yyyy")&")","")'),
+        (f'{g["soonamt"]}>0', f'"Due soon: £"&TEXT({g["nextamt"]},"#,##0.00")&" on "&TEXT({g["nextdate"]},"dd/mm/yyyy")'
+                              f'&IF({g["soonamt"]}-{g["nextamt"]}>0.004," (+ £"&TEXT({g["soonamt"]}-{g["nextamt"]},"#,##0.00")&" on "&TEXT({g["d2"]},"dd/mm/yyyy")&")","")'),
     ], f'"Next: £"&TEXT({g["nextamt"]},"#,##0.00")&" on "&TEXT({g["nextdate"]},"dd/mm/yyyy")')
     # chase-list sort key: only rows with money overdue or due soon, by date (overdue date first)
     J[g["key"]] = (f'=IF({g["ok"]}=0,"",IF({g["overdue"]}>0,{g["odsince"]}+ROW()/100000,'
@@ -232,7 +238,7 @@ J.column_dimensions.group(Hc["any"], Hc["typed over"], hidden=True)
 J.freeze_panes = "C6"
 J.conditional_formatting.add(f"P{R1}:P{R2}", FormulaRule(formula=[f'AND($P{R1}<>"",EXACT(UPPER($P{R1}),$P{R1}))'], fill=PINK))
 J.conditional_formatting.add(f"P{R1}:P{R2}", FormulaRule(formula=[f'LEFT($P{R1},8)="Due soon"'], fill=AMBER))
-J.conditional_formatting.add(f"P{R1}:P{R2}", FormulaRule(formula=[f'LEFT($P{R1},7)="OVERDUE"'], fill=PINK))
+J.conditional_formatting.add(f"P{R1}:P{R2}", FormulaRule(formula=[f'LEFT($P{R1},7)="DUE NOW"'], fill=PINK))
 for rng_, kind in ((f"C{R1}:C{R2}", "amt"), (f"E{R1}:E{R2}", "amt"), (f"I{R1}:I{R2}", "amt"), (f"D{R1}:D{R2}", "pct"),
                    (f"G{R1}:G{R2}", "pct"), (f"H{R1}:H{R2}", "months"), (f"F{R1}:F{R2}", "date")):
     if kind == "amt":
@@ -276,24 +282,25 @@ for c_, w in zip("ABCDEFG", [28, 31, 13, 12, 44, 4, 4]):
     Db.column_dimensions[c_].width = w
 Db["A1"] = '="Retention money"&IF(ISERROR(Settings!B4),"",IF(TRIM(Settings!B4&"")="",""," - "&TRIM(Settings!B4&"")))'
 Db["A1"].font = H1
-Db["A2"] = '="Checked against "&TEXT(' + ASAT + ',"dd/mm/yyyy")&". Due soon = within "&' + SOON + '&" days."'
+Db["A2"] = ('="Checked against "&TEXT(' + ASAT + ',"dd/mm/yyyy")&IF(TRIM(Settings!B5&"")<>""," (a fixed date: clear Settings B5 to use today)","")'
+            '&". Due soon = within "&' + SOON + '&" days."')
 Db["A2"].font = GREY
 kf = [(4, "Still held by contractors", f"=SUM({col('owed')})"),
-      (5, "Overdue now (chase it)", f"=SUM({col('overdue')})"),
+      (5, "Due now (ask for it)", f"=SUM({col('overdue')})"),
       (6, "Due soon", f"=SUM({col('soonamt')})"),
       (7, "Due later (dated)", f"=SUM({col('later')})"),
       (8, "Waiting for completion (no date yet)", f"=SUM({col('wait')})"),
-      (9, "Jobs with money overdue", f"=COUNTIF({col('overdue')},\">0\")")]
+      (9, "Jobs with money due now", f"=COUNTIF({col('overdue')},\">0\")")]
 for r, lab, f_ in kf:
     Db[f"A{r}"] = lab; Db[f"C{r}"] = f_; Db[f"C{r}"].fill = OUTFILL; Db[f"C{r}"].border = BOX; Db[f"C{r}"].font = BOLD
     Db[f"C{r}"].number_format = GBP if r < 9 else "0"
 Db["A4"].font = BOLD
-Db["D4"] = '=IF(ROUND(C4-C5-C6-C7-C8,2)<>0,"totals don\'t add up: check","= overdue + soon + later + waiting")'
+Db["D4"] = '=IF(ROUND(C4-C5-C6-C7-C8,2)<>0,"totals don\'t add up: check","= due now + soon + later + waiting")'
 Db["D4"].font = GREY
 Db.conditional_formatting.add("C5", FormulaRule(formula=['$C$5>0'], fill=PINK))
 Db.conditional_formatting.add("C6", FormulaRule(formula=['$C$6>0'], fill=AMBER))
 CH = 11
-Db[f"A{CH}"] = "CHASE LIST: overdue first, then due soon (by date)"; Db[f"A{CH}"].font = BOLD
+Db[f"A{CH}"] = "CHASE LIST: due now first, then due soon (by date)"; Db[f"A{CH}"].font = BOLD
 for j, h in enumerate(["Job / site", "Main contractor", "Amount £", "Date", "Status"], 1):
     c = Db.cell(row=CH + 1, column=j, value=h); c.font = H2; c.fill = HFILL; c.border = BOX
 for k in range(1, NCHASE + 1):
@@ -310,7 +317,7 @@ for k in range(1, NCHASE + 1):
         Db[f"{c_}{r}"].border = BOX; Db[f"{c_}{r}"].font = SMALLF
     Db[f"C{r}"].number_format = GBP; Db[f"D{r}"].number_format = DATE
 LASTC = CH + 1 + NCHASE
-Db.conditional_formatting.add(f"A{CH + 2}:E{LASTC}", FormulaRule(formula=[f'LEFT($E{CH + 2},7)="OVERDUE"'], fill=PINK))
+Db.conditional_formatting.add(f"A{CH + 2}:E{LASTC}", FormulaRule(formula=[f'LEFT($E{CH + 2},7)="DUE NOW"'], fill=PINK))
 Db.conditional_formatting.add(f"A{CH + 2}:E{LASTC}", FormulaRule(formula=[f'LEFT($E{CH + 2},8)="Due soon"'], fill=AMBER))
 Db[f"A{LASTC + 1}"] = (f'=IF(COUNT({col("key")})>{NCHASE},"+ "&(COUNT({col("key")})-{NCHASE})&" more on the Jobs tab (Check column).","")')
 Db[f"A{LASTC + 1}"].font = GREY
@@ -320,6 +327,8 @@ prob = f"SUMPRODUCT(({col('check')}<>\"OK\")*({col('check')}<>\"\"))"
 Db[f"K{CK}"] = ('=IF(Settings!B10<>"All OK","Settings: "&Settings!B10&" ","")'
                 f'&IF({prob}>0,{prob}&" job row(s) need fixing and are LEFT OUT of the totals: see the Check column. ","")'
                 f'&IF(ROWS(Jobs!$A$1:$A${R2})<>{R2},"Rows were inserted or deleted: undo it (Ctrl+Z). ","")'
+                f'&IF(COUNT({col("any")})<>{R2 - R1 + 1},"A Jobs row has lost its formulas (cut or cleared): undo it or get a fresh copy. ","")'
+                f'&IF(SUM(L4:L{LASTC}),"A Dashboard figure has been typed over: undo it or get a fresh copy. ","")'
                 f'&IF(SUM({col("typed over")})>0,"A green (worked-out) cell on Jobs has been typed over: undo it. ","")'
                 f'&IF(COUNTA(Jobs!$A${R2 + 1}:$J$1048576)>0,"Something is typed below row {R2} on Jobs: it isn\'t counted. ","")'
                 f'&IF(ROUND(C4-C5-C6-C7-C8,2)<>0,"Dashboard totals don\'t add up: get a fresh copy. ","")')
@@ -329,7 +338,12 @@ Db.row_dimensions[CK].height = 30; Db.row_dimensions[CK + 1].height = 30
 Db.conditional_formatting.add(f"B{CK}", FormulaRule(formula=[f'$B${CK}<>"All OK"'], fill=PINK))
 Db[f"A{CK + 2}"] = "Only as good as what you type. The terms come from your subcontract. Not legal, tax or accounting advice."
 Db[f"A{CK + 2}"].font = GREY
-for c_ in "HK":
+for r in range(4, LASTC + 1):   # typed-over checks for the Dashboard's worked-out cells
+    cells = ["C"] if r <= 9 else (["A", "B", "C", "D", "E"] if r >= CH + 2 else [])
+    cells = [c_ for c_ in cells if isinstance(Db[f"{c_}{r}"].value, str) and Db[f"{c_}{r}"].value.startswith("=")]
+    if cells:
+        Db[f"L{r}"] = "=IFERROR(IF(OR(" + ",".join(f'{c_}{r}&""<>({Db[f"{c_}{r}"].value[1:]})&""' for c_ in cells) + "),1,0),1)"
+for c_ in "HKL":
     Db.column_dimensions[c_].hidden = True
 Db[f"K{CK}"].font = GREY
 Db.print_area = f"A1:E{CK + 2}"
