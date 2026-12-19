@@ -8,6 +8,9 @@ SOFFICE = "/root/.claude/skills/synced/48cc2af2-5ee5-4080-b7ea-030a3a4242e1_ae0e
 
 # product folder, file, page of the rendered PDF to show, title, bullets
 JOBS = [
+    ("39-uk-budget-planner", "UK-Budget-Planner.xlsx", 2,
+     "UK Budget Planner", ["Plan every month in £", "Log money in and out", "Plan vs actual, what's left",
+                           "Savings goals and a chart"], ".xlsx spreadsheet · UK", "Example data shown"),
     ("38-employee-cost-calculator", "Employee-Cost-Calculator-UK.xlsx", 2,
      "Employee Cost Calculator", ["True yearly cost per person", "Employer NI and allowance", "Pension and minimum wage",
                                   "Compare with a subcontractor"], ".xlsx spreadsheet · UK 2026-27", "Example data shown"),

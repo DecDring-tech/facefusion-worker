@@ -51,6 +51,7 @@ Pick one recent **finished** job you priced yourself (a re-roof, flat roof, roof
 | 28 | 36 Retention tracker | Your real jobs with retention: do the amounts and due dates match your payment notices? | 15 min |
 | 29 | 37 MTD for Income Tax checker | Your turnover (and any rent) from your last two tax returns. Does the answer match what HMRC or your accountant said? Re-check the thresholds on gov.uk. | 15 min |
 | 30 | 38 Employee cost calculator | One real worker (or a job you're thinking of creating). Compare a month with a payslip or your payroll's employer costs (×12). Re-check rates on gov.uk. | 15 min |
+| 31 | 39 UK budget planner | One month from your own (household or personal) bank statement, on a copy. Do the month's totals match the statement? Is anything confusing? | 15 min |
 
 ## Sitting 3 — print & photos (about 45 min)
 - Print: 08 pack (6 pages), 10 log book (5–6 pages), 16 survey (2 pages). Use them on the next real
