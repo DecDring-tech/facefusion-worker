@@ -291,20 +291,20 @@ B.auto_filter.ref = f"A5:J{B2_}"; B.protection.autoFilter = False
 # Guests
 Gs = wb.create_sheet("Guests")
 Gs["A1"] = "Guest list and RSVPs"; Gs["A1"].font = H1
-Gs["A2"] = "Invited to: Day (ceremony + meal + evening) or Evening. RSVP: Yes, No, or empty while you wait. Meal: from Settings. Table: a number from 1 to 30."
+Gs["A2"] = "Invited to: Day (ceremony + meal + evening) or Evening. RSVP: Yes, No, or empty while you wait. Meal: from Settings. Gift and thank-you sent: for after the day. Table: a number from 1 to 30."
 Gs["A2"].font = GREY
-header(Gs, 5, ["Name", "Side / group", "Invited to", "RSVP", "Meal", "Dietary needs / allergies", "Table", "Notes", "Status"],
-       [26, 16, 11, 9, 16, 26, 7, 22, 34])
-gh = ["any", "moved", "check", "ok", "day", "eve", "yes", "no", "wait", "meal", "tbl", "diet"]
-Gh = {h: CL_(11 + i) for i, h in enumerate(gh)}
+header(Gs, 5, ["Name", "Side / group", "Invited to", "RSVP", "Meal", "Dietary needs / allergies", "Table", "Notes", "Address", "Gift",
+              "Thank-you sent (date)", "Status"], [26, 16, 11, 9, 16, 26, 7, 22, 30, 18, 12, 34])
+gh = ["any", "moved", "check", "ok", "day", "eve", "yes", "no", "wait", "meal", "tbl", "diet", "tothank"]
+Gh = {h: CL_(14 + i) for i, h in enumerate(gh)}
 for h, col in Gh.items():
     Gs[f"{col}5"] = "h: " + h; Gs[f"{col}5"].font = GREY
 for r in range(G1, G2 + 1):
     g = {h: f"{c}{r}" for h, c in Gh.items()}
-    Gs[g["any"]] = f'=IFERROR(IF(SUMPRODUCT(LEN(TRIM(A{r}:H{r})))>0,1,0),1)'
-    Gs[g["moved"]] = moved(r, "ABCDEFGH")
+    Gs[g["any"]] = f'=IFERROR(IF(SUMPRODUCT(LEN(TRIM(A{r}:K{r})))>0,1,0),1)'
+    Gs[g["moved"]] = moved(r, "ABCDEFGHIJK")
     Gs[g["check"]] = "=" + chain([
-        (f"SUMPRODUCT(--ISERROR(A{r}:H{r}))>0", '"ERROR VALUE IN ROW: RETYPE IT"'),
+        (f"SUMPRODUCT(--ISERROR(A{r}:K{r}))>0", '"ERROR VALUE IN ROW: RETYPE IT"'),
         (f'{g["moved"]}<>0', '"ROW WAS CUT OR DRAGGED: UNDO IT (CTRL+Z)"'),
         (f'{g["any"]}=0', '""'),
         (f'{SOK}=0', '"FIX SETTINGS FIRST"'),
@@ -313,6 +313,7 @@ for r in range(G1, G2 + 1):
         (f'AND(NOT({blank(f"D{r}")}),ISNA(MATCH(TRIM(D{r}&""),{{"Yes","No"}},0)))', '"RSVP: YES, NO OR EMPTY"'),
         (f'IF({blank(f"E{r}")},FALSE,SUMPRODUCT(--({MEALT}=TRIM(E{r}&"")))=0)', '"MEAL: ONE OF THE CHOICES IN SETTINGS"'),
         (f'AND(NOT({blank(f"G{r}")}),OR(NOT(ISNUMBER(G{r})),N(G{r})<1,N(G{r})>{NT},N(G{r})<>INT(N(G{r}))))', f'"TABLE: A WHOLE NUMBER FROM 1 TO {NT}"'),
+        (date_bad(f"K{r}"), '"THANK-YOU SENT: A DATE OR EMPTY"'),
     ], '"OK"')
     Gs[g["ok"]] = f'=IF({g["check"]}="OK",1,0)'
     Gs[g["day"]] = f'=IF({g["ok"]}=0,0,IF(TRIM(C{r}&"")="Day",1,0))'
@@ -323,17 +324,21 @@ for r in range(G1, G2 + 1):
     Gs[g["meal"]] = f'=IF({g["ok"]}=0,0,IF(OR({g["day"]}=0,{g["no"]}=1,{blank(f"E{r}")}),0,SUMPRODUCT(({MEALT}=TRIM(E{r}&""))*{idx_const(6)})))'
     Gs[g["tbl"]] = f'=IF({g["ok"]}=0,0,IF(OR({g["no"]}=1,{blank(f"G{r}")}),0,N(G{r})))'
     Gs[g["diet"]] = f'=IF({g["ok"]}=0,0,IF({g["no"]}=1,0,IF({blank(f"F{r}")},0,1)))'
-    Gs[f"I{r}"] = (f'=IF({g["ok"]}=0,{g["check"]},IF({g["no"]}=1,"Not coming",IF({g["yes"]}=1,"Coming: "&IF({g["day"]}=1,"day","evening"),'
-                   f'"Waiting for RSVP"))&IF(AND({g["day"]}=1,{g["no"]}=0,{blank(f"E{r}")}),", no meal chosen yet",""))')
-    for col in "ABCDEFGH":
+    Gs[g["tothank"]] = f'=IF({g["ok"]}=0,0,IF({blank(f"J{r}")},0,IF(ISNUMBER(K{r}),0,1)))'
+    Gs[f"L{r}"] = (f'=IF({g["ok"]}=0,{g["check"]},IF({g["no"]}=1,"Not coming",IF({g["yes"]}=1,"Coming: "&IF({g["day"]}=1,"day","evening"),'
+                   f'"Waiting for RSVP"))&IF(AND({g["day"]}=1,{g["no"]}=0,{blank(f"E{r}")}),", no meal chosen yet","")&IF({g["tothank"]}=1,", thank-you to send",""))')
+    for col in "ABCDEFGHIJK":
         inp(Gs[f"{col}{r}"])
-    outc(Gs[f"I{r}"]); Gs[f"I{r}"].font = SMALLF
+    Gs[f"K{r}"].number_format = DATE
+    outc(Gs[f"L{r}"]); Gs[f"L{r}"].font = SMALLF
     for col in Gh.values():
         Gs[f"{col}{r}"].font = GREY
-Gs.column_dimensions.group(Gh["any"], Gh["diet"], hidden=True)
+Gs.column_dimensions.group(Gh["any"], Gh["tothank"], hidden=True)
 Gs.freeze_panes = "B6"
-Gs.conditional_formatting.add(f"I{G1}:I{G2}", FormulaRule(formula=[f'AND($I{G1}<>"",EXACT(UPPER($I{G1}),$I{G1}))'], fill=PINK))
-Gs.conditional_formatting.add(f"I{G1}:I{G2}", FormulaRule(formula=[f'LEFT($I{G1},6)="Coming"'], fill=GREEN))
+Gs.conditional_formatting.add(f"L{G1}:L{G2}", FormulaRule(formula=[f'AND($L{G1}<>"",EXACT(UPPER($L{G1}),$L{G1}))'], fill=PINK))
+Gs.conditional_formatting.add(f"L{G1}:L{G2}", FormulaRule(formula=[f'LEFT($L{G1},6)="Coming"'], fill=GREEN))
+dvty = DataValidation(type="date", operator="between", formula1="36526", formula2="73051", allow_blank=True, showErrorMessage=True, errorTitle="Date", error="Type the date you sent it.")
+Gs.add_data_validation(dvty); dvty.add(f"K{G1}:K{G2}")
 for rng, lst in ((f"C{G1}:C{G2}", '"Day,Evening"'), (f"D{G1}:D{G2}", '"Yes,No"')):
     dv = DataValidation(type="list", formula1=lst, allow_blank=True, showErrorMessage=True, errorTitle="Choose", error="Choose from the list.")
     Gs.add_data_validation(dv); dv.add(rng)
@@ -366,8 +371,8 @@ for i, row in enumerate(guests):
     for j, v in enumerate(row):
         if v is not None:
             Gs.cell(row=r, column=1 + j).value = v
-finish(Gs, f"A1:I{G2}", rows="5:5")
-Gs.auto_filter.ref = f"A5:I{G2}"; Gs.protection.autoFilter = False
+finish(Gs, f"A1:L{G2}", rows="5:5")
+Gs.auto_filter.ref = f"A5:L{G2}"; Gs.protection.autoFilter = False
 
 # Tables
 Tb = wb.create_sheet("Tables")
@@ -527,7 +532,8 @@ gt = [("Invited to the day", f"=SUM({gl('day')})"), ("Invited to the evening onl
       ("Coming (day)", f"=SUMPRODUCT({gl('day')},{gl('yes')})"), ("Coming (evening only)", f"=SUMPRODUCT({gl('eve')},{gl('yes')})"),
       ("At the evening do (everyone coming)", f"=SUM({gl('yes')})"),
       ("Not coming", f"=SUM({gl('no')})"), ("Waiting for RSVP", f"=SUM({gl('wait')})"),
-      ("Dietary needs to pass on", f"=SUM({gl('diet')})"), ("Day guests coming, no meal chosen", f"=SUMPRODUCT({gl('day')},{gl('yes')},--({gl('meal')}=0))")]
+      ("Dietary needs to pass on", f"=SUM({gl('diet')})"), ("Day guests coming, no meal chosen", f"=SUMPRODUCT({gl('day')},{gl('yes')},--({gl('meal')}=0))"),
+      ("Gifts with no thank-you sent yet", f"=SUM({gl('tothank')})")]
 for i, (lab, f_) in enumerate(gt):
     r = 6 + i
     Db[f"D{r}"] = lab; Db[f"E{r}"] = f_; Db[f"E{r}"].fill = OUTFILL; Db[f"E{r}"].border = BOX; Db[f"E{r}"].font = BOLD; Db[f"E{r}"].number_format = "0"
@@ -538,15 +544,15 @@ for i in range(6):
     Db[f"H{r}"] = f'=IF(G{r}="","",COUNTIF({gl("meal")},{i + 1}))'
     Db[f"H{r}"].fill = OUTFILL; Db[f"H{r}"].border = BOX; Db[f"H{r}"].number_format = "0"
 Db["G12"] = "Evening-only guests' meals aren't counted."; Db["G12"].font = GREY
-Db["D16"] = "CHECKLIST"; Db["D16"].font = BOLD
+Db["D17"] = "CHECKLIST"; Db["D17"].font = BOLD
 for i, (lab, f_) in enumerate([("Jobs done", f"=SUM({cl('done')})"), ("Jobs overdue", f"=SUM({cl('overdue')})"),
                                ("Due soon", f"=SUM({cl('soon')})"), ("Jobs not done yet", f"=SUM({cl('ok')})-SUM({cl('done')})")]):
-    r = 17 + i
+    r = 18 + i
     Db[f"D{r}"] = lab; Db[f"E{r}"] = f_; Db[f"E{r}"].fill = OUTFILL; Db[f"E{r}"].border = BOX; Db[f"E{r}"].font = BOLD; Db[f"E{r}"].number_format = "0"
 Db.conditional_formatting.add("B8", FormulaRule(formula=["AND(ISNUMBER($B$8),$B$8<-0.004)"], fill=PINK))
 Db.conditional_formatting.add("B11", FormulaRule(formula=["$B$11>0.004"], fill=PINK))
 Db.conditional_formatting.add("B12", FormulaRule(formula=["$B$12>0.004"], fill=AMBER))
-Db.conditional_formatting.add("E18", FormulaRule(formula=["$E$18>0"], fill=PINK))
+Db.conditional_formatting.add("E19", FormulaRule(formula=["$E$19>0"], fill=PINK))
 # category table for the chart
 CT1, CT2 = 24, 23 + NCAT
 Db["A22"] = "BY CATEGORY"; Db["A22"].font = BOLD
@@ -587,7 +593,7 @@ Db[f"K{CK}"] = ('=IF(Settings!B19<>"All OK","Settings: "&Settings!B19&" ","")'
                 f'&IF({tbad}>0,{tbad}&" Table line(s) need fixing (pink). ","")'
                 f'&IF(OR(ROWS(Budget!$A$1:$A${B2_})<>{B2_},ROWS(Guests!$A$1:$A${G2})<>{G2},ROWS(Checklist!$A$1:$A${K2})<>{K2},ROWS(Tables!$A$1:$A${4 + NT})<>{4 + NT}),"Rows were inserted or deleted: undo it (Ctrl+Z). ","")'
                 f'&IF(OR(COUNT({bl("any")})<>{B2_ - B1_ + 1},COUNT({gl("any")})<>{G2 - G1 + 1},COUNT({cl("any")})<>{K2 - K1 + 1},COUNT(Tables!$H$5:$H${4 + NT})<>{NT}),"A row has lost its formulas (cut or cleared): undo it or get a fresh copy. ","")'
-                f'&IF(COUNTA(Budget!$A${B2_ + 1}:$G$1048576)+COUNTA(Guests!$A${G2 + 1}:$H$1048576)+COUNTA(Checklist!$A${K2 + 1}:$D$1048576)>0,"Something is typed below a table: it isn\'t counted. ","")'
+                f'&IF(COUNTA(Budget!$A${B2_ + 1}:$G$1048576)+COUNTA(Guests!$A${G2 + 1}:$K$1048576)+COUNTA(Checklist!$A${K2 + 1}:$D$1048576)>0,"Something is typed below a table: it isn\'t counted. ","")'
                 f'&IF(OR(ROUND(SUM(B{CT1}:B{CT2})-B7,2)<>0,ROUND(SUM(D{CT1}:D{CT2})-B9,2)<>0,ROUND(SUM(E{CT1}:E{CT2})-B10,2)<>0,'
                 f'ROUND(SUM(Budget!$H${B1_}:$H${B2_})-B7,2)<>0,ROUND(SUM(Budget!$I${B1_}:$I${B2_})-B10,2)<>0,Tables!D{5 + NT}<>COUNTIF({gl("tbl")},">0")),'
                 '"Totals don\'t add up (a worked-out cell was typed over?): undo it or get a fresh copy. ","")')

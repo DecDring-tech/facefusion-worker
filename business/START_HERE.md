@@ -6,7 +6,7 @@ from **sales evidence** (`DEMAND_EVIDENCE.md`): what already sells in volume on 
 - **Wave 1 is built, tested and independently reviewed** (5 products, all in `products/`):
   39 UK Budget Planner (£4) · 41 UK Wedding Planner (£5) · 40 UK CV Template Pack (£4) · 37 MTD for Income Tax checker (£4) · 42 UK Debt Payoff Planner (£4).
   Each spreadsheet was checked against an independent calculation on dozens of random examples and has built-in error checks.
-  Each reviewer's findings were fixed (one small one left on the wedding planner: no address column; Notes works).
+  Every reviewer finding was fixed.
 - **The whole plan is in `LAUNCH_PLAN.md`:** a new, non-roofing shop identity, your ~2 hours of steps, spend well under £500
   (about £65–£110 by week 6, nothing spent until the shop is open), a weekly measure-and-double-down table, and a day-45 stop rule.
 - **What only you can do:** open the Etsy shop in your name, make the Etsy developer app (key through the secure form only), test the

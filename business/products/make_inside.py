@@ -12,7 +12,7 @@ OVERRIDE = {  # (product folder prefix, tab) -> description, where A1 is a colum
     ("42", "Avalanche"): "Highest APR first, month by month, 30 years",
     ("41", "Dashboard"): "Days to go, money, guests, meals, jobs, chart",
     ("41", "Budget"): "60 lines: price, paid, still to pay, due dates",
-    ("41", "Guests"): "300 guests: day/evening, RSVP, meal, table",
+    ("41", "Guests"): "300 guests: RSVP, meal, table, gifts, thank-yous",
     ("41", "Tables"): "Guests per table, seats left, over-full flags",
     ("41", "Checklist"): "31 jobs counted back from your date (add more)",
     ("41", "Settings"): "Names, date, budget, meals, seats per table",
