@@ -204,6 +204,10 @@ def schedule(name, rank_h):
     W.row_dimensions[5].height = 30
     A0 = BC["after"]
     aft_first, aft_last = CL_(A0), CL_(A0 + N - 1)
+    CHKC = CL_(A0 + N)   # hidden: interest re-worked from last month's balances (0 = matches)
+    W.cell(row=4, column=A0 + N, value="interest check (working)").font = GREY
+    for i in range(N):
+        W.cell(row=2, column=A0 + i, value=f"=Debts!${Dh['apr']}${R1 + i}").font = GREY   # APR per debt, for the check
     for m in range(1, MONTHS + 1):
         r = S1 + m - 1
         W[f"A{r}"] = m
@@ -222,11 +226,17 @@ def schedule(name, rank_h):
         intsum = f"SUM({CL_(BC['Interest £'])}{r}:{CL_(BC['Interest £'] + N - 1)}{r})"
         W[f"C{r}"] = f"=IF(Debts!{SETOK}=0,0,MIN(ROUND(Debts!$C$2,2),{prevtot}+{intsum}))"
         W[f"D{r}"] = f"=SUM({CL_(BC['Owed at month end £'])}{r}:{CL_(BC['Owed at month end £'] + N - 1)}{r})"
+        if m == 1:
+            W[f"{CHKC}{r}"] = 0
+        else:
+            W[f"{CHKC}{r}"] = (f"=IF(Debts!{SETOK}=0,0,ROUND({intsum}-SUMPRODUCT(ROUND({CL_(BC['Owed at month end £'])}{r - 1}:"
+                               f"{CL_(BC['Owed at month end £'] + N - 1)}{r - 1}*${aft_first}$2:${aft_last}$2/12,2)),2))")
+        W[f"{CHKC}{r}"].font = GREY
         for j in range(3, A0 + N):
             W.cell(row=r, column=j).number_format = GBP
     last = S1 + MONTHS - 1
     W.freeze_panes = f"E{S1}"
-    W.column_dimensions.group(CL_(A0), CL_(A0 + N - 1), hidden=True)
+    W.column_dimensions.group(CL_(A0), CL_(A0 + N), hidden=True)
     W.page_setup.orientation = "landscape"; W.page_setup.fitToWidth = 1; W.page_setup.fitToHeight = 0
     W.sheet_properties.pageSetUpPr.fitToPage = True; W.print_title_rows = "4:5"; W.print_area = f"A1:{CL_(A0 - 1)}{last}"; W.page_setup.paperSize = 9
     protect(W)
@@ -324,6 +334,9 @@ lc.roundedCorners = False; lc.legend.position = "b"; lc.legend.overlay = False; 
 lc.x_axis.delete = False; lc.y_axis.delete = False
 Db.add_chart(lc, "E4")
 CK = 29
+def intchk(sh, BC):
+    c = CL_(BC["after"] + N)
+    return f"SUMPRODUCT(ABS({sh}!${c}${S1}:${c}${LAST}))>0"
 def balchk(sh, BC):
     ints = f"SUM({sh}!${CL_(BC['Interest £'])}${S1}:${CL_(BC['Interest £'] + N - 1)}${LAST})"
     return f"ABS(Debts!$B$16+{ints}-SUM({sh}!$C${S1}:$C${LAST})-{sh}!$D${LAST})>0.005+1E-12*ABS({ints})"
@@ -332,7 +345,7 @@ Db[f"K{CK}"] = ('=IF(Debts!$B$18<>"All OK","Debts tab: "&Debts!$B$18&" ","")'
                 f'&IF(ROWS(Debts!$A$1:$A${R2})<>{R2},"Rows were inserted or deleted on Debts: undo it (Ctrl+Z). ","")'
                 f'&IF(COUNT(Debts!${Dh["any"]}${R1}:${Dh["any"]}${R2})<>{N},"A debt row has lost its formulas: undo it or get a fresh copy. ","")'
                 f'&IF(OR(COUNT(Snowball!$D${S1}:$D${LAST})<>{MONTHS},COUNT(Avalanche!$D${S1}:$D${LAST})<>{MONTHS}),"A month row has lost its formulas: get a fresh copy. ","")'
-                f'&IF(AND(Debts!$H$18=1,OR({balchk("Snowball", SBC)},{balchk("Avalanche", ABC)})),'
+                f'&IF(AND(Debts!$H$18=1,OR({balchk("Snowball", SBC)},{balchk("Avalanche", ABC)},{intchk("Snowball", SBC)},{intchk("Avalanche", ABC)})),'
                 '"Totals don\'t add up (a worked-out cell was typed over?): get a fresh copy. ","")')
 Db.merge_cells(f"B{CK}:F{CK + 1}")
 Db[f"B{CK}"] = f'=IF(ISERROR(K{CK}),"A ROW WAS DELETED OR A FORMULA BROKE: UNDO IT (CTRL+Z) OR GET A FRESH COPY",IF(K{CK}="","All OK",TRIM(K{CK})))'
