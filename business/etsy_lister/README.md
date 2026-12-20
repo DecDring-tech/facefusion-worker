@@ -22,6 +22,9 @@ press Publish (or tell Claude to publish that product). See `../products/SHOP_SE
    Claude runs `auth --finish '<address>'`.
 4. Claude runs `shop-text --yes` (shop announcement), `list 43 37 --create`, then `publish 43 37 --yes`, and the
    rest on the days in `../products/SHOP_SETUP.md` §0, after Dec has looked through `../review-page/` and said "publish".
+5. Every week Claude runs `stats` (views, favourites, sales and gross £ per listing, plus the LAUNCH_PLAN §5 verdict) and saves
+   it to `stats/YYYY-MM-DD.md`. Only totals are kept: no buyer names, addresses or messages. ⏳ VERIFY that Etsy's API still
+   returns `views` on the first run; if not, use the Stats page in Shop Manager for views.
 ⏳ The approval (`.tokens.json`) lives only on Claude's cloud machine. If that machine is replaced, step 3 is done again
 (one more Allow click). `state.json` (listing ids) is also not in git, so Claude copies each new listing id into `../WORK_LOG.md` to rebuild it if needed.
 

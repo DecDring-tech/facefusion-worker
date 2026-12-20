@@ -58,7 +58,7 @@ BUILD_DIR = HERE / "build"
 API_BASE = "https://api.etsy.com/v3/application"                # A, T, S
 AUTHORIZE_URL = "https://www.etsy.com/oauth/connect"             # A, S
 TOKEN_URL = "https://api.etsy.com/v3/public/oauth/token"         # A (S lists openapi.etsy.com; same API)
-SCOPES = ["listings_r", "listings_w", "shops_r", "shops_w"]     # A (scope names), S (listings_w on writes; shops_w for updateShop)
+SCOPES = ["listings_r", "listings_w", "shops_r", "shops_w", "transactions_r"]  # A; shops_w: updateShop; transactions_r: receipts for `stats`
 DEFAULT_REDIRECT_URI = "https://localhost:3003/etsy-callback"    # A: must start https:// and match the app exactly
 # x-api-key is "keystring:shared_secret" on every request (A, T, S securitySchemes.api_key)
 
@@ -879,6 +879,78 @@ def cmd_shop_text(args):
     return 0
 
 
+STATS_DIR = HERE / "stats"
+
+
+def diagnose(views, favs, sales, days):
+    """LAUNCH_PLAN.md section 5, as a rule. Returns (what it usually means, what we change)."""
+    if sales > 0:
+        return "There's demand", "2-3 related products and a bundle; consider Etsy Ads on this listing"
+    if days < 14:
+        return "Too early (under 2 weeks live)", "Wait"
+    if views < 50:
+        return "Search isn't finding it", "Title, tags and the first photo"
+    if favs <= max(0, views // 100):
+        return "Views, but almost no favourites", "New first image; try a lower price"
+    return "Favourites, but no sales", "Description, more preview images, a price test"
+
+
+def gather_stats(client, shop_id, now, days=28):
+    """Per-listing views, favourites, sales and revenue. Keeps only totals: no buyer names, addresses or messages."""
+    listings, offset = [], 0
+    while True:
+        res = client.call("GET", "/shops/%s/listings?state=active&limit=100&offset=%d" % (shop_id, offset))
+        listings += res.get("results", [])
+        offset += 100
+        if offset >= res.get("count", 0):
+            break
+    sold = {}
+    offset, since = 0, int(now - days * 86400)
+    while True:
+        res = client.call("GET", "/shops/%s/receipts?min_created=%d&limit=100&offset=%d" % (shop_id, since, offset))
+        for r in res.get("results", []):
+            for t in r.get("transactions", []):
+                lid = t.get("listing_id")
+                pr = t.get("price") or {}
+                q = int(t.get("quantity") or 1)
+                n, g = sold.get(lid, (0, 0.0))
+                sold[lid] = (n + q, g + q * pr.get("amount", 0) / (pr.get("divisor") or 100))
+        offset += 100
+        if offset >= res.get("count", 0):
+            break
+    rows = []
+    for l in listings:
+        created = l.get("original_creation_timestamp") or l.get("creation_timestamp") or now
+        n, g = sold.get(l["listing_id"], (0, 0.0))
+        age = int((now - created) // 86400)
+        views, favs = int(l.get("views") or 0), int(l.get("num_favorers") or 0)   # VERIFY `views` on first use
+        rows.append({"title": l.get("title", "")[:60], "days": age, "views": views, "favs": favs, "sales": n,
+                     "gross": round(g, 2), "verdict": diagnose(views, favs, n, age)})
+    return sorted(rows, key=lambda r: (-r["sales"], -r["views"]))
+
+
+def stats_markdown(rows, day, days=28):
+    out = ["# Etsy shop stats, %s (sales: last %d days; views and favourites: since listed)" % (day, days), "",
+           "| Listing | Days live | Views | Favourites | Sales | Gross £ | What it usually means | What we change |",
+           "|---|---|---|---|---|---|---|---|"]
+    for r in rows:
+        out.append("| %s | %d | %d | %d | %d | %.2f | %s | %s |" % (r["title"].replace("|", "/"), r["days"], r["views"],
+                   r["favs"], r["sales"], r["gross"], r["verdict"][0], r["verdict"][1]))
+    out += ["", "Gross is before Etsy's fees, VAT and payment processing. Rule source: LAUNCH_PLAN.md section 5."]
+    return "\n".join(out) + "\n"
+
+
+def cmd_stats(args):
+    now = time.time()
+    rows = gather_stats(_client(), _env("ETSY_SHOP_ID"), now, args.days)
+    day = time.strftime("%Y-%m-%d", time.gmtime(now))
+    STATS_DIR.mkdir(exist_ok=True)
+    path = STATS_DIR / ("%s.md" % day)
+    path.write_text(stats_markdown(rows, day, args.days))
+    print(path.read_text())
+    return 0
+
+
 def cmd_taxonomy(args):
     client = _client()
     res = client.call("GET", "/seller-taxonomy/nodes", auth=False)
@@ -910,6 +982,8 @@ def main(argv=None):
     g.add_argument("--finish", metavar="ADDRESS", help="finish with the address Etsy sent the browser to")
     p = sub.add_parser("shop-text", help="set the shop announcement from SHOP_SETUP.md section 0 (needs --yes)")
     p.add_argument("--yes", action="store_true")
+    p = sub.add_parser("stats", help="weekly views/favourites/sales per listing, with the launch-plan verdict")
+    p.add_argument("--days", type=int, default=28)
     p = sub.add_parser("taxonomy", help="search Etsy seller categories")
     p.add_argument("--search", nargs="*", default=["template"])
     p = sub.add_parser("list", help="dry-run (default) or create DRAFT listings")
@@ -926,7 +1000,7 @@ def main(argv=None):
         ap.print_help()
         return 0
     return {"parse": cmd_parse, "auth": cmd_auth, "taxonomy": cmd_taxonomy, "list": cmd_list,
-            "publish": cmd_publish, "shop-text": cmd_shop_text}[args.cmd](args)
+            "publish": cmd_publish, "shop-text": cmd_shop_text, "stats": cmd_stats}[args.cmd](args)
 
 
 if __name__ == "__main__":

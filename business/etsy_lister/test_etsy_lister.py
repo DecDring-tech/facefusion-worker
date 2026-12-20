@@ -272,6 +272,35 @@ class TestCloudMode(Base):
         self.assertTrue(body["digital_sale_message"][0].endswith("refund you."))
 
 
+class TestStats(unittest.TestCase):
+    def test_diagnose_follows_launch_plan(self):
+        self.assertEqual(el.diagnose(500, 0, 2, 3)[0], "There's demand")
+        self.assertEqual(el.diagnose(10, 0, 0, 5)[1], "Wait")
+        self.assertEqual(el.diagnose(49, 5, 0, 14)[0], "Search isn't finding it")
+        self.assertEqual(el.diagnose(300, 3, 0, 20)[0], "Views, but almost no favourites")
+        self.assertEqual(el.diagnose(300, 4, 0, 20)[0], "Favourites, but no sales")
+
+    def test_gather_totals_only(self):
+        now = 1.9e9
+        def transport(method, url, headers, body):
+            if "/listings?" in url:
+                return 200, {}, json.dumps({"count": 2, "results": [
+                    {"listing_id": 1, "title": "A | B", "views": 80, "num_favorers": 4,
+                     "original_creation_timestamp": now - 20 * 86400},
+                    {"listing_id": 2, "title": "C", "views": 10, "num_favorers": 0,
+                     "original_creation_timestamp": now - 3 * 86400}]}).encode()
+            return 200, {}, json.dumps({"count": 1, "results": [{"name": "Buyer Name", "transactions": [
+                {"listing_id": 1, "quantity": 2, "price": {"amount": 400, "divisor": 100}}]}]}).encode()
+        tok = Path(tempfile.mkdtemp()) / "t.json"
+        tok.write_text(json.dumps({"access_token": "a", "refresh_token": "r", "expires_at": 2e9, "refresh_by": 3e9}))
+        c = el.Etsy("K", "S", tokens_path=tok, transport=transport, clock=lambda: now)
+        rows = el.gather_stats(c, "123", now)
+        self.assertEqual([(r["sales"], r["gross"], r["days"]) for r in rows], [(2, 8.0, 20), (0, 0.0, 3)])
+        md = el.stats_markdown(rows, "2027-01-20")
+        self.assertNotIn("Buyer Name", md)
+        self.assertIn("| A / B | 20 | 80 | 4 | 2 | 8.00 | There's demand |", md)
+
+
 class TestRealListings(unittest.TestCase):
     """Parses the real business/products files (read-only)."""
 

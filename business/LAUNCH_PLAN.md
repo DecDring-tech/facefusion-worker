@@ -54,6 +54,7 @@ The new products are for households, couples and job seekers, so the shop should
 before spending more.
 
 ## 5. Measure and double down (weekly)
+Claude runs `etsy_lister.py stats` every week and saves the table to `etsy_lister/stats/` with this verdict for each listing.
 | What the stats show after 2 weeks | What it usually means | What we change |
 |---|---|---|
 | Under about 50 views | Search isn't finding it | Title, tags and the first photo (eRank keywords) |
