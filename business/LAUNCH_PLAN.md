@@ -18,7 +18,7 @@ sales history and reviews build slowly. This is a cheap, measured test, not a pr
 | 42 | UK Debt Payoff Planner (snowball / avalanche) | A strong sub-niche of budgeting, and it pairs with 39 | £4 | Ready (reviewed, 14 points fixed) |
 | 43 | UK Side Income & Online Selling Tracker | Evidence row 5: seller tax trackers sell mostly in January (Self Assessment), which is now. UK evidence is weak: expect 0–15 sales | £4 | Built, tested, reviewed (12 fixed) |
 
-**Wave 2** (weeks 2–4, only once wave 1 is live): narrow routine printables (**built: 44 Visual Routine Cards**, A4 + US Letter, not UK-only; review pending); more CV designs (a 2-page version, a graduate CV);
+**Wave 2** (weeks 2–4, only once wave 1 is live): narrow routine printables (**built: 44 Visual Routine Cards**, A4 + US Letter, not UK-only; reviewed, 12 points fixed; needs one test print); more CV designs (a 2-page version, a graduate CV);
 a wedding "on the day" pack. **Ready to list once 39, 42 and 43 are live:** Bundle 8, the UK Money Planner Bundle (39 + 42 + 43, £9 instead of £12; `products/BUNDLE-LISTING.md`). We build more of whatever gets views and favourites, and drop what doesn't.
 
 The trade products (01–38) stay unlisted for now, apart from 37. Etsy evidence for trade templates is weak (shops show 1–10 sales).
@@ -34,6 +34,7 @@ The new products are for households, couples and job seekers, so the shop should
   Only say "I test each one" once Dec has done the step for that product in `products/TEST_DAY.md` (steps 29, 31, 32, 33, 34 and 35).
 
 ## 3. What Dec does (about 2 hours in total, spread over a week)
+**Now shorter (20 Dec):** the 3-step short path at the top of `START_HERE.md` replaces most of this list; the Excel/Word test day is optional.
 1. **Open the Etsy shop** in your own name, with your own bank details (60–90 min). Etsy may charge a one-off set-up fee, which it shows at sign-up.
    Never paste passwords or bank details into this chat.
 2. **Make an Etsy developer app** so Claude can create draft listings (`etsy_lister/README`). Give Claude the key through the secure form only.
@@ -61,6 +62,22 @@ Claude runs `etsy_lister.py stats` every week and saves the table to `etsy_liste
 | Views, but almost no favourites | The photo or price doesn't appeal | New first image; try a lower price |
 | Favourites, but no sales | Close, but not convinced | Description, more preview images, a price test (£3 vs £5) |
 | Any sales | There's demand | 2–3 related products and a bundle, and ads on that listing |
+
+### If something sells: what to build next (ready-made plan, so the reaction takes days, not weeks)
+Build these only after real sales of the listing in the first column. Each idea comes from the same evidence rows in
+`DEMAND_EVIDENCE.md`. Each one goes through the usual checks: random tests against an independent calculation, an independent
+review and an honest listing.
+| If this sells | Build next (2–3) | Bundle | Ads test |
+|---|---|---|---|
+| 39 Budget planner | UK bills and subscriptions tracker; sinking funds / savings pots; a couple's shared budget | 39 + new ones (and Bundle 8) | £1/day for 2 weeks on 39 only |
+| 42 Debt payoff | Credit card / BNPL payment tracker; "no-spend month" challenge sheet | Bundle 8 | Only if 42 has 2+ sales |
+| 43 Side income | Mileage and use-of-home log; Vinted/eBay stock and profit sheet; "tax to set aside" sheet | 43 + new ones | No: the season is short (January) |
+| 37 MTD checker | Quarterly update record sheet (income and expenses by quarter, for sole traders and landlords) | 37 + 43 | No |
+| 41 Wedding planner | "On the day" timeline and supplier contacts; hen/stag budget splitter; editable PDF signs | Wedding bundle | £1/day if 41 has 2+ sales |
+| 40 CV pack | 2-page CV; graduate/school-leaver CV; career-change CV | CV bundle (all designs) | No: crowded, ads costly |
+| 44 Routine cards | Chore chart with the same icons; school-morning visual timetable; extra card pack (holidays, swimming, dentist) | Routine bundle | Only after 3+ sales |
+Spend rule: beyond the one §4 ads test (the 2 most-viewed listings from day 15), ads go only on a listing that has already sold:
+at most £30 per listing per test, stopped after £15 of spend with no sale. Total spend stays inside the §4 budget.
 
 ## 6. Admin and law (pointers, not advice)
 - **Tax:** Etsy income is extra trading income. It goes on your Self Assessment (tell your accountant). Since 2024, Etsy reports
