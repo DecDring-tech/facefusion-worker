@@ -145,3 +145,4 @@ Format: time (UTC) — what ran in the past hour (any gaps?) — what was built.
 - 04:35 20/12 check: heartbeat 60 lines 03:34:43–04:33:43, no gaps; watcher bnyax154y expired at 2 h as expected (its runner restarted by bb8fr5v0z/new bxbzqhw2v). Waiting on Dec to open the shop.
 - 05:35 20/12 check: heartbeat 62 lines 04:34:46–05:35:46, no gaps; runner pid 6327; watcher bb8fr5v0z expired as expected, new watcher bepxza777. Waiting on Dec to open the shop.
 - 06:35 20/12 check: heartbeat 61 lines 05:34:46–06:33:58, no gaps; runner pid 7791 (restarted by its watcher); new watcher bz1h48o9l. Waiting on Dec to open the shop.
+- 07:35 20/12 check: heartbeat 60 lines 06:34:58–07:33:58, no gaps; runner pid 7791; watcher bxbzqhw2v expired as expected, new watcher bzho5cr51. Waiting on Dec to open the shop.
