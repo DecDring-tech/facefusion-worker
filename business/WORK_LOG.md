@@ -159,3 +159,4 @@ Format: time (UTC) — what ran in the past hour (any gaps?) — what was built.
 - 18:35 20/12 check: heartbeat 60 lines 17:34:46–18:33:46, no gaps; runner pid 16994; new watcher bccbk5afx. Waiting on Dec.
 - 19:35 20/12 check: heartbeat 61 lines 18:34:46–19:33:56, no gaps; runner pid 18430 (restarted by its watcher); watchers b2wvjp6bb/bsyl9rdf6 expired as expected, new watcher blf0vw1ha. Waiting on Dec.
 - 20:35 20/12 check: heartbeat 60 lines 19:34:56–20:33:56, no gaps; runner pid 18430; new watcher b28tqqfqs. Waiting on Dec.
+- 21:35 20/12 check: heartbeat 60 lines 20:34:53–21:33:53, no gaps; runner pid 19484; watcher bccbk5afx expired as expected, new watcher b8to45ojk. Waiting on Dec.
