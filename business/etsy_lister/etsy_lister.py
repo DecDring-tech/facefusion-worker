@@ -4,8 +4,11 @@
 Subcommands (run from anywhere; paths are relative to this file):
   parse                 Read every business/products/*/LISTING.md (+ BUNDLE-LISTING.md), write plan.json,
                         and print every rule problem. Nothing is sent anywhere.
-  auth                  One-time OAuth 2.0 (PKCE) approval. Prints a link; the owner approves on Etsy and
+  auth [--force]        One-time OAuth 2.0 (PKCE) approval. Prints a link; the owner approves on Etsy and
                         pastes the address he lands on into THIS TERMINAL. Tokens go to .tokens.json.
+  auth --start / --finish ADDRESS   The same in two steps, for a cloud session (the owner sends the address back).
+  shop-text [--yes]     Sets the shop announcement and the message to buyers of digital items (SHOP_SETUP.md section 0).
+  stats [--days N]      Weekly views, favourites, paid sales and gross per listing + the LAUNCH_PLAN verdict -> stats/.
   taxonomy [--search]   Look up Etsy's seller category ids (needs the API key; read-only).
   list [IDS] [--dry-run]  Default. Prints exactly what would be sent. No network.
   list IDS --create     Creates DRAFT listings (or updates the draft already recorded in state.json),
@@ -16,6 +19,7 @@ Environment variables (never printed, never written to disk by this tool):
   ETSY_API_KEY        the app's keystring        ETSY_SHARED_SECRET  the app's shared secret
   ETSY_SHOP_ID        numeric shop id            ETSY_TAXONOMY_ID    numeric seller category id (see `taxonomy`)
   ETSY_REDIRECT_URI   optional; must match the callback registered for the app (default below)
+  ETSY_VIA_PROXY=1    cloud use: the network proxy adds the real x-api-key header, so no secret is in this process
 
 Standard library only (Python 3.8+).
 """
@@ -458,6 +462,16 @@ def pkce_challenge(verifier):
     return base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).rstrip(b"=").decode()
 
 
+def _write_private(path, text):
+    """Create/replace a file readable only by its owner from the first byte (no chmod-after-write window)."""
+    path = Path(path)
+    tmp = path.with_name(path.name + ".tmp")
+    fd = os.open(str(tmp), os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "w") as f:
+        f.write(text)
+    os.replace(tmp, path)
+
+
 class Etsy:
     def __init__(self, keystring, shared_secret, tokens_path=TOKENS_PATH, transport=urllib_transport,
                  clock=time.time, sleep=time.sleep):
@@ -476,11 +490,7 @@ class Etsy:
         data = {"access_token": tok["access_token"], "refresh_token": tok["refresh_token"],
                 "expires_at": self.clock() + int(tok.get("expires_in", 3600)),
                 "refresh_by": self.clock() + 90 * 86400}  # A: refresh token lasts 90 days
-        self.tokens_path.write_text(json.dumps(data))
-        try:
-            os.chmod(self.tokens_path, 0o600)
-        except OSError:
-            pass
+        _write_private(self.tokens_path, json.dumps(data))
         return data
 
     def token_request(self, form):
@@ -494,7 +504,7 @@ class Etsy:
         tok = self.load_tokens()
         if tok["expires_at"] - 60 <= self.clock():
             if tok.get("refresh_by", 1e18) <= self.clock():
-                raise SystemExit("Etsy approval has expired (90 days). Run `auth` again.")
+                raise SystemExit("Etsy approval has expired (90 days). Run `auth --force` (or `auth --start`) again.")
             new = self.token_request({"grant_type": "refresh_token", "client_id": self.keystring,
                                       "refresh_token": tok["refresh_token"]})
             tok = self.save_tokens(new)
@@ -786,7 +796,9 @@ def cmd_publish(args):
 
 def parse_redirect(pasted, expected_state):
     pasted = pasted.strip()
-    if pasted.startswith("http"):
+    if "code=" in pasted or "error=" in pasted:
+        if not re.match(r"^[a-z]+://", pasted):
+            pasted = "https://" + pasted
         q = urllib.parse.parse_qs(urllib.parse.urlparse(pasted).query)
         if "error" in q:
             raise SystemExit("Etsy said: %s" % q.get("error_description", q["error"])[0])
@@ -800,10 +812,13 @@ def parse_redirect(pasted, expected_state):
 def cmd_auth(args):
     client = _client()
     redirect = os.environ.get("ETSY_REDIRECT_URI", "").strip() or DEFAULT_REDIRECT_URI
-    if TOKENS_PATH.is_file() and not args.force:
-        client.access_token()   # refreshes if needed
-        print("Already approved; token is valid (refreshed if it had expired). Use --force to approve again.")
-        return 0
+    if TOKENS_PATH.is_file() and not (args.force or args.start or args.finish):
+        try:
+            client.access_token()   # refreshes if needed
+            print("Already approved; token is valid (refreshed if it had expired). Use `auth --force` to approve again.")
+            return 0
+        except (SystemExit, EtsyError) as exc:
+            print("The saved approval no longer works (%s). Starting a fresh approval." % exc)
     if args.finish:
         pend = json.loads(PENDING_AUTH_PATH.read_text()) if PENDING_AUTH_PATH.is_file() else None
         if not pend:
@@ -824,8 +839,7 @@ def cmd_auth(args):
     else:
         print("   Copy the WHOLE address from the address bar and paste it here.\n")
     if args.start:
-        PENDING_AUTH_PATH.write_text(json.dumps({"state": state, "verifier": verifier, "redirect": redirect}))
-        os.chmod(PENDING_AUTH_PATH, 0o600)
+        _write_private(PENDING_AUTH_PATH, json.dumps({"state": state, "verifier": verifier, "redirect": redirect}))
         print("Then run:  python3 etsy_lister.py auth --finish '<the whole address>'  (the code in it works once, "
               "only with this machine's saved verifier, and expires in minutes)")
         return 0
@@ -907,7 +921,7 @@ def gather_stats(client, shop_id, now, days=28):
     sold = {}
     offset, since = 0, int(now - days * 86400)
     while True:
-        res = client.call("GET", "/shops/%s/receipts?min_created=%d&limit=100&offset=%d" % (shop_id, since, offset))
+        res = client.call("GET", "/shops/%s/receipts?min_created=%d&was_paid=true&was_canceled=false&limit=100&offset=%d" % (shop_id, since, offset))
         for r in res.get("results", []):
             for t in r.get("transactions", []):
                 lid = t.get("listing_id")
@@ -920,7 +934,7 @@ def gather_stats(client, shop_id, now, days=28):
             break
     rows = []
     for l in listings:
-        created = l.get("original_creation_timestamp") or l.get("creation_timestamp") or now
+        created = l.get("state_timestamp") or l.get("original_creation_timestamp") or l.get("creation_timestamp") or now
         n, g = sold.get(l["listing_id"], (0, 0.0))
         age = int((now - created) // 86400)
         views, favs = int(l.get("views") or 0), int(l.get("num_favorers") or 0)   # VERIFY `views` on first use
@@ -936,7 +950,8 @@ def stats_markdown(rows, day, days=28):
     for r in rows:
         out.append("| %s | %d | %d | %d | %d | %.2f | %s | %s |" % (r["title"].replace("|", "/"), r["days"], r["views"],
                    r["favs"], r["sales"], r["gross"], r["verdict"][0], r["verdict"][1]))
-    out += ["", "Gross is before Etsy's fees, VAT and payment processing. Rule source: LAUNCH_PLAN.md section 5."]
+    out += ["", "Sales are paid, not-cancelled orders. Gross is before Etsy's fees, VAT, payment processing and any refunds. "
+            "Etsy counts views once a day. Rule source: LAUNCH_PLAN.md section 5."]
     return "\n".join(out) + "\n"
 
 

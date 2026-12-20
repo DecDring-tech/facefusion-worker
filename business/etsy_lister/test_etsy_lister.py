@@ -222,6 +222,9 @@ class TestAuthBits(unittest.TestCase):
         with self.assertRaises(SystemExit):
             el.parse_redirect(url, "other")
         self.assertEqual(el.parse_redirect("  abc123 \n", "xyz"), "abc123")
+        with self.assertRaises(SystemExit):   # no scheme, wrong state: still checked
+            el.parse_redirect("localhost:3003/etsy-callback?code=abc&state=bad", "xyz")
+        self.assertEqual(el.parse_redirect("localhost:3003/etsy-callback?code=abc&state=xyz", "xyz"), "abc")
 
 
 class TestCloudMode(Base):
@@ -245,6 +248,16 @@ class TestCloudMode(Base):
             el.main(["auth", "--finish", "https://localhost:3003/etsy-callback?code=c1&state=" + st])
         self.assertTrue(toks.is_file())
         self.assertFalse(pend.exists())
+        self.assertEqual(oct(toks.stat().st_mode & 0o777), "0o600")
+        # with tokens already saved, a fresh --start/--finish still goes through (re-approval for new scopes)
+        with mock.patch.dict("os.environ", env, clear=True), mock.patch.object(el, "PENDING_AUTH_PATH", pend), \
+                mock.patch.object(el, "TOKENS_PATH", toks), mock.patch.object(el, "Etsy", side_effect=mk), \
+                mock.patch("builtins.print"):
+            el.main(["auth", "--start"])
+            st2 = json.loads(pend.read_text())["state"]
+            n = len(self.fake.calls)
+            el.main(["auth", "--finish", "https://localhost:3003/etsy-callback?code=c2&state=" + st2])
+        self.assertEqual(urllib.parse.parse_qs(self.fake.calls[n]["body"].decode())["code"], ["c2"])
         body = urllib.parse.parse_qs(self.fake.calls[0]["body"].decode())
         self.assertEqual(body["code"], ["c1"])
         self.assertEqual(body["client_id"], ["KEYSTRING"])
@@ -286,7 +299,7 @@ class TestStats(unittest.TestCase):
             if "/listings?" in url:
                 return 200, {}, json.dumps({"count": 2, "results": [
                     {"listing_id": 1, "title": "A | B", "views": 80, "num_favorers": 4,
-                     "original_creation_timestamp": now - 20 * 86400},
+                     "original_creation_timestamp": now - 30 * 86400, "state_timestamp": now - 20 * 86400},
                     {"listing_id": 2, "title": "C", "views": 10, "num_favorers": 0,
                      "original_creation_timestamp": now - 3 * 86400}]}).encode()
             return 200, {}, json.dumps({"count": 1, "results": [{"name": "Buyer Name", "transactions": [
@@ -294,7 +307,14 @@ class TestStats(unittest.TestCase):
         tok = Path(tempfile.mkdtemp()) / "t.json"
         tok.write_text(json.dumps({"access_token": "a", "refresh_token": "r", "expires_at": 2e9, "refresh_by": 3e9}))
         c = el.Etsy("K", "S", tokens_path=tok, transport=transport, clock=lambda: now)
+        seen = []
+        orig = transport
+        def transport2(method, url, headers, body):
+            seen.append(url)
+            return orig(method, url, headers, body)
+        c.transport = transport2
         rows = el.gather_stats(c, "123", now)
+        self.assertTrue(any("was_paid=true" in u and "was_canceled=false" in u for u in seen))
         self.assertEqual([(r["sales"], r["gross"], r["days"]) for r in rows], [(2, 8.0, 20), (0, 0.0, 3)])
         md = el.stats_markdown(rows, "2027-01-20")
         self.assertNotIn("Buyer Name", md)

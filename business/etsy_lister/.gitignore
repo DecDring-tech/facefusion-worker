@@ -9,3 +9,5 @@ plan.json
 build/
 __pycache__/
 .auth_pending.json
+.tokens.json.tmp
+.auth_pending.json.tmp

@@ -62,15 +62,17 @@ These only last until you close that terminal. (On Windows, use WSL or ask Claud
 ```bash
 python3 business/etsy_lister/etsy_lister.py auth
 ```
-1. It prints a link. Open it in the browser where you are logged in to Etsy and click **Allow access**. The tool asks only to
-   **read and write listings** and **read your shop** (it can't see money, orders or customers).
+1. It prints a link. Open it in the browser where you are logged in to Etsy and click **Allow access**. The tool asks for five permissions:
+   **read and write your listings**, **read your shop** and **change your shop's text** (announcement, message to buyers), and
+   **read your orders** (`transactions_r`). Etsy's order data includes buyers' names, addresses and messages. The tool only
+   adds up sales per listing for the weekly `stats` and never saves or shows anything about a buyer.
 2. Your browser then goes to an address starting `https://localhost:3003/etsy-callback?code=...` and probably says
    "can't connect". That's normal.
 3. Copy that whole address from the address bar and paste it **into the terminal** (not into a chat). Press Enter.
 4. It prints your **shop id**. Then type: `export ETSY_SHOP_ID=` followed by that number.
 
 The approval is stored in `business/etsy_lister/.tokens.json` (private, never committed). It renews itself every hour and
-lasts 90 days if unused. After that, run `auth` again.
+lasts 90 days if unused. After that, run `auth --force` (or, in the cloud route, `auth --start`) again.
 
 ### 5. Choose the category once
 ```bash
