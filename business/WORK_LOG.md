@@ -180,3 +180,4 @@ Format: time (UTC) — what ran in the past hour (any gaps?) — what was built.
 - 15:36 21/12 check: heartbeat 60 lines 14:34:49–15:33:49, no gaps; runner pid 1573 (restarted 14:35, no gap); watcher bqc2yybgf expired as expected, new watcher b1i705y3i. Waiting on Dec.
 - 16:35 21/12 check: heartbeat 61 lines 15:34:49–16:33:59, no gaps; runner pid 3026; new watcher bldx25jhg. Runner queue idle. Told Dec plainly: £0 because nothing is listed; asked whether to stop the hourly checks and write the roofing customer texts. Waiting on Dec.
 - 17:35 21/12 check: heartbeat 60 lines 16:34:59–17:33:59, no gaps; runner pid 3026; new watcher bx4d5zkvy. Waiting on Dec (stop hourly checks? write roofing texts?).
+- 18:36 21/12 check: heartbeat in window above, runner pid 4663 (restarted 18:34 when watcher bldx25jhg expired, no gap); new watcher started. Waiting on Dec.
