@@ -168,3 +168,4 @@ Format: time (UTC) — what ran in the past hour (any gaps?) — what was built.
 - 03:35 21/12 check: heartbeat 60 lines 02:34:52–03:33:52, no gaps; runner pid 24197; watcher buygmnbsw expired as expected, new watcher bddb6xu7u. Waiting on Dec.
 - 04:35 21/12 check: heartbeat 60 lines 03:35:01–04:34:01, no gaps; runner pid 25006; new watcher started. Prep complete; waiting on Dec to open the Etsy shop and register the app.
 - 05:36 21/12 check: heartbeat 60 lines 04:34:50–05:33:50, no gaps; watcher bddb6xu7u expired, runner restarted at once (pid 26416); new watcher bndj332sd. Waiting on Dec.
+- 06:36 21/12 check: heartbeat 60 lines 05:34:52–06:33:52, no gaps; runner pid 26416; watcher b269ivzld expired as expected, new watcher bi7t1zin2. Waiting on Dec.
