@@ -212,3 +212,4 @@ Format: time (UTC) — what ran in the past hour (any gaps?) — what was built.
 - 23:35 22/12 check: heartbeat 60 lines 22:34:35–23:33:35, no gaps; runner pid 16643; new watcher byyhl84z0. Waiting on Dec.
 - 00:36 23/12 check: heartbeat 60 lines 23:35:35–00:33:43, no gaps; runner pid 18175 (restarted 00:33 when watcher bltroxvkb expired, no gap); new watcher bfhnzvl1y. Waiting on Dec.
 - 01:35 23/12 check: heartbeat 60 lines 00:34:43–01:33:43, no gaps; runner pid 19105; watcher byyhl84z0 expired as expected, new watcher bk388biz0. Waiting on Dec.
+- 02:35 23/12 check: heartbeat 60 lines 01:34:47–02:33:59, no gaps (container restarted ~01:48; runner back within ~70s, pid 454); watchers bcn5465a9 and bl853vnwj. Waiting on Dec.
