@@ -258,3 +258,4 @@ Format: time (UTC) — what ran in the past hour (any gaps?) — what was built.
 - 21:35 24/12 check: heartbeat 60 lines 20:34:53–21:33:53, no gaps; runner pid 675 (pid numbers wrapped; no container restart); watcher bwm1xmmlp expired as expected, new watcher bgh2hvhxq. Waiting on Dec.
 - 22:35 24/12 check: heartbeat 61 lines 21:34:53–22:33:55, no gaps; runner pid 1971; watcher bygbexfyz expired as expected, new watcher biel1mzc5. Waiting on Dec.
 - 23:35 24/12 check: heartbeat 60 lines 22:34:55–23:33:55, no gaps; runner pid 3131; new watcher b0lrc6q8j. Work: Dec asked for low-effort money; wrote business/BANK_SWITCH_PLAN.md (bank switch bonuses, offers checked 24 Dec, rules, steps, tracker).
+- 00:35 25/12 check: heartbeat 60 lines 23:34:49–00:33:49, no gaps; runner pid 3131; new watcher blc3kmdg1. Waiting on Dec (bank switch plan sent; Etsy steps pending).
