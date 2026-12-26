@@ -286,3 +286,4 @@ Format: time (UTC) — what ran in the past hour (any gaps?) — what was built.
 - 01:36 26/12 check: heartbeat 60 lines 00:35:08–01:34:08, no gaps; runner pid 23572; watcher b61vkjvn4 expired as expected, new watcher b21odjdq4. Waiting on Dec.
 - 02:35 26/12 check: heartbeat 60 lines 01:34:38–02:33:38, no gaps; runner pid 23572; new watcher b2055m2nl. Waiting on Dec.
 - 02:43 26/12 note: container restarted at 02:40:49 (uptime -s), which stopped both watchers. Restarted watcher bc89xzvq3; runner back as pid 11466 with heartbeat at 02:41:10. Largest heartbeat gap was 74s (02:39:56–02:41:10), so nothing was missed.
+- 03:35 26/12 check: heartbeat 61 lines 02:34:38–03:34:10, no gaps (longest 74s, at the 02:40 container restart); runner pid 11466; watchers bc89xzvq3 + new bhhwqjnnz. Waiting on Dec.
